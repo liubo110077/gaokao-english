@@ -45,6 +45,10 @@ PHRASE_OVERRIDES = {
     # Idioms: words may be common but the idiomatic meaning is 超纲
     "making waves":  None,
     "bottomless well": None,
+    # 课标 PDF 第4986行收录 according to（无星号=核心），但词表 CSV 漏了这个短语
+    "according to": '',
+    # 课标 PDF 收录 due to*（选必），词表 CSV 同样漏了这个短语
+    "due to": '*',
 }
 
 

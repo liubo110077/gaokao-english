@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修二 · Unit 4 · Digitising Ancient Art</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修二 · Unit 4 · Digitising Ancient Art</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第二册 · Unit 4 Information Technology · 拓展阅读 1</div>
+  <div class="passage-subtitle">Digitising Ancient Art</div>
+
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Ancient|古代的，古老的｜ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多｜ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见">Ancient</span> art doesn't have to be <span class="tip" data-tip="boring|无聊的，枯燥的｜bore 是「使人觉得无聊」，boring 修饰事情（a boring film），bored 修饰人（I am bored）｜同一家：bore → boring → bored。Ancient art doesn't have to be boring = 古代艺术不一定要无聊，后面说怎么办">boring</span>.</span>
+    <span class="sentence" data-idx="1">Technology in the 21st <span class="tip" data-tip="century|世纪，一百年｜the 21st century 就是 21 世纪（2001 年到 2100 年），我们现在就生活在里面｜cent 是「一百」：百分之一的 cent（分）也是这个词根。作文常用：in the 21st century 在 21 世纪">century</span> can help to <span class="tip" data-tip="bring it to life|让它活起来｜bring 是「带来」，life 是「生命」，bring sth to life = 给它注入生命、让它变得生动｜这里 it 指古代艺术。bring history to life 让历史活起来，作文里写「让……更生动」好用">bring it to life</span> by <span class="tip" data-tip="combining|把……结合起来｜combine A with B / combine A and B = 把 A 和 B 合在一起。combining the best of the old and the new = 把旧的好东西和新的好东西合在一起｜名词 combination 结合。作文好用：combine study with fun" data-level="拓展">combining</span> the best of the old and the new.</span>
+    <div class="translation-inline">古代艺术不一定要无聊。21 世纪的科技可以把旧的和新的好东西结合起来，让古代艺术活起来。</div>
+  </div>
+  <div class="restaurant-name">Along the River During the Qingming Festival</div>
+  <div class="paragraph" id="para-qm-1">
+    <span class="sentence complex" data-idx="2">Walking into the China <span class="tip" data-tip="Pavilion|展馆，展厅｜世博会上各个国家都有自己的 pavilion，像一个个小展览馆。China Pavilion = 中国馆｜原意是亭子、大帐篷，这里指展馆" data-pn="1" data-level="超纲">Pavilion</span> at <span class="tip" data-tip="Expo|世博会｜Expo 是 exposition（博览会）的简称，世界各国带着自己的展品来参加的大型展览。2010 年的世博会在上海办，这个你应该听说过｜作文里常写：the Shanghai Expo" data-pn="1" data-level="超纲">Expo</span> 2010 in <span class="tip" data-tip="Shanghai|上海，中国最大的城市之一｜在长江入海口，2010 年世博会就在这里办" data-pn="1" data-level="超纲">Shanghai</span>, people were <span class="tip" data-tip="amazed|惊叹的，吃惊的｜amaze 是「使惊叹」，amazed 修饰人，amazing 修饰事物｜be amazed by sth = 被某事惊呆了。people were amazed by the sight = 人们看到那一幕都惊呆了｜一家：amaze → amazed → amazing → amazement（惊奇）" data-level="选必">amazed</span> by the <span class="tip" data-tip="sight|景象，看到的东西｜sight 来自 see 家族：看到的东西就是 sight。the sight of a huge painting = 看到一幅巨画的那一幕｜还有一个常考义：「视力」；sightseeing 观光（去看看景点）。at the sight of... 一看到……就……" data-level="选必">sight</span> of a <span class="tip" data-tip="huge|巨大的｜比 big 大得多，huge = very big。a huge painting = 一幅巨型的画｜同义：enormous。作文里把 very big 换成 huge，就是加分的小升级">huge</span> <span class="tip" data-tip="digital|数字的，数码的｜digital camera 数码相机，digital painting = 用数字技术做出来的画，在屏幕上，不是纸上画的｜高考话题：the digital age 数字时代。和 digitisation、digitising 是一家：digit（数字）→ digital → digitise（数字化）→ digitisation" data-level="选必">digital</span> painting.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">走进去时 · 先跳过</span><span class="sb-ins">Walking into the China Pavilion at Expo 2010 in Shanghai,</span> <span class="sb-chip sb-core-chip">谁怎么了</span><span class="sb-core">people were amazed</span> <span class="sb-chip sb-rest-chip">被什么</span><span class="sb-rest">by the sight of a huge digital painting.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>people were amazed</em><span class="arrow">→</span>人们惊呆了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>by the sight of a huge digital painting</em><span class="arrow">→</span>被什么惊呆：看到一幅巨大的数字画</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Walking into the China Pavilion at Expo 2010 in Shanghai</em><span class="arrow">→</span>走进上海世博会中国馆的时候（这个动作是 people 做的）</div></div></div><div class="sb-tip">💡 句子开头是 Walking... 这样的动作，先放一边读到逗号，逗号后面才是主句。开头那个动作的主人，就是主句的主语。</div></div>
+    <div class="analysis" id="analysis-2"><p>这句话开头 Walking into the China Pavilion at Expo 2010 in Shanghai，是在交代背景：走进上海世博会中国馆的时候。这个动作的主人是后面逗号之后的 people。</p><p>主干很短：people were amazed by the sight of a huge digital painting，人们被一幅巨大的数字画惊呆了。读到逗号才是主句，前面先当成「背景」放一边。</p></div>
+    <span class="sentence" data-idx="3">It was a <span class="tip" data-tip="digitisation|数字化｜digit 是「数字」，加 -ise 变动词 digitise = 变成数字的，再加 -tion 变名词 digitisation = 数字化｜-ise 是「使成为」，-tion 把动词变名词。一家：digit → digital → digitise → digitisation。a digitisation of the painting = 这幅画的数字版（把画变成电子形式）。超纲词，靠词根猜" data-level="超纲">digitisation</span> of the famous painting <span class="tip" data-tip="Along the River During the Qingming Festival|《清明上河图》，北宋张择端画的长卷｜画的是清明节前后，都城汴京（今河南开封）汴河两岸的热闹景象。画中有几百个人，房子、船、桥、店铺，一应俱全｜是中国最有名的古画之一" data-pn="1" data-level="超纲">Along the River During the Qingming Festival</span> by Chinese artist <span class="tip" data-tip="Zhang Zeduan|张择端，北宋画家｜《清明上河图》的作者，生活在大约 900 年前" data-pn="1" data-level="超纲">Zhang Zeduan</span>.</span>
+    <div class="translation-inline">走进 2010 年上海世博会的中国馆，人们被眼前一幅巨大的数字画惊呆了。那是名画《清明上河图》的数字版，原作者是中国画家张择端。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">走进去时 · 先跳过</span><span class="sb-ins">Walking into the China Pavilion at Expo 2010 in Shanghai,</span> <span class="sb-chip sb-core-chip">谁怎么了</span><span class="sb-core">people were amazed</span> <span class="sb-chip sb-rest-chip">被什么</span><span class="sb-rest">by the sight of a huge digital painting.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>people were amazed</em><span class="arrow">→</span>人们惊呆了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>by the sight of a huge digital painting</em><span class="arrow">→</span>被什么惊呆：看到一幅巨大的数字画</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Walking into the China Pavilion at Expo 2010 in Shanghai</em><span class="arrow">→</span>走进上海世博会中国馆的时候（这个动作是 people 做的）</div></div></div><div class="sb-tip">💡 句子开头是 Walking... 这样的动作，先放一边读到逗号，逗号后面才是主句。开头那个动作的主人，就是主句的主语。</div></div>
+  </div>
+  <div class="paragraph" id="para-qm-2">
+    <span class="sentence" data-idx="4">The <span class="tip" data-tip="original|原来的，原件的｜origin 是「起源」，original = 起初的、最早的。the original painting = 原画，不是复制品。the original artworks = 原作｜名词 origin，副词 originally（本来）。高考常考：an original idea 一个新颖的想法" data-level="选必">original</span> painting shows life during the <span class="tip" data-tip="Northern Song|北宋，中国历史上的朝代｜公元 960 年到 1127 年。《清明上河图》就是这个时期画的，所以能看到那时人们怎么生活" data-pn="1">Northern Song</span> <span class="tip" data-tip="period|时期，一段时间｜the Northern Song period = 北宋那段时期。over a period of 1,000 years = 在一千年的时间里｜期末考试就是 end-of-term exam，period 在学校里还指「一节课」：a 45-minute period">period</span> and it includes many details of ancient Chinese <span class="tip" data-tip="customs|习俗，风俗｜custom 是「习惯、风俗」，一个地方大家都这么做的事：Chinese customs 中国习俗。注意：加 s 的 customs 还有「海关」的意思，这里是「习俗」｜一家：custom → customer（顾客，来买东西的「老习惯」）。作文好用：local customs 当地习俗">customs</span>, <span class="tip" data-tip="lifestyles|生活方式｜life + style，一个人或一群人怎么生活。ancient Chinese lifestyles = 中国古代人的生活方式｜Unit 1 的课文 Lifestyles 里你见过。healthy lifestyle 健康的生活方式，作文常考" data-level="超纲">lifestyles</span> and technology.</span>
+    <div class="translation-inline">这幅原画展现了北宋时期的生活，包含了许多中国古代习俗、生活方式和技术的细节。</div>
+  </div>
+  <div class="paragraph" id="para-qm-3">
+    <span class="sentence" data-idx="5">In the <span class="tip" data-tip="digital|数字的，数码的｜digital camera 数码相机，digital painting = 用数字技术做出来的画，在屏幕上，不是纸上画的｜高考话题：the digital age 数字时代。和 digitisation、digitising 是一家：digit（数字）→ digital → digitise（数字化）→ digitisation" data-level="选必">digital</span> painting, a lot of these details are <span class="tip" data-tip="animated|做成动画的，会动起来的｜animate 是「使有生命、使动起来」，animal 动物也是这家人的（有生命的）。a lot of these details are animated = 画里很多细节被做成了会动的｜名词 animation 动画（电影），animated film 动画片。同一家：animal → animate → animated → animation" data-level="超纲">animated</span>.</span>
+    <span class="sentence" data-idx="6">Farmers work in their fields; <span class="tip" data-tip="sailors|水手，船员｜sail 是「航行、开船」，sail 加 -or 表示做这件事的人，sailor = 开船的人，在船上工作的人｜和 teacher、visitor 一样：-or 表示做某事的人。sailboat 帆船" data-level="超纲">sailors</span> move around on their boats and people eat and <span class="tip" data-tip="conduct business|做生意，经营买卖｜conduct 在这里是「进行、做」，conduct business = 做生意。conduct an experiment 做实验，conduct a survey 做调查｜别和 conductor（乐队指挥、列车员）混，那是另一个意思" data-level="选必">conduct</span> business in restaurants.</span>
+    <span class="sentence" data-idx="7">Parts of the <span class="tip" data-tip="background|背景，远景｜back 是后面，ground 是地面，background = 画面后面的部分。parts of the background = 画面背景的一些部分（树、水）｜还有「背景」的意思：family background 家庭背景。高考阅读常见">background</span> are also <span class="tip" data-tip="animated|做成动画的，会动起来的｜animate 是「使有生命、使动起来」，animal 动物也是这家人的（有生命的）。a lot of these details are animated = 画里很多细节被做成了会动的｜名词 animation 动画（电影），animated film 动画片。同一家：animal → animate → animated → animation" data-level="超纲">animated</span>.</span>
+    <span class="sentence" data-idx="8">You can see the wind blowing through the trees and across the water.</span>
+    <span class="sentence" data-idx="9">These animations <span class="tip" data-tip="perfectly|完美地，恰到好处地｜perfect 是「完美的」，加 -ly 变副词 perfectly = 完美地。perfectly combine = 结合得恰到好处｜一家：perfect → perfectly；practice makes perfect 熟能生巧">perfectly</span> <span class="tip" data-tip="combining|把……结合起来｜combine A with B / combine A and B = 把 A 和 B 合在一起。combining the best of the old and the new = 把旧的好东西和新的好东西合在一起｜名词 combination 结合。作文好用：combine study with fun" data-level="拓展">combine</span> modern technology and <span class="tip" data-tip="Ancient|古代的，古老的｜ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多｜ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见">ancient</span> art.</span>
+    <div class="translation-inline">在数字画里，这些细节有很多被做成了动画。农夫在田里干活；水手在船上走来走去，人们在餐馆里吃饭、做买卖。背景的一部分也动了起来。你能看到风吹过树林、吹过水面。这些动画把现代技术和古代艺术完美地结合在了一起。</div>
+  </div>
+  <div class="paragraph" id="para-qm-4">
+    <span class="sentence complex" data-idx="10"><span class="tip" data-tip="digital|数字的，数码的｜digital camera 数码相机，digital painting = 用数字技术做出来的画，在屏幕上，不是纸上画的｜高考话题：the digital age 数字时代。和 digitisation、digitising 是一家：digit（数字）→ digital → digitise（数字化）→ digitisation" data-level="选必">Digital</span> technology <span class="tip" data-tip="allows|允许，使能够｜allow sb to do sth = 让某人可以做某事。Digital technology allows today's artists to express... = 数字技术让今天的艺术家可以表达……｜名词 permission 是许可，allow 常用被动：be allowed to do 被允许做。作文好用">allows</span> today's artists to <span class="tip" data-tip="express|表达｜express your ideas = 把你的想法说出来、画出来｜名词 expression 表达，表情。高考作文必备：express thanks 表示感谢，express my opinion 表达我的看法">express</span> their ideas in ways that <span class="tip" data-tip="Ancient|古代的，古老的｜ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多｜ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见">ancient</span> artists would not believe possible.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁让谁怎么做</span><span class="sb-core">Digital technology allows today's artists to express their ideas</span> <span class="sb-chip sb-rest-chip">用什么方式</span><span class="sb-rest">in ways</span> <span class="sb-chip sb-ins-chip">什么样的方式</span><span class="sb-ins">that ancient artists would not believe possible.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Digital technology allows today's artists to express their ideas</em><span class="arrow">→</span>数字技术让今天的艺术家能表达想法</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in ways</em><span class="arrow">→</span>怎么表达：用各种方式</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that ancient artists would not believe possible</em><span class="arrow">→</span>什么样的方式：古代艺术家绝想不到有可能的</div></div></div><div class="sb-tip">💡 名词后面跟 that + 一段话，是在说明「哪一种」：ways that ancient artists would not believe possible = 古人想不到的方式。读到 that 先停一下，把它当成是对前面名词的补充。</div></div>
+    <div class="analysis" id="analysis-10"><p>主干是：Digital technology allows today's artists to express their ideas，数字技术让今天的艺术家可以表达他们的想法。</p><p>怎么表达？in ways，用各种方式。是什么样的方式？that 后面补充：ancient artists would not believe possible，古代的艺术家想都想不到有可能的方式。就是说：今天的办法，古人想象不到。</p></div>
+    <span class="sentence" data-idx="11"><span class="tip" data-tip="Techniques|技术，技巧｜technique 是「做一件事的方法和手艺」。animation and 3D projection 就是两种 technique｜和 technology（科技）同一家：tech 都有「技术」的意思。作文好用：a useful technique" data-level="选必">Techniques</span> such as animation and 3D <span class="tip" data-tip="projection|投影｜project 作动词是「投射」，电影院里把画面打到大屏幕上就是 project。3D projection = 三维投影，把立体的画面投出来，人好像站在里面｜名词 projection。一家：project（项目；投射）→ projection。超纲词，靠常识猜" data-level="超纲">projection</span> make art <span class="tip" data-tip="come alive|活起来，生动起来｜alive 是「活着的」，come alive = 变得有生命、有活力。make art come alive = 让艺术活起来｜一家：live → alive（活着的）→ life。和前面的 bring it to life 一个意思，课文里反复说这件事">come alive</span>.</span>
+    <div class="translation-inline">数字技术让今天的艺术家能用古代艺术家想都想不到的方式表达自己的想法。动画和 3D 投影这样的技术，让艺术品活了起来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁让谁怎么做</span><span class="sb-core">Digital technology allows today's artists to express their ideas</span> <span class="sb-chip sb-rest-chip">用什么方式</span><span class="sb-rest">in ways</span> <span class="sb-chip sb-ins-chip">什么样的方式</span><span class="sb-ins">that ancient artists would not believe possible.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Digital technology allows today's artists to express their ideas</em><span class="arrow">→</span>数字技术让今天的艺术家能表达想法</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in ways</em><span class="arrow">→</span>怎么表达：用各种方式</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that ancient artists would not believe possible</em><span class="arrow">→</span>什么样的方式：古代艺术家绝想不到有可能的</div></div></div><div class="sb-tip">💡 名词后面跟 that + 一段话，是在说明「哪一种」：ways that ancient artists would not believe possible = 古人想不到的方式。读到 that 先停一下，把它当成是对前面名词的补充。</div></div>
+  </div>
+  <div class="restaurant-name">Dunhuang Cave Paintings</div>
+  <div class="paragraph" id="para-dh-1">
+    <span class="sentence complex" data-idx="12"><span class="tip" data-tip="Dunhuang Caves|敦煌石窟，中国甘肃省的佛教艺术宝库｜在西北的沙漠边上，大约一千年的时间里，人们在山壁上挖了几百个洞窟，里面画满了壁画、放着雕像｜也叫莫高窟，是世界文化遗产" data-pn="1" data-level="超纲">Dunhuang Caves</span>, which are <span class="tip" data-tip="protected|受保护的｜protect 是「保护」，protected = 被保护起来的。protected ancient treasures = 受保护的古代珍宝｜protect A from B 保护 A 不受 B 的伤害。名词 protection 保护。同一家：protect → protected → protection。作文常用：protect the environment">protected</span> <span class="tip" data-tip="Ancient|古代的，古老的｜ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多｜ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见">ancient</span> <span class="tip" data-tip="treasures|珍宝，宝贵的东西｜treasure 本来是海盗故事里的「宝藏」，这里指极其珍贵的文物。ancient treasures = 古代珍宝｜national treasure 国宝。动词 treasure = 珍惜">treasures</span> in the <span class="tip" data-tip="Gobi desert|戈壁沙漠，在中国北部和蒙古国一带的大沙漠｜很干，很荒凉，沙子和石头多" data-pn="1" data-level="超纲">Gobi desert</span> in a <span class="tip" data-tip="remote|偏远的，遥远的｜a remote part of Northwest China = 中国西北一个偏僻的地方，离城市很远，去一趟不容易｜remote village 偏远的村子；remote control 遥控器（远处控制）。高考阅读常考" data-level="拓展">remote</span> part of Northwest China, are filled with <span class="tip" data-tip="invaluable|无价的，极其珍贵的｜value 是「价值」，-able 是「能……的」，in- 在这里不是「不」，是加强：invaluable = 价值高到没法估价，不是没价值｜容易搞反：valueless 才是「没价值」。作文好用：invaluable experience 极宝贵的经历">invaluable</span> paintings and <span class="tip" data-tip="sculptures|雕塑，雕像｜用石头、木头、泥雕出来的立体作品，比如佛像。paintings and sculptures = 画和雕塑｜动词 sculpt 雕刻，sculptor 雕塑家。超纲词，书里注释已给出意思" data-level="拓展">sculptures</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主语</span><span class="sb-core">Dunhuang Caves,</span> <span class="sb-chip sb-ins-chip">插进来介绍 · 先跳过</span><span class="sb-ins">which are protected ancient treasures in the Gobi desert in a remote part of Northwest China,</span> <span class="sb-chip sb-core-chip">怎么了</span><span class="sb-core">are filled with invaluable paintings and sculptures.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Dunhuang Caves are filled with invaluable paintings and sculptures</em><span class="arrow">→</span>敦煌石窟里满是极珍贵的画和雕塑</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which are protected ancient treasures</em><span class="arrow">→</span>回头看插入的部分：这些石窟是受保护的古代珍宝</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in the Gobi desert in a remote part of Northwest China</em><span class="arrow">→</span>在哪：戈壁沙漠里，中国西北偏远的地方</div></div></div><div class="sb-tip">💡 两个逗号中间夹着 which 开头的一段，就像括号：是在介绍前面那个名词。先把它划掉，主干就出来了：Dunhuang Caves are filled with ...。</div></div>
+    <div class="analysis" id="analysis-12"><p>这句开头是 Dunhuang Caves，主干是 Dunhuang Caves are filled with invaluable paintings and sculptures，敦煌石窟里满是极其珍贵的画和雕塑。</p><p>中间两个逗号之间那一大段，which are protected ancient treasures in the Gobi desert in a remote part of Northwest China，是插进来介绍这些石窟的：受保护的古代珍宝，在戈壁沙漠里，在中国西北偏远的地方。读的时候先跳过，读完主干再回头看。</p></div>
+    <span class="sentence" data-idx="13">This <span class="tip" data-tip="Buddhist|佛教的｜Buddha 是佛，Buddhist = 和佛教有关的。Buddhist artwork = 佛教艺术品，比如洞窟里的佛像和壁画｜名词 Buddhism 佛教。超纲词，书里注释已给出" data-level="超纲">Buddhist</span> <span class="tip" data-tip="artwork|艺术品，美术作品｜art + work，一件画或雕塑就是一件 artwork。the original artworks = 原件｜作为不可数名词，这里 This Buddhist artwork 指整个洞窟里的艺术品" data-level="超纲">artwork</span> <span class="tip" data-tip="was created|被创作出来｜create 是「创造」，was created = 被创造出来。was created over a period of 1,000 years = 在一千年里陆续创作出来｜create → creative（有创造力的）→ creation（创作）→ creator（创作者）。同一家，作文好用">was created</span> over a <span class="tip" data-tip="period|时期，一段时间｜the Northern Song period = 北宋那段时期。over a period of 1,000 years = 在一千年的时间里｜期末考试就是 end-of-term exam，period 在学校里还指「一节课」：a 45-minute period">period</span> of around 1,000 years.</span>
+    <div class="translation-inline">敦煌石窟位于中国西北偏远地区的戈壁沙漠中，是受保护的古代珍宝，里面满是极其珍贵的绘画和雕塑。这些佛教艺术品是在大约一千年的时间里陆续创作出来的。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主语</span><span class="sb-core">Dunhuang Caves,</span> <span class="sb-chip sb-ins-chip">插进来介绍 · 先跳过</span><span class="sb-ins">which are protected ancient treasures in the Gobi desert in a remote part of Northwest China,</span> <span class="sb-chip sb-core-chip">怎么了</span><span class="sb-core">are filled with invaluable paintings and sculptures.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Dunhuang Caves are filled with invaluable paintings and sculptures</em><span class="arrow">→</span>敦煌石窟里满是极珍贵的画和雕塑</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which are protected ancient treasures</em><span class="arrow">→</span>回头看插入的部分：这些石窟是受保护的古代珍宝</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in the Gobi desert in a remote part of Northwest China</em><span class="arrow">→</span>在哪：戈壁沙漠里，中国西北偏远的地方</div></div></div><div class="sb-tip">💡 两个逗号中间夹着 which 开头的一段，就像括号：是在介绍前面那个名词。先把它划掉，主干就出来了：Dunhuang Caves are filled with ...。</div></div>
+  </div>
+  <div class="paragraph" id="para-dh-2">
+    <span class="sentence complex" data-idx="14">The good news for <span class="tip" data-tip="art lovers|艺术爱好者｜lover 是「爱好者」，art lovers = 喜欢艺术的人。book lovers 爱书人，music lovers 爱乐者｜动词 love + -er。who cannot travel = 去不了现场的人">art lovers</span> who cannot travel, and for the caves themselves is that scientists have created a <span class="tip" data-tip="360-degree|360 度的，全方位的｜degree 是「度」：20 degrees 20 度。360-degree = 转一整圈 360 度，所有方向都能看到｜像站在洞窟中间，转一圈能看全。高考常考的另一个意思是「程度」：to some degree">360-degree</span>, 3D <span class="tip" data-tip="digital|数字的，数码的｜digital camera 数码相机，digital painting = 用数字技术做出来的画，在屏幕上，不是纸上画的｜高考话题：the digital age 数字时代。和 digitisation、digitising 是一家：digit（数字）→ digital → digitise（数字化）→ digitisation" data-level="选必">digital</span> <span class="tip" data-tip="projection|投影｜project 作动词是「投射」，电影院里把画面打到大屏幕上就是 project。3D projection = 三维投影，把立体的画面投出来，人好像站在里面｜名词 projection。一家：project（项目；投射）→ projection。超纲词，靠常识猜" data-level="超纲">projection</span> of the caves.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">好消息</span><span class="sb-core">The good news</span> <span class="sb-chip sb-ins-chip">对谁好 · 先跳过</span><span class="sb-ins">for art lovers who cannot travel, and for the caves themselves</span> <span class="sb-chip sb-core-chip">是什么</span><span class="sb-core">is that scientists have created a 360-degree, 3D digital projection of the caves.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The good news is that ...</em><span class="arrow">→</span>好消息是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>scientists have created a 360-degree, 3D digital projection of the caves</em><span class="arrow">→</span>好消息的内容：科学家做出了石窟的 360 度三维数字投影</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for art lovers who cannot travel, and for the caves themselves</em><span class="arrow">→</span>回头看中间：这对去不了现场的爱好者好，对石窟本身也好</div></div></div><div class="sb-tip">💡 The news is that ... / The problem is that ... 句型，that 后面是整件事的内容。主语和 is 之间如果夹了很长的 for... 一段，是在补充「对谁」，先跳过它。</div></div>
+    <div class="analysis" id="analysis-14"><p>先抓主干：The good news is that scientists have created a 360-degree, 3D digital projection of the caves。好消息是，科学家做出了石窟的 360 度三维数字投影。is 后面 that 开头的整句话，就是「好消息的具体内容」。</p><p>中间 for art lovers who cannot travel, and for the caves themselves 是在说：这个好消息对谁好。对去不了现场的艺术爱好者好，对石窟本身也好。读的时候先跳过它。</p></div>
+    <span class="sentence" data-idx="15">The <span class="tip" data-tip="projection|投影｜project 作动词是「投射」，电影院里把画面打到大屏幕上就是 project。3D projection = 三维投影，把立体的画面投出来，人好像站在里面｜名词 projection。一家：project（项目；投射）→ projection。超纲词，靠常识猜" data-level="超纲">projection</span> has <span class="tip" data-tip="interactive|互动的，能交流的｜inter- 是「相互」，active 是「主动的」，interactive = 你做一个动作，它回应一个动作，互相作用｜点一下屏幕，画面就有反应，这就是 interactive features。名词 interaction 互动">interactive</span> <span class="tip" data-tip="features|特点，功能｜feature 是「特色」。interactive features = 互动功能，点一点，转一转，画面会有反应｜作文里可以描述产品、景点：a special feature 一个特色，features of the app 软件的功能" data-level="选必">features</span> that make the <span class="tip" data-tip="artwork|艺术品，美术作品｜art + work，一件画或雕塑就是一件 artwork。the original artworks = 原件｜作为不可数名词，这里 This Buddhist artwork 指整个洞窟里的艺术品" data-level="超纲">artwork</span> <span class="tip" data-tip="come alive|活起来，生动起来｜alive 是「活着的」，come alive = 变得有生命、有活力。make art come alive = 让艺术活起来｜一家：live → alive（活着的）→ life。和前面的 bring it to life 一个意思，课文里反复说这件事">come alive</span>.</span>
+    <span class="sentence" data-idx="16">There is also a <span class="tip" data-tip="function|功能，作用｜function = 一个东西能干什么。a function that lets viewers zoom in = 一个让观众能放大看的功能｜手机里的各种功能就是 functions。动词也是 function = 起作用，运转。作文好用：useful functions" data-level="选必">function</span> that lets <span class="tip" data-tip="viewers|观看者，观众｜view 是「看、景色」，加 -er 表示做这件事的人，viewer = 看的人｜类似：visitor、reader。TV viewers 电视观众。名词 view 还有「观点」：in my view 依我看">viewers</span> <span class="tip" data-tip="zoom in|放大，把镜头拉近｜用手机拍照时，两个手指一张，画面变大看得清，就是 zoom in。zoom in on sth 对准某物放大｜反义：zoom out 缩小，拉远。书里注释也给了：（镜头）拉近" data-level="超纲">zoom in</span> and see the paintings and <span class="tip" data-tip="sculptures|雕塑，雕像｜用石头、木头、泥雕出来的立体作品，比如佛像。paintings and sculptures = 画和雕塑｜动词 sculpt 雕刻，sculptor 雕塑家。超纲词，书里注释已给出意思" data-level="拓展">sculptures</span> in <span class="tip" data-tip="greater detail|更多的细节｜detail 是「细节」，in detail 详细地。in greater detail = 更仔细地，看到更多的小地方｜greater 是 great 的比较级，这里是「更多的、更大的」。作文好用：describe in detail 详细描述" data-level="选必">greater detail</span>.</span>
+    <div class="translation-inline">对去不了现场的艺术爱好者，对石窟本身来说，好消息是：科学家已经做出了石窟的 360 度三维数字投影。这个投影有互动功能，让艺术品活了起来。还有一个功能，让观众可以放大，更仔细地看那些绘画和雕塑。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">好消息</span><span class="sb-core">The good news</span> <span class="sb-chip sb-ins-chip">对谁好 · 先跳过</span><span class="sb-ins">for art lovers who cannot travel, and for the caves themselves</span> <span class="sb-chip sb-core-chip">是什么</span><span class="sb-core">is that scientists have created a 360-degree, 3D digital projection of the caves.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The good news is that ...</em><span class="arrow">→</span>好消息是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>scientists have created a 360-degree, 3D digital projection of the caves</em><span class="arrow">→</span>好消息的内容：科学家做出了石窟的 360 度三维数字投影</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for art lovers who cannot travel, and for the caves themselves</em><span class="arrow">→</span>回头看中间：这对去不了现场的爱好者好，对石窟本身也好</div></div></div><div class="sb-tip">💡 The news is that ... / The problem is that ... 句型，that 后面是整件事的内容。主语和 is 之间如果夹了很长的 for... 一段，是在补充「对谁」，先跳过它。</div></div>
+  </div>
+  <div class="paragraph" id="para-dh-3">
+    <span class="sentence" data-idx="17"><span class="tip" data-tip="Digitising|把……数字化｜digitise = digit（数字）+ -ise（使成为），把古画变成电脑里的数字内容。Digitising ancient art 放句首，是在说「把古代艺术数字化」这件事｜同一家：digit → digital → digitise → digitisation。超纲词，靠词根猜" data-level="超纲">Digitising</span> <span class="tip" data-tip="Ancient|古代的，古老的｜ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多｜ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见">ancient</span> art <span class="tip" data-tip="allows|允许，使能够｜allow sb to do sth = 让某人可以做某事。Digital technology allows today's artists to express... = 数字技术让今天的艺术家可以表达……｜名词 permission 是许可，allow 常用被动：be allowed to do 被允许做。作文好用">allows</span> us to explore the <span class="tip" data-tip="practices|做法，习惯做法｜practice 作名词是「实践、做法」。the practices of long ago = 很久以前人们的做法和习惯｜别只记「练习」：高考常见另一个义项就是「习惯做法、惯例」。practice 也有「练习」：practice makes perfect">practices</span> of long ago.</span>
+    <span class="sentence complex" data-idx="18">It also makes the art <span class="tip" data-tip="accessible|容易接触到的，人人可以看到的｜access 是「接近、进入的方式」，accessible = 能够到达、能够看到的。make the art accessible to the world = 让全世界的人都能看到这些艺术品｜名词 access。高考阅读常见：accessible to everyone 对所有人开放" data-level="拓展">accessible</span> to the world while <span class="tip" data-tip="protecting|保护｜protect 是「保护」，protecting the original artworks = 保护原来的艺术品。数字版给人看，原件就不会被碰坏、被磨损｜同一家：protect → protected → protecting → protection（保护）">protecting</span> the <span class="tip" data-tip="original|原来的，原件的｜origin 是「起源」，original = 起初的、最早的。the original painting = 原画，不是复制品。the original artworks = 原作｜名词 origin，副词 originally（本来）。高考常考：an original idea 一个新颖的想法" data-level="选必">original</span> artworks for the future.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">让艺术品怎样</span><span class="sb-core">It also makes the art accessible to the world</span> <span class="sb-chip sb-rest-chip">同时还</span><span class="sb-rest">while protecting the original artworks for the future.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It also makes the art accessible to the world</em><span class="arrow">→</span>也让艺术品全世界的人都能看到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>while protecting the original artworks</em><span class="arrow">→</span>同时做的另一件事：保护原来的艺术品</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for the future</em><span class="arrow">→</span>保护给谁：留给未来</div></div></div><div class="sb-tip">💡 make + 名词 + 形容词 = 让它变成什么样：make art accessible 让艺术变得人人看得到。while + doing = 同时做着另一件事，是写作文时好用的一个句型。</div></div>
+    <div class="analysis" id="analysis-18"><p>先读主干：It also makes the art accessible to the world，这也让艺术品对全世界的人都能看到。make + 东西 + 形容词，是「让它变成……」。</p><p>后面 while protecting the original artworks for the future，同时还保护了原件，留给未来。while 在这里是「在……的同时」，前后两件事同时在发生：既让大家看到，又保护原件。</p></div>
+    <div class="translation-inline">把古代艺术数字化，让我们能探索很久以前人们的做法。它也让全世界的人都能看到这些艺术品，同时又把原作保护下来，留给未来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">让艺术品怎样</span><span class="sb-core">It also makes the art accessible to the world</span> <span class="sb-chip sb-rest-chip">同时还</span><span class="sb-rest">while protecting the original artworks for the future.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It also makes the art accessible to the world</em><span class="arrow">→</span>也让艺术品全世界的人都能看到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>while protecting the original artworks</em><span class="arrow">→</span>同时做的另一件事：保护原来的艺术品</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for the future</em><span class="arrow">→</span>保护给谁：留给未来</div></div></div><div class="sb-tip">💡 make + 名词 + 形容词 = 让它变成什么样：make art accessible 让艺术变得人人看得到。while + doing = 同时做着另一件事，是写作文时好用的一个句型。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（29个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Ancient" onclick="vocabClick(this.dataset.w)">Ancient</span>
+          <span class="vocab-meaning">古代的，古老的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多<br>ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="boring" onclick="vocabClick(this.dataset.w)">boring</span>
+          <span class="vocab-meaning">无聊的，枯燥的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bore 是「使人觉得无聊」，boring 修饰事情（a boring film），bored 修饰人（I am bored）<br>同一家：bore → boring → bored。Ancient art doesn't have to be boring = 古代艺术不一定要无聊，后面说怎么办</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="century" onclick="vocabClick(this.dataset.w)">century</span>
+          <span class="vocab-meaning">世纪，一百年</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the 21st century 就是 21 世纪（2001 年到 2100 年），我们现在就生活在里面<br>cent 是「一百」：百分之一的 cent（分）也是这个词根。作文常用：in the 21st century 在 21 世纪</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="huge" onclick="vocabClick(this.dataset.w)">huge</span>
+          <span class="vocab-meaning">巨大的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">比 big 大得多，huge = very big。a huge painting = 一幅巨型的画<br>同义：enormous。作文里把 very big 换成 huge，就是加分的小升级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="period" onclick="vocabClick(this.dataset.w)">period</span>
+          <span class="vocab-meaning">时期，一段时间</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the Northern Song period = 北宋那段时期。over a period of 1,000 years = 在一千年的时间里<br>期末考试就是 end-of-term exam，period 在学校里还指「一节课」：a 45-minute period</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="customs" onclick="vocabClick(this.dataset.w)">customs</span>
+          <span class="vocab-meaning">习俗，风俗</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">custom 是「习惯、风俗」，一个地方大家都这么做的事：Chinese customs 中国习俗。注意：加 s 的 customs 还有「海关」的意思，这里是「习俗」<br>一家：custom → customer（顾客，来买东西的「老习惯」）。作文好用：local customs 当地习俗</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="background" onclick="vocabClick(this.dataset.w)">background</span>
+          <span class="vocab-meaning">背景，远景</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">back 是后面，ground 是地面，background = 画面后面的部分。parts of the background = 画面背景的一些部分（树、水）<br>还有「背景」的意思：family background 家庭背景。高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="perfectly" onclick="vocabClick(this.dataset.w)">perfectly</span>
+          <span class="vocab-meaning">完美地，恰到好处地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">perfect 是「完美的」，加 -ly 变副词 perfectly = 完美地。perfectly combine = 结合得恰到好处<br>一家：perfect → perfectly；practice makes perfect 熟能生巧</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="allows" onclick="vocabClick(this.dataset.w)">allows</span>
+          <span class="vocab-meaning">允许，使能够</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">allow sb to do sth = 让某人可以做某事。Digital technology allows today's artists to express... = 数字技术让今天的艺术家可以表达……<br>名词 permission 是许可，allow 常用被动：be allowed to do 被允许做。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="express" onclick="vocabClick(this.dataset.w)">express</span>
+          <span class="vocab-meaning">表达</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">express your ideas = 把你的想法说出来、画出来<br>名词 expression 表达，表情。高考作文必备：express thanks 表示感谢，express my opinion 表达我的看法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protected" onclick="vocabClick(this.dataset.w)">protected</span>
+          <span class="vocab-meaning">受保护的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect 是「保护」，protected = 被保护起来的。protected ancient treasures = 受保护的古代珍宝<br>protect A from B 保护 A 不受 B 的伤害。名词 protection 保护。同一家：protect → protected → protection。作文常用：protect the environment</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="treasures" onclick="vocabClick(this.dataset.w)">treasures</span>
+          <span class="vocab-meaning">珍宝，宝贵的东西</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">treasure 本来是海盗故事里的「宝藏」，这里指极其珍贵的文物。ancient treasures = 古代珍宝<br>national treasure 国宝。动词 treasure = 珍惜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="invaluable" onclick="vocabClick(this.dataset.w)">invaluable</span>
+          <span class="vocab-meaning">无价的，极其珍贵的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">value 是「价值」，-able 是「能……的」，in- 在这里不是「不」，是加强：invaluable = 价值高到没法估价，不是没价值<br>容易搞反：valueless 才是「没价值」。作文好用：invaluable experience 极宝贵的经历</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="360-degree" onclick="vocabClick(this.dataset.w)">360-degree</span>
+          <span class="vocab-meaning">360 度的，全方位的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">degree 是「度」：20 degrees 20 度。360-degree = 转一整圈 360 度，所有方向都能看到<br>像站在洞窟中间，转一圈能看全。高考常考的另一个意思是「程度」：to some degree</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="interactive" onclick="vocabClick(this.dataset.w)">interactive</span>
+          <span class="vocab-meaning">互动的，能交流的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">inter- 是「相互」，active 是「主动的」，interactive = 你做一个动作，它回应一个动作，互相作用<br>点一下屏幕，画面就有反应，这就是 interactive features。名词 interaction 互动</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="viewers" onclick="vocabClick(this.dataset.w)">viewers</span>
+          <span class="vocab-meaning">观看者，观众</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">view 是「看、景色」，加 -er 表示做这件事的人，viewer = 看的人<br>类似：visitor、reader。TV viewers 电视观众。名词 view 还有「观点」：in my view 依我看</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="practices" onclick="vocabClick(this.dataset.w)">practices</span>
+          <span class="vocab-meaning">做法，习惯做法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">practice 作名词是「实践、做法」。the practices of long ago = 很久以前人们的做法和习惯<br>别只记「练习」：高考常见另一个义项就是「习惯做法、惯例」。practice 也有「练习」：practice makes perfect</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protecting" onclick="vocabClick(this.dataset.w)">protecting</span>
+          <span class="vocab-meaning">保护</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect 是「保护」，protecting the original artworks = 保护原来的艺术品。数字版给人看，原件就不会被碰坏、被磨损<br>同一家：protect → protected → protecting → protection（保护）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="amazed" onclick="vocabClick(this.dataset.w)">amazed</span>
+          <span class="vocab-meaning">惊叹的，吃惊的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">amaze 是「使惊叹」，amazed 修饰人，amazing 修饰事物<br>be amazed by sth = 被某事惊呆了。people were amazed by the sight = 人们看到那一幕都惊呆了<br>一家：amaze → amazed → amazing → amazement（惊奇）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sight" onclick="vocabClick(this.dataset.w)">sight</span>
+          <span class="vocab-meaning">景象，看到的东西</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">sight 来自 see 家族：看到的东西就是 sight。the sight of a huge painting = 看到一幅巨画的那一幕<br>还有一个常考义：「视力」；sightseeing 观光（去看看景点）。at the sight of... 一看到……就……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="digital" onclick="vocabClick(this.dataset.w)">digital</span>
+          <span class="vocab-meaning">数字的，数码的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">digital camera 数码相机，digital painting = 用数字技术做出来的画，在屏幕上，不是纸上画的<br>高考话题：the digital age 数字时代。和 digitisation、digitising 是一家：digit（数字）→ digital → digitise（数字化）→ digitisation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="original" onclick="vocabClick(this.dataset.w)">original</span>
+          <span class="vocab-meaning">原来的，原件的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">origin 是「起源」，original = 起初的、最早的。the original painting = 原画，不是复制品。the original artworks = 原作<br>名词 origin，副词 originally（本来）。高考常考：an original idea 一个新颖的想法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Techniques" onclick="vocabClick(this.dataset.w)">Techniques</span>
+          <span class="vocab-meaning">技术，技巧</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">technique 是「做一件事的方法和手艺」。animation and 3D projection 就是两种 technique<br>和 technology（科技）同一家：tech 都有「技术」的意思。作文好用：a useful technique</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="features" onclick="vocabClick(this.dataset.w)">features</span>
+          <span class="vocab-meaning">特点，功能</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">feature 是「特色」。interactive features = 互动功能，点一点，转一转，画面会有反应<br>作文里可以描述产品、景点：a special feature 一个特色，features of the app 软件的功能</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="function" onclick="vocabClick(this.dataset.w)">function</span>
+          <span class="vocab-meaning">功能，作用</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">function = 一个东西能干什么。a function that lets viewers zoom in = 一个让观众能放大看的功能<br>手机里的各种功能就是 functions。动词也是 function = 起作用，运转。作文好用：useful functions</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="combining" onclick="vocabClick(this.dataset.w)">combining</span>
+          <span class="vocab-meaning">把……结合起来</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">combine A with B / combine A and B = 把 A 和 B 合在一起。combining the best of the old and the new = 把旧的好东西和新的好东西合在一起<br>名词 combination 结合。作文好用：combine study with fun</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="remote" onclick="vocabClick(this.dataset.w)">remote</span>
+          <span class="vocab-meaning">偏远的，遥远的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">a remote part of Northwest China = 中国西北一个偏僻的地方，离城市很远，去一趟不容易<br>remote village 偏远的村子；remote control 遥控器（远处控制）。高考阅读常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sculptures" onclick="vocabClick(this.dataset.w)">sculptures</span>
+          <span class="vocab-meaning">雕塑，雕像</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">用石头、木头、泥雕出来的立体作品，比如佛像。paintings and sculptures = 画和雕塑<br>动词 sculpt 雕刻，sculptor 雕塑家。超纲词，书里注释已给出意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accessible" onclick="vocabClick(this.dataset.w)">accessible</span>
+          <span class="vocab-meaning">容易接触到的，人人可以看到的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">access 是「接近、进入的方式」，accessible = 能够到达、能够看到的。make the art accessible to the world = 让全世界的人都能看到这些艺术品<br>名词 access。高考阅读常见：accessible to everyone 对所有人开放</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出两个例子</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：介绍性文章，怎么抓住「好处」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一篇介绍新技术的文章。高考阅读里常有这类文章，题目爱问「作者认为这项技术有什么好处」。读的时候可以问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 开头那句话，是不是全文的方向？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">开头 <em>Ancient art doesn't have to be boring</em>，说古代艺术不一定无聊；后面全在说科技怎样让它「活起来」。你会发现 <em>come alive</em>、<em>bring it to life</em> 出现了好几次，这就是重点。</p>
+    <p style="margin-bottom:6px;"><strong>② 两个例子，各说了什么？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">《清明上河图》：画里的农夫、水手、风都动起来了。敦煌石窟：做了 360 度三维投影，还能放大。两个例子都在证明开头那个观点。读例子的时候，别急着记细节，先问「它在证明什么」。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一段总结了什么？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后两句：让我们探索古人的做法；让全世界的人都看得到，同时保护原件。「好处」常常放在结尾，用 <em>allows us to</em>、<em>makes ... accessible</em> 这种话收尾，做题时先看结尾，很容易找到答案。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">X can help to bring Y to life</div><div class="writing-phrase-cn">X 能帮助让 Y 活起来</div><div class="writing-phrase-src">原句：<em>Technology in the 21st century can help to bring it to life</em></div><div class="writing-phrase-use">作文套用：Pictures and videos can help to <em>bring history to life</em>. 谈科技、谈书本的作用，这句比 make it interesting 更生动。</div></div><div class="writing-phrase"><div class="writing-phrase-en">by combining A and B / combine A with B</div><div class="writing-phrase-cn">通过把 A 和 B 结合起来</div><div class="writing-phrase-src">原句：<em>by combining the best of the old and the new</em></div><div class="writing-phrase-use">作文套用：We can learn English well <em>by combining</em> <em>reading with listening</em>. 说办法、建议时，用 by doing 引出方式，一句话就把「怎么做」说清楚。</div></div><div class="writing-phrase"><div class="writing-phrase-en">X allows us to do ...</div><div class="writing-phrase-cn">X 让我们能够……</div><div class="writing-phrase-src">原句：<em>Digitising ancient art allows us to explore the practices of long ago.</em></div><div class="writing-phrase-use">作文套用：The Internet <em>allows us to</em> <em>learn about the world</em> at home. 写科技的好处，比 helps us 更正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">make sth accessible to ...</div><div class="writing-phrase-cn">让……人人都能接触到</div><div class="writing-phrase-src">原句：<em>It also makes the art accessible to the world</em></div><div class="writing-phrase-use">作文套用：Online courses <em>make</em> good teaching <em>accessible to</em> students in remote areas. 说好处时，这句很有分量，社会话题作文常用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., while protecting ...</div><div class="writing-phrase-cn">……，同时又保护……</div><div class="writing-phrase-src">原句：<em>It also makes the art accessible to the world while protecting the original artworks for the future.</em></div><div class="writing-phrase-use">作文套用：We should enjoy nature <em>while protecting</em> it. 一句话里兼顾两件事，是高分句式，建议信、倡议书里都能用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Techniques such as A and B ...</div><div class="writing-phrase-cn">像 A 和 B 这样的技术……</div><div class="writing-phrase-src">原句：<em>Techniques such as animation and 3D projection make art come alive.</em></div><div class="writing-phrase-use">作文套用：<em>Activities such as</em> reading and painting help us relax. such as 后面举例，让句子更具体。</div></div><div class="writing-phrase"><div class="writing-phrase-en">The good news is that ...</div><div class="writing-phrase-cn">好消息是……</div><div class="writing-phrase-src">原句：<em>The good news ... is that scientists have created a 360-degree, 3D digital projection of the caves.</em></div><div class="writing-phrase-use">作文套用：<em>The good news is that</em> our school will hold a reading club. 写通知、邮件、倡议时，开头抛一个好消息，读的人立刻有兴趣。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">also</span><span class="conn-item">while</span><span class="conn-item">such as</span><div class="conn-note">also 再加一点，while 说同时，such as 举例子。作文里用它们把要点连起来</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Ancient art doesn't have to be boring.",
+  "Technology in the 21st century can help to bring it to life by combining the best of the old and the new.",
+  "Walking into the China Pavilion at Expo 2010 in Shanghai, people were amazed by the sight of a huge digital painting.",
+  "It was a digitisation of the famous painting Along the River During the Qingming Festival by Chinese artist Zhang Zeduan.",
+  "The original painting shows life during the Northern Song period and it includes many details of ancient Chinese customs, lifestyles and technology.",
+  "In the digital painting, a lot of these details are animated.",
+  "Farmers work in their fields; sailors move around on their boats and people eat and conduct business in restaurants.",
+  "Parts of the background are also animated.",
+  "You can see the wind blowing through the trees and across the water.",
+  "These animations perfectly combine modern technology and ancient art.",
+  "Digital technology allows today's artists to express their ideas in ways that ancient artists would not believe possible.",
+  "Techniques such as animation and 3D projection make art come alive.",
+  "Dunhuang Caves, which are protected ancient treasures in the Gobi desert in a remote part of Northwest China, are filled with invaluable paintings and sculptures.",
+  "This Buddhist artwork was created over a period of around 1,000 years.",
+  "The good news for art lovers who cannot travel, and for the caves themselves is that scientists have created a 360-degree, 3D digital projection of the caves.",
+  "The projection has interactive features that make the artwork come alive.",
+  "There is also a function that lets viewers zoom in and see the paintings and sculptures in greater detail.",
+  "Digitising ancient art allows us to explore the practices of long ago.",
+  "It also makes the art accessible to the world while protecting the original artworks for the future."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B2U4RC1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu2_b2u4rc1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu2_b2u4rc1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu2_b2u4rc1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

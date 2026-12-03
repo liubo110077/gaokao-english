@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必二 · Unit 6 · From Page to Screen</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必二 · Unit 6 · From Page to Screen</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第二册 · Unit 6 The Media · Lesson 1 · 阅读</div>
+  <div class="passage-subtitle">From Page to Screen</div>
+
+  <div class="paragraph" id="para-by">
+    <span class="sentence" data-idx="0">by <span class="tip" data-tip="James Hope|詹姆斯·霍普｜这篇文章的作者，是一位写艺术方面文章的记者" data-pn="1" data-level="超纲">James Hope</span> (<span class="tip" data-tip="Arts journalist|艺术记者｜journalist = 记者，写新闻、写文章的人（journal 是「日志、报刊」，加 -ist 表示「做这行的人」）。Arts 在这里指电影、戏剧、音乐这些文艺领域｜同一家：journal 日志 → journalist 记者 → journalism 新闻业。高考阅读常见作者介绍：a journalist" data-level="拓展">Arts journalist</span>)</span>
+    <div class="translation-inline">作者：詹姆斯·霍普（艺术记者）</div>
+  </div>
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="1">Reading a book and watching a film are two very different experiences, but it's normal to have high <span class="tip" data-tip="expectations|期待，期望｜expect 是「期待」，加 -ation 变名词。have high expectations = 抱着很高的期待｜高考常考：expect to do sth 期待做某事，beyond expectations 出乎意料。反义的感觉就是后面的 disappointed">expectations</span> when a film of a favourite book is made.</span>
+    <span class="sentence" data-idx="2">There are many times I have been <span class="tip" data-tip="pessimistic|悲观的｜optimistic 乐观的你可能见过，pessimistic 正好反过来：总往坏处想。be pessimistic about the film = 对这部电影不抱希望｜一对反义词：optimistic 乐观的 ↔ pessimistic 悲观的，阅读里常考作者态度" data-level="拓展">pessimistic</span> about or even <span class="tip" data-tip="disappointed|失望的｜appoint 是「任命」，dis- 表示「相反」，这里记整词就行：希望落空了 = disappointed。be disappointed by / at / with 对……失望｜同一家：disappoint 使失望，disappointing 令人失望的，disappointment 失望。人感到失望用 disappointed，事物令人失望用 disappointing" data-level="拓展">disappointed</span> by a film of a book I love.</span>
+    <span class="sentence" data-idx="3">Although <span class="tip" data-tip="highly regarded|备受好评的，很受推崇的｜regard 在这里是「看待、评价」，highly regarded = 被高度评价的。a highly regarded book = 口碑很好的书｜高考常考：regard A as B 把 A 看作 B。作者的意思：口碑好的书不一定拍得出好电影" data-level="选必">highly regarded</span> books do not always make good films, <span class="tip" data-tip="it is safe to say that|可以肯定地说｜safe 是「安全的」，这里是「这样说不会错」。it is safe to say that... = 说……是稳妥的、没问题的｜作文里表达自己有把握的观点很好用：It is safe to say that reading is good for us.">it is safe to say that</span> great films may be made from not <span class="tip" data-tip="particularly|特别，尤其｜particular 是「特别的」，加 -ly 变副词。not particularly good = 不是特别好，这是委婉说法，意思是「一般般」｜同义：especially（尤其）。not particularly 是客气地说不怎么样" data-level="选必">particularly</span> good books.</span>
+    <span class="sentence" data-idx="4">(<span class="tip" data-tip="The Godfather|《教父》，一部1972年的美国经典黑帮电影，改编自同名小说｜这里作者举它当例子：书不算特别好，电影却成了经典" data-pn="1" data-level="超纲">The Godfather</span> immediately <span class="tip" data-tip="springs to mind|马上想到｜spring 是「弹起来」，springs to mind = 一下子蹦进脑子里。说话人马上想到的例子，就用它引出来｜类似：come to mind 想起来。作文举例前可以用：The first example that springs to mind is...">springs to mind</span>.)</span>
+    <div class="translation-inline">读一本书和看一部电影是两种截然不同的体验，但当一本喜爱的书被拍成电影时，人们抱有很高的期待是很正常的。有很多次，我对自己喜爱的书改编成的电影感到悲观，甚至失望。虽然备受好评的书不一定能拍出好电影，但可以肯定地说，伟大的电影也可能出自并不怎么好的书。（《教父》马上就能想到。）</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="5">The <span class="tip" data-tip="source material|素材来源，原始材料｜source 是「来源」（源头），material 是「材料」。source material for a film = 拍电影所依据的原始素材，比如小说、故事｜source 还常见于 a source of energy 能源、news source 消息来源" data-level="选必">source material</span> for a film may be taken from <span class="tip" data-tip="classic|经典的｜classic novels = 经典小说，流传很久、大家都公认好的｜classic 还能做名词：a classic 一部经典。同一家：class 班级、classical 古典的（classical music 古典音乐）" data-level="拓展">classic</span> <span class="tip" data-tip="novels|长篇小说｜novel 是长篇小说，比 short stories（短篇小说）长很多。同一家：novel → novelist 小说家｜novel 还有形容词义「新颖的」，但这里是小说" data-level="拓展">novels</span>, short stories, <span class="tip" data-tip="comic books|漫画书，连环画｜comic 是「搞笑的、漫画的」，comic book = 漫画书。很多电影，比如超级英雄片，就是从漫画改来的｜comic 也指喜剧演员：a comic" data-level="拓展">comic books</span> and <span class="tip" data-tip="stage plays|舞台剧，话剧｜stage 是舞台，play 在这里是「剧本、戏」，stage play = 在舞台上演的戏。和 film（电影）对照着记｜类似：stage 还能是「阶段」，at this stage 在这个阶段" data-level="选必">stage plays</span>, as well as <span class="tip" data-tip="non-fiction|非虚构作品｜fiction 是「虚构的故事」（小说），non- 表示「不」，non-fiction = 不是编出来的，写的是真人真事｜non- 前缀：non-stop 不停的，non-smoker 不吸烟的人。后面 such as 就在举例：传记" data-level="超纲">non-fiction</span> such as <span class="tip" data-tip="biographies|传记｜bio 是「生命」（biology 生物学你见过），graph 是「写」，biography = 写一个人的一生，biographies 是复数。a biography of Einstein = 爱因斯坦传｜同一家：biology 生物，biography 传记，autobiography 自传" data-level="超纲">biographies</span> and <span class="tip" data-tip="autobiographies|自传｜auto- 是「自己」（automatic 自动的、autograph 亲笔签名），autobiography = 自己写自己的一生。和上一个 biography 是一家：bio（生命）+ graph（写）｜写别人的叫 biography，写自己的叫 autobiography" data-level="超纲">autobiographies</span>, even those written by <span class="tip" data-tip="ghost writers|代笔作者，幕后写手｜ghost 是「鬼」，ghost writer = 像鬼一样看不见的作者：书上署名是别人，真正动笔的是他。常见于名人自传｜这里 even those written by ghost writers = 甚至包括请人代写的那些" data-level="超纲">ghost writers</span>.</span>
+    <span class="sentence" data-idx="6">All can work well, but why do many <span class="tip" data-tip="adaptations|改编作品，改编｜adapt 是「改编、使适应」，加 -ation 变名词。a film adaptation = 电影改编版｜同一家：adapt → adapted（被改编的）→ adaptation（改编作品）→ adaptations。高考话题：书和电影的比较常用到" data-level="选必">adaptations</span> and indeed <span class="tip" data-tip="remakes|翻拍片，重拍的电影｜re- 是「再」，make 是「做」，remake = 再做一次 = 翻拍。同一家：re- 开头的词都有「再一次」的感觉：rewrite 重写，rebuild 重建，replay 重放">remakes</span> fail both <span class="tip" data-tip="cinema|电影院；电影业｜cinema audiences = 电影院里的观众。go to the cinema 去看电影｜cinema 是英国英语的常用说法，美国人更常说 movie theater">cinema</span> <span class="tip" data-tip="audiences|观众，听众｜audience 是一场演出或一部电影的全体观众，常用复数 audiences 表示不同群体。film audiences 电影观众｜同一家：audio 声音，audience 听众（听的人），audition 试听" data-level="选必">audiences</span> and <span class="tip" data-tip="critics|评论家｜critic 是专门评价电影、书的人。film critics 影评人｜同一家：critic 评论家 → critical 批评的、关键的 → criticise 批评。fail both audiences and critics = 观众不喜欢，影评人也不买账" data-level="拓展">critics</span>?</span>
+    <span class="sentence" data-idx="7">And why do some <span class="tip" data-tip="adaptations|改编作品，改编｜adapt 是「改编、使适应」，加 -ation 变名词。a film adaptation = 电影改编版｜同一家：adapt → adapted（被改编的）→ adaptation（改编作品）→ adaptations。高考话题：书和电影的比较常用到" data-level="选必">adaptations</span> get lower <span class="tip" data-tip="ratings|评分，评级｜rate 是「给……打分」，ratings 就是电影网站上的星级或分数。get high ratings 得到高分，a low rating 低分｜高考话题里常见：online ratings 网上评分" data-level="选必">ratings</span> than others?</span>
+    <div class="translation-inline">一部电影的素材可以取自经典小说、短篇小说、漫画书和舞台剧，也可以取自传记和自传这类非虚构作品，甚至包括由代笔作者写的那些。它们都可以拍得好，但为什么许多改编片、甚至翻拍片，会让影院观众和影评人都失望呢？为什么有些改编片的评分比别的低呢？</div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="8">A key question is <span class="tip" data-tip="obviously|显然，明摆着｜obvious 是「明显的」，加 -ly 变副词。a key question is obviously... = 明摆着的关键问题是……｜同义：clearly。obvious 高考常考：It is obvious that... 很明显……" data-level="选必">obviously</span> how close to <span class="tip" data-tip="the original|原作，原版｜original 作名词是「原来的那个东西」。how close to the original = 离原著有多近｜original 作形容词是「原来的」：the original plan 最初的计划；还有「独创的」" data-level="选必">the original</span> the film is.</span>
+    <span class="sentence complex" data-idx="9">Since a <span class="tip" data-tip="typical|典型的，一般的｜a typical film = 一部普通的电影，具有大多数电影共同的特点。a typical day 平常的一天｜同一家：type 类型 → typical 典型的 → typically 通常。be typical of 是……的典型" data-level="选必">typical</span> film is only around two hours long, it becomes a question for <span class="tip" data-tip="screenwriters|编剧｜screen 是银幕，writer 是写的人，screenwriter = 为银幕写剧本的人。一看就懂｜同类拼法：screen 加别的词：screen time 看屏幕的时间，widescreen 宽银幕" data-level="超纲">screenwriters</span> to decide what is <span class="tip" data-tip="appropriate|合适的，恰当的｜appropriate for... = 适合……。decide what is appropriate for the screen = 决定哪些适合放到银幕上｜反义词：inappropriate 不合适的（in- = 不）。高考常考：It is appropriate to do sth." data-level="拓展">appropriate</span> for the screen and what to <span class="tip" data-tip="leave out|省略，删掉，不包括｜leave 是「离开」，leave out = 把它留在外面，不放进去。leave out a word 漏掉一个词｜作文里常用：Don't leave out the important details. 别漏掉重要的细节">leave out</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">Since a typical film is only around two hours long,</span> <span class="sb-chip sb-core-chip">成了一个问题</span><span class="sb-core">it becomes a question</span> <span class="sb-chip sb-rest-chip">对谁来说</span><span class="sb-rest">for screenwriters</span> <span class="sb-chip sb-rest-chip">什么问题</span><span class="sb-rest">to decide what is appropriate for the screen and what to leave out.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>it becomes a question for screenwriters</em><span class="arrow">→</span>对编剧来说成了一个问题（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to decide what is appropriate for the screen</em><span class="arrow">→</span>什么问题：要决定什么适合放上银幕</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and what to leave out</em><span class="arrow">→</span>and 后面是另一半：什么要删掉</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Since a typical film is only around two hours long</em><span class="arrow">→</span>原因是一部普通电影只有两小时左右</div></div></div><div class="sb-tip">💡 Since 在句首常常是「因为」，先当背景看。it becomes a question to do... 里 it 先占位，真正说的事在 to 后面。</div></div>
+    <div class="analysis" id="analysis-9"><p>开头 Since 引出的是原因：因为一部普通电影只有两个小时左右。先把这一段当成背景放一边。</p><p>主干在逗号后面：it becomes a question for screenwriters，对编剧来说就成了一个问题。什么问题？to decide 后面说：决定什么适合上银幕，什么要删掉。it 只是先占位，真正的内容在 to decide 后面。</p></div>
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="screenwriters|编剧｜screen 是银幕，writer 是写的人，screenwriter = 为银幕写剧本的人。一看就懂｜同类拼法：screen 加别的词：screen time 看屏幕的时间，widescreen 宽银幕" data-level="超纲">Screenwriters</span> take <span class="tip" data-tip="creative liberty|创作自由｜liberty 是「自由」，和 freedom 差不多。creative = 创造的，creative liberty = 有权发挥创造、改原作的自由｜take liberty = 随意发挥，放开手脚。creative 是 create 的形容词，creative ideas 有创意的想法" data-level="拓展">creative liberty</span> and sometimes there may be changes to the <span class="tip" data-tip="plot|情节，故事线｜一部小说或电影里事情发生的先后线索叫 plot。a film with a good plot = 情节精彩的电影｜在读书、写影评时很常用：the plot of the story 故事情节" data-level="拓展">plot</span>, <span class="tip" data-tip="additions|增加的内容，添加｜add 是「加」，addition 是名词，加上去的东西，additions 是复数。changes to the plot, additions = 情节的改动、新添的内容｜同一家：add → addition → additional 额外的。in addition 另外（作文连接词）">additions</span>, and even different endings to <span class="tip" data-tip="please|取悦，使满意｜你常见 please 是「请」，作动词时是「使高兴、讨好」。to please producers = 为了让制片人满意｜类似：pleased 高兴的，pleasure 愉快。as you please 随你的便">please</span> <span class="tip" data-tip="producers|制片人｜produce 是「生产、制作」，加 -er 变「做这事的人」。film producer 制片人，负责出钱、组织拍电影｜同一家：produce → producer → product 产品 → production 生产。和下面的 director 导演分清：制片人管钱和组织，导演管怎么拍">producers</span>, <span class="tip" data-tip="directors|导演｜direct 是「指导、导演」，director 是做这事的人，是现场指挥怎么拍电影的人｜同一家：direct 直接的、指挥 → direction 方向 → director 导演。a film director 电影导演">directors</span> and <span class="tip" data-tip="test audiences|试映观众｜电影正式上映前，先找一批观众提前看，听听他们的意见，这批人就叫 test audiences。test = 试验，audience = 观众｜所以改结局有时是为了让试映观众满意" data-level="选必">test audiences</span>.</span>
+    <span class="sentence" data-idx="11">I, like many people, have often left the <span class="tip" data-tip="cinema|电影院；电影业｜cinema audiences = 电影院里的观众。go to the cinema 去看电影｜cinema 是英国英语的常用说法，美国人更常说 movie theater">cinema</span> feeling “the film is not like the book”.</span>
+    <div class="translation-inline">一个关键问题显然是：电影离原著有多近。由于一部普通电影只有大约两个小时长，决定什么适合上银幕、什么要删掉，就成了编剧要面对的问题。编剧可以自由发挥创作，所以情节可能有改动，有新增的内容，甚至有不同的结局，以取悦制片人、导演和试映观众。我和许多人一样，常常走出电影院时觉得“这电影和书不一样”。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">Since a typical film is only around two hours long,</span> <span class="sb-chip sb-core-chip">成了一个问题</span><span class="sb-core">it becomes a question</span> <span class="sb-chip sb-rest-chip">对谁来说</span><span class="sb-rest">for screenwriters</span> <span class="sb-chip sb-rest-chip">什么问题</span><span class="sb-rest">to decide what is appropriate for the screen and what to leave out.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>it becomes a question for screenwriters</em><span class="arrow">→</span>对编剧来说成了一个问题（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to decide what is appropriate for the screen</em><span class="arrow">→</span>什么问题：要决定什么适合放上银幕</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and what to leave out</em><span class="arrow">→</span>and 后面是另一半：什么要删掉</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Since a typical film is only around two hours long</em><span class="arrow">→</span>原因是一部普通电影只有两小时左右</div></div></div><div class="sb-tip">💡 Since 在句首常常是「因为」，先当背景看。it becomes a question to do... 里 it 先占位，真正说的事在 to 后面。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="12">Another problem area is the <span class="tip" data-tip="cast|演员阵容，全体演员｜cast 作名词是一部电影或戏里的全体演员。the cast of the film = 这部电影的演员阵容｜cast 作动词是「选角」：cast him as a hero 让他演英雄。作者这里说的问题是：找谁来演" data-level="拓展">cast</span>.</span>
+    <span class="sentence complex" data-idx="13">Finding actors <span class="tip" data-tip="acceptable|可接受的，能让人认可的｜accept 是「接受」，-able 表示「能……的」，acceptable = 能被接受的。actors acceptable to audiences = 观众认可的演员｜反义词：unacceptable 不可接受的。-able 家族：enjoyable 愉快的，comfortable 舒服的">acceptable</span> to film <span class="tip" data-tip="audiences|观众，听众｜audience 是一场演出或一部电影的全体观众，常用复数 audiences 表示不同群体。film audiences 电影观众｜同一家：audio 声音，audience 听众（听的人），audition 试听" data-level="选必">audiences</span> can mean the difference between success and failure.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">找演员这件事</span><span class="sb-core">Finding actors acceptable to film audiences</span> <span class="sb-chip sb-core-chip">能决定</span><span class="sb-core">can mean</span> <span class="sb-chip sb-rest-chip">成败的差别</span><span class="sb-rest">the difference between success and failure.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Finding actors acceptable to film audiences</em><span class="arrow">→</span>找到观众能接受的演员，整件事是主语</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>can mean</em><span class="arrow">→</span>后面接什么：可能意味着</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>the difference between success and failure</em><span class="arrow">→</span>成功和失败之间的差别，也就是成败的关键</div></div></div><div class="sb-tip">💡 句子一开头是 doing，不要慌，它整个就是「做这件事」，当成一个大名词看。找到后面的 can / is / has，才是真正的动词。</div></div>
+    <div class="analysis" id="analysis-13"><p>这句的主语很长：Finding actors acceptable to film audiences，找到观众能接受的演员。别把 Finding 当成一个动作去找主语，它整个就是「找演员这件事」。</p><p>主干是：这件事 can mean the difference between success and failure，可能就意味着成功和失败的差别，说白了就是成败的关键。</p></div>
+    <span class="sentence" data-idx="14">Readers of the book use their <span class="tip" data-tip="imaginations|想象力，想象｜imagine 是「想象」，加 -ation 变名词。use their imaginations = 发挥想象｜同一家：imagine → imagination 想象力 → imaginative 有想象力的。高考作文常用：use your imagination">imaginations</span> to <span class="tip" data-tip="visualise|想象出画面，使……形象化｜visual 是「视觉的」，visualise = 在脑子里「看到」画面。visualise characters = 在脑子里想出人物长什么样｜英式拼写 visualise，美式 visualize。同一家：visual 视觉的，visually 在视觉上（后面会见到）" data-level="拓展">visualise</span> characters and have very <span class="tip" data-tip="definite|明确的，确定的｜definite ideas = 清清楚楚、很有主见的想法｜同一家：definite 明确的 → definitely 肯定地 → definition 定义。反义词：indefinite 不确定的" data-level="选必">definite</span> ideas about how characters should look and sound.</span>
+    <span class="sentence" data-idx="15">This is where I think many film <span class="tip" data-tip="adaptations|改编作品，改编｜adapt 是「改编、使适应」，加 -ation 变名词。a film adaptation = 电影改编版｜同一家：adapt → adapted（被改编的）→ adaptation（改编作品）→ adaptations。高考话题：书和电影的比较常用到" data-level="选必">adaptations</span> <span class="tip" data-tip="fall down|失败，出问题｜fall down 本来是「摔倒」，这里比喻「在这个地方栽了跟头」。This is where many adaptations fall down = 很多改编片就是在这儿栽的｜口语常用，这个意思高考阅读里会考">fall down</span>.</span>
+    <div class="translation-inline">另一个问题领域是演员阵容。找到电影观众能接受的演员，可能就是成功与失败的分界线。读过书的人会用想象力去勾勒人物，对人物应该长什么样、说话什么声音，有非常明确的想法。我认为，许多电影改编就是在这里栽了跟头。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">找演员这件事</span><span class="sb-core">Finding actors acceptable to film audiences</span> <span class="sb-chip sb-core-chip">能决定</span><span class="sb-core">can mean</span> <span class="sb-chip sb-rest-chip">成败的差别</span><span class="sb-rest">the difference between success and failure.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Finding actors acceptable to film audiences</em><span class="arrow">→</span>找到观众能接受的演员，整件事是主语</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>can mean</em><span class="arrow">→</span>后面接什么：可能意味着</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>the difference between success and failure</em><span class="arrow">→</span>成功和失败之间的差别，也就是成败的关键</div></div></div><div class="sb-tip">💡 句子一开头是 doing，不要慌，它整个就是「做这件事」，当成一个大名词看。找到后面的 can / is / has，才是真正的动词。</div></div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="16">Some books are just too difficult to be <span class="tip" data-tip="adapted|被改编的｜adapt 是「改编」，be adapted from... = 改编自……。a film adapted from a novel = 改编自小说的电影｜同一家：adapt → adapted → adaptation（改编作品）。adapt 还有「适应」的意思，下面会遇到" data-level="选必">adapted</span> for <span class="tip" data-tip="technical|技术上的｜technology 技术，technical 是「技术方面的」。for technical reasons = 因为技术原因｜同一家：technology 科技 → technical 技术的 → technician 技术员。technical problem 技术问题" data-level="选必">technical</span> reasons, although films like <span class="tip" data-tip="Life of Pi|《少年派的奇幻漂流》，一部2012年的电影，改编自同名小说｜故事很多场景在海上，过去被认为很难拍" data-pn="1">Life of Pi</span> are changing this idea.</span>
+    <span class="sentence" data-idx="17"><span class="tip" data-tip="CGI|电脑特效｜CGI 是三个词的缩写：Computer Generated Image（电脑生成的图像）。generate 是「产生、生成」，generated = 被电脑做出来的｜你看电影里不真实存在的怪兽、大场面，多半就是 CGI 做的" data-level="超纲">CGI</span> (Computer Generated Image) technology has had a huge <span class="tip" data-tip="impact|影响，冲击｜have a huge impact on... = 对……产生巨大影响。影响比 effect 更强烈一点｜作文很好用：Social media has a great impact on teenagers. 社交媒体对青少年影响很大。高考常考：impact on" data-level="选必">impact</span> on the film <span class="tip" data-tip="industry|行业，工业｜the film industry = 电影行业。industry 指一整个行业，不是某一家公司｜同一家：industry → industrial 工业的 → industrious 勤奋的。tourist industry 旅游业">industry</span>.</span>
+    <span class="sentence" data-idx="18">It allowed the <span class="tip" data-tip="previously|以前，先前｜previous 是「以前的」，加 -ly 变副词。the previously unfilmable = 以前拍不出来的东西｜pre- 表示「之前」：preview 预习、prepare 提前准备。同一家：previous → previously" data-level="选必">previously</span> <span class="tip" data-tip="unfilmable|无法拍成电影的｜film 在这里是动词「拍摄」，un- 表示「不」，-able 表示「能……的」，unfilmable = 不能被拍摄的。the previously unfilmable = 以前拍不出来的那些东西｜超纲词，靠拆开猜：un + film + able，认识就好" data-level="超纲">unfilmable</span> to become a <span class="tip" data-tip="reality|现实，成为现实的事｜real 是「真的」，reality 是名词「现实」。become a reality = 变成现实｜dream become a reality 梦想成真，in reality 实际上。作文好用：make your dream a reality" data-level="拓展">reality</span>.</span>
+    <div class="translation-inline">有些书由于技术原因，实在太难改编，不过像《少年派的奇幻漂流》这样的电影正在改变这种看法。CGI（电脑生成图像）技术对电影业产生了巨大的影响。它让以前拍不出来的东西成为现实。</div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence complex" data-idx="19"><span class="tip" data-tip="One may think|有人可能会认为｜one 在这里不是数字，是泛指「一个人、人们」。One may think that... = 有人也许会想……，一般接着就转折：事实不是这样｜比 People think 更书面">One may think</span> that it is the book writer who is in the best <span class="tip" data-tip="in the best position to|最适合做……的位置｜position 是「位置」，in the best position to do = 站在最有利的位置去做，也就是最适合做。in a position to do sth = 有能力、有条件做某事｜position 还有「职位」的意思" data-level="选必">position</span> to do film <span class="tip" data-tip="adaptations|改编作品，改编｜adapt 是「改编、使适应」，加 -ation 变名词。a film adaptation = 电影改编版｜同一家：adapt → adapted（被改编的）→ adaptation（改编作品）→ adaptations。高考话题：书和电影的比较常用到" data-level="选必">adaptations</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">有人认为</span><span class="sb-core">One may think that</span> <span class="sb-chip sb-core-chip">就是原作者</span><span class="sb-core">it is the book writer</span> <span class="sb-chip sb-rest-chip">最适合</span><span class="sb-rest">who is in the best position</span> <span class="sb-chip sb-rest-chip">做什么</span><span class="sb-rest">to do film adaptations.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>One may think that</em><span class="arrow">→</span>有人可能会这么想</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it is the book writer</em><span class="arrow">→</span>想的是什么：就是原作者</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who is in the best position to do film adaptations</em><span class="arrow">→</span>who 后面补充：他最适合做电影改编</div></div></div><div class="sb-tip">💡 it is A who / that ... 是强调 A：「恰恰是 A……」。把 it is 和 who 去掉，就是一句普通话：A is in the best position...</div></div>
+    <div class="analysis" id="analysis-19"><p>先看主干：One may think that，有人可能会这么想。想的内容是：it is the book writer，是原作者。who is in the best position to do film adaptations，最适合来改编电影的。</p><p>中间 it is ... who 是个强调的说法：把「原作者」夹在中间，突出「恰恰是他」。读的时候把 it is 和 who 去掉也行：the book writer is in the best position，原作者的位置最好。</p></div>
+    <span class="sentence" data-idx="20">In fact, sometimes authors are very <span class="tip" data-tip="involved|参与的，投入的｜involve 是「包含、使参与」，be involved in = 参与其中。be very involved in the process = 深深地参与整个过程｜高考常考：be involved in sth 参与某事，get involved 卷入" data-level="拓展">involved</span> in the <span class="tip" data-tip="process|过程，进程｜in the process of 在……的过程中。the process of making a film = 拍电影的整个过程｜作文里写步骤、过程时常用。同一家：process → procedure 步骤" data-level="选必">process</span> and may even be the <span class="tip" data-tip="screenwriters|编剧｜screen 是银幕，writer 是写的人，screenwriter = 为银幕写剧本的人。一看就懂｜同类拼法：screen 加别的词：screen time 看屏幕的时间，widescreen 宽银幕" data-level="超纲">screenwriter</span>.</span>
+    <span class="sentence" data-idx="21">This can actually be a <span class="tip" data-tip="disadvantage|缺点，不利之处｜advantage 是「优点」，dis- 表示相反，disadvantage = 缺点。the advantages and disadvantages 优缺点｜高考作文最常用：Every coin has two sides. It has both advantages and disadvantages.">disadvantage</span> because they may be too close to the <span class="tip" data-tip="material|素材，材料｜这里指原作（书）的内容，作者本人最了解的那些素材｜material 还能指制作东西的材料：building material 建筑材料。看上下文判断" data-level="选必">material</span> and find it difficult to <span class="tip" data-tip="adapt|适应，改编｜adapt to... = 适应……。这里 adapt to a new form = 适应一种新的形式（把书改成电影的形式）｜同一家：adapt → adaptation 改编、适应，adapted 被改编的。高考常考：adapt to 适应，to 后面接名词或 doing" data-level="选必">adapt</span> to a new <span class="tip" data-tip="form|形式｜a new form = 一种新的形式，这里指从书变成电影这个新形式。form 还可作动词：形成｜different forms of art 不同形式的艺术。高考常考：in the form of 以……的形式">form</span>.</span>
+    <span class="sentence" data-idx="22"><span class="tip" data-tip="At other times they are not|有时候他们并不是这样｜后面省略了 very involved。完整是：At other times they are not (very involved)｜读到这种句子别慌：看前面一句在说什么，are not 后面省略的就是那个词。At other times = 在另外一些时候，和前面的 sometimes 对着说">At other times they are not</span>, and there are <span class="tip" data-tip="instances|例子，情况｜instance 是「实例」，for instance = for example。there are instances where... = 有些情况是……｜instances 后面的 where 是在说是哪种情况：有些情况，作者对电影不满意" data-level="拓展">instances</span> where writers have been very <span class="tip" data-tip="unsatisfied|不满意的｜satisfy 是「使满意」，satisfied 是「感到满意」，un- 表示「不」，unsatisfied = 不满意的。be unsatisfied with = 对……不满意｜同一家：satisfy → satisfied → satisfaction 满意；反义：dissatisfied 也是不满意">unsatisfied</span> with the film <span class="tip" data-tip="versions|版本｜version 是同一样东西的不同样子。the film version of a book = 这本书的电影版｜同一家：version 版本，conversion 转换。a new version of the phone 手机的新版本" data-level="拓展">versions</span> of their work; <span class="tip" data-tip="Stephen King|斯蒂芬·金，美国著名恐怖小说家｜他的很多小说被拍成电影和电视剧" data-pn="1" data-level="超纲">Stephen King</span> is an example of this.</span>
+    <span class="sentence complex" data-idx="23">Even more <span class="tip" data-tip="extreme|极端的｜extreme 是「到了极点的」。Even more extreme = 还要更极端｜extreme sports 极限运动，extremely 极其。这里作者是要举一个比 Stephen King 更夸张的例子" data-level="选必">extreme</span> was <span class="tip" data-tip="novelist|小说家｜novel 是长篇小说，加 -ist 表示「做这行的人」，novelist = 写小说的人｜同一家：novel 小说 → novelist 小说家，biography 传记 → biographer 传记作者。类似：artist 艺术家，scientist 科学家" data-level="拓展">novelist</span> <span class="tip" data-tip="J. D. Salinger|J. D. 塞林格，美国作家，以小说《麦田里的守望者》闻名｜他一生很少接受采访，对作品被拍电影很谨慎" data-pn="1" data-level="超纲">J. D. Salinger</span>, who <span class="tip" data-tip="made sure|确保，一定要做到｜make sure = 确保，后面接一整句话：made sure no film versions... could ever be made = 确保永远不会有电影版出现｜高考常考：make sure that... 务必……，作文提醒别人时好用：Make sure you arrive on time.">made sure</span> no film <span class="tip" data-tip="versions|版本｜version 是同一样东西的不同样子。the film version of a book = 这本书的电影版｜同一家：version 版本，conversion 转换。a new version of the phone 手机的新版本" data-level="拓展">versions</span> of his popular <span class="tip" data-tip="novels|长篇小说｜novel 是长篇小说，比 short stories（短篇小说）长很多。同一家：novel → novelist 小说家｜novel 还有形容词义「新颖的」，但这里是小说" data-level="拓展">novel</span> <span class="tip" data-tip="The Catcher in the Rye|《麦田里的守望者》，塞林格1951年出版的小说｜主人公是个对世界不满的少年，是美国很有名的青春小说" data-pn="1" data-level="超纲">The Catcher in the Rye</span> could ever be made.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">倒过来说</span><span class="sb-ins">Even more extreme was</span> <span class="sb-chip sb-core-chip">谁</span><span class="sb-core">novelist J. D. Salinger,</span> <span class="sb-chip sb-rest-chip">插进来介绍</span><span class="sb-rest">who made sure</span> <span class="sb-chip sb-rest-chip">确保什么</span><span class="sb-rest">no film versions of his popular novel The Catcher in the Rye could ever be made.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>novelist J. D. Salinger</em><span class="arrow">→</span>说的是小说家塞林格（倒着说，意思是他更极端）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who made sure</em><span class="arrow">→</span>who 后面插进来介绍他做过的事：他确保</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>no film versions of his popular novel ... could ever be made</em><span class="arrow">→</span>确保什么：他的小说永远不会有电影版</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Even more extreme was</em><span class="arrow">→</span>比上一个例子还要极端</div></div></div><div class="sb-tip">💡 句子开头先出现 was / is，后面才是人，多半是倒装，意思没变，只是把想强调的放到前面。读的时候先找人，再回头把 was 放到后面看。</div></div>
+    <div class="analysis" id="analysis-23"><p>这句话把顺序倒过来说了：Even more extreme was novelist J. D. Salinger。正常说是 J. D. Salinger was even more extreme，塞林格更极端。把「更极端」放前面，是为了突出，加强语气。</p><p>后面 who made sure 是插进来介绍他的：他做到了什么？no film versions of his popular novel could ever be made，他那本很受欢迎的小说永远拍不成电影。</p></div>
+    <span class="sentence" data-idx="24">In this situation, it is clear that <span class="tip" data-tip="viewers|观众，看的人｜view 是「看」，加 -er 变「看的人」，viewer = 观看者。这里 viewers 指想看电影的人｜这句是作者开玩笑：电影根本拍不出来，当然没人会失望">viewers</span> will not be <span class="tip" data-tip="disappointed|失望的｜appoint 是「任命」，dis- 表示「相反」，这里记整词就行：希望落空了 = disappointed。be disappointed by / at / with 对……失望｜同一家：disappoint 使失望，disappointing 令人失望的，disappointment 失望。人感到失望用 disappointed，事物令人失望用 disappointing" data-level="拓展">disappointed</span>!</span>
+    <span class="sentence" data-idx="25">For me, <span class="tip" data-tip="anyway|不管怎样，反正｜用来强调「不管别人怎么样，我自己是这样」。For me, anyway = 反正对我来说｜口语里也用来结束话题：Anyway, let us move on. 好了，我们继续">anyway</span>, it is always a bad idea to watch a film of a book you love.</span>
+    <div class="translation-inline">有人可能会认为，原作者最适合做电影改编。事实上，有时作者确实深度参与整个过程，甚至可能自己当编剧。这其实可能是个缺点，因为他们可能离素材太近，很难适应新的形式。另一些时候他们并不参与，也有作家对自己作品的电影版非常不满的例子；斯蒂芬·金就是一个。更极端的是小说家 J. D. 塞林格，他确保自己那部广受欢迎的小说《麦田里的守望者》永远不会被拍成电影。在这种情况下，观众显然不会失望！不管怎么说，对我来说，去看一部自己喜爱的书改编的电影，永远是个坏主意。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">有人认为</span><span class="sb-core">One may think that</span> <span class="sb-chip sb-core-chip">就是原作者</span><span class="sb-core">it is the book writer</span> <span class="sb-chip sb-rest-chip">最适合</span><span class="sb-rest">who is in the best position</span> <span class="sb-chip sb-rest-chip">做什么</span><span class="sb-rest">to do film adaptations.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>One may think that</em><span class="arrow">→</span>有人可能会这么想</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it is the book writer</em><span class="arrow">→</span>想的是什么：就是原作者</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who is in the best position to do film adaptations</em><span class="arrow">→</span>who 后面补充：他最适合做电影改编</div></div></div><div class="sb-tip">💡 it is A who / that ... 是强调 A：「恰恰是 A……」。把 it is 和 who 去掉，就是一句普通话：A is in the best position...</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">倒过来说</span><span class="sb-ins">Even more extreme was</span> <span class="sb-chip sb-core-chip">谁</span><span class="sb-core">novelist J. D. Salinger,</span> <span class="sb-chip sb-rest-chip">插进来介绍</span><span class="sb-rest">who made sure</span> <span class="sb-chip sb-rest-chip">确保什么</span><span class="sb-rest">no film versions of his popular novel The Catcher in the Rye could ever be made.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>novelist J. D. Salinger</em><span class="arrow">→</span>说的是小说家塞林格（倒着说，意思是他更极端）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who made sure</em><span class="arrow">→</span>who 后面插进来介绍他做过的事：他确保</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>no film versions of his popular novel ... could ever be made</em><span class="arrow">→</span>确保什么：他的小说永远不会有电影版</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Even more extreme was</em><span class="arrow">→</span>比上一个例子还要极端</div></div></div><div class="sb-tip">💡 句子开头先出现 was / is，后面才是人，多半是倒装，意思没变，只是把想强调的放到前面。读的时候先找人，再回头把 was 放到后面看。</div></div>
+  </div>
+  <div class="paragraph" id="para-p7">
+    <span class="sentence" data-idx="26"><span class="tip" data-tip="Despite|尽管，不管｜Despite the challenges = 尽管有困难。后面接名词或 doing，不接整句话｜同义：in spite of。作文里转折很好用，比 but 高级：Despite the heavy rain, we still went out." data-level="选必">Despite</span> the <span class="tip" data-tip="challenges|挑战，困难｜challenge 是「挑战」，也指需要努力才能克服的困难。face challenges 面对挑战，meet the challenge 迎接挑战｜challenge 也可作动词：挑战。高考话题阅读常见" data-level="选必">challenges</span>, there have been some highly successful films made from popular books.</span>
+    <span class="sentence" data-idx="27">For me, <span class="tip" data-tip="Jaws|《大白鲨》，1975年的美国电影，改编自同名小说｜jaws 本来是「（动物的）颚」，片名指鲨鱼的大嘴" data-pn="1" data-level="拓展">Jaws</span>, <span class="tip" data-tip="Harry Potter|《哈利·波特》，英国作家 J. K. 罗琳写的魔法小说系列，后来拍成电影｜很多人是先看书再看电影的" data-pn="1" data-level="超纲">Harry Potter</span> and <span class="tip" data-tip="The Lord of the Rings|《指环王》，英国作家托尔金的奇幻小说，后来拍成系列电影｜Lord 是「领主」，rings 是「指环」" data-pn="1" data-level="超纲">The Lord of the Rings</span> all fit this <span class="tip" data-tip="category|类别，种类｜fit this category = 属于这一类。这里指「成功的改编电影」这一类｜同义：type，kind，sort。高考阅读里常用来分类：fall into two categories 分成两类" data-level="拓展">category</span>.</span>
+    <span class="sentence complex" data-idx="28">And possibly the best <span class="tip" data-tip="proof|证明，证据｜prove 是「证明」，proof 是名词「证据」。the best proof of... = ……最好的证明｜同一家：prove → proof → provide 提供（别混）。高考常考：proof of 证明" data-level="拓展">proof</span> of a successful adaptation is the <span class="tip" data-tip="James Bond|詹姆斯·邦德，英国间谍电影系列的男主角，代号 007｜这个系列从1962年起拍了很多部，不同演员接力演他" data-pn="1" data-level="超纲">James Bond</span> <span class="tip" data-tip="series|系列｜a series of 一系列。the James Bond series = 邦德系列电影｜注意：series 单数复数同形，a TV series 一部电视剧集，two series 两个系列" data-level="选必">series</span>, <span class="tip" data-tip="the majority of|……的大多数｜majority = 大多数，the majority of which = 其中的大多数。the majority of the students 大多数学生｜反义词：minority 少数。高考常考：the majority of 后接复数名词，动词一般用复数" data-level="选必">the majority of</span> which has been <span class="tip" data-tip="adapted|被改编的｜adapt 是「改编」，be adapted from... = 改编自……。a film adapted from a novel = 改编自小说的电影｜同一家：adapt → adapted → adaptation（改编作品）。adapt 还有「适应」的意思，下面会遇到" data-level="选必">adapted</span> from the <span class="tip" data-tip="007|007，邦德的特工代号，读作 double-O seven｜这里 the 007 novels 指的是写邦德故事的那些小说" data-pn="1">007</span> novels of <span class="tip" data-tip="Ian Fleming|伊恩·弗莱明，英国作家｜他本人做过海军情报工作" data-pn="1" data-level="超纲">Ian Fleming</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">也许 · 先跳过</span><span class="sb-ins">And possibly</span> <span class="sb-chip sb-core-chip">最好的证明是</span><span class="sb-core">the best proof of a successful adaptation is the James Bond series,</span> <span class="sb-chip sb-rest-chip">插进来介绍</span><span class="sb-rest">the majority of which has been adapted from the 007 novels of Ian Fleming.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the best proof of a successful adaptation is the James Bond series</em><span class="arrow">→</span>成功改编最好的证明，就是邦德系列</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the majority of which has been adapted from the 007 novels</em><span class="arrow">→</span>which 指邦德系列，其中大部分改编自007小说</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>And possibly</em><span class="arrow">→</span>也许，语气委婉一点</div></div></div><div class="sb-tip">💡 逗号后面跟 the majority of which / some of which / many of which，是在补充说明前面那个东西：「其中的大部分……」。which 指的就是逗号前面那个名词。</div></div>
+    <div class="analysis" id="analysis-28"><p>主干很清楚：the best proof of a successful adaptation is the James Bond series，成功改编的最好证明就是邦德系列。开头的 And possibly 只是说「也许」，语气上留有余地。</p><p>后面 the majority of which 是在补充介绍这个系列：which 指的就是 the James Bond series，其中大部分是根据伊恩·弗莱明的007小说改编的。就是插进来说明背景。</p></div>
+    <span class="sentence" data-idx="29">Perhaps <span class="tip" data-tip="unusually|不寻常地，出人意料地｜usual 是「平常的」，un- 表示「不」，unusual = 不平常的，unusually 变副词。Perhaps unusually = 也许有点出人意料的是｜同一家：usual → unusual → unusually，usually 通常" data-level="拓展">unusually</span>, audiences seem to <span class="tip" data-tip="accept|接受，认可｜accept that... = 认可……这件事。audiences accept that the actors have changed = 观众接受演员换了又换｜同一家：accept → acceptable 可接受的 → acceptance 接受。高考常考：accept 是「愿意接受」，receive 只是「收到」">accept</span> that the actors who have played James Bond have changed so often, although everyone seems to have their favourite.</span>
+    <span class="sentence" data-idx="30">I know <span class="tip" data-tip="I know I do|我知道我有（最喜欢的那个）｜do 后面省略了 have my favourite。I know I do = I know I do have a favourite｜这是回答前一句：everyone seems to have their favourite（每个人似乎都有自己最喜欢的），我就有。省略是为了不重复，口语里很常见">I do</span>.</span>
+    <div class="translation-inline">尽管有这些挑战，仍有一些由畅销书改编的电影非常成功。对我来说，《大白鲨》《哈利·波特》和《指环王》都属于这一类。而成功改编最好的证明，也许是詹姆斯·邦德系列，其中大部分改编自伊恩·弗莱明的007小说。也许出人意料的是，观众似乎接受了饰演邦德的演员换得这么频繁，尽管每个人似乎都有自己最喜欢的那一个。我知道我有。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">也许 · 先跳过</span><span class="sb-ins">And possibly</span> <span class="sb-chip sb-core-chip">最好的证明是</span><span class="sb-core">the best proof of a successful adaptation is the James Bond series,</span> <span class="sb-chip sb-rest-chip">插进来介绍</span><span class="sb-rest">the majority of which has been adapted from the 007 novels of Ian Fleming.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the best proof of a successful adaptation is the James Bond series</em><span class="arrow">→</span>成功改编最好的证明，就是邦德系列</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the majority of which has been adapted from the 007 novels</em><span class="arrow">→</span>which 指邦德系列，其中大部分改编自007小说</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>And possibly</em><span class="arrow">→</span>也许，语气委婉一点</div></div></div><div class="sb-tip">💡 逗号后面跟 the majority of which / some of which / many of which，是在补充说明前面那个东西：「其中的大部分……」。which 指的就是逗号前面那个名词。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（54个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="expectations" onclick="vocabClick(this.dataset.w)">expectations</span>
+          <span class="vocab-meaning">期待，期望</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">expect 是「期待」，加 -ation 变名词。have high expectations = 抱着很高的期待<br>高考常考：expect to do sth 期待做某事，beyond expectations 出乎意料。反义的感觉就是后面的 disappointed</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="remakes" onclick="vocabClick(this.dataset.w)">remakes</span>
+          <span class="vocab-meaning">翻拍片，重拍的电影</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re- 是「再」，make 是「做」，remake = 再做一次 = 翻拍。同一家：re- 开头的词都有「再一次」的感觉：rewrite 重写，rebuild 重建，replay 重放</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cinema" onclick="vocabClick(this.dataset.w)">cinema</span>
+          <span class="vocab-meaning">电影院；电影业</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cinema audiences = 电影院里的观众。go to the cinema 去看电影<br>cinema 是英国英语的常用说法，美国人更常说 movie theater</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="additions" onclick="vocabClick(this.dataset.w)">additions</span>
+          <span class="vocab-meaning">增加的内容，添加</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">add 是「加」，addition 是名词，加上去的东西，additions 是复数。changes to the plot, additions = 情节的改动、新添的内容<br>同一家：add → addition → additional 额外的。in addition 另外（作文连接词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="please" onclick="vocabClick(this.dataset.w)">please</span>
+          <span class="vocab-meaning">取悦，使满意</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">你常见 please 是「请」，作动词时是「使高兴、讨好」。to please producers = 为了让制片人满意<br>类似：pleased 高兴的，pleasure 愉快。as you please 随你的便</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="producers" onclick="vocabClick(this.dataset.w)">producers</span>
+          <span class="vocab-meaning">制片人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">produce 是「生产、制作」，加 -er 变「做这事的人」。film producer 制片人，负责出钱、组织拍电影<br>同一家：produce → producer → product 产品 → production 生产。和下面的 director 导演分清：制片人管钱和组织，导演管怎么拍</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="directors" onclick="vocabClick(this.dataset.w)">directors</span>
+          <span class="vocab-meaning">导演</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">direct 是「指导、导演」，director 是做这事的人，是现场指挥怎么拍电影的人<br>同一家：direct 直接的、指挥 → direction 方向 → director 导演。a film director 电影导演</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="acceptable" onclick="vocabClick(this.dataset.w)">acceptable</span>
+          <span class="vocab-meaning">可接受的，能让人认可的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">accept 是「接受」，-able 表示「能……的」，acceptable = 能被接受的。actors acceptable to audiences = 观众认可的演员<br>反义词：unacceptable 不可接受的。-able 家族：enjoyable 愉快的，comfortable 舒服的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="imaginations" onclick="vocabClick(this.dataset.w)">imaginations</span>
+          <span class="vocab-meaning">想象力，想象</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">imagine 是「想象」，加 -ation 变名词。use their imaginations = 发挥想象<br>同一家：imagine → imagination 想象力 → imaginative 有想象力的。高考作文常用：use your imagination</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="industry" onclick="vocabClick(this.dataset.w)">industry</span>
+          <span class="vocab-meaning">行业，工业</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the film industry = 电影行业。industry 指一整个行业，不是某一家公司<br>同一家：industry → industrial 工业的 → industrious 勤奋的。tourist industry 旅游业</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disadvantage" onclick="vocabClick(this.dataset.w)">disadvantage</span>
+          <span class="vocab-meaning">缺点，不利之处</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">advantage 是「优点」，dis- 表示相反，disadvantage = 缺点。the advantages and disadvantages 优缺点<br>高考作文最常用：Every coin has two sides. It has both advantages and disadvantages.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="form" onclick="vocabClick(this.dataset.w)">form</span>
+          <span class="vocab-meaning">形式</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a new form = 一种新的形式，这里指从书变成电影这个新形式。form 还可作动词：形成<br>different forms of art 不同形式的艺术。高考常考：in the form of 以……的形式</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unsatisfied" onclick="vocabClick(this.dataset.w)">unsatisfied</span>
+          <span class="vocab-meaning">不满意的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">satisfy 是「使满意」，satisfied 是「感到满意」，un- 表示「不」，unsatisfied = 不满意的。be unsatisfied with = 对……不满意<br>同一家：satisfy → satisfied → satisfaction 满意；反义：dissatisfied 也是不满意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="viewers" onclick="vocabClick(this.dataset.w)">viewers</span>
+          <span class="vocab-meaning">观众，看的人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">view 是「看」，加 -er 变「看的人」，viewer = 观看者。这里 viewers 指想看电影的人<br>这句是作者开玩笑：电影根本拍不出来，当然没人会失望</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="anyway" onclick="vocabClick(this.dataset.w)">anyway</span>
+          <span class="vocab-meaning">不管怎样，反正</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">用来强调「不管别人怎么样，我自己是这样」。For me, anyway = 反正对我来说<br>口语里也用来结束话题：Anyway, let us move on. 好了，我们继续</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accept" onclick="vocabClick(this.dataset.w)">accept</span>
+          <span class="vocab-meaning">接受，认可</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">accept that... = 认可……这件事。audiences accept that the actors have changed = 观众接受演员换了又换<br>同一家：accept → acceptable 可接受的 → acceptance 接受。高考常考：accept 是「愿意接受」，receive 只是「收到」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="highly regarded" onclick="vocabClick(this.dataset.w)">regard</span>
+          <span class="vocab-meaning">看待；把……看作</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">regard A as B = 把 A 看作 B。highly regarded = 备受推崇的。<br>regard 作名词：with regard to 关于 &nbsp;·&nbsp; regards 问候（Best regards 书信结尾）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="particularly" onclick="vocabClick(this.dataset.w)">particularly</span>
+          <span class="vocab-meaning">特别，尤其</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">particular 是「特别的」，加 -ly 变副词。not particularly good = 不是特别好，这是委婉说法，意思是「一般般」<br>同义：especially（尤其）。not particularly 是客气地说不怎么样</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adaptations" onclick="vocabClick(this.dataset.w)">adaptations</span>
+          <span class="vocab-meaning">改编作品，改编</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">adapt 是「改编、使适应」，加 -ation 变名词。a film adaptation = 电影改编版<br>同一家：adapt → adapted（被改编的）→ adaptation（改编作品）→ adaptations。高考话题：书和电影的比较常用到</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="audiences" onclick="vocabClick(this.dataset.w)">audiences</span>
+          <span class="vocab-meaning">观众，听众</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">audience 是一场演出或一部电影的全体观众，常用复数 audiences 表示不同群体。film audiences 电影观众<br>同一家：audio 声音，audience 听众（听的人），audition 试听</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ratings" onclick="vocabClick(this.dataset.w)">ratings</span>
+          <span class="vocab-meaning">评分，评级</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">rate 是「给……打分」，ratings 就是电影网站上的星级或分数。get high ratings 得到高分，a low rating 低分<br>高考话题里常见：online ratings 网上评分</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="obviously" onclick="vocabClick(this.dataset.w)">obviously</span>
+          <span class="vocab-meaning">显然，明摆着</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">obvious 是「明显的」，加 -ly 变副词。a key question is obviously... = 明摆着的关键问题是……<br>同义：clearly。obvious 高考常考：It is obvious that... 很明显……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="typical" onclick="vocabClick(this.dataset.w)">typical</span>
+          <span class="vocab-meaning">典型的，一般的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a typical film = 一部普通的电影，具有大多数电影共同的特点。a typical day 平常的一天<br>同一家：type 类型 → typical 典型的 → typically 通常。be typical of 是……的典型</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="definite" onclick="vocabClick(this.dataset.w)">definite</span>
+          <span class="vocab-meaning">明确的，确定的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">definite ideas = 清清楚楚、很有主见的想法<br>同一家：definite 明确的 → definitely 肯定地 → definition 定义。反义词：indefinite 不确定的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adapted" onclick="vocabClick(this.dataset.w)">adapted</span>
+          <span class="vocab-meaning">被改编的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">adapt 是「改编」，be adapted from... = 改编自……。a film adapted from a novel = 改编自小说的电影<br>同一家：adapt → adapted → adaptation（改编作品）。adapt 还有「适应」的意思，下面会遇到</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="technical" onclick="vocabClick(this.dataset.w)">technical</span>
+          <span class="vocab-meaning">技术上的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">technology 技术，technical 是「技术方面的」。for technical reasons = 因为技术原因<br>同一家：technology 科技 → technical 技术的 → technician 技术员。technical problem 技术问题</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="impact" onclick="vocabClick(this.dataset.w)">impact</span>
+          <span class="vocab-meaning">影响，冲击</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">have a huge impact on... = 对……产生巨大影响。影响比 effect 更强烈一点<br>作文很好用：Social media has a great impact on teenagers. 社交媒体对青少年影响很大。高考常考：impact on</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="previously" onclick="vocabClick(this.dataset.w)">previously</span>
+          <span class="vocab-meaning">以前，先前</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">previous 是「以前的」，加 -ly 变副词。the previously unfilmable = 以前拍不出来的东西<br>pre- 表示「之前」：preview 预习、prepare 提前准备。同一家：previous → previously</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="process" onclick="vocabClick(this.dataset.w)">process</span>
+          <span class="vocab-meaning">过程，进程</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">in the process of 在……的过程中。the process of making a film = 拍电影的整个过程<br>作文里写步骤、过程时常用。同一家：process → procedure 步骤</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="material" onclick="vocabClick(this.dataset.w)">material</span>
+          <span class="vocab-meaning">素材，材料</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里指原作（书）的内容，作者本人最了解的那些素材<br>material 还能指制作东西的材料：building material 建筑材料。看上下文判断</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adapt" onclick="vocabClick(this.dataset.w)">adapt</span>
+          <span class="vocab-meaning">适应，改编</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">adapt to... = 适应……。这里 adapt to a new form = 适应一种新的形式（把书改成电影的形式）<br>同一家：adapt → adaptation 改编、适应，adapted 被改编的。高考常考：adapt to 适应，to 后面接名词或 doing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extreme" onclick="vocabClick(this.dataset.w)">extreme</span>
+          <span class="vocab-meaning">极端的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extreme 是「到了极点的」。Even more extreme = 还要更极端<br>extreme sports 极限运动，extremely 极其。这里作者是要举一个比 Stephen King 更夸张的例子</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Despite" onclick="vocabClick(this.dataset.w)">Despite</span>
+          <span class="vocab-meaning">尽管，不管</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">Despite the challenges = 尽管有困难。后面接名词或 doing，不接整句话<br>同义：in spite of。作文里转折很好用，比 but 高级：Despite the heavy rain, we still went out.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="challenges" onclick="vocabClick(this.dataset.w)">challenges</span>
+          <span class="vocab-meaning">挑战，困难</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">challenge 是「挑战」，也指需要努力才能克服的困难。face challenges 面对挑战，meet the challenge 迎接挑战<br>challenge 也可作动词：挑战。高考话题阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="series" onclick="vocabClick(this.dataset.w)">series</span>
+          <span class="vocab-meaning">系列</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a series of 一系列。the James Bond series = 邦德系列电影<br>注意：series 单数复数同形，a TV series 一部电视剧集，two series 两个系列</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="the majority of" onclick="vocabClick(this.dataset.w)">majority</span>
+          <span class="vocab-meaning">大多数</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">the majority of + 复数名词 = ……中的大多数。<br>反义：minority 少数 &nbsp;·&nbsp; the majority of students 大多数学生</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Arts journalist" onclick="vocabClick(this.dataset.w)">journalist</span>
+          <span class="vocab-meaning">记者</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">journal 是「日志、报刊」，加 -ist 表示做这行的人：journalist = 记者。<br>journalism 新闻业 &nbsp;·&nbsp; artist 艺术家、scientist 科学家 都是 -ist</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pessimistic" onclick="vocabClick(this.dataset.w)">pessimistic</span>
+          <span class="vocab-meaning">悲观的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">optimistic 乐观的你可能见过，pessimistic 正好反过来：总往坏处想。be pessimistic about the film = 对这部电影不抱希望<br>一对反义词：optimistic 乐观的 ↔ pessimistic 悲观的，阅读里常考作者态度</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappointed" onclick="vocabClick(this.dataset.w)">disappointed</span>
+          <span class="vocab-meaning">失望的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">appoint 是「任命」，dis- 表示「相反」，这里记整词就行：希望落空了 = disappointed。be disappointed by / at / with 对……失望<br>同一家：disappoint 使失望，disappointing 令人失望的，disappointment 失望。人感到失望用 disappointed，事物令人失望用 disappointing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="classic" onclick="vocabClick(this.dataset.w)">classic</span>
+          <span class="vocab-meaning">经典的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">classic novels = 经典小说，流传很久、大家都公认好的<br>classic 还能做名词：a classic 一部经典。同一家：class 班级、classical 古典的（classical music 古典音乐）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="novels" onclick="vocabClick(this.dataset.w)">novels</span>
+          <span class="vocab-meaning">长篇小说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">novel 是长篇小说，比 short stories（短篇小说）长很多。同一家：novel → novelist 小说家<br>novel 还有形容词义「新颖的」，但这里是小说</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="critics" onclick="vocabClick(this.dataset.w)">critics</span>
+          <span class="vocab-meaning">评论家</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">critic 是专门评价电影、书的人。film critics 影评人<br>同一家：critic 评论家 → critical 批评的、关键的 → criticise 批评。fail both audiences and critics = 观众不喜欢，影评人也不买账</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appropriate" onclick="vocabClick(this.dataset.w)">appropriate</span>
+          <span class="vocab-meaning">合适的，恰当的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">appropriate for... = 适合……。decide what is appropriate for the screen = 决定哪些适合放到银幕上<br>反义词：inappropriate 不合适的（in- = 不）。高考常考：It is appropriate to do sth.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="plot" onclick="vocabClick(this.dataset.w)">plot</span>
+          <span class="vocab-meaning">情节，故事线</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">一部小说或电影里事情发生的先后线索叫 plot。a film with a good plot = 情节精彩的电影<br>在读书、写影评时很常用：the plot of the story 故事情节</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cast" onclick="vocabClick(this.dataset.w)">cast</span>
+          <span class="vocab-meaning">演员阵容，全体演员</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">cast 作名词是一部电影或戏里的全体演员。the cast of the film = 这部电影的演员阵容<br>cast 作动词是「选角」：cast him as a hero 让他演英雄。作者这里说的问题是：找谁来演</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="visualise" onclick="vocabClick(this.dataset.w)">visualise</span>
+          <span class="vocab-meaning">想象出画面，使……形象化</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">visual 是「视觉的」，visualise = 在脑子里「看到」画面。visualise characters = 在脑子里想出人物长什么样<br>英式拼写 visualise，美式 visualize。同一家：visual 视觉的，visually 在视觉上（后面会见到）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reality" onclick="vocabClick(this.dataset.w)">reality</span>
+          <span class="vocab-meaning">现实，成为现实的事</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">real 是「真的」，reality 是名词「现实」。become a reality = 变成现实<br>dream become a reality 梦想成真，in reality 实际上。作文好用：make your dream a reality</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="involved" onclick="vocabClick(this.dataset.w)">involved</span>
+          <span class="vocab-meaning">参与的，投入的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">involve 是「包含、使参与」，be involved in = 参与其中。be very involved in the process = 深深地参与整个过程<br>高考常考：be involved in sth 参与某事，get involved 卷入</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="instances" onclick="vocabClick(this.dataset.w)">instances</span>
+          <span class="vocab-meaning">例子，情况</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">instance 是「实例」，for instance = for example。there are instances where... = 有些情况是……<br>instances 后面的 where 是在说是哪种情况：有些情况，作者对电影不满意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="versions" onclick="vocabClick(this.dataset.w)">versions</span>
+          <span class="vocab-meaning">版本</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">version 是同一样东西的不同样子。the film version of a book = 这本书的电影版<br>同一家：version 版本，conversion 转换。a new version of the phone 手机的新版本</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="novelist" onclick="vocabClick(this.dataset.w)">novelist</span>
+          <span class="vocab-meaning">小说家</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">novel 是长篇小说，加 -ist 表示「做这行的人」，novelist = 写小说的人<br>同一家：novel 小说 → novelist 小说家，biography 传记 → biographer 传记作者。类似：artist 艺术家，scientist 科学家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="category" onclick="vocabClick(this.dataset.w)">category</span>
+          <span class="vocab-meaning">类别，种类</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">fit this category = 属于这一类。这里指「成功的改编电影」这一类<br>同义：type，kind，sort。高考阅读里常用来分类：fall into two categories 分成两类</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="proof" onclick="vocabClick(this.dataset.w)">proof</span>
+          <span class="vocab-meaning">证明，证据</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">prove 是「证明」，proof 是名词「证据」。the best proof of... = ……最好的证明<br>同一家：prove → proof → provide 提供（别混）。高考常考：proof of 证明</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unusually" onclick="vocabClick(this.dataset.w)">unusually</span>
+          <span class="vocab-meaning">不寻常地，出人意料地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">usual 是「平常的」，un- 表示「不」，unusual = 不平常的，unusually 变副词。Perhaps unusually = 也许有点出人意料的是<br>同一家：usual → unusual → unusually，usually 通常</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出作者的态度</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：评论类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是一位记者写的「评论」，不是讲故事。高考阅读里的评论、议论文，题目常问「作者的观点是什么」「作者怎样展开论述」。读的时候抓 3 件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 开头第一段，作者的态度已经出来了。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">看 <em>pessimistic</em>、<em>disappointed</em> 这几个词：作者对「好书拍成电影」是失望的、不抱希望的。读议论文，开头出现表示感情的词，就先记下来，往往就是全文的立场。</p>
+    <p style="margin-bottom:6px;"><strong>② 找「列举」：问题一个一个摆出来。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这篇的套路是：先问「为什么改编片会失败」，再一个个答：离原著多近（<em>A key question</em>）、演员（<em>Another problem area</em>）、技术（<em>Some books are just too difficult</em>）、作者本人（<em>One may think</em>）。看到 Another、Some 这种引出新一条的词，就在旁边标 1、2、3、4。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后有没有「转弯」？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">倒数第二段开头 <em>Despite the challenges</em> 是转弯：从「会失败」转到「也有成功的」。最后一句 <em>I know I do.</em> 是作者留给自己的态度：他也有最喜欢的邦德。这种「一直说坏处，最后转一个弯」的地方，是出题人最爱问的地方。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">It is safe to say that ...</div><div class="writing-phrase-cn">可以肯定地说……</div><div class="writing-phrase-src">原句：<em>it is safe to say that great films may be made from not particularly good books</em></div><div class="writing-phrase-use">作文套用：It is safe to say that <em>reading widely helps our writing</em>. 作文里亮出观点，比 I think 稳重，也更有把握的感觉。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Although ..., ...</div><div class="writing-phrase-cn">虽然……但是……</div><div class="writing-phrase-src">原句：<em>Although highly regarded books do not always make good films, ...</em></div><div class="writing-phrase-use">作文套用：<em>Although</em> it was raining, we still went hiking. 注意 although 和 but 不能同时用，这是高考语法常考点。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A key question is ...</div><div class="writing-phrase-cn">一个关键问题是……</div><div class="writing-phrase-src">原句：<em>A key question is obviously how close to the original the film is.</em></div><div class="writing-phrase-use">作文套用：A key question is <em>how we use our time</em>. 议论文里提出要讨论的重点，开头用得上。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... can mean the difference between A and B</div><div class="writing-phrase-cn">……可能决定 A 和 B 的差别</div><div class="writing-phrase-src">原句：<em>can mean the difference between success and failure</em></div><div class="writing-phrase-use">作文套用：Good habits can mean the difference between <em>passing and failing</em>. 说明某件事很关键，一句话就够。</div></div><div class="writing-phrase"><div class="writing-phrase-en">have a huge impact on ...</div><div class="writing-phrase-cn">对……有巨大影响</div><div class="writing-phrase-src">原句：<em>CGI technology has had a huge impact on the film industry.</em></div><div class="writing-phrase-use">作文套用：Social media has a huge impact on <em>teenagers</em>. 作文谈影响时的万能搭配，比 influence 更有力。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Despite ..., ...</div><div class="writing-phrase-cn">尽管……</div><div class="writing-phrase-src">原句：<em>Despite the challenges, there have been some highly successful films ...</em></div><div class="writing-phrase-use">作文套用：<em>Despite</em> the heavy homework, I still make time to exercise. despite 后面接名词或 doing，不接整句话。</div></div><div class="writing-phrase"><div class="writing-phrase-en">For me, ... / For me, anyway, ...</div><div class="writing-phrase-cn">对我来说……</div><div class="writing-phrase-src">原句：<em>For me, anyway, it is always a bad idea to watch a film of a book you love.</em></div><div class="writing-phrase-use">作文套用：For me, <em>reading is the best way to relax</em>. 表达个人看法，简短又自然。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Although</span><span class="conn-item">Since</span><span class="conn-item">In fact</span><span class="conn-item">Despite</span><span class="conn-item">anyway</span><span class="conn-item">Perhaps</span><div class="conn-note">Although 和 Despite 引出「虽然」，Since 说原因，In fact 说事实上，anyway 表示不管怎样。作文里用它们代替 but / because / and</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "by James Hope (Arts journalist)",
+  "Reading a book and watching a film are two very different experiences, but it's normal to have high expectations when a film of a favourite book is made.",
+  "There are many times I have been pessimistic about or even disappointed by a film of a book I love.",
+  "Although highly regarded books do not always make good films, it is safe to say that great films may be made from not particularly good books.",
+  "(The Godfather immediately springs to mind.)",
+  "The source material for a film may be taken from classic novels, short stories, comic books and stage plays, as well as non-fiction such as biographies and autobiographies, even those written by ghost writers.",
+  "All can work well, but why do many adaptations and indeed remakes fail both cinema audiences and critics?",
+  "And why do some adaptations get lower ratings than others?",
+  "A key question is obviously how close to the original the film is.",
+  "Since a typical film is only around two hours long, it becomes a question for screenwriters to decide what is appropriate for the screen and what to leave out.",
+  "Screenwriters take creative liberty and sometimes there may be changes to the plot, additions, and even different endings to please producers, directors and test audiences.",
+  "I, like many people, have often left the cinema feeling “the film is not like the book”.",
+  "Another problem area is the cast.",
+  "Finding actors acceptable to film audiences can mean the difference between success and failure.",
+  "Readers of the book use their imaginations to visualise characters and have very definite ideas about how characters should look and sound.",
+  "This is where I think many film adaptations fall down.",
+  "Some books are just too difficult to be adapted for technical reasons, although films like Life of Pi are changing this idea.",
+  "CGI (Computer Generated Image) technology has had a huge impact on the film industry.",
+  "It allowed the previously unfilmable to become a reality.",
+  "One may think that it is the book writer who is in the best position to do film adaptations.",
+  "In fact, sometimes authors are very involved in the process and may even be the screenwriter.",
+  "This can actually be a disadvantage because they may be too close to the material and find it difficult to adapt to a new form.",
+  "At other times they are not, and there are instances where writers have been very unsatisfied with the film versions of their work; Stephen King is an example of this.",
+  "Even more extreme was novelist J. D. Salinger, who made sure no film versions of his popular novel The Catcher in the Rye could ever be made.",
+  "In this situation, it is clear that viewers will not be disappointed!",
+  "For me, anyway, it is always a bad idea to watch a film of a book you love.",
+  "Despite the challenges, there have been some highly successful films made from popular books.",
+  "For me, Jaws, Harry Potter and The Lord of the Rings all fit this category.",
+  "And possibly the best proof of a successful adaptation is the James Bond series, the majority of which has been adapted from the 007 novels of Ian Fleming.",
+  "Perhaps unusually, audiences seem to accept that the actors who have played James Bond have changed so often, although everyone seems to have their favourite.",
+  "I know I do."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X2U6L1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi2_x2u6l1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi2_x2u6l1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi2_x2u6l1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

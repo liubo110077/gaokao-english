@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必四 · Unit 11 · Living in a Community</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必四 · Unit 11 · Living in a Community</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第四册 · Unit 11 Conflict and Compromise · Lesson 1 · 阅读</div>
+  <div class="passage-subtitle">Living in a Community</div>
+
+  <div class="restaurant-name">Drummer Hits the Road</div>
+  <div class="paragraph" id="para-r1-1">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Ma Ming|马明｜第一篇报道里的男主角，一名鼓手" data-pn="1" data-level="超纲">Ma Ming</span>, <span class="tip" data-tip="drummer|鼓手｜drum 是「鼓」，加 -er 表示做这件事的人，和 teacher、singer 一个路数：drummer = 打鼓的人｜同一家：drum 鼓 / 敲鼓 → drummer 鼓手 → drumming 打鼓这个动作，这篇文章里反复出现" data-level="超纲">drummer</span> for the <span class="tip" data-tip="rock band|摇滚乐队｜rock 在这里是音乐类型「摇滚」，band 是「乐队」。rock band = 玩摇滚的乐队｜band 还能指「带子、一伙人」，这里只看乐队" data-level="选必">rock band</span> “<span class="tip" data-tip="Storm|暴风雨｜这里是一支摇滚乐队的名字，storm 本来是「暴风雨」" data-pn="1">Storm</span>”, had to <span class="tip" data-tip="pack his bags|收拾行李走人｜pack 是「打包、装箱」，pack your bags = 把行李收拾好。这里不是出去旅游，是被赶走、不得不离开，比 leave 有画面感｜pack a suitcase 收拾行李箱，unpack 把东西拿出来" data-level="拓展">pack his bags</span>.</span>
+    <span class="sentence" data-idx="1">He moved out of his <span class="tip" data-tip="rented|租来的｜rent 是「租」，rent a flat = 租一套房。rented flat = 租来的房子，不是自己买的｜rent 也可以是名词「租金」：pay the rent 付房租" data-level="拓展">rented</span> <span class="tip" data-tip="flat|公寓，一套房子｜flat 常见意思是「平的」，但英国人把「住在一栋楼里的一套房」也叫 flat。美国人说 apartment｜rented flat 租的公寓，a flat above us 我们楼上那套" data-level="选必">flat</span> after <span class="tip" data-tip="complaints|投诉，抱怨｜complain 是「抱怨」，complain about sth = 对某事不满、去投诉。名词是 complaint，复数 complaints｜同一家：complain → complaint。after complaints from his neighbours = 邻居们一直投诉之后｜高考写建议信、投诉信常用" data-level="超纲">complaints</span> from his neighbours about <span class="tip" data-tip="disturbing the peace|扰乱安宁｜disturb 是「打扰」，比如 Do not disturb（请勿打扰）挂在酒店门上。peace 是「和平；安宁」，disturb the peace = 打扰了大家的安静｜同一家：peace → peaceful 安宁的、爱好和平的（后面第二篇还会碰到）" data-level="拓展">disturbing the peace</span>.</span>
+    <div class="translation-inline">【标题：鼓手卷铺盖上路了】摇滚乐队“Storm”的鼓手马明不得不收拾行李走人。邻居们一再投诉他扰乱安宁，他于是搬出了租来的公寓。</div>
+  </div>
+  <div class="paragraph" id="para-r1-2">
+    <span class="sentence" data-idx="2"><span class="tip" data-tip="single|单身的｜single 的意思很多：single room 单人间，not a single 一个也没有；这里 Being single = 因为是单身（没有家人在身边，所以爱半夜开派对）｜后面 not a single drop 里的 single 是「一个」">Being single</span>, Ma Ming often <span class="tip" data-tip="held|举办｜hold 原来是「拿着、握住」，hold a party 举办派对，hold a meeting 开会。held 是它的过去式｜hold 的高考常见搭配：hold on 等一下，hold back 控制住">held</span> parties at night, but the biggest problem was his <span class="tip" data-tip="tendency|倾向，习惯性做法｜tend to do 是「往往会做」，名词就是 tendency。his tendency to drum late at night = 他老爱半夜打鼓的毛病｜同一家：tend → tendency。a tendency to do sth 有……的倾向" data-level="拓展">tendency</span> to <span class="tip" data-tip="drum|打鼓，敲鼓｜drum 又是「鼓」又是「打鼓」。他是鼓手，不用打鼓就浑身痒｜同一家：drum 鼓 → drummer 鼓手 → drumming 打鼓（的行为）" data-level="超纲">drum</span> late at night.</span>
+    <span class="sentence complex" data-idx="3">Ma Ming's neighbours said they were being <span class="tip" data-tip="driven mad|被逼疯｜drive 是「开车」，也能是「驱赶」，drive sb mad = 把某人逼到发疯。噪音一直吵，吵得人快疯了。别当字面意思｜drive sb crazy 同义。高考常考：drive sb to do sth / drive sb mad">driven mad</span> being <span class="tip" data-tip="being exposed to|被迫接触，暴露在……中｜expose 是「暴露」，be exposed to noise = 一直暴露在噪音里，躲都躲不开。就像把身体晾在太阳下，躲不掉｜be exposed to the sun 晒太阳，be exposed to danger 暴露在危险中" data-level="拓展">exposed to</span> such noise.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">邻居们说</span><span class="sb-core">Ma Ming's neighbours said</span> <span class="sb-chip sb-core-chip">说了什么</span><span class="sb-core">they were being driven mad</span> <span class="sb-chip sb-rest-chip">因为什么</span><span class="sb-rest">being exposed to such noise.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Ma Ming's neighbours said</em><span class="arrow">→</span>马明的邻居们说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they were being driven mad</em><span class="arrow">→</span>说的内容：我们快被逼疯了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>being exposed to such noise</em><span class="arrow">→</span>为什么疯：一直被这种噪音吵，躲不开</div></div></div><div class="sb-tip">💡 said 后面没有 that，直接跟一整句话，那就是「说的内容」。being driven / being exposed 都是「被怎么样」，读的时候翻成「被逼疯」「被迫听到」。</div></div>
+    <div class="analysis" id="analysis-3"><p>先抓主干：Ma Ming's neighbours said，马明的邻居们说。后面 they were being driven mad，是邻居们说的内容：我们快被逼疯了。</p><p>逼疯他们的是什么？看最后 being exposed to such noise，一直暴露在这样的噪音里，躲不开。所以整句话的意思是：邻居们说，天天被这种噪音吵，快疯了。</p></div>
+    <span class="sentence complex" data-idx="4">The <span class="tip" data-tip="flat-owner|房东，房子的主人｜own 是「拥有」，加 -er 就是「拥有的人」owner。flat-owner = 这套公寓的主人，也就是房东｜own → owner → ownership，owner 前面常放被拥有的东西：shop owner 店主" data-level="选必">flat-owner</span> said if he had known that Ma Ming was a <span class="tip" data-tip="drummer|鼓手｜drum 是「鼓」，加 -er 表示做这件事的人，和 teacher、singer 一个路数：drummer = 打鼓的人｜同一家：drum 鼓 / 敲鼓 → drummer 鼓手 → drumming 打鼓这个动作，这篇文章里反复出现" data-level="超纲">drummer</span>, he wouldn't have <span class="tip" data-tip="rented|租来的｜rent 是「租」，rent a flat = 租一套房。rented flat = 租来的房子，不是自己买的｜rent 也可以是名词「租金」：pay the rent 付房租" data-level="拓展">rented</span> the <span class="tip" data-tip="flat|公寓，一套房子｜flat 常见意思是「平的」，但英国人把「住在一栋楼里的一套房」也叫 flat。美国人说 apartment｜rented flat 租的公寓，a flat above us 我们楼上那套" data-level="选必">flat</span> to him.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">房东说</span><span class="sb-core">The flat-owner said</span> <span class="sb-chip sb-ins-chip">要是早知道</span><span class="sb-ins">if he had known that Ma Ming was a drummer,</span> <span class="sb-chip sb-core-chip">就不会租了</span><span class="sb-core">he wouldn't have rented the flat to him.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The flat-owner said</em><span class="arrow">→</span>房东说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he wouldn't have rented the flat to him</em><span class="arrow">→</span>说的内容：他就不会把房子租给他了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>if he had known that Ma Ming was a drummer</em><span class="arrow">→</span>回头看条件：要是早知道马明是鼓手</div></div></div><div class="sb-tip">💡 if + had done，后面接 would not have done = 「要是当时知道……就不会……了」，说的是已经发生、没法改的事，有后悔的味道。高考语法填空、完形里常见。</div></div>
+    <div class="analysis" id="analysis-4"><p>主干很短：The flat-owner said，房东说。后面是房东说的话：如果我早知道马明是鼓手，我就不会把房子租给他了。</p><p>if he had known 是「要是早知道」，后面 he wouldn't have rented the flat to him 是「就不会租给他了」。这是一个事后后悔的说法：其实已经租了，现在说「早知道就不租了」。</p></div>
+    <span class="sentence" data-idx="5">The neighbours quickly <span class="tip" data-tip="realised|意识到，发现｜realise 是「意识到」，这里是英式拼写，美式拼 realize。realised they were in trouble = 才发现自己麻烦大了｜realise 比 find 更像「脑子里突然明白了」">realised</span> they were <span class="tip" data-tip="in trouble|有麻烦，惹上事了｜trouble 是「麻烦」，in trouble = 陷在麻烦里。这里是邻居发现惹上大麻烦了（因为楼上搬来了鼓手）｜get into trouble 惹上麻烦，Is there any trouble? 出什么事了？">in trouble</span> when he moved in.</span>
+    <span class="sentence" data-idx="6">And <span class="tip" data-tip="from then on|从那时起｜then 是「那时」，from then on = 从那个时候开始一直往后。从马明搬进来的那天起｜from now on 从现在开始（作文常用），from that day on 从那天起">from then on</span>, they <span class="tip" data-tip="rarely|很少，难得｜rare 是「罕见的」，加 -ly 变副词 rarely = 很少、几乎不。they rarely got a full night's sleep = 他们几乎没睡过一个整觉｜同义：seldom。rarely 本身就是否定的意思，不用再加 not" data-level="拓展">rarely</span> got a <span class="tip" data-tip="full night|整夜｜full 是「满的」，a full night's sleep = 睡得满满当当的一整夜，不被吵醒。get a full night's sleep 睡一个好觉｜高考话题常见：Getting enough sleep is important（后面一句议员也这么说）">full night's sleep</span>.</span>
+    <span class="sentence" data-idx="7">They couldn't relax or read a book without <span class="tip" data-tip="plugging their ears|塞住耳朵｜plug 是「塞子；插头」，手机充电线的插头你见过吧，插进插座里，就是 plug。plug your ears = 用手指或耳塞把耳朵塞住，躲避噪音｜plug in 插上电源，unplug 拔掉插头" data-level="拓展">plugging their ears</span>.</span>
+    <span class="sentence" data-idx="8">One neighbour also <span class="tip" data-tip="claimed|声称，说｜claim that... = 声称……，常常带点「他这么说，但不一定是真的」的味道。这里是一位邻居自己的说法｜高考阅读常考：claim 作者引用别人的说法时用" data-level="拓展">claimed</span> that Ma Ming had a bad <span class="tip" data-tip="influence|影响｜have a bad influence on sb = 对某人有坏影响。influence 是名词，也能当动词：influence sb = 影响某人｜have a good influence on 对……有好影响。作文好用：have a great influence on our life">influence</span> on his <span class="tip" data-tip="teenage|十几岁的｜teenager 你认识，teenage 是形容词：a teenage boy = 十几岁的男孩。teenage son = 十几岁的儿子｜teen 是 13—19 岁，因为这些数字都以 -teen 结尾（thirteen…nineteen）" data-level="选必">teenage</span> son.</span>
+    <div class="translation-inline">因为是单身，马明常常在夜里办聚会，但最大的问题是他有半夜打鼓的毛病。马明的邻居们说，他们被这种噪音吵得快要发疯了。房东说，要是早知道马明是鼓手，就不会把房子租给他了。他一搬进来，邻居们很快就发现自己麻烦大了。从那以后，他们几乎没睡过一个整觉。他们没法放松，也没法看书，除非把耳朵堵上。有一位邻居还声称马明对他十几岁的儿子有不良影响。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">邻居们说</span><span class="sb-core">Ma Ming's neighbours said</span> <span class="sb-chip sb-core-chip">说了什么</span><span class="sb-core">they were being driven mad</span> <span class="sb-chip sb-rest-chip">因为什么</span><span class="sb-rest">being exposed to such noise.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Ma Ming's neighbours said</em><span class="arrow">→</span>马明的邻居们说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they were being driven mad</em><span class="arrow">→</span>说的内容：我们快被逼疯了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>being exposed to such noise</em><span class="arrow">→</span>为什么疯：一直被这种噪音吵，躲不开</div></div></div><div class="sb-tip">💡 said 后面没有 that，直接跟一整句话，那就是「说的内容」。being driven / being exposed 都是「被怎么样」，读的时候翻成「被逼疯」「被迫听到」。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">房东说</span><span class="sb-core">The flat-owner said</span> <span class="sb-chip sb-ins-chip">要是早知道</span><span class="sb-ins">if he had known that Ma Ming was a drummer,</span> <span class="sb-chip sb-core-chip">就不会租了</span><span class="sb-core">he wouldn't have rented the flat to him.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The flat-owner said</em><span class="arrow">→</span>房东说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he wouldn't have rented the flat to him</em><span class="arrow">→</span>说的内容：他就不会把房子租给他了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>if he had known that Ma Ming was a drummer</em><span class="arrow">→</span>回头看条件：要是早知道马明是鼓手</div></div></div><div class="sb-tip">💡 if + had done，后面接 would not have done = 「要是当时知道……就不会……了」，说的是已经发生、没法改的事，有后悔的味道。高考语法填空、完形里常见。</div></div>
+  </div>
+  <div class="paragraph" id="para-r1-3">
+    <span class="sentence" data-idx="9">In the end, the <span class="tip" data-tip="community council|社区委员会｜community 是「社区」，council 是「委员会」，由居民选出来的人组成，管社区里的事。council member = 委员会成员｜community 社区；a member of the council 委员会成员" data-level="拓展">community council</span> <span class="tip" data-tip="took action|采取行动｜action 是「行动」，take action = 动手去做点什么、采取措施。别光说不动｜同一家：act 行动 → action → active。高考作文里「呼吁大家采取行动」：take action to protect the environment">took action</span>.</span>
+    <span class="sentence" data-idx="10">“We <span class="tip" data-tip="took a vote|投了票｜vote 是「投票」，take a vote = 举手或投票表决。在会上大家举手决定要怎么办｜vote for sb 投票支持某人，vote against 投票反对" data-level="拓展">took a vote</span>, and <span class="tip" data-tip="came to a resolution|做出了决定｜resolve 是「解决；下决心」，resolution 是名词：大家商量后得出的决定，或者「解决办法」。come to a resolution = 讨论出了结论｜同一家：resolve → resolution。New Year resolution 新年决心" data-level="拓展">came to a resolution</span>.</span>
+    <span class="sentence" data-idx="11">We gave Ma Ming a <span class="tip" data-tip="warning|警告｜warn 是「警告」，warning 是名词。give sb a warning = 警告某人。这里是正式书面通知，告诉他：再这样就要走人｜同一家：warn → warning。Warning! 当心！，写在危险标志上" data-level="拓展">warning</span>.</span>
+    <span class="sentence" data-idx="12">We told him that he <span class="tip" data-tip="ought to|应该｜ought to do sth = 应该做某事，和 should 差不多，只是语气稍微正式。后面直接跟动词原形，不加 -ing｜ought not to 不应该。高考常考：ought to 属于情态动词这一族，和 should、must 一类" data-level="超纲">ought to</span> <span class="tip" data-tip="cease|停止｜cease = stop，但更书面，常见于公告、新闻。cease drumming = 别再打鼓了｜cease to do / cease doing 停止做。看到这个词就当成 stop 去读" data-level="拓展">cease</span> <span class="tip" data-tip="drum|打鼓，敲鼓｜drum 又是「鼓」又是「打鼓」。他是鼓手，不用打鼓就浑身痒｜同一家：drum 鼓 → drummer 鼓手 → drumming 打鼓（的行为）" data-level="超纲">drumming</span> or leave the <span class="tip" data-tip="property|房产，财产｜property 是「属于某人的东西」，最常见的是房子和地。这里 leave the property = 搬出这个房子（这块地方）｜后面第二篇法庭里也会读到 property（财产）｜private property 私人财产" data-level="拓展">property</span>,” a council member said.</span>
+    <span class="sentence" data-idx="13">“Getting enough sleep is important for people's health and, after such a <span class="tip" data-tip="chorus|合唱；齐声｜chorus 本来是「合唱队」，一群人同时唱。a chorus of complaints = 一片抱怨声，大家一起抱怨，像合唱一样｜a chorus of cheers 一片欢呼声。比 many complaints 形象多了" data-level="拓展">chorus</span> of <span class="tip" data-tip="complaints|投诉，抱怨｜complain 是「抱怨」，complain about sth = 对某事不满、去投诉。名词是 complaint，复数 complaints｜同一家：complain → complaint。after complaints from his neighbours = 邻居们一直投诉之后｜高考写建议信、投诉信常用" data-level="超纲">complaints</span>, we had to take action.”</span>
+    <div class="translation-inline">最后，社区委员会采取了行动。一位委员说：“我们投了票，做出了决定。我们给了马明一次警告，告诉他应该停止打鼓，否则就搬出去。睡足觉对人的健康很重要，而且在那么多投诉之后，我们不得不采取行动。”</div>
+  </div>
+  <div class="paragraph" id="para-r1-4">
+    <span class="sentence" data-idx="14">Ma Ming's <span class="tip" data-tip="departure|离开｜depart 是「离开、出发」，departure 是名词。飞机场的牌子 Departure 就是「出发」。Ma Ming's departure = 马明走了这件事｜同一家：depart → departure。反义：arrive 到达 → arrival" data-level="拓展">departure</span> has <span class="tip" data-tip="pleased|高兴的，满意的｜please 是「使高兴」，pleased 是「感到高兴的」。Ma Ming's departure has pleased his neighbours = 马明走了，邻居们很高兴｜同一家：please → pleased → pleasant（后面第二篇出现）。be pleased with 对……满意">pleased</span> his neighbours.</span>
+    <span class="sentence" data-idx="15">“Life will go back to <span class="tip" data-tip="normal|正常的｜normal 就是「平常的、正常的」。go back to normal = 恢复正常。Life will go back to normal = 生活又回到正轨｜反义：abnormal 不正常的（ab- 表示「偏离」）" data-level="选必">normal</span> now,” they said.</span>
+    <div class="translation-inline">马明走了，邻居们很高兴。他们说：“生活现在会恢复正常了。”</div>
+  </div>
+  <div class="paragraph" id="para-r1-5">
+    <span class="sentence" data-idx="16">For Ma Ming's <span class="tip" data-tip="version|说法，版本｜version 是「版本」，软件有 new version（新版本）。这里 Ma Ming's version of the story = 马明这一方对这件事的说法｜新闻里常说：according to one version 按一种说法" data-level="拓展">version</span> of the story, we found him in a hotel in <span class="tip" data-tip="Shanghai|上海｜中国最大的城市之一" data-pn="1" data-level="超纲">Shanghai</span>.</span>
+    <span class="sentence" data-idx="17">Ma Ming felt that they were <span class="tip" data-tip="prejudiced against|对……有偏见的｜pre-（提前）+ judge（判断）：还没了解清楚就先下了判断，这就是偏见。prejudiced against him = 对他有成见｜超纲词，认识就好。后面有 against，说明是「偏向反对」的" data-level="拓展">prejudiced against</span> him.</span>
+    <span class="sentence" data-idx="18">He's <span class="tip" data-tip="bitter over|对……愤愤不平，怨恨｜bitter 本来是「苦的」，bitter coffee 苦咖啡。心里发苦就是「憋着一肚子委屈和怨气」。bitter over the fact that... = 对……这件事耿耿于怀｜be bitter about sth" data-level="拓展">bitter over</span> the fact that people thought of his music as “noise”.</span>
+    <span class="sentence" data-idx="19"><span class="tip" data-tip="Otherwise|除此之外；否则｜Otherwise 这里的意思是「除了这一点以外」：他对被赶走这事，不满的只是人家说他的音乐是噪音，除此之外并不太介意｜平时更常见的意思是「否则」：Hurry up, otherwise you will be late. 快点，不然你会迟到（高考常考）" data-level="选必">Otherwise</span> he didn't really <span class="tip" data-tip="mind|介意，在乎｜mind doing sth = 介意做某事。Do you mind my opening the window? 我开窗你介意吗？这里 didn't really mind having to leave = 其实并不太介意被迫搬走｜Never mind! 没关系！">mind</span> having to leave the <span class="tip" data-tip="flat|公寓，一套房子｜flat 常见意思是「平的」，但英国人把「住在一栋楼里的一套房」也叫 flat。美国人说 apartment｜rented flat 租的公寓，a flat above us 我们楼上那套" data-level="选必">flat</span>.</span>
+    <span class="sentence" data-idx="20">“Living in a hotel means the hotel <span class="tip" data-tip="staff|员工，工作人员｜staff 指一个单位里工作的人，酒店的 hotel staff 就是酒店服务员们，学校的是 school staff。它本身就是一群人，不加 s｜a staff member 一名员工" data-level="选必">staff</span> <span class="tip" data-tip="makes the bed|整理床铺｜make the bed 不是「做一张床」，而是把床铺好、叠好被子。早上起来 make your bed 是好习惯｜make 在这里表示「整理好」，别按字面翻">makes the bed</span> every day and I don't have to do my own <span class="tip" data-tip="washing|要洗的衣服｜do the washing = 洗衣服。washing 也可以指洗好或待洗的衣物｜washing machine 洗衣机。这里说住酒店不用自己洗衣服，所以他还挺满意">washing</span>!</span>
+    <span class="sentence" data-idx="21"><span class="tip" data-tip="Anyhow|不管怎样，总之｜Anyhow = anyway，用来转个话题或做个总结：反正不管怎么说……｜这里前面他在说住酒店的好处，Anyhow 一转，说自己现在在找新家。口语常用 anyway，作文里可以用 anyhow / however" data-level="拓展">Anyhow</span>, I'm now looking for a <span class="tip" data-tip="remote|偏远的｜remote 是「远的、偏僻的」。电视遥控器叫 remote control，也是这个词：控制「远处」的东西。a remote house on the edge of the city = 城边上偏僻的房子，邻居少，不怕吵｜a remote village 偏远的村子" data-level="拓展">remote</span> house on the <span class="tip" data-tip="edge|边缘，边｜on the edge of the city = 在城市的边上，也就是郊区。edge 是「边」，桌子边、悬崖边都能用：the edge of the table｜on the edge of 站在……边上，作文里 on the edge of the lake 湖边" data-level="拓展">edge</span> of the city.”</span>
+    <div class="translation-inline">至于马明这边的说法，我们在上海的一家酒店里找到了他。马明觉得他们对他有偏见。他对人们把他的音乐当成“噪音”这件事耿耿于怀。除此之外，他其实并不太介意被迫搬出去。“住酒店意味着酒店员工每天替我铺床，我也不用自己洗衣服了！不管怎样，我现在正在找一处在城市边缘、偏僻的房子。”</div>
+  </div>
+  <div class="restaurant-name">Grandpa Arrested After One Shower Too Many</div>
+  <div class="paragraph" id="para-r2-1">
+    <span class="sentence" data-idx="22">Eighty-year-old <span class="tip" data-tip="retired|退休的｜retire 是「退休」，retired 是「已经退休的」。a retired teacher 退休教师｜同一家：retire → retired → retirement 退休（名词）。看到 -ed 放在名词前，就是「已经……了的」" data-level="选必">retired</span> <span class="tip" data-tip="tailor|裁缝｜tailor 是给人量身做衣服的人，词尾 -or 和 doctor、actor 一样，表示「做某事的人」。tailor-made 量身定做的｜retired tailor = 退休了的裁缝" data-level="拓展">tailor</span>, <span class="tip" data-tip="James McKay|詹姆斯·麦凯｜第二篇报道的主人公，80 岁的退休裁缝" data-pn="1" data-level="超纲">James McKay</span>, spent Saturday night in a <span class="tip" data-tip="cell|牢房，拘留室｜spend a night in a cell = 在牢房里过夜，被警察关起来了。cell 还有「细胞」的意思，这里是牢房｜police cell 警察局的拘留室" data-level="拓展">cell</span> after <span class="tip" data-tip="hitting|打，击｜hit 是「打」，hit sb over the head = 打在某人头上。hit 的过去式和过去分词都还是 hit，加 -ing 要双写 t：hitting｜hit sb on the head 打某人的头">hitting</span> 30-year-old <span class="tip" data-tip="Keith Smith|基思·史密斯｜第二篇报道里的另一个人" data-pn="1" data-level="超纲">Keith Smith</span> over the head with his <span class="tip" data-tip="walking stick|拐杖｜walking 是「走路」，stick 是「棍子」，走路用的棍子就是手杖、拐杖。老人常拿着｜这里他用拐杖打了人，所以才进了牢房">walking stick</span>.</span>
+    <span class="sentence complex" data-idx="23">McKay's wife, <span class="tip" data-tip="Laurene|劳伦｜詹姆斯·麦凯的妻子" data-pn="1" data-level="超纲">Laurene</span> said that, while McKay is usually a <span class="tip" data-tip="peaceful|平和的，温和的｜peace 是「安宁」，加 -ful（充满……的）= peaceful，满是平和的。a peaceful person = 性子平和、不爱惹事的人｜同一家：peace → peaceful → peacefully。第一篇里 disturbing the peace 就是这个 peace">peaceful</span> and <span class="tip" data-tip="pleasant|令人愉快的，和善的｜please 是「使高兴」，pleasant = 让人愉快的。a pleasant person 好相处的人，a pleasant day 愉快的一天｜同一家：please → pleased 高兴的 → pleasant。unpleasant 令人不愉快的" data-level="拓展">pleasant</span> person, he had been driven to this act of <span class="tip" data-tip="violence|暴力｜violence 是名词，violent 是形容词「暴力的」。an act of violence = 一次暴力行为｜同一家：violent → violence。反义：peace（和平）。新闻里常见：violence in schools 校园暴力" data-level="拓展">violence</span> by <span class="tip" data-tip="literally|确确实实地，字面上｜literally 表示「真的是这样，不是比喻」。literally getting wet = 真的被淋湿了｜口语里也常拿来加强语气：I am literally dying of hunger! 我简直饿死了" data-level="拓展">literally</span> getting wet just <span class="tip" data-tip="once too often|又多了一次，到了极限｜once 是一次，too often 是太频繁。just once too often = 就是多了那么一次，压垮了他。像最后一根稻草：前面忍了很多次，这一次忍不了了｜这是个固定说法，整体记">once too often</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁说的</span><span class="sb-core">McKay's wife, Laurene said that,</span> <span class="sb-chip sb-ins-chip">虽然平时 · 先跳过</span><span class="sb-ins">while McKay is usually a peaceful and pleasant person,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">he had been driven to this act of violence</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">by literally getting wet just once too often.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>McKay's wife, Laurene said that</em><span class="arrow">→</span>麦凯的妻子劳伦说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he had been driven to this act of violence</em><span class="arrow">→</span>说的内容：他被逼得动了手</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>by literally getting wet just once too often</em><span class="arrow">→</span>被什么逼：被淋湿的次数太多了，再多一次就忍不了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>while McKay is usually a peaceful and pleasant person</em><span class="arrow">→</span>回头看插入的部分：虽然他平时很温和</div></div></div><div class="sb-tip">💡 while 放在句子中间，常常是「虽然……（但是）」，先对比一下再说结果。读到这种插进来的部分，先跳过，抓住主干再回头补。</div></div>
+    <div class="analysis" id="analysis-23"><p>先抓主干：McKay's wife, Laurene said that，麦凯的妻子劳伦说。后面 he had been driven to this act of violence，他被逼得做出了这次暴力行为。</p><p>中间 while McKay is usually a peaceful and pleasant person 是插进来的补充：虽然麦凯平时是个温和随和的人。最后 by literally getting wet just once too often 说原因：就是因为被淋湿得太多次，多了那一次。</p></div>
+    <span class="sentence" data-idx="24">He could no longer <span class="tip" data-tip="tolerate|忍受，容忍｜tolerate = 忍得下去。could no longer tolerate it = 再也忍不下去了。比 stand 更书面｜同一家：tolerate → tolerance 宽容。作文里 tolerate 可以用来写「容忍」" data-level="拓展">tolerate</span> it.</span>
+    <div class="translation-inline">【标题：爷爷被捕，因为又被浇了一次“淋浴”】80岁的退休裁缝詹姆斯·麦凯用拐杖打了30岁的基思·史密斯的头，在牢房里度过了星期六晚上。麦凯的妻子劳伦说，麦凯平时是个温和随和的人，但因为被淋湿的次数实在太多，多这一次就把他逼得动了手。他再也忍不下去了。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁说的</span><span class="sb-core">McKay's wife, Laurene said that,</span> <span class="sb-chip sb-ins-chip">虽然平时 · 先跳过</span><span class="sb-ins">while McKay is usually a peaceful and pleasant person,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">he had been driven to this act of violence</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">by literally getting wet just once too often.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>McKay's wife, Laurene said that</em><span class="arrow">→</span>麦凯的妻子劳伦说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he had been driven to this act of violence</em><span class="arrow">→</span>说的内容：他被逼得动了手</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>by literally getting wet just once too often</em><span class="arrow">→</span>被什么逼：被淋湿的次数太多了，再多一次就忍不了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>while McKay is usually a peaceful and pleasant person</em><span class="arrow">→</span>回头看插入的部分：虽然他平时很温和</div></div></div><div class="sb-tip">💡 while 放在句子中间，常常是「虽然……（但是）」，先对比一下再说结果。读到这种插进来的部分，先跳过，抓住主干再回头补。</div></div>
+  </div>
+  <div class="paragraph" id="para-r2-2">
+    <span class="sentence" data-idx="25">Smith lives above the McKays.</span>
+    <span class="sentence" data-idx="26">He is a <span class="tip" data-tip="keen|热衷的，热心的｜keen 是「热切的」，a keen gardener = 一个对种花种草特别着迷的人。be keen on sth = 对某事很感兴趣｜同义：be fond of，be crazy about。作文好用：be keen on sports" data-level="超纲">keen</span> <span class="tip" data-tip="gardener|园丁，爱养花草的人｜garden 是「花园」，加 -er 是「做园艺的人」。a keen gardener = 一个热爱侍弄花草的人｜gardening 园艺活动：like gardening 喜欢种花种草">gardener</span>, and also a fish <span class="tip" data-tip="collector|收藏者，爱收集的人｜collect 是「收集」，加 -or/-er 就是「收集的人」：a stamp collector 集邮的人。a fish collector = 喜欢养很多鱼的人｜同一家：collect → collector → collection 收藏品、一批">collector</span>.</span>
+    <span class="sentence" data-idx="27"><span class="tip" data-tip="Unfortunately|不幸的是｜fortune 是「运气」，fortunate 是「幸运的」，加 un- 变反义 unfortunate（不幸的），再加 -ly 变副词 Unfortunately。常放在句首，表示「可惜的是」｜同一家：fortune → fortunate → fortunately 幸亏 ↔ unfortunately 不幸的是，写作文好用" data-level="选必">Unfortunately</span>, the water he sent over his <span class="tip" data-tip="balcony|阳台｜楼房外面突出来的那块小平台，可以站人、晾衣服、放花盆。史密斯住楼上，水从他的阳台流下去，就落到麦凯家｜这个词在这篇里要读好几次，记住：阳台 = balcony" data-level="超纲">balcony</span> every day <span class="tip" data-tip="ended up on|最后落到了……上面｜end up = 最后落到某个地方或状态，常常不是原本打算的。the water ended up on the floor = 水最后流到了地板上｜end up doing sth 最后做了某事，He ended up crying. 他最后哭了。高考常考">ended up on</span> the McKays' floor, or too often, on the <span class="tip" data-tip="unsuspecting|毫无察觉的｜suspect 是「怀疑」，suspecting 是「起疑心」，前面加 un- 变成「没起疑心的」= 毫不知情的。the unsuspecting McKays = 一点没防备的麦凯夫妇，水突然就泼下来了｜超纲词，认识就好" data-level="拓展">unsuspecting</span> McKays themselves.</span>
+    <div class="translation-inline">史密斯住在麦凯夫妇楼上。他是个热衷园艺的人，也喜欢收集鱼。不幸的是，他每天从阳台上泼出来的水，最后都落在了麦凯家的地面上，甚至常常落到毫无防备的麦凯夫妇身上。</div>
+  </div>
+  <div class="paragraph" id="para-r2-3">
+    <span class="sentence" data-idx="28">“For the last two weeks, since Smith moved into the <span class="tip" data-tip="flat|公寓，一套房子｜flat 常见意思是「平的」，但英国人把「住在一栋楼里的一套房」也叫 flat。美国人说 apartment｜rented flat 租的公寓，a flat above us 我们楼上那套" data-level="选必">flat</span> above us, we <span class="tip" data-tip="dared not|不敢｜dare 是「敢」，dare not do sth = 不敢做某事。dared not go onto our balcony = 连阳台都不敢上去｜How dare you! 你怎么敢！（生气时说）。dare 在这里像 can，后面直接跟动词原形" data-level="拓展">dared not</span> go onto our <span class="tip" data-tip="balcony|阳台｜楼房外面突出来的那块小平台，可以站人、晾衣服、放花盆。史密斯住楼上，水从他的阳台流下去，就落到麦凯家｜这个词在这篇里要读好几次，记住：阳台 = balcony" data-level="超纲">balcony</span>,” said Laurene.</span>
+    <span class="sentence complex" data-idx="29">She added that it wasn't only the water falling onto their <span class="tip" data-tip="balcony|阳台｜楼房外面突出来的那块小平台，可以站人、晾衣服、放花盆。史密斯住楼上，水从他的阳台流下去，就落到麦凯家｜这个词在这篇里要读好几次，记住：阳台 = balcony" data-level="超纲">balcony</span> from Smith <span class="tip" data-tip="watering|浇水｜water 最常见是「水」，但它也是动词：water the plants = 给花草浇水。watering his plants = 他在给自己的花浇水｜plants 在这里是「植物」不是「工厂」">watering</span> his plants that <span class="tip" data-tip="bothered|使烦恼，打扰｜bother 是「打扰、让人烦」。it was not only the water that bothered them = 让他们心烦的不光是水｜Sorry to bother you. 抱歉打扰你了（有礼貌地开口）。高考常见：bother sb / Don't bother." data-level="拓展">bothered</span> them, but also the way he cleaned his <span class="tip" data-tip="fish tanks|鱼缸｜tank 是装液体的大容器，fish tank = 装鱼的缸。water tank 水箱｜tank 另有「坦克」的意思，别在这儿混。清洗鱼缸时水和脏东西流出来，味道也不好闻" data-level="拓展">fish tanks</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">她补充说</span><span class="sb-core">She added that</span> <span class="sb-chip sb-core-chip">不只是水</span><span class="sb-core">it wasn't only the water</span> <span class="sb-chip sb-ins-chip">什么水 · 先跳过</span><span class="sb-ins">falling onto their balcony from Smith watering his plants</span> <span class="sb-chip sb-core-chip">让他们心烦</span><span class="sb-core">that bothered them,</span> <span class="sb-chip sb-rest-chip">还有另一件</span><span class="sb-rest">but also the way he cleaned his fish tanks.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She added that</em><span class="arrow">→</span>她补充说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it wasn't only the water ... that bothered them</em><span class="arrow">→</span>说的内容：让他们心烦的，不光是水</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but also the way he cleaned his fish tanks</em><span class="arrow">→</span>还有：他洗鱼缸的方式</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>falling onto their balcony from Smith watering his plants</em><span class="arrow">→</span>回头看是什么水：史密斯浇花时流到阳台的水</div></div></div><div class="sb-tip">💡 it wasn't only A that ..., but also B = 让人……的，不光是 A，还有 B。看到 not only，就等 but also 后面的第二件事。</div></div>
+    <div class="analysis" id="analysis-29"><p>主干：She added that，她补充说。that 后面是内容：it wasn't only the water... that bothered them, but also the way he cleaned his fish tanks。意思是：让他们心烦的，不光是水，还有他洗鱼缸的方式。</p><p>中间 falling onto their balcony from Smith watering his plants 是在说这个水从哪来：史密斯给植物浇水，流到他们阳台上。看到 not only... but also 就想到：两件事都有。</p></div>
+    <span class="sentence complex" data-idx="30">“We'd be sitting there happily reading our newspapers, when suddenly so much water would come from above that we'd be as wet as if we had <span class="tip" data-tip="showered|洗了淋浴｜shower 是「淋浴」，也可以当动词：take a shower = 洗澡。as wet as if we had showered with our clothes on = 湿得像穿着衣服洗了个澡｜shower 还能指「阵雨」：a heavy shower 一场大雨">showered</span> with our clothes on!</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">正在做</span><span class="sb-core">“We'd be sitting there happily reading our newspapers,</span> <span class="sb-chip sb-core-chip">突然</span><span class="sb-core">when suddenly so much water would come from above</span> <span class="sb-chip sb-rest-chip">多到什么程度</span><span class="sb-rest">that we'd be as wet as if we had showered with our clothes on!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>We'd be sitting there happily reading our newspapers</em><span class="arrow">→</span>先读：我们正高兴地坐着看报</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when suddenly so much water would come from above</em><span class="arrow">→</span>突然：一大堆水从楼上浇下来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that we'd be as wet as if we had showered with our clothes on</em><span class="arrow">→</span>结果：湿得像穿着衣服洗了澡</div></div></div><div class="sb-tip">💡 so much ... that ... = 太多……以至于……。前半句是原因，that 后面是结果。as wet as if ... = 湿得好像……，是在打比方。</div></div>
+    <div class="analysis" id="analysis-30"><p>开头：We'd be sitting there happily reading our newspapers，我们正高高兴兴地坐在那儿看报纸。when suddenly so much water would come from above，突然一大堆水从楼上浇下来。</p><p>最后一段 that we'd be as wet as if we had showered with our clothes on 说的是结果：水多到让我们湿得像穿着衣服洗了个澡。so much water ... that ... 就是「水多得……」。</p></div>
+    <span class="sentence" data-idx="31">We could <span class="tip" data-tip="hardly|几乎不｜hardly 不是「努力地」（努力地是 hard），而是「几乎不」。could hardly get rid of = 几乎没法去掉｜hardly = 差一点就不行，是否定词：I can hardly hear you. 我几乎听不见你。高考常考：hardly ever 几乎从不">hardly</span> <span class="tip" data-tip="get rid of|摆脱，去掉｜rid 在这里是「使摆脱」，get rid of sth = 把讨厌的东西弄走。get rid of the smell = 去掉那股味道｜get rid of bad habits 改掉坏习惯。高考常考，作文好用" data-level="超纲">get rid of</span> the smell of fish!”</span>
+    <div class="translation-inline">“这两个星期，自从史密斯搬到我们楼上的公寓以来，我们都不敢走到阳台上去。”劳伦说。她还说，让他们心烦的不只是史密斯给植物浇水时水落到他们阳台上，还有他清洗鱼缸的方式。“我们正高高兴兴地坐在那儿看报纸，突然一大堆水从上面浇下来，我们湿得像穿着衣服洗了个澡！我们几乎没法去掉那股鱼腥味！”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">她补充说</span><span class="sb-core">She added that</span> <span class="sb-chip sb-core-chip">不只是水</span><span class="sb-core">it wasn't only the water</span> <span class="sb-chip sb-ins-chip">什么水 · 先跳过</span><span class="sb-ins">falling onto their balcony from Smith watering his plants</span> <span class="sb-chip sb-core-chip">让他们心烦</span><span class="sb-core">that bothered them,</span> <span class="sb-chip sb-rest-chip">还有另一件</span><span class="sb-rest">but also the way he cleaned his fish tanks.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She added that</em><span class="arrow">→</span>她补充说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it wasn't only the water ... that bothered them</em><span class="arrow">→</span>说的内容：让他们心烦的，不光是水</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but also the way he cleaned his fish tanks</em><span class="arrow">→</span>还有：他洗鱼缸的方式</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>falling onto their balcony from Smith watering his plants</em><span class="arrow">→</span>回头看是什么水：史密斯浇花时流到阳台的水</div></div></div><div class="sb-tip">💡 it wasn't only A that ..., but also B = 让人……的，不光是 A，还有 B。看到 not only，就等 but also 后面的第二件事。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">正在做</span><span class="sb-core">“We'd be sitting there happily reading our newspapers,</span> <span class="sb-chip sb-core-chip">突然</span><span class="sb-core">when suddenly so much water would come from above</span> <span class="sb-chip sb-rest-chip">多到什么程度</span><span class="sb-rest">that we'd be as wet as if we had showered with our clothes on!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>We'd be sitting there happily reading our newspapers</em><span class="arrow">→</span>先读：我们正高兴地坐着看报</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when suddenly so much water would come from above</em><span class="arrow">→</span>突然：一大堆水从楼上浇下来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that we'd be as wet as if we had showered with our clothes on</em><span class="arrow">→</span>结果：湿得像穿着衣服洗了澡</div></div></div><div class="sb-tip">💡 so much ... that ... = 太多……以至于……。前半句是原因，that 后面是结果。as wet as if ... = 湿得好像……，是在打比方。</div></div>
+  </div>
+  <div class="paragraph" id="para-r2-4">
+    <span class="sentence" data-idx="32">And on Saturday evening it was just too much.</span>
+    <span class="sentence" data-idx="33">“It was James' birthday,” Laurene <span class="tip" data-tip="recalled|回忆起，想起｜re-（再）+ call（叫），把记忆「叫回来」= 回想起。Laurene recalled = 劳伦回忆说｜recall 也可以像 remember 一样，后面接 that 或 doing：I recall seeing him. 我记得见过他" data-level="拓展">recalled</span>, “and it was such a beautiful night to enjoy the <span class="tip" data-tip="starry|满是星星的｜star 是「星星」，加 y 变形容词，就是「布满星星的」。a starry night = 星光灿烂的夜晚｜类似的 -y：rain → rainy，sun → sunny。同一家：star → starry" data-level="超纲">starry</span> night outside.</span>
+    <span class="sentence" data-idx="34">I made him a birthday cake.</span>
+    <span class="sentence" data-idx="35">The <span class="tip" data-tip="candles|蜡烛｜生日蛋糕上插着、点亮的小蜡烛就是 candle。blow out the candles = 吹灭蜡烛｜candle 也指停电时用的蜡烛">candles</span> were a great <span class="tip" data-tip="sight|景象，景色｜sight 是「看见」，看到的那幅画面就是 sight。a great sight = 一幅美好的景象。the candles were a great sight = 点着的蜡烛很好看｜sight 也有「视力」：lose sight of 看不见了" data-level="选必">sight</span> as you can imagine, but James didn't get to <span class="tip" data-tip="blow them out|把它们吹灭｜blow 是「吹」，blow out = 吹灭。过生日许愿后吹灭蜡烛：blow out the candles｜blow up 吹起来、炸掉，blow out 吹熄。短语动词，out 表示「熄灭」">blow them out</span>.”</span>
+    <span class="sentence" data-idx="36">Instead, Smith <span class="tip" data-tip="emptied|倒空｜empty 是「空的」，也是动词「倒空」：empty the bin 倒垃圾。emptied one of his larger tanks over his balcony = 把一个大鱼缸里的水全倒出了阳台｜empty 的过去式 emptied，y 变 i 加 ed">emptied</span> one of his larger tanks over his <span class="tip" data-tip="balcony|阳台｜楼房外面突出来的那块小平台，可以站人、晾衣服、放花盆。史密斯住楼上，水从他的阳台流下去，就落到麦凯家｜这个词在这篇里要读好几次，记住：阳台 = balcony" data-level="超纲">balcony</span> and both the McKays and the cake were <span class="tip" data-tip="wet through|湿透｜wet 是「湿」，wet through = 从外湿到里。both the McKays and the cake were wet through = 夫妇俩和蛋糕都湿得透透的｜soaked 也是湿透，但 wet through 更简单">wet through</span>.</span>
+    <span class="sentence" data-idx="37">“I have never seen him move so fast and I couldn't stop him.</span>
+    <span class="sentence" data-idx="38">He was up there <span class="tip" data-tip="in a flash|一瞬间，眨眼之间｜flash 是「闪光」，in a flash = 像闪电一样快。He was up there in a flash. = 他一下子就冲到楼上了｜like a flash 像闪电一样。形容动作很快，作文好用" data-level="选必">in a flash</span>.”</span>
+    <div class="translation-inline">到了星期六晚上，实在是太过分了。“那天是詹姆斯的生日，”劳伦回忆说，“那是个适合在外面欣赏星空的美丽夜晚。我给他做了个生日蛋糕。蜡烛点着，你能想象有多好看，可是詹姆斯没来得及把它们吹灭。”史密斯却把他的一个大鱼缸倒空，水从阳台泼下来，麦凯夫妇和蛋糕都湿透了。“我从没见过他动作这么快，我根本拦不住他。他一眨眼就冲到楼上了。”</div>
+  </div>
+  <div class="paragraph" id="para-r2-5">
+    <span class="sentence" data-idx="39">Smith is not going to <span class="tip" data-tip="take things further|把事情闹大，继续追究｜further 是「更远」，take things further = 把事情往前推一步，比如去报警、上法庭。Smith is not going to take things further = 史密斯不会再去追究｜take it further 也可以" data-level="选必">take things further</span> with the police.</span>
+    <span class="sentence" data-idx="40">He has also promised to <span class="tip" data-tip="change his ways|改变他的做法，改掉毛病｜ways 在这里是「做事的方式、习惯」，change your ways = 改改自己的坏习惯。Smith promised to change his ways = 保证以后不再这样了｜mend your ways 改邪归正，更正式的说法">change his ways</span> from now on.</span>
+    <span class="sentence" data-idx="41">And what of James McKay?</span>
+    <span class="sentence" data-idx="42">As he left the police station, a large <span class="tip" data-tip="crowd|人群｜a large crowd of supporters = 一大群支持者。crowd 是一个整体，表示聚在一起的很多人｜crowded 拥挤的，a crowd of people 一群人。as a crowd 作为一群人" data-level="选必">crowd</span> of <span class="tip" data-tip="supporters|支持者｜support 是「支持」，加 -er 就是「支持的人」：a supporter。a crowd of supporters = 一大群支持他的人｜同一家：support → supporter。足球里的 supporter 指球迷">supporters</span> sang him “Happy Birthday”.</span>
+    <span class="sentence" data-idx="43">“Definitely the most exciting birthday ever!” said the <span class="tip" data-tip="cheerful|高兴的，开朗的｜cheer 是「欢呼；使高兴」，加 -ful 变成「充满欢乐的」。the cheerful old man = 乐呵呵的老头｜同一家：cheer → cheerful → cheerfully。cheer up 振作起来，cheers 干杯！">cheerful</span> old man.</span>
+    <span class="sentence" data-idx="44">“The best since my <span class="tip" data-tip="youth|青年时代，年轻时｜young 是「年轻的」，youth 是名词：年轻的那段时光。since my youth = 自从我年轻的时候起｜in my youth 在我年轻的时候。也指「年轻人」：the youth of today 今天的年轻人" data-level="选必">youth</span>, I'd say!”</span>
+    <div class="translation-inline">史密斯不打算再报警追究，他还保证从今以后改掉自己的做法。那詹姆斯·麦凯呢？他走出警察局时，一大群支持者给他唱起了《生日快乐》。“绝对是我过得最刺激的一个生日！”这位乐呵呵的老人说，“我想说，是我年轻以来最棒的一个！”</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（55个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="single" onclick="vocabClick(this.dataset.w)">single</span>
+          <span class="vocab-meaning">单身的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">single 的意思很多：single room 单人间，not a single 一个也没有；这里 Being single = 因为是单身（没有家人在身边，所以爱半夜开派对）<br>后面 not a single drop 里的 single 是「一个」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="held" onclick="vocabClick(this.dataset.w)">held</span>
+          <span class="vocab-meaning">举办</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hold 原来是「拿着、握住」，hold a party 举办派对，hold a meeting 开会。held 是它的过去式<br>hold 的高考常见搭配：hold on 等一下，hold back 控制住</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="realised" onclick="vocabClick(this.dataset.w)">realised</span>
+          <span class="vocab-meaning">意识到，发现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">realise 是「意识到」，这里是英式拼写，美式拼 realize。realised they were in trouble = 才发现自己麻烦大了<br>realise 比 find 更像「脑子里突然明白了」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="influence" onclick="vocabClick(this.dataset.w)">influence</span>
+          <span class="vocab-meaning">影响</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">have a bad influence on sb = 对某人有坏影响。influence 是名词，也能当动词：influence sb = 影响某人<br>have a good influence on 对……有好影响。作文好用：have a great influence on our life</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pleased" onclick="vocabClick(this.dataset.w)">pleased</span>
+          <span class="vocab-meaning">高兴的，满意的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">please 是「使高兴」，pleased 是「感到高兴的」。Ma Ming's departure has pleased his neighbours = 马明走了，邻居们很高兴<br>同一家：please → pleased → pleasant（后面第二篇出现）。be pleased with 对……满意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mind" onclick="vocabClick(this.dataset.w)">mind</span>
+          <span class="vocab-meaning">介意，在乎</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">mind doing sth = 介意做某事。Do you mind my opening the window? 我开窗你介意吗？这里 didn't really mind having to leave = 其实并不太介意被迫搬走<br>Never mind! 没关系！</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="washing" onclick="vocabClick(this.dataset.w)">washing</span>
+          <span class="vocab-meaning">要洗的衣服</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">do the washing = 洗衣服。washing 也可以指洗好或待洗的衣物<br>washing machine 洗衣机。这里说住酒店不用自己洗衣服，所以他还挺满意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hitting" onclick="vocabClick(this.dataset.w)">hitting</span>
+          <span class="vocab-meaning">打，击</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hit 是「打」，hit sb over the head = 打在某人头上。hit 的过去式和过去分词都还是 hit，加 -ing 要双写 t：hitting<br>hit sb on the head 打某人的头</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="peaceful" onclick="vocabClick(this.dataset.w)">peaceful</span>
+          <span class="vocab-meaning">平和的，温和的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">peace 是「安宁」，加 -ful（充满……的）= peaceful，满是平和的。a peaceful person = 性子平和、不爱惹事的人<br>同一家：peace → peaceful → peacefully。第一篇里 disturbing the peace 就是这个 peace</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="gardener" onclick="vocabClick(this.dataset.w)">gardener</span>
+          <span class="vocab-meaning">园丁，爱养花草的人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">garden 是「花园」，加 -er 是「做园艺的人」。a keen gardener = 一个热爱侍弄花草的人<br>gardening 园艺活动：like gardening 喜欢种花种草</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="collector" onclick="vocabClick(this.dataset.w)">collector</span>
+          <span class="vocab-meaning">收藏者，爱收集的人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">collect 是「收集」，加 -or/-er 就是「收集的人」：a stamp collector 集邮的人。a fish collector = 喜欢养很多鱼的人<br>同一家：collect → collector → collection 收藏品、一批</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="watering" onclick="vocabClick(this.dataset.w)">watering</span>
+          <span class="vocab-meaning">浇水</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">water 最常见是「水」，但它也是动词：water the plants = 给花草浇水。watering his plants = 他在给自己的花浇水<br>plants 在这里是「植物」不是「工厂」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="showered" onclick="vocabClick(this.dataset.w)">showered</span>
+          <span class="vocab-meaning">洗了淋浴</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">shower 是「淋浴」，也可以当动词：take a shower = 洗澡。as wet as if we had showered with our clothes on = 湿得像穿着衣服洗了个澡<br>shower 还能指「阵雨」：a heavy shower 一场大雨</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hardly" onclick="vocabClick(this.dataset.w)">hardly</span>
+          <span class="vocab-meaning">几乎不</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hardly 不是「努力地」（努力地是 hard），而是「几乎不」。could hardly get rid of = 几乎没法去掉<br>hardly = 差一点就不行，是否定词：I can hardly hear you. 我几乎听不见你。高考常考：hardly ever 几乎从不</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="candles" onclick="vocabClick(this.dataset.w)">candles</span>
+          <span class="vocab-meaning">蜡烛</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">生日蛋糕上插着、点亮的小蜡烛就是 candle。blow out the candles = 吹灭蜡烛<br>candle 也指停电时用的蜡烛</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="emptied" onclick="vocabClick(this.dataset.w)">emptied</span>
+          <span class="vocab-meaning">倒空</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">empty 是「空的」，也是动词「倒空」：empty the bin 倒垃圾。emptied one of his larger tanks over his balcony = 把一个大鱼缸里的水全倒出了阳台<br>empty 的过去式 emptied，y 变 i 加 ed</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="supporters" onclick="vocabClick(this.dataset.w)">supporters</span>
+          <span class="vocab-meaning">支持者</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">support 是「支持」，加 -er 就是「支持的人」：a supporter。a crowd of supporters = 一大群支持他的人<br>同一家：support → supporter。足球里的 supporter 指球迷</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cheerful" onclick="vocabClick(this.dataset.w)">cheerful</span>
+          <span class="vocab-meaning">高兴的，开朗的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cheer 是「欢呼；使高兴」，加 -ful 变成「充满欢乐的」。the cheerful old man = 乐呵呵的老头<br>同一家：cheer → cheerful → cheerfully。cheer up 振作起来，cheers 干杯！</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flat" onclick="vocabClick(this.dataset.w)">flat</span>
+          <span class="vocab-meaning">公寓，一套房子</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">flat 常见意思是「平的」，但英国人把「住在一栋楼里的一套房」也叫 flat。美国人说 apartment<br>rented flat 租的公寓，a flat above us 我们楼上那套</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flat-owner" onclick="vocabClick(this.dataset.w)">flat-owner</span>
+          <span class="vocab-meaning">房东，房子的主人</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">own 是「拥有」，加 -er 就是「拥有的人」owner。flat-owner = 这套公寓的主人，也就是房东<br>own → owner → ownership，owner 前面常放被拥有的东西：shop owner 店主</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="teenage" onclick="vocabClick(this.dataset.w)">teenage</span>
+          <span class="vocab-meaning">十几岁的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">teenager 你认识，teenage 是形容词：a teenage boy = 十几岁的男孩。teenage son = 十几岁的儿子<br>teen 是 13—19 岁，因为这些数字都以 -teen 结尾（thirteen…nineteen）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="normal" onclick="vocabClick(this.dataset.w)">normal</span>
+          <span class="vocab-meaning">正常的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">normal 就是「平常的、正常的」。go back to normal = 恢复正常。Life will go back to normal = 生活又回到正轨<br>反义：abnormal 不正常的（ab- 表示「偏离」）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Otherwise" onclick="vocabClick(this.dataset.w)">Otherwise</span>
+          <span class="vocab-meaning">除此之外；否则</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">Otherwise 这里的意思是「除了这一点以外」：他对被赶走这事，不满的只是人家说他的音乐是噪音，除此之外并不太介意<br>平时更常见的意思是「否则」：Hurry up, otherwise you will be late. 快点，不然你会迟到（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="staff" onclick="vocabClick(this.dataset.w)">staff</span>
+          <span class="vocab-meaning">员工，工作人员</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">staff 指一个单位里工作的人，酒店的 hotel staff 就是酒店服务员们，学校的是 school staff。它本身就是一群人，不加 s<br>a staff member 一名员工</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="retired" onclick="vocabClick(this.dataset.w)">retired</span>
+          <span class="vocab-meaning">退休的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">retire 是「退休」，retired 是「已经退休的」。a retired teacher 退休教师<br>同一家：retire → retired → retirement 退休（名词）。看到 -ed 放在名词前，就是「已经……了的」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Unfortunately" onclick="vocabClick(this.dataset.w)">Unfortunately</span>
+          <span class="vocab-meaning">不幸的是</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">fortune 是「运气」，fortunate 是「幸运的」，加 un- 变反义 unfortunate（不幸的），再加 -ly 变副词 Unfortunately。常放在句首，表示「可惜的是」<br>同一家：fortune → fortunate → fortunately 幸亏 ↔ unfortunately 不幸的是，写作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sight" onclick="vocabClick(this.dataset.w)">sight</span>
+          <span class="vocab-meaning">景象，景色</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">sight 是「看见」，看到的那幅画面就是 sight。a great sight = 一幅美好的景象。the candles were a great sight = 点着的蜡烛很好看<br>sight 也有「视力」：lose sight of 看不见了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crowd" onclick="vocabClick(this.dataset.w)">crowd</span>
+          <span class="vocab-meaning">人群</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a large crowd of supporters = 一大群支持者。crowd 是一个整体，表示聚在一起的很多人<br>crowded 拥挤的，a crowd of people 一群人。as a crowd 作为一群人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="youth" onclick="vocabClick(this.dataset.w)">youth</span>
+          <span class="vocab-meaning">青年时代，年轻时</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">young 是「年轻的」，youth 是名词：年轻的那段时光。since my youth = 自从我年轻的时候起<br>in my youth 在我年轻的时候。也指「年轻人」：the youth of today 今天的年轻人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rented" onclick="vocabClick(this.dataset.w)">rented</span>
+          <span class="vocab-meaning">租来的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">rent 是「租」，rent a flat = 租一套房。rented flat = 租来的房子，不是自己买的<br>rent 也可以是名词「租金」：pay the rent 付房租</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tendency" onclick="vocabClick(this.dataset.w)">tendency</span>
+          <span class="vocab-meaning">倾向，习惯性做法</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tend to do 是「往往会做」，名词就是 tendency。his tendency to drum late at night = 他老爱半夜打鼓的毛病<br>同一家：tend → tendency。a tendency to do sth 有……的倾向</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="being exposed to" onclick="vocabClick(this.dataset.w)">expose</span>
+          <span class="vocab-meaning">使暴露，使接触</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">expose 是「暴露」，be exposed to sth = 一直暴露在某种东西里。<br>be exposed to the sun 晒太阳 &nbsp;·&nbsp; be exposed to noise 暴露在噪音中</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rarely" onclick="vocabClick(this.dataset.w)">rarely</span>
+          <span class="vocab-meaning">很少，难得</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">rare 是「罕见的」，加 -ly 变副词 rarely = 很少、几乎不。they rarely got a full night's sleep = 他们几乎没睡过一个整觉<br>同义：seldom。rarely 本身就是否定的意思，不用再加 not</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="plugging their ears" onclick="vocabClick(this.dataset.w)">plug</span>
+          <span class="vocab-meaning">塞住；插头</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">plug 是「塞子；插头」，也能当动词「塞住」。plug your ears = 塞住耳朵。<br>plug in 插上电源 &nbsp;·&nbsp; unplug 拔掉插头</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="claimed" onclick="vocabClick(this.dataset.w)">claimed</span>
+          <span class="vocab-meaning">声称，说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">claim that... = 声称……，常常带点「他这么说，但不一定是真的」的味道。这里是一位邻居自己的说法<br>高考阅读常考：claim 作者引用别人的说法时用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="took a vote" onclick="vocabClick(this.dataset.w)">vote</span>
+          <span class="vocab-meaning">投票</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">take a vote = 投票表决。vote 也是动词：vote for sb 投票给某人。<br>vote against 投票反对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="warning" onclick="vocabClick(this.dataset.w)">warning</span>
+          <span class="vocab-meaning">警告</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">warn 是「警告」，warning 是名词。give sb a warning = 警告某人。这里是正式书面通知，告诉他：再这样就要走人<br>同一家：warn → warning。Warning! 当心！，写在危险标志上</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cease" onclick="vocabClick(this.dataset.w)">cease</span>
+          <span class="vocab-meaning">停止</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">cease = stop，但更书面，常见于公告、新闻。cease drumming = 别再打鼓了<br>cease to do / cease doing 停止做。看到这个词就当成 stop 去读</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="property" onclick="vocabClick(this.dataset.w)">property</span>
+          <span class="vocab-meaning">房产，财产</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">property 是「属于某人的东西」，最常见的是房子和地。这里 leave the property = 搬出这个房子（这块地方）<br>后面第二篇法庭里也会读到 property（财产）<br>private property 私人财产</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="chorus" onclick="vocabClick(this.dataset.w)">chorus</span>
+          <span class="vocab-meaning">合唱；齐声</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">chorus 本来是「合唱队」，一群人同时唱。a chorus of complaints = 一片抱怨声，大家一起抱怨，像合唱一样<br>a chorus of cheers 一片欢呼声。比 many complaints 形象多了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="departure" onclick="vocabClick(this.dataset.w)">departure</span>
+          <span class="vocab-meaning">离开</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">depart 是「离开、出发」，departure 是名词。飞机场的牌子 Departure 就是「出发」。Ma Ming's departure = 马明走了这件事<br>同一家：depart → departure。反义：arrive 到达 → arrival</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="version" onclick="vocabClick(this.dataset.w)">version</span>
+          <span class="vocab-meaning">说法，版本</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">version 是「版本」，软件有 new version（新版本）。这里 Ma Ming's version of the story = 马明这一方对这件事的说法<br>新闻里常说：according to one version 按一种说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Anyhow" onclick="vocabClick(this.dataset.w)">Anyhow</span>
+          <span class="vocab-meaning">不管怎样，总之</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">Anyhow = anyway，用来转个话题或做个总结：反正不管怎么说……<br>这里前面他在说住酒店的好处，Anyhow 一转，说自己现在在找新家。口语常用 anyway，作文里可以用 anyhow / however</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="remote" onclick="vocabClick(this.dataset.w)">remote</span>
+          <span class="vocab-meaning">偏远的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">remote 是「远的、偏僻的」。电视遥控器叫 remote control，也是这个词：控制「远处」的东西。a remote house on the edge of the city = 城边上偏僻的房子，邻居少，不怕吵<br>a remote village 偏远的村子</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="edge" onclick="vocabClick(this.dataset.w)">edge</span>
+          <span class="vocab-meaning">边缘，边</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">on the edge of the city = 在城市的边上，也就是郊区。edge 是「边」，桌子边、悬崖边都能用：the edge of the table<br>on the edge of 站在……边上，作文里 on the edge of the lake 湖边</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tailor" onclick="vocabClick(this.dataset.w)">tailor</span>
+          <span class="vocab-meaning">裁缝</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tailor 是给人量身做衣服的人，词尾 -or 和 doctor、actor 一样，表示「做某事的人」。tailor-made 量身定做的<br>retired tailor = 退休了的裁缝</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cell" onclick="vocabClick(this.dataset.w)">cell</span>
+          <span class="vocab-meaning">牢房，拘留室</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">spend a night in a cell = 在牢房里过夜，被警察关起来了。cell 还有「细胞」的意思，这里是牢房<br>police cell 警察局的拘留室</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pleasant" onclick="vocabClick(this.dataset.w)">pleasant</span>
+          <span class="vocab-meaning">令人愉快的，和善的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">please 是「使高兴」，pleasant = 让人愉快的。a pleasant person 好相处的人，a pleasant day 愉快的一天<br>同一家：please → pleased 高兴的 → pleasant。unpleasant 令人不愉快的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="violence" onclick="vocabClick(this.dataset.w)">violence</span>
+          <span class="vocab-meaning">暴力</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">violence 是名词，violent 是形容词「暴力的」。an act of violence = 一次暴力行为<br>同一家：violent → violence。反义：peace（和平）。新闻里常见：violence in schools 校园暴力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="literally" onclick="vocabClick(this.dataset.w)">literally</span>
+          <span class="vocab-meaning">确确实实地，字面上</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">literally 表示「真的是这样，不是比喻」。literally getting wet = 真的被淋湿了<br>口语里也常拿来加强语气：I am literally dying of hunger! 我简直饿死了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tolerate" onclick="vocabClick(this.dataset.w)">tolerate</span>
+          <span class="vocab-meaning">忍受，容忍</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tolerate = 忍得下去。could no longer tolerate it = 再也忍不下去了。比 stand 更书面<br>同一家：tolerate → tolerance 宽容。作文里 tolerate 可以用来写「容忍」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unsuspecting" onclick="vocabClick(this.dataset.w)">unsuspecting</span>
+          <span class="vocab-meaning">毫无察觉的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">suspect 是「怀疑」，suspecting 是「起疑心」，前面加 un- 变成「没起疑心的」= 毫不知情的。the unsuspecting McKays = 一点没防备的麦凯夫妇，水突然就泼下来了<br>超纲词，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bothered" onclick="vocabClick(this.dataset.w)">bothered</span>
+          <span class="vocab-meaning">使烦恼，打扰</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bother 是「打扰、让人烦」。it was not only the water that bothered them = 让他们心烦的不光是水<br>Sorry to bother you. 抱歉打扰你了（有礼貌地开口）。高考常见：bother sb / Don't bother.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fish tanks" onclick="vocabClick(this.dataset.w)">tank</span>
+          <span class="vocab-meaning">大容器；坦克</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tank 是装液体的大容器，fish tank = 鱼缸。<br>water tank 水箱 &nbsp;·&nbsp; tank 也是「坦克」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recalled" onclick="vocabClick(this.dataset.w)">recalled</span>
+          <span class="vocab-meaning">回忆起，想起</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ call（叫），把记忆「叫回来」= 回想起。Laurene recalled = 劳伦回忆说<br>recall 也可以像 remember 一样，后面接 that 或 doing：I recall seeing him. 我记得见过他</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 分不清谁说了什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：新闻报道怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这两篇是新闻报道，没有考题。但高考阅读里常有新闻体的文章，题目爱问「谁、什么时候、为什么、结果怎样」。读的时候可以用 3 个办法：</p>
+    <p style="margin-bottom:6px;"><strong>① 先看标题和第一段。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">新闻的第一段通常把最重要的事一口气说完：<em>Ma Ming ... had to pack his bags. He moved out of his rented flat after complaints...</em> 谁、什么事、为什么，一眼就清楚。后面的段落都是在补充细节。</p>
+    <p style="margin-bottom:6px;"><strong>② 注意谁说的话。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">新闻里有大量引语：<em>a council member said</em>、<em>said Laurene</em>、<em>they said</em>。每一句引语都是某个人的看法，不是记者的看法。高考题常问「某某对这件事的态度」，就看引号里那个人怎么说。</p>
+    <p style="margin-bottom:6px;"><strong>③ 找「转折」词。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">第二篇里 <em>Unfortunately</em>、<em>Instead</em>、<em>while McKay is usually...</em> 都在转弯：平时温和，这次动手；本来要吹蜡烛，结果被浇湿。转折的地方就是故事的关键点，也是出题人最爱问的地方。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">A is important for B</div><div class="writing-phrase-cn">A 对 B 很重要</div><div class="writing-phrase-src">原句：<em>Getting enough sleep is important for people's health</em></div><div class="writing-phrase-use">作文套用：Doing exercise is <em>important for</em> our health. 写「为什么要做某事」的理由句。</div></div><div class="writing-phrase"><div class="writing-phrase-en">take action</div><div class="writing-phrase-cn">采取行动</div><div class="writing-phrase-src">原句：<em>the community council took action</em></div><div class="writing-phrase-use">作文套用：We should <em>take action</em> to protect the environment. 倡议书、建议信里号召大家行动，用它很有力。</div></div><div class="writing-phrase"><div class="writing-phrase-en">get rid of</div><div class="writing-phrase-cn">摆脱，去掉</div><div class="writing-phrase-src">原句：<em>We could hardly get rid of the smell of fish!</em></div><div class="writing-phrase-use">作文套用：We should <em>get rid of</em> bad habits. 写要改掉坏习惯、清除问题时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">promise to change one's ways</div><div class="writing-phrase-cn">保证改掉毛病</div><div class="writing-phrase-src">原句：<em>He has also promised to change his ways from now on.</em></div><div class="writing-phrase-use">作文套用：I <em>promised to change my ways</em> and study harder. 道歉信、承诺里可以用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">from then on / from now on</div><div class="writing-phrase-cn">从那时起 / 从现在起</div><div class="writing-phrase-src">原句：<em>And from then on, they rarely got a full night's sleep.</em></div><div class="writing-phrase-use">作文套用：From now on, I will get up early. 记叙文、书信里承上启下的好连词。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be driven mad by</div><div class="writing-phrase-cn">被……逼疯</div><div class="writing-phrase-src">原句：<em>they were being driven mad being exposed to such noise</em></div><div class="writing-phrase-use">作文套用：I was <em>driven mad by</em> the loud music. 描写烦恼、写投诉信时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It wasn't only A that ..., but also B</div><div class="writing-phrase-cn">不光是 A，还有 B</div><div class="writing-phrase-src">原句：<em>it wasn't only the water ... that bothered them, but also the way he cleaned his fish tanks</em></div><div class="writing-phrase-use">作文套用：It was not only the noise but also the smell that annoyed me. 投诉信里一次说两个问题。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Being single</span><span class="conn-item">Unfortunately</span><span class="conn-item">In the end</span><span class="conn-item">And from then on</span><span class="conn-item">Instead</span><span class="conn-item">Otherwise</span><span class="conn-item">Anyhow</span><div class="conn-note">In the end 最后，from then on 从此，Unfortunately 可惜的是，Instead 却是，Otherwise 除此之外，Anyhow 不管怎样。写记叙文时这些词把故事串起来</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Ma Ming, drummer for the rock band “Storm”, had to pack his bags.",
+  "He moved out of his rented flat after complaints from his neighbours about disturbing the peace.",
+  "Being single, Ma Ming often held parties at night, but the biggest problem was his tendency to drum late at night.",
+  "Ma Ming's neighbours said they were being driven mad being exposed to such noise.",
+  "The flat-owner said if he had known that Ma Ming was a drummer, he wouldn't have rented the flat to him.",
+  "The neighbours quickly realised they were in trouble when he moved in.",
+  "And from then on, they rarely got a full night's sleep.",
+  "They couldn't relax or read a book without plugging their ears.",
+  "One neighbour also claimed that Ma Ming had a bad influence on his teenage son.",
+  "In the end, the community council took action.",
+  "“We took a vote, and came to a resolution.",
+  "We gave Ma Ming a warning.",
+  "We told him that he ought to cease drumming or leave the property,” a council member said.",
+  "“Getting enough sleep is important for people's health and, after such a chorus of complaints, we had to take action.”",
+  "Ma Ming's departure has pleased his neighbours.",
+  "“Life will go back to normal now,” they said.",
+  "For Ma Ming's version of the story, we found him in a hotel in Shanghai.",
+  "Ma Ming felt that they were prejudiced against him.",
+  "He's bitter over the fact that people thought of his music as “noise”.",
+  "Otherwise he didn't really mind having to leave the flat.",
+  "“Living in a hotel means the hotel staff makes the bed every day and I don't have to do my own washing!",
+  "Anyhow, I'm now looking for a remote house on the edge of the city.”",
+  "Eighty-year-old retired tailor, James McKay, spent Saturday night in a cell after hitting 30-year-old Keith Smith over the head with his walking stick.",
+  "McKay's wife, Laurene said that, while McKay is usually a peaceful and pleasant person, he had been driven to this act of violence by literally getting wet just once too often.",
+  "He could no longer tolerate it.",
+  "Smith lives above the McKays.",
+  "He is a keen gardener, and also a fish collector.",
+  "Unfortunately, the water he sent over his balcony every day ended up on the McKays' floor, or too often, on the unsuspecting McKays themselves.",
+  "“For the last two weeks, since Smith moved into the flat above us, we dared not go onto our balcony,” said Laurene.",
+  "She added that it wasn't only the water falling onto their balcony from Smith watering his plants that bothered them, but also the way he cleaned his fish tanks.",
+  "“We'd be sitting there happily reading our newspapers, when suddenly so much water would come from above that we'd be as wet as if we had showered with our clothes on!",
+  "We could hardly get rid of the smell of fish!”",
+  "And on Saturday evening it was just too much.",
+  "“It was James' birthday,” Laurene recalled, “and it was such a beautiful night to enjoy the starry night outside.",
+  "I made him a birthday cake.",
+  "The candles were a great sight as you can imagine, but James didn't get to blow them out.”",
+  "Instead, Smith emptied one of his larger tanks over his balcony and both the McKays and the cake were wet through.",
+  "“I have never seen him move so fast and I couldn't stop him.",
+  "He was up there in a flash.”",
+  "Smith is not going to take things further with the police.",
+  "He has also promised to change his ways from now on.",
+  "And what of James McKay?",
+  "As he left the police station, a large crowd of supporters sang him “Happy Birthday”.",
+  "“Definitely the most exciting birthday ever!” said the cheerful old man.",
+  "“The best since my youth, I'd say!”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X4U11L1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi4_x4u11l1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi4_x4u11l1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi4_x4u11l1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

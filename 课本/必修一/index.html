@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北师大版必修第一册 · 课文精读</title>
+<style>
+:root {
+  --bg:       #f8f7f4;
+  --surface:  #ffffff;
+  --border:   #e5e3de;
+  --text:     #1a1917;
+  --muted:    #6b6865;
+  --accent:   #2563eb;
+  --accent-l: #eff6ff;
+  --green:    #16a34a;
+  --green-l:  #dcfce7;
+  --orange:   #d97706;
+  --orange-l: #fef3c7;
+  --red:      #dc2626;
+  --red-l:    #fee2e2;
+  --radius:   10px;
+  --shadow:   0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+}
+[data-theme=dark] {
+  --bg:      #18181b;
+  --surface: #27272a;
+  --border:  #3f3f46;
+  --text:    #fafafa;
+  --muted:   #a1a1aa;
+  --accent:  #60a5fa;
+  --accent-l:#1e3a5f;
+  --green:   #4ade80;
+  --green-l: #052e16;
+  --orange:  #fbbf24;
+  --orange-l:#451a03;
+  --red:     #f87171;
+  --red-l:   #450a0a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+/* ── Layout ── */
+.wrapper { max-width: min(960px, 92vw); margin: 0 auto; padding: 32px 0 64px; }
+
+/* ── Header ── */
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.header-left h1 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
+.header-left .subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.total-badge { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: var(--accent-l); color: var(--accent); }
+.total-badge.has-due { background: var(--orange-l); color: var(--orange); }
+.theme-btn { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.theme-btn:hover { background: var(--border); }
+
+/* ── Overall progress bar ── */
+.overall-bar { margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+.overall-bar-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.overall-bar-label span { font-size: 13px; color: var(--muted); }
+.overall-bar-label strong { font-size: 14px; font-weight: 600; }
+.bar-track { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; display: flex; }
+.bar-seg { height: 100%; border-radius: 0; transition: width .4s ease; }
+.bar-seg.known  { background: var(--green); }
+.bar-seg.due    { background: var(--orange); }
+
+/* ── Cards grid ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+
+/* ── Passage card ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12), 0 8px 32px rgba(0,0,0,.08); }
+
+.card-top { padding: 18px 18px 14px; flex: 1; }
+.card-tags { display: flex; gap: 6px; margin-bottom: 10px; }
+.tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; letter-spacing: .3px; text-transform: uppercase; }
+.tag-a { background: #fce7f3; color: #9d174d; }
+.tag-b { background: #e0f2fe; color: #0369a1; }
+.tag-c { background: #f0fdf4; color: #15803d; }
+.tag-d { background: #fdf4ff; color: #7e22ce; }
+[data-theme=dark] .tag-a { background: #4a0d2a; color: #f9a8d4; }
+[data-theme=dark] .tag-b { background: #0c2d47; color: #7dd3fc; }
+[data-theme=dark] .tag-c { background: #0a2d1a; color: #86efac; }
+[data-theme=dark] .tag-d { background: #2e1a40; color: #d8b4fe; }
+.tag-t { background: #fef3c7; color: #92400e; }
+[data-theme=dark] .tag-t { background: #451a03; color: #fcd34d; }
+.tag-q { background: var(--accent-l); color: var(--accent); font-weight: 600; }
+
+.card-title { font-size: 17px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+.card-desc  { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+
+/* Vocab progress section */
+.vocab-progress { margin-bottom: 10px; }
+.vocab-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.vocab-label { font-size: 12px; color: var(--muted); }
+.vocab-counts { font-size: 12px; display: flex; gap: 8px; }
+.vc-known  { color: var(--green); font-weight: 600; }
+.vc-due    { color: var(--orange); font-weight: 600; }
+.vc-unseen { color: var(--muted); }
+.mini-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; display: flex; }
+.mini-seg { height: 100%; transition: width .4s ease; }
+.mini-seg.known { background: var(--green); }
+.mini-seg.due   { background: var(--orange); }
+
+/* Status line */
+.card-status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.dot.started { background: var(--green); }
+.dot.due     { background: var(--orange); }
+
+/* Card footer */
+.card-foot { border-top: 1px solid var(--border); padding: 12px 18px; }
+.card-btn { display: block; width: 100%; padding: 9px; border-radius: 8px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; transition: all .15s; }
+.card-btn-primary  { background: var(--accent); color: #fff; }
+.card-btn-primary:hover  { opacity: .9; }
+.card-btn-secondary { background: var(--accent-l); color: var(--accent); }
+.card-btn-secondary:hover { opacity: .85; }
+.card-btn-new { background: var(--border); color: var(--muted); }
+.card-btn-new:hover { background: var(--muted); color: var(--surface); }
+
+/* Due pill */
+.due-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: var(--orange-l); color: var(--orange); }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .wrapper { padding: 20px 0 40px; }
+  header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ── Larger type for iPad / desktop (>=700px) ── */
+@media (min-width:700px){
+  .wrapper{max-width:min(1100px,97vw)}
+  .header-left h1{font-size:26px}.header-left .subtitle{font-size:16px}.total-badge{font-size:15px}
+  .overall-bar-label span{font-size:16px}.overall-bar-label strong{font-size:17px}
+  .tag{font-size:13px}.card-title{font-size:21px}.card-desc{font-size:16px}
+  .vocab-label,.vocab-counts,.card-status{font-size:14px}
+  .card-btn{font-size:17px;padding:11px}.due-pill{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="header-left">
+      <h1>北师大版必修第一册 · 课文精读</h1>
+      <div class="subtitle">课文 · 词汇 &amp; 长难句精讲 · 已做 15 / 15 篇 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 全部课本</a></div>
+    </div>
+    <div class="header-right">
+      <span class="total-badge" id="totalBadge">加载中…</span>
+      <button class="theme-btn" id="themeBtn" title="切换主题">☀︎</button>
+    </div>
+  </header>
+
+  <div class="overall-bar">
+    <div class="overall-bar-label">
+      <span>词汇进度</span>
+      <strong id="overallText">—</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-seg known" id="overallKnown" style="width:0%"></div>
+      <div class="bar-seg due"   id="overallDue"   style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="cards" id="cards">
+    <!-- filled by JS -->
+  </div>
+
+</div>
+
+<script>
+const PASSAGES = [
+ {
+  "key": "u1l1",
+  "unit": 1,
+  "unitName": "Life Choices",
+  "tag": "Lesson 1 · 阅读",
+  "kind": "主课文",
+  "title": "Lifestyles",
+  "titleZh": "生活方式",
+  "pages": "PDF 第 11-13 页",
+  "file": "U1L1-Lifestyles.html",
+  "planned": false,
+  "desc": "两位同学的自我介绍：Joe 是“数字原住民”，Li Ying 是“说干就干的人”",
+  "total": 37,
+  "prefix": "srs_bixiu1_u1l1_"
+ },
+ {
+  "key": "u1l3",
+  "unit": 1,
+  "unitName": "Life Choices",
+  "tag": "Lesson 3 · 阅读",
+  "kind": "主课文",
+  "title": "Your Life Is What You Make It",
+  "titleZh": "你的人生由你创造",
+  "pages": "PDF 第 17-19 页",
+  "file": "U1L3-YourLife.html",
+  "planned": false,
+  "desc": "一篇人物报道：大学毕业生张天没去大城市，而是去山村当志愿老师，一年里遇到困难、带来改变",
+  "total": 44,
+  "prefix": "srs_bixiu1_u1l3_"
+ },
+ {
+  "key": "u1w",
+  "unit": 1,
+  "unitName": "Life Choices",
+  "tag": "写作范文",
+  "kind": "写作范文",
+  "title": "A Personal Email",
+  "titleZh": "一封私人邮件",
+  "pages": "PDF 第 21-22 页",
+  "file": "U1W-PersonalEmail.html",
+  "planned": false,
+  "desc": "写作范文：王颖给在加拿大的老朋友写邮件，讲新高中的生活。书信的开头、正文、结尾怎么写",
+  "total": 16,
+  "prefix": "srs_bixiu1_u1w_"
+ },
+ {
+  "key": "u1rc1",
+  "unit": 1,
+  "unitName": "Life Choices",
+  "tag": "拓展阅读 1",
+  "kind": "拓展阅读",
+  "title": "Teatime: More Than Just a Nice Warm Drink",
+  "titleZh": "下午茶",
+  "pages": "PDF 第 24 页",
+  "file": "U1RC1-Teatime.html",
+  "planned": false,
+  "desc": "下午茶的两种玩法：英国公爵夫人发明的 Afternoon Tea，和中国南方的 Yum Cha（饮茶）",
+  "total": 35,
+  "prefix": "srs_bixiu1_u1rc1_"
+ },
+ {
+  "key": "u1rc2",
+  "unit": 1,
+  "unitName": "Life Choices",
+  "tag": "拓展阅读 2",
+  "kind": "拓展阅读",
+  "title": "City or Country?",
+  "titleZh": "城市还是乡村？",
+  "pages": "PDF 第 25-26 页",
+  "file": "U1RC2-CityOrCountry.html",
+  "planned": false,
+  "desc": "一个常搬家的女孩在博客里聊：住城市好，还是住乡村好？",
+  "total": 28,
+  "prefix": "srs_bixiu1_u1rc2_"
+ },
+ {
+  "key": "u2l1",
+  "unit": 2,
+  "unitName": "Sports and Fitness",
+  "tag": "Lesson 1 · 阅读",
+  "kind": "主课文",
+  "title": "The Underdog",
+  "titleZh": "不被看好的人",
+  "pages": "PDF 第 33-36 页",
+  "file": "U2L1-Underdog.html",
+  "planned": false,
+  "desc": "一个个子很矮的篮球队员 Paul，靠独自苦练，在关键比赛里等到机会、赢得教练认可的故事",
+  "total": 35,
+  "prefix": "srs_bixiu1_u2l1_"
+ },
+ {
+  "key": "u2l3",
+  "unit": 2,
+  "unitName": "Sports and Fitness",
+  "tag": "Lesson 3 · 阅读",
+  "kind": "主课文",
+  "title": "Running and Fitness",
+  "titleZh": "跑步与健身",
+  "pages": "PDF 第 39-42 页",
+  "file": "U2L3-RunningFitness.html",
+  "planned": false,
+  "desc": "Jeremy 总生病、体育考试不及格，向 Dr. Martin 请教：长跑有什么好处，怎么跑才安全，附“跑步三原则”",
+  "total": 49,
+  "prefix": "srs_bixiu1_u2l3_"
+ },
+ {
+  "key": "u2w",
+  "unit": 2,
+  "unitName": "Sports and Fitness",
+  "tag": "写作范文",
+  "kind": "写作范文",
+  "title": "A True Story",
+  "titleZh": "一个真实的故事",
+  "pages": "PDF 第 43-44 页",
+  "file": "U2W-TrueStory.html",
+  "planned": false,
+  "desc": "范文《The Final Sprint》：自行车赛终点前爆胎的选手，和一个主动慢下来让他先过线的对手",
+  "total": 23,
+  "prefix": "srs_bixiu1_u2w_"
+ },
+ {
+  "key": "u2rc",
+  "unit": 2,
+  "unitName": "Sports and Fitness",
+  "tag": "拓展阅读",
+  "kind": "拓展阅读",
+  "title": "Getting Fit",
+  "titleZh": "健身课程广告",
+  "pages": "PDF 第 47-48 页",
+  "file": "U2RC-GettingFit.html",
+  "planned": false,
+  "desc": "三则健身课程广告：拉丁舞、瑜伽、动感单车，看看广告怎么把课「卖」给你",
+  "total": 33,
+  "prefix": "srs_bixiu1_u2rc_"
+ },
+ {
+  "key": "u3l1",
+  "unit": 3,
+  "unitName": "Celebrations",
+  "tag": "Lesson 1 · 阅读",
+  "kind": "主课文",
+  "title": "Spring Festival",
+  "titleZh": "春节",
+  "pages": "PDF 第 55-58 页",
+  "file": "U3L1-SpringFestival.html",
+  "planned": false,
+  "desc": "编者按加三位读者的春节：交换生 Tom 的第一个中国年、在上海工作的 Xu Gang、住在黑龙江的 Li Yan 奶奶",
+  "total": 37,
+  "prefix": "srs_bixiu1_u3l1_"
+ },
+ {
+  "key": "u3l3",
+  "unit": 3,
+  "unitName": "Celebrations",
+  "tag": "Lesson 3 · 阅读",
+  "kind": "主课文",
+  "title": "Memories of Christmas",
+  "titleZh": "圣诞回忆",
+  "pages": "PDF 第 61-64 页",
+  "file": "U3L3-ChristmasMemories.html",
+  "planned": false,
+  "desc": "作者回忆最后一个和奶奶一起过的圣诞节：写信、做饼干、挂袜子、八音盒，以及奶奶走后留下的回忆",
+  "total": 46,
+  "prefix": "srs_bixiu1_u3l3_"
+ },
+ {
+  "key": "u3w",
+  "unit": 3,
+  "unitName": "Celebrations",
+  "tag": "写作范文",
+  "kind": "写作范文",
+  "title": "An Event Description",
+  "titleZh": "一次活动描述",
+  "pages": "PDF 第 65-66 页",
+  "file": "U3W-EventDescription.html",
+  "planned": false,
+  "desc": "写作范文：爷爷七十岁生日——开头点题、准备、最精彩的部分、感受，四段讲清一次活动",
+  "total": 28,
+  "prefix": "srs_bixiu1_u3w_"
+ },
+ {
+  "key": "u3rc1",
+  "unit": 3,
+  "unitName": "Celebrations",
+  "tag": "拓展阅读 1",
+  "kind": "拓展阅读",
+  "title": "Festival Menu",
+  "titleZh": "节日菜单",
+  "pages": "PDF 第 68 页",
+  "file": "U3RC1-FestivalMenu.html",
+  "planned": false,
+  "desc": "春节年夜饭的四道菜：鱼、饺子、八宝饭、四喜丸子，每道菜背后都有一个吉利的说法",
+  "total": 24,
+  "prefix": "srs_bixiu1_u3rc1_"
+ },
+ {
+  "key": "u3rc2",
+  "unit": 3,
+  "unitName": "Celebrations",
+  "tag": "拓展阅读 2",
+  "kind": "拓展阅读",
+  "title": "The Un-Birthday",
+  "titleZh": "不过生日的日子",
+  "pages": "PDF 第 69-70 页",
+  "file": "U3RC2-UnBirthday.html",
+  "planned": false,
+  "desc": "Lewis Carroll 的小说选段：爱丽丝和蛋形人 Humpty Dumpty 聊「不过生日的日子」，句句都在玩文字游戏",
+  "total": 22,
+  "prefix": "srs_bixiu1_u3rc2_"
+ },
+ {
+  "key": "u3lit",
+  "unit": 3,
+  "unitName": "Celebrations",
+  "tag": "文学欣赏",
+  "kind": "文学欣赏",
+  "title": "A Christmas Carol",
+  "titleZh": "圣诞颂歌",
+  "pages": "PDF 第 74-76 页",
+  "file": "U3LIT-ChristmasCarol.html",
+  "planned": false,
+  "desc": "狄更斯《圣诞颂歌》选段：吝啬鬼 Scrooge 在圣诞夜被三个鬼带着看过去、现在和未来，第二天彻底变了个人。",
+  "total": 53,
+  "prefix": "srs_bixiu1_u3lit_"
+ }
+];
+
+// ── SRS helpers ──
+function getSrsStats(prefix, total) {
+  const now = Date.now();
+  let known = 0, due = 0, lastStudied = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k.startsWith(prefix)) continue;
+    try {
+      const s = JSON.parse(localStorage.getItem(k));
+      if (!s) continue;
+      if (s.nextReview) lastStudied = Math.max(lastStudied, s.nextReview - (s.interval || 1) * 86400000);
+      if (now >= (s.nextReview || 0)) due++;
+      else known++;
+    } catch {}
+  }
+  const unseen = Math.max(0, total - known - due);
+  return { known, due, unseen, total, lastStudied };
+}
+
+function formatDate(ts) {
+  if (!ts) return null;
+  const d = new Date(ts);
+  const now = new Date();
+  const diffDays = Math.floor((now - d) / 86400000);
+  if (diffDays === 0) return '今天';
+  if (diffDays === 1) return '昨天';
+  if (diffDays < 7)  return diffDays + '天前';
+  return `${d.getMonth()+1}/${d.getDate()}`;
+}
+
+// ── Render cards ──
+function render() {
+  const container = document.getElementById('cards');
+  container.innerHTML = '';
+
+  let totalKnown = 0, totalDue = 0, totalAll = 0;
+
+  let lastUnit = null;
+  PASSAGES.forEach(p => {
+    if (p.unit !== lastUnit) {
+      lastUnit = p.unit;
+      const h = document.createElement('h2');
+      h.style.cssText = 'grid-column:1/-1;font-size:17px;margin:18px 0 0';
+      h.textContent = 'Unit ' + p.unit + ' · ' + p.unitName;
+      container.appendChild(h);
+    }
+    if (p.planned) {
+      const c = document.createElement('div');
+      c.className = 'card'; c.style.opacity = '.55';
+      c.innerHTML = `<div class="card-top"><div class="card-tags"><span class="tag tag-t">${p.tag}</span></div>
+        <div class="card-title">${p.title}</div><div class="card-desc">${p.titleZh}　${p.pages}</div></div>
+        <div class="card-foot"><span class="card-btn card-btn-new">待添加</span></div>`;
+      container.appendChild(c);
+      return;
+    }
+    const st = getSrsStats(p.prefix, p.total);
+    totalKnown += st.known;
+    totalDue   += st.due;
+    totalAll   += p.total;
+
+    const pct = p.total > 0;
+    const knownPct  = pct ? (st.known / p.total * 100).toFixed(1) : 0;
+    const duePct    = pct ? (st.due   / p.total * 100).toFixed(1) : 0;
+    const started   = st.known + st.due > 0;
+    const dateStr   = formatDate(st.lastStudied);
+
+    let statusDot = `<span class="dot${started ? (st.due > 0 ? ' due' : ' started') : ''}"></span>`;
+    let statusTxt;
+    if (!started) {
+      statusTxt = '尚未开始';
+    } else if (st.due > 0) {
+      statusTxt = `${st.due}个词待复习`;
+    } else {
+      statusTxt = '全部已掌握 ✓';
+    }
+    if (dateStr) statusTxt += `　上次：${dateStr}`;
+
+    let btnCls, btnTxt;
+    if (!started) {
+      btnCls = 'card-btn card-btn-new';
+      btnTxt = '开始学习';
+    } else if (st.due > 0) {
+      btnCls = 'card-btn card-btn-primary';
+      btnTxt = `复习 ${st.due} 个词`;
+    } else {
+      btnCls = 'card-btn card-btn-secondary';
+      btnTxt = '再次学习';
+    }
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-tags">
+          <span class="tag tag-t">${p.tag}</span>
+          ${p.tag.indexOf(p.kind) === -1 ? `<span class="tag tag-q">${p.kind}</span>` : ''}
+          ${st.due > 0 ? `<span class="due-pill">📌 ${st.due}待复习</span>` : ''}
+        </div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.titleZh}　${p.desc}</div>
+        <div class="vocab-progress">
+          <div class="vocab-row">
+            <span class="vocab-label">词汇（${p.total}词）</span>
+            <div class="vocab-counts">
+              <span class="vc-known">${st.known} 已掌握</span>
+              ${st.due > 0    ? `<span class="vc-due">${st.due} 待复习</span>` : ''}
+              ${st.unseen > 0 ? `<span class="vc-unseen">${st.unseen} 未学</span>` : ''}
+            </div>
+          </div>
+          <div class="mini-bar">
+            <div class="mini-seg known" style="width:${knownPct}%"></div>
+            <div class="mini-seg due"   style="width:${duePct}%"></div>
+          </div>
+        </div>
+        <div class="card-status">
+          ${statusDot}
+          <span>${statusTxt}</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="${btnCls}" href="${p.file}">${btnTxt}</a>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // Overall bar
+  const pctK = (totalKnown / totalAll * 100).toFixed(1);
+  const pctD = (totalDue   / totalAll * 100).toFixed(1);
+  document.getElementById('overallKnown').style.width = pctK + '%';
+  document.getElementById('overallDue').style.width   = pctD + '%';
+  document.getElementById('overallText').textContent =
+    `${totalKnown} 已掌握 / ${totalDue} 待复习 / ${totalAll - totalKnown - totalDue} 未学`;
+
+  // Header badge
+  const badge = document.getElementById('totalBadge');
+  if (totalDue > 0) {
+    badge.textContent = `📌 共 ${totalDue} 词待复习`;
+    badge.className = 'total-badge has-due';
+  } else if (totalKnown > 0) {
+    badge.textContent = `✓ ${totalKnown}/${totalAll} 词已掌握`;
+    badge.className = 'total-badge';
+  } else {
+    badge.textContent = `共 ${totalAll} 个词汇`;
+    badge.className = 'total-badge';
+  }
+}
+
+// ── Theme ──
+const THEME_KEY = 'theme';
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.getElementById('themeBtn').textContent = dark ? '☀︎' : '☽';
+}
+let dark = localStorage.getItem(THEME_KEY) === '1' ||
+  (localStorage.getItem(THEME_KEY) === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+applyTheme(dark);
+document.getElementById('themeBtn').addEventListener('click', () => {
+  dark = !dark;
+  applyTheme(dark);
+  localStorage.setItem(THEME_KEY, dark ? '1' : '0');
+});
+
+render();
+
+
+</script>
+</body>
+</html>

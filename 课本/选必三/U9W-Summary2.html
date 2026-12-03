@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 9 · A Summary (2)</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 9 · A Summary (2)</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 9 Human Biology · 写作范文</div>
+  <div class="passage-subtitle">A Summary (2)</div>
+
+  <div class="paragraph" id="para-s1">
+    <span class="sentence complex" data-idx="0">An <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemic</span> is the <span class="tip" data-tip="rapid|快速的，迅速的｜和 fast 差不多，但更书面。a rapid change 快速的变化｜副词 rapidly = 迅速地。作文里写「发展很快」，用 rapid development 比 fast development 高级">rapid</span> <span class="tip" data-tip="spread|传播，蔓延｜病毒、消息、火都能 spread。the rapid spread of a disease = 疾病的迅速传播。spread quickly to Europe = 很快传到欧洲｜spread 过去式还是 spread（三态同形）。作文好用：Fake news spreads fast.">spread</span> of an <span class="tip" data-tip="infectious disease|传染病｜disease 是「疾病」，infectious 是「会传染的」。infect 是「使感染」，加 -ious 变成形容词 = 有传染性的｜同一家：infect 感染 → infectious 传染的 → infection 感染。高考阅读、完形里都出现过" data-level="选必">infectious disease</span> over a short <span class="tip" data-tip="period|一段时间｜a short period of time = 一小段时间。for a period of three months = 持续三个月｜period 还指一节课（the first period）、历史时期。看上下文，这里就是「时间段」">period</span> of time, <span class="tip" data-tip="causing|造成，导致｜cause 是「原因」，也是动词「造成」。逗号后面 causing... 在补充说明结果：传得很快，造成很多人死亡｜cause 常考：cause trouble 惹麻烦，the cause of the accident 事故的原因。作文好用">causing</span> a large number of <span class="tip" data-tip="deaths|死亡（人数）｜die 是死，death 是名词「死亡」，deaths 是复数，指一个个死亡的案例。a large number of deaths = 大量死亡｜同一家：die 动词 → dead 死了的 → death 名词，deadly 致命的（见下面）">deaths</span>, the number of which <span class="tip" data-tip="differs|不同，有差别｜different 你认识，differ 是它的动词形式：differ for different diseases = 随不同的病而不同｜同一家：differ → different → difference 差别。differ from = 和……不同">differs</span> for different diseases.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">疫情是什么</span><span class="sb-core">An epidemic is the rapid spread of an infectious disease</span> <span class="sb-chip sb-rest-chip">多长时间</span><span class="sb-rest">over a short period of time,</span> <span class="sb-chip sb-rest-chip">造成什么</span><span class="sb-rest">causing a large number of deaths,</span> <span class="sb-chip sb-ins-chip">再补一句</span><span class="sb-ins">the number of which differs for different diseases.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>An epidemic is the rapid spread of an infectious disease</em><span class="arrow">→</span>疫情就是传染病的快速传播</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>over a short period of time</em><span class="arrow">→</span>在很短的时间里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>causing a large number of deaths</em><span class="arrow">→</span>逗号后面说结果：造成了很多人死亡</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the number of which differs for different diseases</em><span class="arrow">→</span>回头看最后：死亡的人数，各种病不一样（which = 前面的 deaths）</div></div></div><div class="sb-tip">💡 定义句就是 A is B。后面一个个逗号，是在给定义加补充：多久、造成什么、数字怎样。the number of which 就是「其中的数量」，which 指前面刚说过的东西。</div></div>
+    <div class="analysis" id="analysis-0"><p>这是一句下定义的话，先抓主干：An epidemic is the rapid spread of an infectious disease，疫情就是一种传染病的快速传播。over a short period of time 补一句：在很短的时间里。</p><p>逗号后面是两层补充：causing a large number of deaths，造成很多人死亡；再往后 the number of which differs for different diseases，说的是死亡的人数，不同的病不一样。which 指的就是前面的 deaths。</p></div>
+    <div class="translation-inline">流行病是指一种传染病在短时间内迅速传播，造成大量人员死亡，不同疾病造成的死亡人数各不相同。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">疫情是什么</span><span class="sb-core">An epidemic is the rapid spread of an infectious disease</span> <span class="sb-chip sb-rest-chip">多长时间</span><span class="sb-rest">over a short period of time,</span> <span class="sb-chip sb-rest-chip">造成什么</span><span class="sb-rest">causing a large number of deaths,</span> <span class="sb-chip sb-ins-chip">再补一句</span><span class="sb-ins">the number of which differs for different diseases.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>An epidemic is the rapid spread of an infectious disease</em><span class="arrow">→</span>疫情就是传染病的快速传播</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>over a short period of time</em><span class="arrow">→</span>在很短的时间里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>causing a large number of deaths</em><span class="arrow">→</span>逗号后面说结果：造成了很多人死亡</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the number of which differs for different diseases</em><span class="arrow">→</span>回头看最后：死亡的人数，各种病不一样（which = 前面的 deaths）</div></div></div><div class="sb-tip">💡 定义句就是 A is B。后面一个个逗号，是在给定义加补充：多久、造成什么、数字怎样。the number of which 就是「其中的数量」，which 指前面刚说过的东西。</div></div>
+  </div>
+  <div class="paragraph" id="para-s2">
+    <span class="sentence complex" data-idx="1"><span class="tip" data-tip="Professor|教授｜大学里的老师，名字前面当头衔用：Professor Smith = 史密斯教授。和 teacher 不同，professor 是大学里做研究的教授" data-pn="1" data-level="拓展">Professor</span> Jim Smith <span class="tip" data-tip="conducted|进行，开展（研究、调查）｜conduct a study / a survey / an experiment = 做一项研究 / 调查 / 实验。比 do 正式｜高考阅读、作文里写调查常用：A survey was conducted among 200 students." data-level="选必">conducted</span> a <span class="tip" data-tip="study|研究｜这里不是「学习」，是名词「研究」。conduct a study = 做一项研究。a study of bird flu = 对禽流感的研究｜高考阅读常见：A recent study shows that... 最近一项研究表明……">study</span> to <span class="tip" data-tip="compare|比较，对比｜compare A with B = 把 A 和 B 放一起比。compare the bird flu epidemic with other deadly epidemics = 拿禽流感疫情和别的致命疫情比｜这里 to compare 是「为了比较」，说明研究的目的。compared with 和……相比，作文好用">compare</span> the <span class="tip" data-tip="bird flu|禽流感｜bird 鸟，flu 是 influenza（流感）的简称，你感冒发烧时医生说的 flu 就是它。bird flu = 鸟传人的流感｜the Great Flu = 那场大流感（后面还会遇到）" data-level="拓展">bird flu</span> <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemic</span> which <span class="tip" data-tip="occurred|发生｜和 happen 意思差不多，但更正式，常用于事件、疫情。the epidemic which occurred in 1997 = 1997 年发生的那场疫情（which 后面是在说明是哪一场）｜过去式 occurred 要双写 r。高考写作：It occurred to me that... 我突然想到……" data-level="选必">occurred</span> in 1997 with other <span class="tip" data-tip="deadly|致命的｜dead（死了的）+ -ly，能把人弄死的 = 致命的。deadly disease 致命的疾病｜注意 -ly 在这里是形容词后缀，不是副词（friendly 友好的也是这种）。同一家：die → dead → death → deadly">deadly</span> <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemics</span> in our <span class="tip" data-tip="history|历史｜in our history 在我们的历史上。这里说的是人类历史，不只是一国的历史｜in human history 在人类历史上（作文好用，写「有史以来最……」）">history</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁做了什么</span><span class="sb-core">Professor Jim Smith conducted a study</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to compare the bird flu epidemic</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">which occurred in 1997</span> <span class="sb-chip sb-rest-chip">和什么比</span><span class="sb-rest">with other deadly epidemics in our history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Professor Jim Smith conducted a study</em><span class="arrow">→</span>史密斯教授做了一项研究</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to compare the bird flu epidemic ... with other deadly epidemics</em><span class="arrow">→</span>研究为了比较：禽流感疫情和其他致命疫情</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which occurred in 1997</em><span class="arrow">→</span>插进来介绍：是 1997 年发生的那场</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>in our history</em><span class="arrow">→</span>回头看结尾：都是人类历史上的</div></div></div><div class="sb-tip">💡 名词后面跟 which，多半是在说明「是哪一个」。读的时候先跳过 which 那一段，把主干读通，再回来补。</div></div>
+    <div class="analysis" id="analysis-1"><p>主干：Professor Jim Smith conducted a study，史密斯教授做了一项研究。to compare... 是在说研究的目的：为了比较。</p><p>比较什么？to compare the bird flu epidemic with other deadly epidemics，拿禽流感疫情和别的致命疫情比。中间的 which occurred in 1997 是插进来介绍的：是 1997 年发生的那一场。</p></div>
+    <span class="sentence complex" data-idx="2">He found that the <span class="tip" data-tip="earliest|最早的｜early（早）的最高级：early → earlier → earliest。the earliest epidemics = 最早的几场疫情｜the + 最高级 + 名词，是高考写作常用的「最……的」">earliest</span> <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemics</span> <span class="tip" data-tip="took place|发生，举行｜place 是地点，take place = 在某时某地「发生」。took 是 take 的过去式｜只说「发生」，不能用被动：不说 was taken place。高考写作：The meeting will take place on Friday.">took place</span> <span class="tip" data-tip="as early as|早在……｜as early as 500 CE = 早在公元 500 年。强调「那么早就已经」｜类似：as many as 多达，as far as 远到。写历史、写数据时用来强调「比你想的还早」">as early as</span> 500 to 550 <span class="tip" data-tip="CE|公元｜Common Era 的缩写，意思和 AD 一样，就是我们常说的公元。500 CE = 公元 500 年｜和 BCE（公元前）一对，历史类阅读里偶尔出现">CE</span>, which killed half of the <span class="tip" data-tip="population|人口，（某地的）全体居民｜half of the population = 一半的人口。China has a large population. 中国人口众多｜注意：说「人口多」用 large / small，不用 many / few。高考阅读、作文常考">population</span> in that <span class="tip" data-tip="particular|特定的，某个具体的｜in that particular area = 在那个特定的地区，强调「就是那一个，不是别处」｜in particular 特别地，a particular reason 某个特别的原因" data-level="选必">particular</span> area.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他发现了</span><span class="sb-core">He found</span> <span class="sb-chip sb-core-chip">发现的内容</span><span class="sb-core">that the earliest epidemics took place as early as 500 to 550 CE,</span> <span class="sb-chip sb-rest-chip">结果怎样</span><span class="sb-rest">which killed half of the population in that particular area.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He found that the earliest epidemics took place</em><span class="arrow">→</span>他发现，最早的疫情发生了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as early as 500 to 550 CE</em><span class="arrow">→</span>时间：早在公元 500 到 550 年</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which killed half of the population in that particular area</em><span class="arrow">→</span>逗号后面补充：这场疫情夺走了那个地区一半的人口</div></div></div><div class="sb-tip">💡 found / know / say + that，后面一整句话就是「内容」。逗号加 which，常常是在补一句「结果怎样」。</div></div>
+    <div class="analysis" id="analysis-2"><p>主干：He found that the earliest epidemics took place as early as 500 to 550 CE，他发现最早的疫情早在公元 500 到 550 年就发生了。found that 后面的整句话，就是他发现的内容。</p><p>后面 which killed half of the population in that particular area，是补充说明：那场疫情夺走了当地一半人口。which 指的是前面整件事，也就是那场疫情。</p></div>
+    <span class="sentence" data-idx="3">The same <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemic</span>, called “<span class="tip" data-tip="The Black Death|黑死病｜14 世纪席卷欧洲和亚洲的一场大瘟疫｜black（黑）+ death（死亡）：名字听起来就很吓人。这里的引号说明这是这场疫情的称呼" data-pn="1" data-level="选必">The Black Death</span>” <span class="tip" data-tip="returned|卷土重来，再次出现｜return 是「回来」，疫情「回来了」= 又爆发了。The same epidemic returned = 同一种疫情又回来了｜return to 回到，return the book 还书">returned</span> in <span class="tip" data-tip="the 1330s|14 世纪 30 年代（1330 到 1339 年）｜年代后面加 s：the 1990s = 20 世纪 90 年代。the 1330s = 1330 年代｜写年代别写成 1330's，高考写作常考">the 1330s</span> in <span class="tip" data-tip="Asia|亚洲｜中国所在的大洲" data-pn="1">Asia</span> and <span class="tip" data-tip="spread|传播，蔓延｜病毒、消息、火都能 spread。the rapid spread of a disease = 疾病的迅速传播。spread quickly to Europe = 很快传到欧洲｜spread 过去式还是 spread（三态同形）。作文好用：Fake news spreads fast.">spread</span> quickly to <span class="tip" data-tip="Europe|欧洲｜英国、法国、德国所在的大洲" data-pn="1">Europe</span>.</span>
+    <span class="sentence complex" data-idx="4">Some hundred years later, the <span class="tip" data-tip="Great Flu|大流感｜1918 年那场传遍全世界的流感，great 在这里是「规模极大」，不是「很棒」。句子后面马上给出了它的另一个名字" data-pn="1" data-level="拓展">Great Flu</span> <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemic</span> <span class="tip" data-tip="broke out|爆发｜break 是「打破」，break out = 突然冒出来、爆发。a war / fire / disease breaks out = 战争 / 大火 / 疾病爆发｜broke 是 break 的过去式。高考常考：The fire broke out at midnight. 注意不用被动">broke out</span> in 1918, <span class="tip" data-tip="also known as|也被称为｜know 是知道，be known as = 被大家叫做……，also 是「也」。the Great Flu, also known as the Spanish Flu = 大流感，也叫西班牙流感｜be known as 称为（叫什么名字），be known for 以……闻名（因为什么出名）。高考常考这一对">also known as</span> <span class="tip" data-tip="the Spanish Flu|西班牙流感｜Spanish 是「西班牙的」，Spanish Flu 就是 1918 年大流感的另一个名字｜前面说 also known as，说明同一场病有两个叫法" data-pn="1" data-level="拓展">the Spanish Flu</span>, <span class="tip" data-tip="killing|夺去（生命）｜kill 是「杀死」，这里说的是病「夺走」了 5000 万人的命。killing 50 million people = 夺走了 5000 万人的生命｜逗号后面的 -ing 在补充结果：爆发了，同时夺走了……">killing</span> 50 <span class="tip" data-tip="million|百万｜50 million = 五千万。注意：million 前面有数字时不加 s，不说 50 millions｜hundred 百，thousand 千，million 百万，billion 十亿，高考写数据要会" data-level="拓展">million</span> people.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">Some hundred years later,</span> <span class="sb-chip sb-core-chip">发生了什么</span><span class="sb-core">the Great Flu epidemic broke out in 1918,</span> <span class="sb-chip sb-ins-chip">另一个名字</span><span class="sb-ins">also known as the Spanish Flu,</span> <span class="sb-chip sb-rest-chip">结果怎样</span><span class="sb-rest">killing 50 million people.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the Great Flu epidemic broke out in 1918</em><span class="arrow">→</span>1918 年大流感爆发了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>also known as the Spanish Flu</em><span class="arrow">→</span>中间插进来的：它也叫西班牙流感</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>killing 50 million people</em><span class="arrow">→</span>结尾说结果：夺走了 5000 万条人命</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Some hundred years later</em><span class="arrow">→</span>隔了几百年之后</div></div></div><div class="sb-tip">💡 逗号后面的 -ing（killing...）常常说的是前面那件事的结果。also known as 是在给名字，读的时候可以先跳过。</div></div>
+    <div class="analysis" id="analysis-4"><p>这句有三层。主干：the Great Flu epidemic broke out in 1918，1918 年大流感爆发。开头 Some hundred years later 是时间，几百年之后。</p><p>中间 also known as the Spanish Flu，是插进来给它起的另一个名字：西班牙流感。最后 killing 50 million people，是说爆发的结果：夺走了 5000 万人的生命。</p></div>
+    <span class="sentence" data-idx="5">This was <span class="tip" data-tip="considered|被认为是｜consider 是「考虑」，也能说「认为」。This was considered the most severe epidemic = 这被认为是最严重的疫情｜be considered (to be) ... = 被看作……。高考常考：It is considered that... 人们认为……">considered</span> the most <span class="tip" data-tip="severe|严重的，剧烈的｜用来说病、天气、问题很严重。a severe disease 严重的疾病，severe weather 恶劣天气｜the most severe = 最严重的，比 bad 精确得多。作文好用：a severe problem" data-level="拓展">severe</span> <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemic</span> in <span class="tip" data-tip="human history|人类历史｜human 是「人类的」，in human history = 在人类历史上｜the most ... in human history 是写「史上最……」的好用说法">human history</span>.</span>
+    <span class="sentence" data-idx="6">The 1997 <span class="tip" data-tip="bird flu|禽流感｜bird 鸟，flu 是 influenza（流感）的简称，你感冒发烧时医生说的 flu 就是它。bird flu = 鸟传人的流感｜the Great Flu = 那场大流感（后面还会遇到）" data-level="拓展">bird flu</span> which <span class="tip" data-tip="claimed|夺走（生命）｜claim 平时是「声称」，但说 claim lives 就是「夺去生命」，常用于灾难、疾病。a bird flu which claimed over 100 lives = 夺走一百多条生命的禽流感｜这个用法新闻里很常见，认识就好" data-level="拓展">claimed</span> over 100 <span class="tip" data-tip="lives|生命，性命｜life 的复数是 lives（读 /laɪvz/）。over 100 lives = 一百多条人命｜注意复数变化：life → lives，knife → knives">lives</span> was an <span class="tip" data-tip="adaptation|变种，改编版本｜adapt 是「适应、改编」，adaptation 是名词。an adaptation of the Great Flu = 大流感的一个改版（变了样的新版本）｜一般说 adapt to 适应。电影改编自小说也叫 adaptation，一个意思：在原版上改一改" data-level="拓展">adaptation</span> of the Great Flu of 1918.</span>
+    <div class="translation-inline">吉姆·史密斯教授做了一项研究，把1997年发生的禽流感疫情与我们历史上其他致命的流行病作比较。他发现，最早的疫情早在公元500到550年就发生了，造成该地区一半的人口死亡。同一种疫情，被称为“黑死病”，在14世纪30年代又在亚洲出现，并迅速传到欧洲。几百年后，1918年大流感爆发，也就是所谓的西班牙流感，夺走了5000万人的生命。这被认为是人类历史上最严重的疫情。1997年夺走一百多人生命的禽流感，是1918年大流感的一个变种。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁做了什么</span><span class="sb-core">Professor Jim Smith conducted a study</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to compare the bird flu epidemic</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">which occurred in 1997</span> <span class="sb-chip sb-rest-chip">和什么比</span><span class="sb-rest">with other deadly epidemics in our history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Professor Jim Smith conducted a study</em><span class="arrow">→</span>史密斯教授做了一项研究</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to compare the bird flu epidemic ... with other deadly epidemics</em><span class="arrow">→</span>研究为了比较：禽流感疫情和其他致命疫情</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which occurred in 1997</em><span class="arrow">→</span>插进来介绍：是 1997 年发生的那场</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>in our history</em><span class="arrow">→</span>回头看结尾：都是人类历史上的</div></div></div><div class="sb-tip">💡 名词后面跟 which，多半是在说明「是哪一个」。读的时候先跳过 which 那一段，把主干读通，再回来补。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他发现了</span><span class="sb-core">He found</span> <span class="sb-chip sb-core-chip">发现的内容</span><span class="sb-core">that the earliest epidemics took place as early as 500 to 550 CE,</span> <span class="sb-chip sb-rest-chip">结果怎样</span><span class="sb-rest">which killed half of the population in that particular area.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He found that the earliest epidemics took place</em><span class="arrow">→</span>他发现，最早的疫情发生了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as early as 500 to 550 CE</em><span class="arrow">→</span>时间：早在公元 500 到 550 年</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which killed half of the population in that particular area</em><span class="arrow">→</span>逗号后面补充：这场疫情夺走了那个地区一半的人口</div></div></div><div class="sb-tip">💡 found / know / say + that，后面一整句话就是「内容」。逗号加 which，常常是在补一句「结果怎样」。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">Some hundred years later,</span> <span class="sb-chip sb-core-chip">发生了什么</span><span class="sb-core">the Great Flu epidemic broke out in 1918,</span> <span class="sb-chip sb-ins-chip">另一个名字</span><span class="sb-ins">also known as the Spanish Flu,</span> <span class="sb-chip sb-rest-chip">结果怎样</span><span class="sb-rest">killing 50 million people.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the Great Flu epidemic broke out in 1918</em><span class="arrow">→</span>1918 年大流感爆发了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>also known as the Spanish Flu</em><span class="arrow">→</span>中间插进来的：它也叫西班牙流感</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>killing 50 million people</em><span class="arrow">→</span>结尾说结果：夺走了 5000 万条人命</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Some hundred years later</em><span class="arrow">→</span>隔了几百年之后</div></div></div><div class="sb-tip">💡 逗号后面的 -ing（killing...）常常说的是前面那件事的结果。also known as 是在给名字，读的时候可以先跳过。</div></div>
+  </div>
+  <div class="paragraph" id="para-s3">
+    <span class="sentence" data-idx="7">At the start of the 21st <span class="tip" data-tip="century|世纪，一百年｜the 21st century = 21 世纪。at the start of the 21st century = 21 世纪初｜in the last century 上个世纪，for centuries 好几个世纪。作文好用">century</span>, there were two <span class="tip" data-tip="major|主要的，重大的｜two major epidemics = 两场大的疫情，说明影响很大。a major problem 一个大问题｜反义词 minor 次要的。大学里 major 还是「专业」，这里只记「重大的」" data-level="选必">major</span> <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemics</span>: <span class="tip" data-tip="SARS|非典（严重急性呼吸综合征）｜2002 到 2003 年出现的一种呼吸道传染病，中国人叫「非典」" data-pn="1" data-level="超纲">SARS</span> and <span class="tip" data-tip="EVD|埃博拉病毒病｜Ebola Virus Disease 的缩写，在非洲出现的一种非常危险的病毒病" data-pn="1" data-level="超纲">EVD</span>.</span>
+    <span class="sentence" data-idx="8">The more <span class="tip" data-tip="recently|最近，近来｜recent 是「最近的」，加 -ly 变副词。more recently discovered = 更晚近才发现的｜多和现在完成时连用：I have recently read... 作文好用">recently</span> <span class="tip" data-tip="discovered|发现｜discover = dis（不）+ cover（盖住）：把盖子揭开，才发现下面有东西。the more recently discovered SARS disease = 发现得更晚近的非典｜同一家：discover → discovery 发现。和 invent（发明）区别：discover 是本来就有，invent 是新造出来">discovered</span> SARS disease <span class="tip" data-tip="infected|感染｜infect 是「使感染」，SARS disease infected about 8,000 people = 大约八千人染上了这种病｜infectious（传染的）和它是一家：infect → infected → infection。be infected with 被……感染">infected</span> about 8,000 people.</span>
+    <span class="sentence complex" data-idx="9"><span class="tip" data-tip="According to|根据……所说｜后面接资料、数据来源：According to official records = 根据官方记录。用来引用数据，让话更可信｜注意：不能说 according to me，说自己想法用 in my opinion">According to</span> <span class="tip" data-tip="official records|官方记录｜official 是「官方的，正式的」，records 是「记录」。official records = 政府或机构正式登记的数据。官方记录比传闻可靠｜official 还可以当名词「官员」，an official 一个官员" data-level="选必">official records</span> EVD has killed more than 11,310 people in <span class="tip" data-tip="West Africa|西非｜非洲大陆西部的地区" data-pn="1">West Africa</span> <span class="tip" data-tip="alone|仅仅，单单｜放在名词后面：in West Africa alone = 光是在西非就……。强调数字已经很大了，还没算别处｜alone 放在名词后面 = 仅仅。高考阅读里常用来强调数字之大">alone</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">数据出处</span><span class="sb-ins">According to official records</span> <span class="sb-chip sb-core-chip">发生了什么</span><span class="sb-core">EVD has killed more than 11,310 people</span> <span class="sb-chip sb-rest-chip">光在哪里</span><span class="sb-rest">in West Africa alone.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>EVD has killed more than 11,310 people</em><span class="arrow">→</span>埃博拉夺走了一万一千多人的生命</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in West Africa alone</em><span class="arrow">→</span>光是在西非一个地方</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>According to official records</em><span class="arrow">→</span>这是官方记录里的数字</div></div></div><div class="sb-tip">💡 According to ... 是在告诉你数据是谁说的。名词后面的 alone = 光是这里，强调数字已经很大。</div></div>
+    <div class="analysis" id="analysis-9"><p>开头 According to official records 是在交代数据的出处：根据官方记录。先跳过，看主干。</p><p>主干：EVD has killed more than 11,310 people，埃博拉已经夺走了一万一千多人的生命。最后 in West Africa alone，仅在西非一个地方就有这么多。alone 放在地名后面，意思是「光是这里」。</p></div>
+    <div class="translation-inline">21世纪初，出现了两场重大疫情：非典（SARS）和埃博拉（EVD）。较晚发现的非典疾病感染了大约8000人。根据官方记录，仅在西非，埃博拉就已造成11310多人死亡。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">数据出处</span><span class="sb-ins">According to official records</span> <span class="sb-chip sb-core-chip">发生了什么</span><span class="sb-core">EVD has killed more than 11,310 people</span> <span class="sb-chip sb-rest-chip">光在哪里</span><span class="sb-rest">in West Africa alone.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>EVD has killed more than 11,310 people</em><span class="arrow">→</span>埃博拉夺走了一万一千多人的生命</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in West Africa alone</em><span class="arrow">→</span>光是在西非一个地方</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>According to official records</em><span class="arrow">→</span>这是官方记录里的数字</div></div></div><div class="sb-tip">💡 According to ... 是在告诉你数据是谁说的。名词后面的 alone = 光是这里，强调数字已经很大。</div></div>
+  </div>
+  <div class="paragraph" id="para-s4">
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="Globally|在全球范围内｜global 是「全球的」，globe 是地球仪，global warming 全球变暖。Globally = 放眼全世界，句子最后一段的开头，提醒你要「往大处总结」了｜同一家：globe → global → globally" data-level="选必">Globally</span>, <span class="tip" data-tip="researchers|研究人员｜research 是「研究」，加 -er 表示做事的人 = 研究者，像 teacher（教书的人）。researchers = 科学家们｜research 不可数：do research，不说 researches。高考写作常用">researchers</span> are <span class="tip" data-tip="coming together|聚在一起，联合起来｜come together 本意是「走到一起」，这里指各国研究人员携起手来。come together 比 work together 更像「聚拢」的画面｜作文好用：People come together to help each other.">coming together</span> to try to <span class="tip" data-tip="identify|找出，确认｜identify the causes = 把原因找出来。identify 就是「弄清楚是什么」｜名词 identity 身份，ID card = 身份证（identity card）。高考写作可以用：identify problems 找出问题" data-level="拓展">identify</span> the <span class="tip" data-tip="causes|原因｜cause 作名词是「原因」：the causes for epidemics = 疫情的原因。what causes... = 是什么造成了……｜cause 还是动词「造成」（见前面的 causing）。同一个词，名词是原因，动词是造成">causes</span> for <span class="tip" data-tip="epidemic|流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）" data-level="超纲">epidemics</span> and help to find <span class="tip" data-tip="effective|有效的｜effect 是「效果」，加 -ive 变形容词 = 有效果的。effective treatments = 有效的治疗方法｜同一家：effect → effective，反义 ineffective 无效的。作文好用：an effective way to learn English" data-level="选必">effective</span> <span class="tip" data-tip="treatments|治疗方法，疗法｜treat 是「治疗、对待」，treatment 是名词「治疗」，treatments 指一种种的疗法。find effective treatments = 找到有效的治疗方法｜treat sb well 好好对待某人，treat a disease 治病">treatments</span>.</span>
+    <div class="translation-inline">在全球范围内，研究人员正在携手合作，努力找出疫情的成因，并帮助找到有效的治疗方法。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（40个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rapid" onclick="vocabClick(this.dataset.w)">rapid</span>
+          <span class="vocab-meaning">快速的，迅速的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">和 fast 差不多，但更书面。a rapid change 快速的变化<br>副词 rapidly = 迅速地。作文里写「发展很快」，用 rapid development 比 fast development 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="spread" onclick="vocabClick(this.dataset.w)">spread</span>
+          <span class="vocab-meaning">传播，蔓延</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">病毒、消息、火都能 spread。the rapid spread of a disease = 疾病的迅速传播。spread quickly to Europe = 很快传到欧洲<br>spread 过去式还是 spread（三态同形）。作文好用：Fake news spreads fast.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="infectious disease" onclick="vocabClick(this.dataset.w)">infectious</span>
+          <span class="vocab-meaning">传染的，有传染性的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">infect 是「使感染」，加 -ious 变形容词：infectious = 能传染的。<br>infect → infectious → infection 感染（同一家） &nbsp;·&nbsp; infectious disease 传染病</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="period" onclick="vocabClick(this.dataset.w)">period</span>
+          <span class="vocab-meaning">一段时间</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a short period of time = 一小段时间。for a period of three months = 持续三个月<br>period 还指一节课（the first period）、历史时期。看上下文，这里就是「时间段」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="causing" onclick="vocabClick(this.dataset.w)">causing</span>
+          <span class="vocab-meaning">造成，导致</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cause 是「原因」，也是动词「造成」。逗号后面 causing... 在补充说明结果：传得很快，造成很多人死亡<br>cause 常考：cause trouble 惹麻烦，the cause of the accident 事故的原因。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="deaths" onclick="vocabClick(this.dataset.w)">deaths</span>
+          <span class="vocab-meaning">死亡（人数）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">die 是死，death 是名词「死亡」，deaths 是复数，指一个个死亡的案例。a large number of deaths = 大量死亡<br>同一家：die 动词 → dead 死了的 → death 名词，deadly 致命的（见下面）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="differs" onclick="vocabClick(this.dataset.w)">differs</span>
+          <span class="vocab-meaning">不同，有差别</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">different 你认识，differ 是它的动词形式：differ for different diseases = 随不同的病而不同<br>同一家：differ → different → difference 差别。differ from = 和……不同</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="study" onclick="vocabClick(this.dataset.w)">study</span>
+          <span class="vocab-meaning">研究</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里不是「学习」，是名词「研究」。conduct a study = 做一项研究。a study of bird flu = 对禽流感的研究<br>高考阅读常见：A recent study shows that... 最近一项研究表明……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="compare" onclick="vocabClick(this.dataset.w)">compare</span>
+          <span class="vocab-meaning">比较，对比</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">compare A with B = 把 A 和 B 放一起比。compare the bird flu epidemic with other deadly epidemics = 拿禽流感疫情和别的致命疫情比<br>这里 to compare 是「为了比较」，说明研究的目的。compared with 和……相比，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="deadly" onclick="vocabClick(this.dataset.w)">deadly</span>
+          <span class="vocab-meaning">致命的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">dead（死了的）+ -ly，能把人弄死的 = 致命的。deadly disease 致命的疾病<br>注意 -ly 在这里是形容词后缀，不是副词（friendly 友好的也是这种）。同一家：die → dead → death → deadly</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="history" onclick="vocabClick(this.dataset.w)">history</span>
+          <span class="vocab-meaning">历史</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">in our history 在我们的历史上。这里说的是人类历史，不只是一国的历史<br>in human history 在人类历史上（作文好用，写「有史以来最……」）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="earliest" onclick="vocabClick(this.dataset.w)">earliest</span>
+          <span class="vocab-meaning">最早的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">early（早）的最高级：early → earlier → earliest。the earliest epidemics = 最早的几场疫情<br>the + 最高级 + 名词，是高考写作常用的「最……的」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="CE" onclick="vocabClick(this.dataset.w)">CE</span>
+          <span class="vocab-meaning">公元</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Common Era 的缩写，意思和 AD 一样，就是我们常说的公元。500 CE = 公元 500 年<br>和 BCE（公元前）一对，历史类阅读里偶尔出现</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="population" onclick="vocabClick(this.dataset.w)">population</span>
+          <span class="vocab-meaning">人口，（某地的）全体居民</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">half of the population = 一半的人口。China has a large population. 中国人口众多<br>注意：说「人口多」用 large / small，不用 many / few。高考阅读、作文常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="returned" onclick="vocabClick(this.dataset.w)">returned</span>
+          <span class="vocab-meaning">卷土重来，再次出现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">return 是「回来」，疫情「回来了」= 又爆发了。The same epidemic returned = 同一种疫情又回来了<br>return to 回到，return the book 还书</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="killing" onclick="vocabClick(this.dataset.w)">killing</span>
+          <span class="vocab-meaning">夺去（生命）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">kill 是「杀死」，这里说的是病「夺走」了 5000 万人的命。killing 50 million people = 夺走了 5000 万人的生命<br>逗号后面的 -ing 在补充结果：爆发了，同时夺走了……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="considered" onclick="vocabClick(this.dataset.w)">considered</span>
+          <span class="vocab-meaning">被认为是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">consider 是「考虑」，也能说「认为」。This was considered the most severe epidemic = 这被认为是最严重的疫情<br>be considered (to be) ... = 被看作……。高考常考：It is considered that... 人们认为……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="human history" onclick="vocabClick(this.dataset.w)">human</span>
+          <span class="vocab-meaning">人类的；人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">human 是「人类的」，human history = 人类历史。<br>human being 人类 &nbsp;·&nbsp; human body 人体</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lives" onclick="vocabClick(this.dataset.w)">lives</span>
+          <span class="vocab-meaning">生命，性命</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">life 的复数是 lives（读 /laɪvz/）。over 100 lives = 一百多条人命<br>注意复数变化：life → lives，knife → knives</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="century" onclick="vocabClick(this.dataset.w)">century</span>
+          <span class="vocab-meaning">世纪，一百年</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the 21st century = 21 世纪。at the start of the 21st century = 21 世纪初<br>in the last century 上个世纪，for centuries 好几个世纪。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recently" onclick="vocabClick(this.dataset.w)">recently</span>
+          <span class="vocab-meaning">最近，近来</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">recent 是「最近的」，加 -ly 变副词。more recently discovered = 更晚近才发现的<br>多和现在完成时连用：I have recently read... 作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="discovered" onclick="vocabClick(this.dataset.w)">discovered</span>
+          <span class="vocab-meaning">发现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">discover = dis（不）+ cover（盖住）：把盖子揭开，才发现下面有东西。the more recently discovered SARS disease = 发现得更晚近的非典<br>同一家：discover → discovery 发现。和 invent（发明）区别：discover 是本来就有，invent 是新造出来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="infected" onclick="vocabClick(this.dataset.w)">infected</span>
+          <span class="vocab-meaning">感染</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">infect 是「使感染」，SARS disease infected about 8,000 people = 大约八千人染上了这种病<br>infectious（传染的）和它是一家：infect → infected → infection。be infected with 被……感染</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="alone" onclick="vocabClick(this.dataset.w)">alone</span>
+          <span class="vocab-meaning">仅仅，单单</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">放在名词后面：in West Africa alone = 光是在西非就……。强调数字已经很大了，还没算别处<br>alone 放在名词后面 = 仅仅。高考阅读里常用来强调数字之大</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="researchers" onclick="vocabClick(this.dataset.w)">researchers</span>
+          <span class="vocab-meaning">研究人员</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">research 是「研究」，加 -er 表示做事的人 = 研究者，像 teacher（教书的人）。researchers = 科学家们<br>research 不可数：do research，不说 researches。高考写作常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="causes" onclick="vocabClick(this.dataset.w)">causes</span>
+          <span class="vocab-meaning">原因</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cause 作名词是「原因」：the causes for epidemics = 疫情的原因。what causes... = 是什么造成了……<br>cause 还是动词「造成」（见前面的 causing）。同一个词，名词是原因，动词是造成</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="treatments" onclick="vocabClick(this.dataset.w)">treatments</span>
+          <span class="vocab-meaning">治疗方法，疗法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">treat 是「治疗、对待」，treatment 是名词「治疗」，treatments 指一种种的疗法。find effective treatments = 找到有效的治疗方法<br>treat sb well 好好对待某人，treat a disease 治病</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="conducted" onclick="vocabClick(this.dataset.w)">conducted</span>
+          <span class="vocab-meaning">进行，开展（研究、调查）</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">conduct a study / a survey / an experiment = 做一项研究 / 调查 / 实验。比 do 正式<br>高考阅读、作文里写调查常用：A survey was conducted among 200 students.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="occurred" onclick="vocabClick(this.dataset.w)">occurred</span>
+          <span class="vocab-meaning">发生</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">和 happen 意思差不多，但更正式，常用于事件、疫情。the epidemic which occurred in 1997 = 1997 年发生的那场疫情（which 后面是在说明是哪一场）<br>过去式 occurred 要双写 r。高考写作：It occurred to me that... 我突然想到……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="particular" onclick="vocabClick(this.dataset.w)">particular</span>
+          <span class="vocab-meaning">特定的，某个具体的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">in that particular area = 在那个特定的地区，强调「就是那一个，不是别处」<br>in particular 特别地，a particular reason 某个特别的原因</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="major" onclick="vocabClick(this.dataset.w)">major</span>
+          <span class="vocab-meaning">主要的，重大的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">two major epidemics = 两场大的疫情，说明影响很大。a major problem 一个大问题<br>反义词 minor 次要的。大学里 major 还是「专业」，这里只记「重大的」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="official records" onclick="vocabClick(this.dataset.w)">official</span>
+          <span class="vocab-meaning">官方的，正式的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">official 是「官方的」，official records = 官方记录。<br>an official 一位官员 &nbsp;·&nbsp; official language 官方语言</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Globally" onclick="vocabClick(this.dataset.w)">Globally</span>
+          <span class="vocab-meaning">在全球范围内</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">global 是「全球的」，globe 是地球仪，global warming 全球变暖。Globally = 放眼全世界，句子最后一段的开头，提醒你要「往大处总结」了<br>同一家：globe → global → globally</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="effective" onclick="vocabClick(this.dataset.w)">effective</span>
+          <span class="vocab-meaning">有效的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effect 是「效果」，加 -ive 变形容词 = 有效果的。effective treatments = 有效的治疗方法<br>同一家：effect → effective，反义 ineffective 无效的。作文好用：an effective way to learn English</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bird flu" onclick="vocabClick(this.dataset.w)">flu</span>
+          <span class="vocab-meaning">流感</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">flu 是 influenza 的简称，感冒发烧说的就是它。<br>bird flu 禽流感 &nbsp;·&nbsp; catch the flu 得流感</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="million" onclick="vocabClick(this.dataset.w)">million</span>
+          <span class="vocab-meaning">百万</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">50 million = 五千万。注意：million 前面有数字时不加 s，不说 50 millions<br>hundred 百，thousand 千，million 百万，billion 十亿，高考写数据要会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="severe" onclick="vocabClick(this.dataset.w)">severe</span>
+          <span class="vocab-meaning">严重的，剧烈的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">用来说病、天气、问题很严重。a severe disease 严重的疾病，severe weather 恶劣天气<br>the most severe = 最严重的，比 bad 精确得多。作文好用：a severe problem</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="claimed" onclick="vocabClick(this.dataset.w)">claimed</span>
+          <span class="vocab-meaning">夺走（生命）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">claim 平时是「声称」，但说 claim lives 就是「夺去生命」，常用于灾难、疾病。a bird flu which claimed over 100 lives = 夺走一百多条生命的禽流感<br>这个用法新闻里很常见，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adaptation" onclick="vocabClick(this.dataset.w)">adaptation</span>
+          <span class="vocab-meaning">变种，改编版本</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">adapt 是「适应、改编」，adaptation 是名词。an adaptation of the Great Flu = 大流感的一个改版（变了样的新版本）<br>一般说 adapt to 适应。电影改编自小说也叫 adaptation，一个意思：在原版上改一改</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="identify" onclick="vocabClick(this.dataset.w)">identify</span>
+          <span class="vocab-meaning">找出，确认</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">identify the causes = 把原因找出来。identify 就是「弄清楚是什么」<br>名词 identity 身份，ID card = 身份证（identity card）。高考写作可以用：identify problems 找出问题</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出每段的焦点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：摘要是怎么「瘦身」的<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是课本给的摘要范文：把整篇课文《Epidemics Explained》压成四小段。高考里的概要写作、读后写作，做的是同一件事。看它怎么「瘦身」，抓住 3 点：</p>
+    <p style="margin-bottom:6px;"><strong>① 一段只留一个焦点</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段是定义（疫情是什么），第 2 段是历史（从公元 500 年到 1997 年），第 3 段是 21 世纪（SARS 和 EVD），第 4 段是今天（研究人员在做什么）。先分成几块，再给每块说一两句话。</p>
+    <p style="margin-bottom:6px;"><strong>② 留下数字和结论，不留例子和解释</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">你看第 2 段，留下的全是年份和数字：<em>1918</em>、<em>50 million people</em>、<em>over 100 lives</em>。课本的 Writing Help 说得很清楚：<em>avoid including examples or explanations</em>（不放例子和解释）、<em>avoid adding your own ideas</em>（不加自己的想法）。</p>
+    <p style="margin-bottom:6px;"><strong>③ 需要的时候用连接词</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">Writing Help 里最后一条是 <em>use linking words where necessary</em>。这篇里出现的有：<em>Some hundred years later</em>（按时间往下走）、<em>At the start of the 21st century</em>、<em>Globally</em>（放眼全世界，收尾）。要写的内容多，就靠它们把几段串成一条线。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">A is the ... of ..., causing ...</div><div class="writing-phrase-cn">A 就是……，造成……</div><div class="writing-phrase-src">原句：<em>An epidemic is the rapid spread of an infectious disease over a short period of time, causing a large number of deaths</em></div><div class="writing-phrase-use">作文套用：Smoking is the leading cause of lung disease, <em>causing</em> millions of deaths every year. 先下定义，再用 -ing 补一句后果，概要里第一句常这么写。</div></div><div class="writing-phrase"><div class="writing-phrase-en">He found that ... / The study shows that ...</div><div class="writing-phrase-cn">他发现……</div><div class="writing-phrase-src">原句：<em>He found that the earliest epidemics took place as early as 500 to 550 CE</em></div><div class="writing-phrase-use">作文套用：The study <em>found that</em> students who sleep eight hours do better in exams. 概要最爱转述别人的结论，用 found that 一句话说完。</div></div><div class="writing-phrase"><div class="writing-phrase-en">as early as ...</div><div class="writing-phrase-cn">早在……</div><div class="writing-phrase-src">原句：<em>took place as early as 500 to 550 CE</em></div><div class="writing-phrase-use">作文套用：Tea drinking began <em>as early as</em> the Han Dynasty. 写时间、写历史时，用 as early as 强调「那么早」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">also known as ...</div><div class="writing-phrase-cn">也被称为……</div><div class="writing-phrase-src">原句：<em>the Great Flu epidemic broke out in 1918, also known as the Spanish Flu</em></div><div class="writing-phrase-use">作文套用：Beijing Opera, <em>also known as</em> Peking Opera, is a traditional art. 介绍一件事物时，顺便给出它的另一个名字。</div></div><div class="writing-phrase"><div class="writing-phrase-en">This was considered the most + 形容词 + 名词 + in ...</div><div class="writing-phrase-cn">这被认为是……最……的</div><div class="writing-phrase-src">原句：<em>This was considered the most severe epidemic in human history.</em></div><div class="writing-phrase-use">作文套用：This was <em>considered the most important invention</em> of the 20th century. 一句话下评价，概要里很常用，要有出处才说「被认为」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">According to ..., ...</div><div class="writing-phrase-cn">根据……</div><div class="writing-phrase-src">原句：<em>According to official records EVD has killed more than 11,310 people in West Africa alone.</em></div><div class="writing-phrase-use">作文套用：<em>According to</em> the survey, 60% of students read every day. 引数据时先说来源，读者才相信。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., researchers are coming together to try to ...</div><div class="writing-phrase-cn">……正在携手努力……</div><div class="writing-phrase-src">原句：<em>researchers are coming together to try to identify the causes for epidemics and help to find effective treatments</em></div><div class="writing-phrase-use">作文套用：People around the world are <em>coming together to try to</em> protect the environment. 概要收尾可以用这种「现在大家在做什么」。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Some hundred years later</span><span class="conn-item">At the start of the 21st century</span><span class="conn-item">According to</span><span class="conn-item">Globally</span><div class="conn-note">按时间往下走的：Some hundred years later、At the start of ...；引数据来源的：According to；收尾放眼全局的：Globally。摘要里这样几个词就能把一段话串起来</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "An epidemic is the rapid spread of an infectious disease over a short period of time, causing a large number of deaths, the number of which differs for different diseases.",
+  "Professor Jim Smith conducted a study to compare the bird flu epidemic which occurred in 1997 with other deadly epidemics in our history.",
+  "He found that the earliest epidemics took place as early as 500 to 550 CE, which killed half of the population in that particular area.",
+  "The same epidemic, called “The Black Death” returned in the 1330s in Asia and spread quickly to Europe.",
+  "Some hundred years later, the Great Flu epidemic broke out in 1918, also known as the Spanish Flu, killing 50 million people.",
+  "This was considered the most severe epidemic in human history.",
+  "The 1997 bird flu which claimed over 100 lives was an adaptation of the Great Flu of 1918.",
+  "At the start of the 21st century, there were two major epidemics: SARS and EVD.",
+  "The more recently discovered SARS disease infected about 8,000 people.",
+  "According to official records EVD has killed more than 11,310 people in West Africa alone.",
+  "Globally, researchers are coming together to try to identify the causes for epidemics and help to find effective treatments."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U9W/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u9w_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u9w_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u9w_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

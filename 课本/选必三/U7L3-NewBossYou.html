@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 7 · Meet the New Boss: You</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 7 · Meet the New Boss: You</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 7 Careers · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">Meet the New Boss: You</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence complex" data-idx="0"><span class="tip" data-tip="Up until the 1980s|直到 20 世纪 80 年代为止｜up until = 一直到……。the 1980s 读作 the nineteen eighties，指 1980 到 1989 这十年｜up to now 到现在为止">Up until the 1980s</span>, people in many countries <span class="tip" data-tip="regularly|经常，普遍地｜regular 是「有规律的」，regularly = 有规律地、经常地。这里是说那时候大多数人都这么做｜regular exercise 经常锻炼，regular customer 常客" data-level="选必">regularly</span> followed in their parents' <span class="tip" data-tip="footsteps|脚步，足迹｜follow in sb's footsteps = 踩着某人的脚印走 = 走和某人一样的路。follow in their parents footsteps = 做和父母一样的事，子承父业｜footsteps 本义是脚步声：hear footsteps。作文好用：follow in sb's footsteps" data-level="超纲">footsteps</span> by working in the family business or joining the same <span class="tip" data-tip="profession|职业，行业｜指需要专门知识或培训的职业，比如医生、老师、律师。the same profession as them = 和他们同样的职业｜形容词 professional 专业的。同义 job（泛指）、occupation（后面出现）" data-level="拓展">profession</span> as them.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Up until the 1980s,</span> <span class="sb-chip sb-core-chip">谁做什么</span><span class="sb-core">people in many countries regularly followed in their parents' footsteps</span> <span class="sb-chip sb-rest-chip">怎么做</span><span class="sb-rest">by working in the family business or joining the same profession as them.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>people in many countries regularly followed in their parents' footsteps</em><span class="arrow">→</span>许多国家的人常常走父母走过的路</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>by working in the family business or joining the same profession</em><span class="arrow">→</span>by 后面是方法：在家里的买卖里干活，或者进同一行</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as them</em><span class="arrow">→</span>as them = 和他们（父母）一样的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Up until the 1980s</em><span class="arrow">→</span>时间是直到 80 年代为止</div></div></div><div class="sb-tip">💡 by + doing 是在说「靠什么方式做到」；or 把两个办法连起来，读成「要么……要么……」。</div></div>
+    <div class="analysis" id="analysis-0"><p>开头 Up until the 1980s 只是交代时间：直到 80 年代。真正的主干在后面：people in many countries regularly followed in their parents' footsteps，好多国家的人，常常走父母走过的路。</p><p>怎么走呢？by working in the family business or joining the same profession as them：要么在家里的买卖里干活，要么进和父母一样的行业。by 后面是方法，两个选择用 or 连着。</p></div>
+    <span class="sentence" data-idx="1">You'd follow your father <span class="tip" data-tip="to sea|出海｜go to sea = 当水手、出海。follow your father to sea = 跟着爸爸出海。sea 前面没有 the，是固定说法｜at sea 在海上">to sea</span>, onto the farm or into the <span class="tip" data-tip="workshop|作坊，工场｜work + shop，做手工活的地方，比如木工间。into the workshop = 进作坊干活，说的是子承父业的一种｜workshop 也有「研讨班」的意思：a writing workshop" data-level="超纲">workshop</span>.</span>
+    <span class="sentence" data-idx="2">You'd follow your mother into the kitchen or <span class="tip" data-tip="sewing room|缝纫间｜sew 是「缝」，sewing = 做针线活。sewing machine 缝纫机｜into the kitchen or sewing room = 跟着妈妈做饭或做针线活，说的也是子承母业" data-level="拓展">sewing room</span>.</span>
+    <span class="sentence" data-idx="3">In your grandparents' time, there was <span class="tip" data-tip="the prospect of|前景，预期｜the prospect of doing the same job = 做同一份工作的前景，意思是那时候大家预期一份工作干到头。job prospects 就业前景｜prospect 后面接 of + doing。高考阅读常见" data-level="拓展">the prospect of</span> doing the same job from <span class="tip" data-tip="graduation|毕业｜graduate 动词是「毕业」（graduate from school），graduation 是名词。from graduation until retirement = 从毕业一直干到退休｜graduate from 从……毕业（高考常考）" data-level="超纲">graduation</span> until <span class="tip" data-tip="retirement|退休｜retire 是「退休」，retirement 是名词。from graduation until retirement = 从毕业到退休｜同一家：retire → retirement → retiring 退休（后面也会出现）→ retired 已退休的" data-level="选必">retirement</span>.</span>
+    <span class="sentence" data-idx="4"><span class="tip" data-tip="How times have changed!|时代变了啊！｜How + 句子 = 感叹，多么……。How times have changed! = 时代变化真大！｜类似 How time flies! 时间过得真快">How times have changed!</span></span>
+    <span class="sentence" data-idx="5">Most people now have <span class="tip" data-tip="no intention of|根本不打算｜intention 是「打算、意图」，have no intention of doing sth = 完全没打算做某事，语气比 don't want to 强｜同一家：intend to do 打算做 → intention 打算。作文好用" data-level="拓展">no intention of</span> following in their parents' <span class="tip" data-tip="footsteps|脚步，足迹｜follow in sb's footsteps = 踩着某人的脚印走 = 走和某人一样的路。follow in their parents footsteps = 做和父母一样的事，子承父业｜footsteps 本义是脚步声：hear footsteps。作文好用：follow in sb's footsteps" data-level="超纲">footsteps</span> or even staying at one job for very long.</span>
+    <div class="translation-inline">直到 20 世纪 80 年代，许多国家的人通常都是子承父业：在家族生意里干活，或者进入和父母一样的行业。你会跟着爸爸出海、下地、进作坊。你会跟着妈妈进厨房或缝纫间。在你祖父母那个年代，有可能一份工作从毕业干到退休。时代变化真大！现在大多数人根本不打算走父母的老路，甚至也不打算在同一份工作上待很久。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Up until the 1980s,</span> <span class="sb-chip sb-core-chip">谁做什么</span><span class="sb-core">people in many countries regularly followed in their parents' footsteps</span> <span class="sb-chip sb-rest-chip">怎么做</span><span class="sb-rest">by working in the family business or joining the same profession as them.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>people in many countries regularly followed in their parents' footsteps</em><span class="arrow">→</span>许多国家的人常常走父母走过的路</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>by working in the family business or joining the same profession</em><span class="arrow">→</span>by 后面是方法：在家里的买卖里干活，或者进同一行</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as them</em><span class="arrow">→</span>as them = 和他们（父母）一样的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Up until the 1980s</em><span class="arrow">→</span>时间是直到 80 年代为止</div></div></div><div class="sb-tip">💡 by + doing 是在说「靠什么方式做到」；or 把两个办法连起来，读成「要么……要么……」。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="6">In fact, planning to work in the same <span class="tip" data-tip="field|领域，行业｜这里的 field 不是「田野」，是工作的领域。the same field = 同一个行业。in the field of science 在科学领域｜高考阅读高频">field</span> or <span class="tip" data-tip="industry|行业，工业｜industry 可以是「工业」，也指某个行业：the film industry 电影业，the tourism industry 旅游业｜industrial 工业的">industry</span> for your <span class="tip" data-tip="entire|整个的，全部的｜your entire career = 你整个职业生涯。同义 whole｜entirely 完全地（后面也会出现，同一家）" data-level="超纲">entire</span> working life just isn't <span class="tip" data-tip="practical|实际的，可行的｜practice 是「实践」，practical = 在现实里行得通的。isn't practical = 行不通、不现实。practical advice 实用的建议｜别和 practice 混；反义 impractical" data-level="拓展">practical</span> <span class="tip" data-tip="anymore|再也（不）｜not ... anymore = 不再……。just isn't practical anymore = 现在已经不现实了｜同义 no longer（后面也会出现）" data-level="超纲">anymore</span>.</span>
+    <span class="sentence" data-idx="7">One reason for this is <span class="tip" data-tip="technology|技术，科技｜technology 是科技，technical 是「技术的」。new technology 新技术｜高考话题常见：the development of technology">technology</span>.</span>
+    <span class="sentence complex" data-idx="8">The skills you have now are <span class="tip" data-tip="unlikely to|不太可能……｜likely 是「可能的」，加 un- 变否定 unlikely = 不大可能。be unlikely to do = 不太可能做｜同一家：likely → unlikely → likelihood（in all likelihood）。高考常考 be likely/unlikely to" data-level="选必">unlikely to</span> <span class="tip" data-tip="remain relevant|仍然有用，仍然相关｜remain 是「保持、仍然」，relevant 是「相关的、有用的」。remain relevant = 依然管用，没有过时｜remain silent 保持沉默，remain the same 保持不变；be relevant to 与……相关。relevant 超纲，认识就好" data-level="拓展">remain relevant</span> and be enough to help you through your <span class="tip" data-tip="entire|整个的，全部的｜your entire career = 你整个职业生涯。同义 whole｜entirely 完全地（后面也会出现，同一家）" data-level="超纲">entire</span> <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">什么</span><span class="sb-core">The skills</span> <span class="sb-chip sb-ins-chip">你现在有的</span><span class="sb-ins">you have now</span> <span class="sb-chip sb-core-chip">不太可能</span><span class="sb-core">are unlikely to remain relevant and be enough</span> <span class="sb-chip sb-rest-chip">够干什么</span><span class="sb-rest">to help you through your entire career.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The skills ... are unlikely to remain relevant and be enough</em><span class="arrow">→</span>这些技能不太可能一直管用、够用</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>you have now</em><span class="arrow">→</span>是哪些技能：你现在手里有的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to help you through your entire career</em><span class="arrow">→</span>够什么：撑过你整个职业生涯</div></div></div><div class="sb-tip">💡 名词后面直接跟「you + 动词」（The skills you have now），是在说「哪些」：你现在有的那些技能。</div></div>
+    <div class="analysis" id="analysis-8"><p>主干很短：The skills are unlikely to remain relevant and be enough，这些技能不太可能一直管用，也不太可能够用。skills 后面的 you have now 是「你现在有的」，说的是哪些技能，中间没有 that，意思一样。</p><p>最后 to help you through your entire career 说的是「够用」到什么程度：够你撑过整个职业生涯。</p></div>
+    <span class="sentence" data-idx="9">In fact, they will probably be <span class="tip" data-tip="out of date|过时的｜date 是日期，out of date = 超过日期了 = 过时、不新了。反义 up to date 最新的｜作文好用：out-of-date ideas 过时的观念">out of date</span> very soon.</span>
+    <span class="sentence" data-idx="10">And then what will you do?</span>
+    <span class="sentence" data-idx="11">Work hard?</span>
+    <span class="sentence" data-idx="12">Win <span class="tip" data-tip="the lottery|彩票｜win the lottery 就是中彩票大奖。这里作者在说：靠运气也算一种「办法」，可惜靠不住｜lottery 超纲，认识就好" data-level="超纲">the lottery</span>?</span>
+    <span class="sentence" data-idx="13"><span class="tip" data-tip="Hope for the best|往好处想，期待最好的结果｜hope for the best = 期待好结果，但不做什么准备。Hope for the best, prepare for the worst. 往最好处想，做最坏的打算（作文好用）">Hope for the best</span>?</span>
+    <span class="sentence" data-idx="14">You might be lucky.</span>
+    <span class="sentence complex" data-idx="15">These <span class="tip" data-tip="strategies|策略，办法｜strategy 是为达到目的想出来的大办法，复数 strategies。前面 Work hard? Win the lottery? Hope for the best? 就是三种「策略」｜a good strategy 好办法" data-level="选必">strategies</span> might bring you a nice, <span class="tip" data-tip="comfortable|舒服的，安逸的｜comfort 是「舒适」，加 -able 变形容词。a comfortable life 舒服的日子，a comfortable chair 舒服的椅子｜反义 uncomfortable">comfortable</span> life: working at a job you like, earning a <span class="tip" data-tip="decent|像样的，不错的｜a decent salary = 过得去、体面的工资，不是最高，但够用。a decent job 像样的工作｜decent 也有「正派的」意思" data-level="拓展">decent</span> <span class="tip" data-tip="salary|薪水，工资｜earn 是「挣」，earn a salary = 挣工资。monthly salary 月薪，high salary 高薪｜salary 按月/年算，wage 按小时/天算" data-level="拓展">salary</span> and <span class="tip" data-tip="retiring|退休｜retire 退休，retiring while you are still young = 趁还年轻就退休｜同一家：retire → retirement 退休 → retired 已退休的" data-level="选必">retiring</span> while you're still young and healthy.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">办法带来什么</span><span class="sb-core">These strategies might bring you a nice, comfortable life:</span> <span class="sb-chip sb-rest-chip">例子一</span><span class="sb-rest">working at a job you like,</span> <span class="sb-chip sb-rest-chip">例子二</span><span class="sb-rest">earning a decent salary</span> <span class="sb-chip sb-rest-chip">例子三</span><span class="sb-rest">and retiring while you're still young and healthy.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>These strategies might bring you a nice, comfortable life</em><span class="arrow">→</span>这些办法可能给你舒服的生活</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>working at a job you like</em><span class="arrow">→</span>冒号后面是例子一：做喜欢的工作</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>earning a decent salary</em><span class="arrow">→</span>例子二：挣体面的工资</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and retiring while you're still young and healthy</em><span class="arrow">→</span>例子三：趁年轻健康就退休</div></div></div><div class="sb-tip">💡 冒号 : 后面常常是在「举例说明」，一串 doing 用逗号和 and 连起来，就是并排的几件事。</div></div>
+    <div class="analysis" id="analysis-15"><p>冒号前面是主干：These strategies might bring you a nice, comfortable life，这些办法可能给你一个不错、安逸的生活。冒号就是「也就是」的意思。</p><p>冒号后面是三个例子，用逗号和 and 连起来：working at a job you like，做喜欢的工作；earning a decent salary，挣体面的工资；retiring while you're still young and healthy，趁年轻健康就退休。</p></div>
+    <span class="sentence" data-idx="16">But most of us today have to look <span class="tip" data-tip="look beyond|向……之外看｜beyond 是「超出、在……之外」。look beyond the little box called career = 别被「职业」这个小盒子框住，往外看｜beyond belief 难以置信，beyond my ability 超出我的能力" data-level="选必">beyond</span> the little box called “<span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>”.</span>
+    <div class="translation-inline">事实上，打算在同一个领域或行业工作一辈子，已经不现实了。原因之一是科技。你现在掌握的技能，不太可能一直管用，也不太可能够你撑过整个职业生涯。事实上，它们很可能很快就过时了。到时候你怎么办？努力工作？中彩票？抱最好的希望？你也许会走运。这些办法也许能给你舒适安逸的生活：做着喜欢的工作，拿着体面的薪水，趁着年轻健康就退休。但我们今天大多数人都得看到“职业”这个小盒子之外。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">什么</span><span class="sb-core">The skills</span> <span class="sb-chip sb-ins-chip">你现在有的</span><span class="sb-ins">you have now</span> <span class="sb-chip sb-core-chip">不太可能</span><span class="sb-core">are unlikely to remain relevant and be enough</span> <span class="sb-chip sb-rest-chip">够干什么</span><span class="sb-rest">to help you through your entire career.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The skills ... are unlikely to remain relevant and be enough</em><span class="arrow">→</span>这些技能不太可能一直管用、够用</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>you have now</em><span class="arrow">→</span>是哪些技能：你现在手里有的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to help you through your entire career</em><span class="arrow">→</span>够什么：撑过你整个职业生涯</div></div></div><div class="sb-tip">💡 名词后面直接跟「you + 动词」（The skills you have now），是在说「哪些」：你现在有的那些技能。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">办法带来什么</span><span class="sb-core">These strategies might bring you a nice, comfortable life:</span> <span class="sb-chip sb-rest-chip">例子一</span><span class="sb-rest">working at a job you like,</span> <span class="sb-chip sb-rest-chip">例子二</span><span class="sb-rest">earning a decent salary</span> <span class="sb-chip sb-rest-chip">例子三</span><span class="sb-rest">and retiring while you're still young and healthy.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>These strategies might bring you a nice, comfortable life</em><span class="arrow">→</span>这些办法可能给你舒服的生活</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>working at a job you like</em><span class="arrow">→</span>冒号后面是例子一：做喜欢的工作</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>earning a decent salary</em><span class="arrow">→</span>例子二：挣体面的工资</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and retiring while you're still young and healthy</em><span class="arrow">→</span>例子三：趁年轻健康就退休</div></div></div><div class="sb-tip">💡 冒号 : 后面常常是在「举例说明」，一串 doing 用逗号和 and 连起来，就是并排的几件事。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="17">If you think you can work eight hours a day and build a <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>, <span class="tip" data-tip="think again|再想想，重新考虑｜If you think..., think again. = 如果你是这么想的，那你得重新想想（你想错了）。口语里提醒对方「别太天真」">think again</span>.</span>
+    <span class="sentence" data-idx="18">You might be able to keep your job if you finish what you are asked to do, but this is <span class="tip" data-tip="hardly|几乎不，根本不｜hardly 不是「努力地」（努力是 hard）！hardly = 几乎不，带否定味。this is hardly a recipe = 这根本算不上……｜hardly ever 几乎从不。高考常考：hardly 和 hard 意思差很远">hardly</span> a <span class="tip" data-tip="recipe for|……的秘诀，……的办法｜recipe 本来是「菜谱」，做菜的配方。a recipe for success = 成功的配方 = 成功的诀窍｜hardly a recipe for great career success = 这可算不上职业成功的诀窍。作文好用的比喻" data-level="拓展">recipe for</span> great <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span> success.</span>
+    <span class="sentence" data-idx="19"><span class="tip" data-tip="Instead|而是，相反｜前面说「做完分内的事」不够，Instead 一转：而是要找更聪明的办法｜instead of + doing 而不是做……。作文里的转折词">Instead</span>, you'd <span class="tip" data-tip="better keep looking for|最好不断去找｜had better do sth = 最好做某事（带劝告的语气）。you'd = you had。keep doing = 不断做，keep looking for = 不停地找｜高考常考：had better + 动词原形，否定 had better not do">better keep looking for</span> smarter ways to do your work.</span>
+    <span class="sentence" data-idx="20">You'll need to be a <span class="tip" data-tip="risk taker|敢冒险的人｜risk 是「风险」，take a risk = 冒险，risk taker = 敢尝试、不怕失败的人｜take risks 冒险，at risk 处于危险中">risk taker</span>, an <span class="tip" data-tip="innovator|创新者｜innovate 创新，innovation 创新（名词），innovative 有创新精神的。-or / -er 表示「做……的人」｜同一家：innovate → innovator → innovation → innovative。作文常用：innovation 创新" data-level="拓展">innovator</span>, a <span class="tip" data-tip="problem solver|解决问题的人｜solve 是「解决」，加 -er 表示「做……的人」，和 teacher、worker 一样。solve a problem 解决问题｜同一家：solve → solver → solution 解决办法">problem solver</span>, and a hard worker.</span>
+    <span class="sentence" data-idx="21">Keep doing this, and you can become an <span class="tip" data-tip="expert|专家，行家｜an expert in/on sth = 某方面的专家｜according to experts 专家表示（作文好用）" data-level="选必">expert</span> or a <span class="tip" data-tip="specialist|专家，专科医生｜special 是「特别的」，specialize 专攻，specialist = 专攻某一方面的人。expert 是「很懂」，specialist 强调「专门」｜a heart specialist 心脏专科医生" data-level="拓展">specialist</span> in something one day.</span>
+    <span class="sentence" data-idx="22">You have a chance to choose to build a <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>, <span class="tip" data-tip="rather than|而不是｜A rather than B = 是 A 而不是 B。choose to build a career, rather than being told to stay or to go = 自己选择去打拼事业，而不是被人通知留下或走人｜would rather do A than do B 宁愿……也不……（高考常考）" data-level="选必">rather than</span> being told to stay or to go.</span>
+    <div class="translation-inline">如果你以为每天工作八小时就能打造出事业，那你得再想想。只要完成别人交给你的任务，你也许能保住工作，但这根本算不上事业大获成功的秘诀。相反，你最好不断寻找更聪明的办法来做好工作。你需要成为敢冒险的人、创新者、解决问题的人，还要能吃苦。坚持这样做，总有一天你会成为某方面的专家。你有机会选择去打拼事业，而不是被人告知是去是留。</div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="23">Jobs and <span class="tip" data-tip="occupations|职业｜occupy 是「占据」，occupation = 占去你时间的事 = 职业。Jobs and occupations = 各种工作和职业｜填表格时的 Occupation 一栏就是「职业」。同义 job, profession" data-level="拓展">occupations</span> <span class="tip" data-tip="come and go|来来去去｜come and go = 出现又消失。jobs and occupations come and go = 工作和行业起起落落，很不稳定｜Fashions come and go. 时尚来了又走">come and go</span> at <span class="tip" data-tip="an amazing pace|惊人的速度｜pace 是「步伐、速度」，at a fast pace 快速地。amazing 是「令人惊叹的」，amaze 使惊讶｜keep pace with 跟上。at an amazing pace = 速度快得惊人" data-level="拓展">an amazing pace</span> these days.</span>
+    <span class="sentence complex" data-idx="24">If you think you can't be <span class="tip" data-tip="replaced by|被……取代｜place 是「位置」，re- 是「再」，replace = 把位置换成别的。be replaced by sth = 被……取代。replace A with B 用 B 取代 A｜replacement 替代品">replaced by</span> <span class="tip" data-tip="software|软件｜soft（软）+ ware（物品），和 hardware 硬件是一对。手机里的 app 就是 software" data-level="选必">software</span>, or your job can't be <span class="tip" data-tip="outsourced to|外包给｜out 是「外面」，把活儿交给公司外面的人或机器去做。can't be outsourced to some robots on the moon = 夸张的说法：连月球上的机器人都接不走你的活？别天真了｜超纲词，靠上下文猜" data-level="超纲">outsourced to</span> some robots on the moon, you are wrong.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">如果你以为</span><span class="sb-ins">If you think</span> <span class="sb-chip sb-rest-chip">你以为一</span><span class="sb-rest">you can't be replaced by software,</span> <span class="sb-chip sb-rest-chip">你以为二</span><span class="sb-rest">or your job can't be outsourced to some robots on the moon,</span> <span class="sb-chip sb-core-chip">结论</span><span class="sb-core">you are wrong.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>you are wrong</em><span class="arrow">→</span>你错了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If you think you can't be replaced by software</em><span class="arrow">→</span>你以为什么：你不会被软件取代</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or your job can't be outsourced to some robots on the moon</em><span class="arrow">→</span>或者：你的工作不会外包给机器人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>If you think</em><span class="arrow">→</span>这些全是「如果你这么想」</div></div></div><div class="sb-tip">💡 If you think ..., you are wrong. 是作者在「纠正你」。If 后面一大堆是「你的想法」，真正的态度在最后。</div></div>
+    <div class="analysis" id="analysis-24"><p>开头 If you think 是「如果你以为」。你以为什么？两件事：you can't be replaced by software，你不会被软件取代；or your job can't be outsourced to some robots on the moon，或者你的工作不会外包给月球上的机器人。</p><p>主干在最后：you are wrong，你错了。读这种句子，先找最后的结论：前面一大堆都是「你以为」，结论就是「你想错了」。</p></div>
+    <span class="sentence" data-idx="25">What if your job <span class="tip" data-tip="disappears|消失｜appear 是「出现」，dis- 表示相反，disappear = 不见了。What if your job disappears? = 要是你的工作没了呢？｜同一家：appear → disappear → disappearance 消失">disappears</span> after working for 10 years in the <span class="tip" data-tip="field|领域，行业｜这里的 field 不是「田野」，是工作的领域。the same field = 同一个行业。in the field of science 在科学领域｜高考阅读高频">field</span>?</span>
+    <span class="sentence" data-idx="26">You may have to go back to the classroom and <span class="tip" data-tip="be retrained|接受再培训｜train 是「培训」，re- 是「再」，retrain = 再培训一次。be retrained in order to qualify = 为了取得资格而重新培训｜re- 例子：rewrite 重写，redo 重做">be retrained</span> <span class="tip" data-tip="in order to|为了……｜in order to do = 为了做，比 to do 更正式，更强调目的。in order to qualify to work = 为了取得工作资格｜in order not to 为了不……。作文好用">in order to</span> <span class="tip" data-tip="qualify to work|取得资格去做……｜qualify to do sth = 取得做某事的资格，比如考证书、拿学历。be qualified for a job 胜任一份工作｜qualification 资格、证书（简历里常见）" data-level="拓展">qualify to work</span> in another <span class="tip" data-tip="field|领域，行业｜这里的 field 不是「田野」，是工作的领域。the same field = 同一个行业。in the field of science 在科学领域｜高考阅读高频">field</span>.</span>
+    <span class="sentence" data-idx="27">In fact, <span class="tip" data-tip="in all likelihood|十有八九，很可能｜likely 是「可能的」，likelihood = 可能性。in all likelihood = 从所有可能性看，最有可能的是 = 很可能｜同一家：likely → unlikely → likelihood。同义 most likely" data-level="选必">in all likelihood</span>, you will have to do this <span class="tip" data-tip="multiple times|好多次｜multiple 是「多个的、多次的」，multiple times = 很多次，不止一次。multi- 表示「多」｜multiple choice 选择题（四选一就是它，高考常见）" data-level="拓展">multiple times</span>.</span>
+    <span class="sentence" data-idx="28">But you can <span class="tip" data-tip="be prepared for|对……有准备｜prepare 是「准备」，be prepared for = 事先做好了准备。But you can be prepared for developments and changes = 但你可以提前做好应对变化的准备｜be prepared to do 愿意做；preparation 准备（名词）">be prepared for</span> <span class="tip" data-tip="developments|新发展，新情况｜develop 是「发展」，development 名词。developments and changes = 各种新发展、新变化，用复数，指一件件新动向｜develop skills 培养技能（后面出现的 develop 同一家）">developments</span> and changes before you are <span class="tip" data-tip="thrown out of|被赶出，被踢出｜throw 是「扔」，throw out = 扔出去。be thrown out of a career = 被一脚踢出这个行业，不是你自己要走的｜throw away 扔掉">thrown out of</span> a <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>.</span>
+    <span class="sentence" data-idx="29">It is <span class="tip" data-tip="entirely|完全地｜entire 是「整个的」，entirely = 整个地 = 完全。It is entirely your choice = 完全由你来选｜同一家：entire → entirely。同义 completely" data-level="选必">entirely</span> your choice to learn, or to be <span class="tip" data-tip="forced to|被迫……｜force 是「强迫」，be forced to do sth = 被迫做某事。to learn, or to be forced to learn = 主动学，还是被逼着学｜force sb to do 强迫某人做。force 也指「力量」">forced to</span> learn.</span>
+    <div class="translation-inline">如今，工作和职业以惊人的速度来来去去。如果你认为自己不会被软件取代，或者工作不会外包给月球上的机器人，那你就错了。如果你的工作在你干了十年之后消失了呢？你也许得回到教室重新接受培训，才有资格从事另一个领域的工作。事实上，你很可能得这样做好多次。但在你被赶出一个行业之前，你可以为各种发展和变化做好准备。是学习，还是被迫学习，完全由你自己选择。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">如果你以为</span><span class="sb-ins">If you think</span> <span class="sb-chip sb-rest-chip">你以为一</span><span class="sb-rest">you can't be replaced by software,</span> <span class="sb-chip sb-rest-chip">你以为二</span><span class="sb-rest">or your job can't be outsourced to some robots on the moon,</span> <span class="sb-chip sb-core-chip">结论</span><span class="sb-core">you are wrong.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>you are wrong</em><span class="arrow">→</span>你错了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If you think you can't be replaced by software</em><span class="arrow">→</span>你以为什么：你不会被软件取代</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or your job can't be outsourced to some robots on the moon</em><span class="arrow">→</span>或者：你的工作不会外包给机器人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>If you think</em><span class="arrow">→</span>这些全是「如果你这么想」</div></div></div><div class="sb-tip">💡 If you think ..., you are wrong. 是作者在「纠正你」。If 后面一大堆是「你的想法」，真正的态度在最后。</div></div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="30"><span class="tip" data-tip="In short|总之，简而言之｜short 是「短」，in short = 简短地说，用来总结全文｜同义 In a word, All in all。作文结尾好用">In short</span>, if you want to <span class="tip" data-tip="succeed in|在……方面成功｜succeed in doing sth = 成功做成某事｜同一家：succeed 动词 → success 成功（名词）→ successful 成功的 → successfully 成功地。高考常考 succeed in doing">succeed in</span> a <span class="tip" data-tip="21st century|21 世纪｜century = 一百年。the 21st century 读作 the twenty-first century｜the twentieth century 二十世纪，高考阅读常见">21st century</span> <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>, you will have to develop new <span class="tip" data-tip="essential|必不可少的，极其重要的｜essential skills = 必备技能。比 important 更强，缺了就不行｜be essential to/for ...，同义 necessary" data-level="拓展">essential</span> skills.</span>
+    <span class="sentence" data-idx="31"><span class="tip" data-tip="Lifetime|一生，终身｜life（生命）+ time（时间）= 一辈子。lifetime security = 一辈子的保障｜a once-in-a-lifetime chance 一生只有一次的机会" data-level="超纲">Lifetime</span> <span class="tip" data-tip="security|保障，安全感｜secure 是「安全的、稳定的」。job security = 工作的稳定，不用担心失业。security 在机场是安检｜safety 偏人身安全，security 偏稳定有保障" data-level="拓展">security</span> from one <span class="tip" data-tip="employer|雇主，老板｜employ 是「雇用」，加 -er 是做这件事的人，employer = 雇人的人 = 老板、用人单位。employee 是被雇的人，员工｜同一家：employ → employer → employee → employment 就业" data-level="拓展">employer</span> is <span class="tip" data-tip="no longer|不再｜no longer = not ... any more。Lifetime security is no longer certain = 终身保障已经不确定了｜书面语，作文好用">no longer</span> certain or even <span class="tip" data-tip="likely|可能的｜be likely to do = 很可能做。certain or even likely = 确定，甚至只是有可能｜同一家：likely → unlikely 不太可能 → likelihood 可能性" data-level="选必">likely</span>.</span>
+    <span class="sentence complex" data-idx="32"><span class="tip" data-tip="The truth is that|事实是……｜truth 是「真相」，true 的名词。The truth is that... 后面是作者要强调的核心观点｜作文好用：The truth is that ...">The truth is that</span> you are the boss of your <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择｜本单元名字 Careers 就是它的复数" data-level="拓展">career</span>, and <span class="tip" data-tip="it is up to you to decide|由你来决定｜it is up to sb to do sth = 该由某人去决定。It is up to you. = 你说了算｜口语里 It's up to you. 随你便">it is up to you to decide</span> what you can do and how well you can do it.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">事实是</span><span class="sb-core">The truth is</span> <span class="sb-chip sb-core-chip">你是老板</span><span class="sb-core">that you are the boss of your career,</span> <span class="sb-chip sb-core-chip">由你决定</span><span class="sb-core">and it is up to you to decide</span> <span class="sb-chip sb-rest-chip">决定什么</span><span class="sb-rest">what you can do and how well you can do it.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>The truth is that you are the boss of your career</em><span class="arrow">→</span>先读第一半：事实是你才是自己事业的老板</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and it is up to you to decide</em><span class="arrow">→</span>and 后面又一句：由你来决定（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>what you can do and how well you can do it</em><span class="arrow">→</span>决定什么：你能做什么、能做到多好</div></div></div><div class="sb-tip">💡 The truth is that ... 后面就是作者想强调的话。it is up to you to do ... 里的 it 先占位，真正要做的事在 to 后面。</div></div>
+    <div class="analysis" id="analysis-32"><p>主干：The truth is that you are the boss of your career，事实是，你才是自己事业的老板。The truth is that 是在说：下面要说的才是重点。</p><p>and 后面又是一句：it is up to you to decide what you can do and how well you can do it，由你来决定你能做什么、能做到多好。这里 it 先占位，真正要说的在 to decide 后面。</p></div>
+    <span class="sentence" data-idx="33">Are you ready for this?</span>
+    <div class="translation-inline">总之，如果你想在 21 世纪的职业中取得成功，就必须培养新的必备技能。从一个雇主那里获得终身保障，已经不再确定，甚至也不太可能了。事实是，你才是自己事业的老板，你能做什么、能做到多好，都由你来决定。你准备好了吗？</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">事实是</span><span class="sb-core">The truth is</span> <span class="sb-chip sb-core-chip">你是老板</span><span class="sb-core">that you are the boss of your career,</span> <span class="sb-chip sb-core-chip">由你决定</span><span class="sb-core">and it is up to you to decide</span> <span class="sb-chip sb-rest-chip">决定什么</span><span class="sb-rest">what you can do and how well you can do it.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>The truth is that you are the boss of your career</em><span class="arrow">→</span>先读第一半：事实是你才是自己事业的老板</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and it is up to you to decide</em><span class="arrow">→</span>and 后面又一句：由你来决定（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>what you can do and how well you can do it</em><span class="arrow">→</span>决定什么：你能做什么、能做到多好</div></div></div><div class="sb-tip">💡 The truth is that ... 后面就是作者想强调的话。it is up to you to do ... 里的 it 先占位，真正要做的事在 to 后面。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（31个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="field" onclick="vocabClick(this.dataset.w)">field</span>
+          <span class="vocab-meaning">领域，行业</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里的 field 不是「田野」，是工作的领域。the same field = 同一个行业。in the field of science 在科学领域<br>高考阅读高频</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="industry" onclick="vocabClick(this.dataset.w)">industry</span>
+          <span class="vocab-meaning">行业，工业</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">industry 可以是「工业」，也指某个行业：the film industry 电影业，the tourism industry 旅游业<br>industrial 工业的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="technology" onclick="vocabClick(this.dataset.w)">technology</span>
+          <span class="vocab-meaning">技术，科技</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">technology 是科技，technical 是「技术的」。new technology 新技术<br>高考话题常见：the development of technology</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="comfortable" onclick="vocabClick(this.dataset.w)">comfortable</span>
+          <span class="vocab-meaning">舒服的，安逸的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">comfort 是「舒适」，加 -able 变形容词。a comfortable life 舒服的日子，a comfortable chair 舒服的椅子<br>反义 uncomfortable</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hardly" onclick="vocabClick(this.dataset.w)">hardly</span>
+          <span class="vocab-meaning">几乎不，根本不</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hardly 不是「努力地」（努力是 hard）！hardly = 几乎不，带否定味。this is hardly a recipe = 这根本算不上……<br>hardly ever 几乎从不。高考常考：hardly 和 hard 意思差很远</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Instead" onclick="vocabClick(this.dataset.w)">Instead</span>
+          <span class="vocab-meaning">而是，相反</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">前面说「做完分内的事」不够，Instead 一转：而是要找更聪明的办法<br>instead of + doing 而不是做……。作文里的转折词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappears" onclick="vocabClick(this.dataset.w)">disappears</span>
+          <span class="vocab-meaning">消失</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是「出现」，dis- 表示相反，disappear = 不见了。What if your job disappears? = 要是你的工作没了呢？<br>同一家：appear → disappear → disappearance 消失</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="be prepared for" onclick="vocabClick(this.dataset.w)">prepare</span>
+          <span class="vocab-meaning">准备</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">prepare for sth = 为某事做准备；be prepared for = 已做好准备。<br>preparation 准备（名词） &nbsp;·&nbsp; prepare oneself for 让自己准备好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="developments" onclick="vocabClick(this.dataset.w)">developments</span>
+          <span class="vocab-meaning">新发展，新情况</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">develop 是「发展」，development 名词。developments and changes = 各种新发展、新变化，用复数，指一件件新动向<br>develop skills 培养技能（后面出现的 develop 同一家）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="forced to" onclick="vocabClick(this.dataset.w)">force</span>
+          <span class="vocab-meaning">强迫；力量</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">be forced to do sth = 被迫做某事；force sb to do sth = 强迫某人做。<br>by force 靠武力 &nbsp;·&nbsp; force 也指力量</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="succeed in" onclick="vocabClick(this.dataset.w)">succeed</span>
+          <span class="vocab-meaning">成功</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">succeed in doing sth = 成功做成某事。<br>success → successful → successfully 同一家 &nbsp;·&nbsp; succeed 还有「继承」，高考以「成功」为主</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="regularly" onclick="vocabClick(this.dataset.w)">regularly</span>
+          <span class="vocab-meaning">经常，普遍地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">regular 是「有规律的」，regularly = 有规律地、经常地。这里是说那时候大多数人都这么做<br>regular exercise 经常锻炼，regular customer 常客</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="retirement" onclick="vocabClick(this.dataset.w)">retirement</span>
+          <span class="vocab-meaning">退休</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">retire 是「退休」，retirement 是名词。from graduation until retirement = 从毕业到退休<br>同一家：retire → retirement → retiring 退休（后面也会出现）→ retired 已退休的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="strategies" onclick="vocabClick(this.dataset.w)">strategies</span>
+          <span class="vocab-meaning">策略，办法</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">strategy 是为达到目的想出来的大办法，复数 strategies。前面 Work hard? Win the lottery? Hope for the best? 就是三种「策略」<br>a good strategy 好办法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="retiring" onclick="vocabClick(this.dataset.w)">retiring</span>
+          <span class="vocab-meaning">退休</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">retire 退休，retiring while you are still young = 趁还年轻就退休<br>同一家：retire → retirement 退休 → retired 已退休的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="expert" onclick="vocabClick(this.dataset.w)">expert</span>
+          <span class="vocab-meaning">专家，行家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">an expert in/on sth = 某方面的专家<br>according to experts 专家表示（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="replaced by" onclick="vocabClick(this.dataset.w)">replace</span>
+          <span class="vocab-meaning">取代，替换</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">replace A with B = 用 B 取代 A；be replaced by = 被取代。<br>replacement 替代品 &nbsp;·&nbsp; place 位置 → re-place = 把位置换成别的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="software" onclick="vocabClick(this.dataset.w)">software</span>
+          <span class="vocab-meaning">软件</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">soft（软）+ ware（物品），和 hardware 硬件是一对。手机里的 app 就是 software</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="entirely" onclick="vocabClick(this.dataset.w)">entirely</span>
+          <span class="vocab-meaning">完全地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">entire 是「整个的」，entirely = 整个地 = 完全。It is entirely your choice = 完全由你来选<br>同一家：entire → entirely。同义 completely</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="likely" onclick="vocabClick(this.dataset.w)">likely</span>
+          <span class="vocab-meaning">可能的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">be likely to do = 很可能做。certain or even likely = 确定，甚至只是有可能<br>同一家：likely → unlikely 不太可能 → likelihood 可能性</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="profession" onclick="vocabClick(this.dataset.w)">profession</span>
+          <span class="vocab-meaning">职业，行业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">指需要专门知识或培训的职业，比如医生、老师、律师。the same profession as them = 和他们同样的职业<br>形容词 professional 专业的。同义 job（泛指）、occupation（后面出现）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="practical" onclick="vocabClick(this.dataset.w)">practical</span>
+          <span class="vocab-meaning">实际的，可行的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">practice 是「实践」，practical = 在现实里行得通的。isn't practical = 行不通、不现实。practical advice 实用的建议<br>别和 practice 混；反义 impractical</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="career" onclick="vocabClick(this.dataset.w)">career</span>
+          <span class="vocab-meaning">职业生涯，事业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">career 指一个人一辈子走的职业道路，job 才是具体的一份工作。build a career 打拼事业，career choice 职业选择<br>本单元名字 Careers 就是它的复数</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="decent" onclick="vocabClick(this.dataset.w)">decent</span>
+          <span class="vocab-meaning">像样的，不错的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">a decent salary = 过得去、体面的工资，不是最高，但够用。a decent job 像样的工作<br>decent 也有「正派的」意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="salary" onclick="vocabClick(this.dataset.w)">salary</span>
+          <span class="vocab-meaning">薪水，工资</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">earn 是「挣」，earn a salary = 挣工资。monthly salary 月薪，high salary 高薪<br>salary 按月/年算，wage 按小时/天算</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="innovator" onclick="vocabClick(this.dataset.w)">innovator</span>
+          <span class="vocab-meaning">创新者</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">innovate 创新，innovation 创新（名词），innovative 有创新精神的。-or / -er 表示「做……的人」<br>同一家：innovate → innovator → innovation → innovative。作文常用：innovation 创新</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="specialist" onclick="vocabClick(this.dataset.w)">specialist</span>
+          <span class="vocab-meaning">专家，专科医生</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">special 是「特别的」，specialize 专攻，specialist = 专攻某一方面的人。expert 是「很懂」，specialist 强调「专门」<br>a heart specialist 心脏专科医生</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="occupations" onclick="vocabClick(this.dataset.w)">occupations</span>
+          <span class="vocab-meaning">职业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">occupy 是「占据」，occupation = 占去你时间的事 = 职业。Jobs and occupations = 各种工作和职业<br>填表格时的 Occupation 一栏就是「职业」。同义 job, profession</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="essential" onclick="vocabClick(this.dataset.w)">essential</span>
+          <span class="vocab-meaning">必不可少的，极其重要的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">essential skills = 必备技能。比 important 更强，缺了就不行<br>be essential to/for ...，同义 necessary</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="security" onclick="vocabClick(this.dataset.w)">security</span>
+          <span class="vocab-meaning">保障，安全感</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">secure 是「安全的、稳定的」。job security = 工作的稳定，不用担心失业。security 在机场是安检<br>safety 偏人身安全，security 偏稳定有保障</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="employer" onclick="vocabClick(this.dataset.w)">employer</span>
+          <span class="vocab-meaning">雇主，老板</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">employ 是「雇用」，加 -er 是做这件事的人，employer = 雇人的人 = 老板、用人单位。employee 是被雇的人，员工<br>同一家：employ → employer → employee → employment 就业</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出作者的主要观点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：「劝你行动」的文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇文章是在「劝你」：作者从过去讲到现在，再讲到你该怎么办。读这类文章，可以抓 3 个地方：</p>
+    <p style="margin-bottom:6px;"><strong>① 先过去，后现在：找对比。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一段 <em>Up until the 1980s</em>（过去）…… <em>How times have changed!</em>（现在）。看到 Up until、In your grandparents' time 这样的时间词，就知道在说「过去」；看到 now、these days、today 就是「现在」。高考阅读里「过去 vs 现在」常常出题。</p>
+    <p style="margin-bottom:6px;"><strong>② 看作者自问自答：问题后面就是观点。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;"><em>And then what will you do? Work hard? Win the lottery? Hope for the best?</em> 作者一连抛出几个问题，其实是在说：这些办法都不够。看到连续的问句，别当成真的在问你，答案就在后面一两句。</p>
+    <p style="margin-bottom:6px;"><strong>③ 结论在 In short：「你是自己的老板」。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后一段 <em>In short</em> 之后就是全文总结：想成功就得培养新技能，<em>you are the boss of your career</em>。这也是题目名字 <em>Meet the New Boss: You</em> 的意思。读阅读理解时，先看开头、再看 In short 之后，主旨基本就清楚了。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">follow in one's footsteps</div><div class="writing-phrase-cn">走某人走过的路，追随某人</div><div class="writing-phrase-src">原句：<em>followed in their parents' footsteps</em></div><div class="writing-phrase-use">作文套用：I want to <em>follow in my father's footsteps</em> and become a teacher. 写自己的理想、榜样，比 be like 有味道。</div></div><div class="writing-phrase"><div class="writing-phrase-en">have no intention of doing</div><div class="writing-phrase-cn">根本不打算做……</div><div class="writing-phrase-src">原句：<em>Most people now have no intention of following in their parents' footsteps</em></div><div class="writing-phrase-use">作文套用：I <em>have no intention of</em> giving up. 表达决心或拒绝，语气比 don't want to 强得多。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Instead, you'd better ...</div><div class="writing-phrase-cn">相反，你最好……</div><div class="writing-phrase-src">原句：<em>Instead, you'd better keep looking for smarter ways to do your work.</em></div><div class="writing-phrase-use">作文套用：<em>Instead</em>, you'd better <em>make a plan and stick to it</em>. 建议信里先否定一种做法，再给出更好的建议。</div></div><div class="writing-phrase"><div class="writing-phrase-en">rather than doing</div><div class="writing-phrase-cn">而不是做……</div><div class="writing-phrase-src">原句：<em>rather than being told to stay or to go</em></div><div class="writing-phrase-use">作文套用：Choose to study <em>rather than</em> waste time. 把「选这个而不是那个」写进一句话里，对比鲜明。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be unlikely to do</div><div class="writing-phrase-cn">不太可能做……</div><div class="writing-phrase-src">原句：<em>The skills you have now are unlikely to remain relevant</em></div><div class="writing-phrase-use">作文套用：Such habits are <em>unlikely to</em> last long. 表示预测，语气比 can't 缓和、更像书面语。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is up to sb to do</div><div class="writing-phrase-cn">由某人来决定</div><div class="writing-phrase-src">原句：<em>it is up to you to decide what you can do</em></div><div class="writing-phrase-use">作文套用：It is up to us to protect the environment. 倡议书里强调「责任在我们自己」，很有力量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In short, ...</div><div class="writing-phrase-cn">总之……</div><div class="writing-phrase-src">原句：<em>In short, if you want to succeed in a 21st century career, you will have to develop new essential skills.</em></div><div class="writing-phrase-use">作文套用：<em>In short</em>, reading makes us wiser. 作文最后一段的开头，可以直接这样收尾。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">In fact</span><span class="conn-item">Instead</span><span class="conn-item">rather than</span><span class="conn-item">hence</span><span class="conn-item">In short</span><span class="conn-item">And then</span><span class="conn-item">But</span><div class="conn-note">In fact 说实际情况，Instead 说相反的，In short 收尾总结。作文里把 and / but / so 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Up until the 1980s, people in many countries regularly followed in their parents' footsteps by working in the family business or joining the same profession as them.",
+  "You'd follow your father to sea, onto the farm or into the workshop.",
+  "You'd follow your mother into the kitchen or sewing room.",
+  "In your grandparents' time, there was the prospect of doing the same job from graduation until retirement.",
+  "How times have changed!",
+  "Most people now have no intention of following in their parents' footsteps or even staying at one job for very long.",
+  "In fact, planning to work in the same field or industry for your entire working life just isn't practical anymore.",
+  "One reason for this is technology.",
+  "The skills you have now are unlikely to remain relevant and be enough to help you through your entire career.",
+  "In fact, they will probably be out of date very soon.",
+  "And then what will you do?",
+  "Work hard?",
+  "Win the lottery?",
+  "Hope for the best?",
+  "You might be lucky.",
+  "These strategies might bring you a nice, comfortable life: working at a job you like, earning a decent salary and retiring while you're still young and healthy.",
+  "But most of us today have to look beyond the little box called “career”.",
+  "If you think you can work eight hours a day and build a career, think again.",
+  "You might be able to keep your job if you finish what you are asked to do, but this is hardly a recipe for great career success.",
+  "Instead, you'd better keep looking for smarter ways to do your work.",
+  "You'll need to be a risk taker, an innovator, a problem solver, and a hard worker.",
+  "Keep doing this, and you can become an expert or a specialist in something one day.",
+  "You have a chance to choose to build a career, rather than being told to stay or to go.",
+  "Jobs and occupations come and go at an amazing pace these days.",
+  "If you think you can't be replaced by software, or your job can't be outsourced to some robots on the moon, you are wrong.",
+  "What if your job disappears after working for 10 years in the field?",
+  "You may have to go back to the classroom and be retrained in order to qualify to work in another field.",
+  "In fact, in all likelihood, you will have to do this multiple times.",
+  "But you can be prepared for developments and changes before you are thrown out of a career.",
+  "It is entirely your choice to learn, or to be forced to learn.",
+  "In short, if you want to succeed in a 21st century career, you will have to develop new essential skills.",
+  "Lifetime security from one employer is no longer certain or even likely.",
+  "The truth is that you are the boss of your career, and it is up to you to decide what you can do and how well you can do it.",
+  "Are you ready for this?"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U7L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u7l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u7l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u7l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

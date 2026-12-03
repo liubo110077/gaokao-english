@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必二 · Unit 5 · Understanding</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必二 · Unit 5 · Understanding</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第二册 · Unit 5 Education · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">Understanding</div>
+
+  <div class="paragraph" id="para-q-bacon">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Who questions much|多提问的人｜questions 在这里是动词，question = 提出疑问、多问几个为什么。Who = 凡是……的人｜平时 question 是名词「问题」，这里变成动词用。名言的节奏是三个 much 连排：questions much，learn much，remember much">Who questions much</span>, <span class="tip" data-tip="shall learn|将会学到｜shall 是老式的 will，名言里常见。这句话翻成现代说法就是：Those who ask a lot will learn a lot. 爱提问的人，会学到很多｜记住：提问是学习的起点，后面整篇文章讲的就是这件事">shall learn</span> much, and remember much.</span>
+    <span class="sentence" data-idx="1">— <span class="tip" data-tip="Francis Bacon|弗朗西斯·培根，英国哲学家、政治家（1561–1626）｜名言「知识就是力量」常被认为出自他。Bacon 是姓" data-pn="1" data-level="超纲">Francis Bacon</span></span>
+    <div class="translation-inline">“多提问的人，会学到很多，记住很多。”——弗朗西斯·培根</div>
+  </div>
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="2">It <span class="tip" data-tip="seems|似乎，好像｜It seems obvious = 看上去很明显。seem + 形容词 / to do，说的是「看起来这样」，也许实际不是｜后面还会遇到 seem to be，同一个用法">seems</span> <span class="tip" data-tip="obvious|明显的，显而易见的｜一看就懂，不用多想。It is obvious that... = 很明显……｜同一家：obvious → obviously（加 -ly 变副词，明显地）。作文好用：It is obvious that...，Obviously, ..." data-level="选必">obvious</span> now how we <span class="tip" data-tip="acquire|获得，学到（知识、技能）｜比 get 正式。acquire knowledge 获取知识，acquire a new skill 学到新本领｜意思和 gain 差不多（后面第二段就有 gain knowledge）。作文里写「学到本领」用 acquire，比 get 高级" data-level="选必">acquire</span> <span class="tip" data-tip="knowledge|知识｜know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s｜gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge">knowledge</span> and <span class="tip" data-tip="understanding|理解，懂｜understand 你认识，加 -ing 变名词，指对事物「明白了其中的道理」。knowledge 是知道的事，understanding 是明白为什么，所以课文总把它们放一起｜understanding 还可以说一个人「通情达理」：an understanding teacher 善解人意的老师">understanding</span>.</span>
+    <span class="sentence" data-idx="3"><span class="tip" data-tip="To start with|首先，起初｜要一件件排顺序时，第一件事就用它。后面的 Then（然后）、After that（在那之后）接着往下排｜同义：First of all，to begin with。作文里排顺序好用：To start with, ... Then, ... After that, ...">To start with</span>, we need questions.</span>
+    <span class="sentence" data-idx="4">Then, to find answers, we <span class="tip" data-tip="observe|观察｜认真、仔细地看，像科学家盯着一个东西看变化。observe the world = 仔细观察周围的世界｜比 look、see 更认真，作文里写观察用它好看：observe carefully 仔细观察" data-level="选必">observe</span> the world around us and study <span class="tip" data-tip="the facts|事实｜fact 是真的、能被证明的事。study the facts = 研究事实，而不是凭感觉猜｜in fact 事实上（后面还会碰到）；Facts are facts. 事实就是事实。后面第二段会说：相信教会胜过相信事实">the facts</span>.</span>
+    <span class="sentence" data-idx="5">After that, we <span class="tip" data-tip="consider|考虑，思考｜好好想一想。consider possible answers = 把可能的答案一个个想一遍｜高考常考：consider doing sth 考虑做某事（后面接 doing，不接 to do）；consider 后面不能直接接 to do">consider</span> possible answers and <span class="tip" data-tip="test|检验，试验｜平时你见的是「考试」，这里是动词：拿事实去试一试这个答案对不对。test each = 把每一个都试一遍｜做实验就是 test 一个想法行不行得通">test</span> each to find the right ones.</span>
+    <span class="sentence complex" data-idx="6">Although today we <span class="tip" data-tip="are more used to|更习惯于……｜be used to + 名词 / doing = 习惯于做某事。注意这个 to 是个介词，后面接 typing 这样的 -ing 形式｜别和 used to do（过去常常做）搞混，高考常考：I am used to getting up early. 我习惯早起">are more used to</span> typing a few <span class="tip" data-tip="key words|关键词｜key 是钥匙，也是「关键的」，key words = 能打开答案的几个关键字。typing a few key words = 敲进去几个词｜key point 要点，key to success 成功的关键">key words</span> into a <span class="tip" data-tip="search engine|搜索引擎｜search 是搜、找，engine 是引擎（发动机）。就是百度、谷歌这种帮你找答案的工具｜search 作动词：search the Internet 上网搜索" data-level="选必">search engine</span> and waiting for the Internet to give us an answer, modern scientists and <span class="tip" data-tip="thinkers|思想家，爱思考的人｜think 想 + -er = 想东西的人，就像 teach → teacher。scientists and thinkers = 科学家和思想家｜同一家：think → thinker → thinking">thinkers</span> are still solving the world's problems with this type of <span class="tip" data-tip="analysis|分析｜把一件事拆开，一点点看清楚。this type of analysis 指前面几句说的整套办法：提问、观察、研究事实、考虑答案、检验｜动词是 analyse（美式 analyze）。同一家：analyse → analysis。作文好用：analyse the problem 分析问题" data-level="超纲">analysis</span> — <span class="tip" data-tip="luckily|幸运地，幸好｜luck 是运气，lucky 是幸运的，lucky + -ly 变副词 luckily = 幸好。luckily for us = 对我们来说真幸运｜同一家：luck → lucky → luckily，反义 unluckily 不幸地。作文好用：Luckily, ...">luckily</span> for us.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">先让一步 · 先跳过</span><span class="sb-ins">Although today we are more used to typing a few key words into a search engine and waiting for the Internet to give us an answer,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">modern scientists and thinkers are still solving the world's problems</span> <span class="sb-chip sb-rest-chip">用什么办法</span><span class="sb-rest">with this type of analysis</span> <span class="sb-chip sb-rest-chip">顺口补一句</span><span class="sb-rest">— luckily for us.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>modern scientists and thinkers are still solving the world's problems</em><span class="arrow">→</span>现代科学家和思想家，还在解决世界上的问题</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>with this type of analysis</em><span class="arrow">→</span>用什么办法解决：用前面说的这种分析方法（提问、观察、检验）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Although today we are more used to typing ... and waiting ...</em><span class="arrow">→</span>虽然今天我们更习惯敲关键词、等答案</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>— luckily for us</em><span class="arrow">→</span>破折号后面是作者补的一句感叹：对我们真是幸运</div></div></div><div class="sb-tip">💡 Although 开头的一长串，通常是「让一步」，作者真正想说的在逗号后面。读到 Although ..., 就先放一放，直接去找逗号后面的主干。</div></div>
+    <div class="analysis" id="analysis-6"><p>这句话先让了一步。Although 开头这一长串，说的是现在的我们习惯了怎么做：敲几个关键词进搜索引擎，然后等网络给我们答案。读到逗号之前，先别管它，只要知道这是在说「今天的人图省事」。</p><p>逗号后面才是主干：modern scientists and thinkers are still solving the world's problems with this type of analysis，现代的科学家和思想家，还是在用这种分析的办法解决世界上的问题。最后 luckily for us 是作者顺口补一句：对我们来说真幸运。</p></div>
+    <div class="translation-inline">现在看来，我们怎样获得知识和理解，似乎是显而易见的。首先，我们需要问题。然后，为了找到答案，我们观察周围的世界，研究事实。之后，我们考虑各种可能的答案，并逐一检验，找出正确的那些。虽然今天我们更习惯于把几个关键词敲进搜索引擎，然后等着网络给我们一个答案，但现代的科学家和思想家仍然在用这种分析方法解决世界上的问题——对我们来说真是幸运。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">先让一步 · 先跳过</span><span class="sb-ins">Although today we are more used to typing a few key words into a search engine and waiting for the Internet to give us an answer,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">modern scientists and thinkers are still solving the world's problems</span> <span class="sb-chip sb-rest-chip">用什么办法</span><span class="sb-rest">with this type of analysis</span> <span class="sb-chip sb-rest-chip">顺口补一句</span><span class="sb-rest">— luckily for us.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>modern scientists and thinkers are still solving the world's problems</em><span class="arrow">→</span>现代科学家和思想家，还在解决世界上的问题</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>with this type of analysis</em><span class="arrow">→</span>用什么办法解决：用前面说的这种分析方法（提问、观察、检验）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Although today we are more used to typing ... and waiting ...</em><span class="arrow">→</span>虽然今天我们更习惯敲关键词、等答案</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>— luckily for us</em><span class="arrow">→</span>破折号后面是作者补的一句感叹：对我们真是幸运</div></div></div><div class="sb-tip">💡 Although 开头的一长串，通常是「让一步」，作者真正想说的在逗号后面。读到 Although ..., 就先放一放，直接去找逗号后面的主干。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="7">However, in the 17th <span class="tip" data-tip="century|世纪，一百年｜the 17th century = 17 世纪，大约是 1600 年前后的一百年。the 21st century 就是现在这个世纪｜cent 有「一百」的意思，百分之几的 per cent 也是这个词根">century</span> when Francis Bacon (1561–1626) <span class="tip" data-tip="suggested|提出（想法），建议｜suggest that... = 提出一个看法或建议。这里是培根提出：用这种方式思考，才是获得知识的路｜高考常考：suggest doing sth，suggest that 后面用 (should) + 动词原形。名词 suggestion 建议，作文写建议信好用">suggested</span> that this type of thinking was the way to <span class="tip" data-tip="gain|获得，得到｜gain knowledge 获得知识，gain experience 获得经验，gain weight 变胖｜意思和 acquire 差不多，都比 get 正式。作文好用：gain confidence 获得自信" data-level="拓展">gain</span> <span class="tip" data-tip="knowledge|知识｜know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s｜gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge">knowledge</span>, he was <span class="tip" data-tip="going against|和……对着干，违背｜against 是「反对」，go against = 朝相反的方向走 = 与……作对。going against the views of the day = 和当时人人都信的看法唱反调｜go against the rules 违反规则，go against your wishes 违背你的心愿">going against</span> <span class="tip" data-tip="the views of the day|当时大家的看法｜view 是看法、观点，the day 在这里是「那个年代」，the views of the day = 那个时代的主流看法｜view 还有「景色」：a beautiful view。in my view = 在我看来，作文好用">the views of the day</span>.</span>
+    <span class="sentence complex" data-idx="8">Although Bacon held an important <span class="tip" data-tip="rank|地位，官职，等级｜hold an important rank = 担任重要的职位，地位很高｜rank 还可以做动词「排名」：rank first 排第一，高考阅读里也常见" data-level="拓展">rank</span> in <span class="tip" data-tip="King James|詹姆斯一世，当时的英格兰国王｜在位时间是 1603–1625 年，培根在他手下做官" data-pn="1" data-level="超纲">King James'</span> <span class="tip" data-tip="royal court|王室，宫廷｜king 国王你认识，royal 就是「国王的」。court 在这里是国王办公、生活的宫廷｜court 还有「法院」「球场」：tennis court 网球场。the royal family 王室，royal 是高考话题阅读里常碰到的词" data-level="拓展">royal court</span> of <span class="tip" data-tip="England|英格兰｜英国的一部分，首都伦敦（London）" data-pn="1">England</span>, his true interest was not the <span class="tip" data-tip="day-to-day|日常的，日复一日的｜day to day = 一天接一天，中间加短横线合成一个词来修饰名词。day-to-day work = 每天都要做的日常工作｜同义 daily，daily life = day-to-day life">day-to-day</span>, slow and <span class="tip" data-tip="inefficient|效率低的，办事磨蹭的｜efficient = 做事又快又好（效率高），前面加 in-（不）就是 inefficient。slow and inefficient = 又慢又低效｜同一家：efficient 效率高的 → efficiently 高效地 → efficiency 效率，in- 表否定，和 inactive、inconvenient 同一个套路。作文好用：study efficiently 高效学习" data-level="超纲">inefficient</span> working style of the <span class="tip" data-tip="government|政府｜govern 是「管理（国家）」，加 -ment 变名词 = 管理国家的机构 = 政府。the government = 政府｜高考话题阅读很常见：the government should... 政府应该……">government</span>, but the <span class="tip" data-tip="worthy|值得的，有价值的｜worth（值得）加 -y 变形容词。the worthy search for knowledge = 值得去做的追求知识的事｜worth doing 值得做；worthwhile 也是「值得的」。作文好用：It is worth trying." data-level="拓展">worthy</span> <span class="tip" data-tip="search for|寻找，探索｜search for sth = 到处找某样东西。the search for knowledge = 对知识的探索、追求｜search for a job 找工作，search for the answer 寻找答案">search for</span> <span class="tip" data-tip="knowledge|知识｜know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s｜gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge">knowledge</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">让一步 · 先跳过</span><span class="sb-ins">Although Bacon held an important rank in King James' royal court of England,</span> <span class="sb-chip sb-core-chip">他的兴趣不是……</span><span class="sb-core">his true interest was not the day-to-day, slow and inefficient working style of the government,</span> <span class="sb-chip sb-core-chip">而是……</span><span class="sb-core">but the worthy search for knowledge.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>his true interest was not ..., but ...</em><span class="arrow">→</span>他真正的兴趣不是……，而是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the day-to-day, slow and inefficient working style of the government</em><span class="arrow">→</span>不是什么：政府日复一日、又慢又低效的办事作风</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>the worthy search for knowledge</em><span class="arrow">→</span>而是什么：值得去做的、对知识的追求</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Although Bacon held an important rank in King James' royal court of England</em><span class="arrow">→</span>虽然他在国王宫廷里官位很高</div></div></div><div class="sb-tip">💡 not A, but B 是「不是 A，而是 B」，重点永远在 but 后面。看到 Although ... 先让一步，再找 not ... but ... 的转折。</div></div>
+    <div class="analysis" id="analysis-8"><p>这句话的骨架是 not A, but B：他真正的兴趣不是 A，而是 B。A 是 the day-to-day, slow and inefficient working style of the government，政府那种日复一日、又慢又低效的办事作风；B 是 the worthy search for knowledge，值得去做的追求知识。</p><p>开头的 Although 是让一步：虽然培根在国王的宫廷里有很高的官职。让完这一步，作者才转折，说他真正喜欢的是什么。</p></div>
+    <span class="sentence" data-idx="9">This was <span class="tip" data-tip="certainly|当然，肯定｜certain 是「确定的」，certainly = 确确实实。certainly not = 肯定不是｜口语里 Certainly! 是「当然可以！」。这里加强否定的语气：绝对不是大多数人感兴趣的">certainly</span> not the interest of most people in his days.</span>
+    <span class="sentence complex" data-idx="10">At that time, people believed more in <span class="tip" data-tip="the church|教会｜church 是教堂，这里指管理教堂的那个组织。当时的欧洲，教会说话很有分量，老百姓都听它的｜believe more in the church than in facts = 相信教会胜过相信事实" data-level="拓展">the church</span> than in facts, and people like <span class="tip" data-tip="Galileo Galilei|伽利略，意大利科学家（1564–1642）｜Galileo 是名，Galilei 是姓。后面一般只叫他 Galileo" data-pn="1" data-level="超纲">Galileo Galilei</span> (1564 –1642), who <span class="tip" data-tip="proved|证明｜prove + 句子 = 证明……是对的。proved the idea = 证明了这个想法｜后面还会遇到 prove Aristotle wrong（证明亚里士多德错了）。同一家：prove 动词 → proof 名词（证据）。作文好用：It has been proved that..." data-level="选必">proved</span> the idea that “the Earth is not <span class="tip" data-tip="the centre of|……的中心｜centre 是英式拼写（美式 center）。the centre of the universe = 宇宙的中心｜city centre 市中心，shopping centre 购物中心。课本用英式拼写">the centre of</span> the <span class="tip" data-tip="universe|宇宙｜所有的星星、太阳、地球合在一起，就是一个大整体 = 宇宙。the Earth is not the centre of the universe = 地球不是宇宙的中心｜同义 space（太空）。Earth 大写，指地球" data-level="拓展">universe</span>”, were often <span class="tip" data-tip="punished|惩罚，处罚｜punish sb for sth = 因为某事惩罚某人。were punished by the church = 被教会惩罚｜同一家：punish 动词 → punishment 名词（惩罚，加 -ment）">punished</span> by the church with no one coming to their <span class="tip" data-tip="defence|辩护，保护｜defend 是「保护、保卫」，defence 是它的名词，英式拼写（美式 defense）。come to sb's defence = 站出来替某人说话｜no one coming to their defence = 没有人站出来替他们说话" data-level="选必">defence</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">At that time,</span> <span class="sb-chip sb-core-chip">第一件事</span><span class="sb-core">people believed more in the church than in facts,</span> <span class="sb-chip sb-core-chip">第二件事 · 谁</span><span class="sb-core">and people like Galileo Galilei</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">(1564 –1642), who proved the idea that “the Earth is not the centre of the universe”,</span> <span class="sb-chip sb-core-chip">怎么了</span><span class="sb-core">were often punished by the church</span> <span class="sb-chip sb-rest-chip">没人帮</span><span class="sb-rest">with no one coming to their defence.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>people believed more in the church than in facts</em><span class="arrow">→</span>先读第一件事：人们信教会胜过信事实</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and people like Galileo Galilei ... were often punished by the church</em><span class="arrow">→</span>and 后面是第二件事，主干隔得远：像伽利略这样的人常常被教会惩罚</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who proved the idea that “the Earth is not the centre of the universe”</em><span class="arrow">→</span>中间插进来介绍伽利略：他证明了地球不是宇宙的中心</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>with no one coming to their defence</em><span class="arrow">→</span>最后补充：没有人出来替他们说话</div></div></div><div class="sb-tip">💡 主语和谓语中间被 who ... 插进一大段时，先把「who 那一段」用括号圈起来，直接连上 people like Galileo ... were punished，主干立刻就出来了。</div></div>
+    <div class="analysis" id="analysis-10"><p>先抓两个主干，中间用 and 连着。第一个：At that time, people believed more in the church than in facts，那时候人们相信教会比相信事实还多。第二个：people like Galileo Galilei were often punished by the church，像伽利略这样的人常常被教会惩罚。</p><p>中间被括号和 who 插进来一大段，是在介绍伽利略：他生于 1564 年死于 1642 年，who 后面是他做了什么：证明了「地球不是宇宙的中心」这个想法。最后 with no one coming to their defence 是补充：没有人站出来帮他们说话。</p></div>
+    <span class="sentence" data-idx="11">The church and many people <span class="tip" data-tip="tended to|往往会，倾向于｜tend to do sth = 常常会做某事，tended 是过去式。tended to ignore the facts = 往往无视事实｜高考常考：tend to do（to 后面不接 doing）" data-level="选必">tended to</span> <span class="tip" data-tip="ignore|忽视，不理会｜明明看见了，却装作没看见。ignore the facts = 无视事实｜ignore the advice 不听劝告，ignore the rules 无视规则。作文好用：Don't ignore your health." data-level="选必">ignore</span> the facts and didn't want to <span class="tip" data-tip="challenge|质疑，向……挑战｜这里 challenge what they had always believed = 对自己一直相信的东西提出质疑｜平时它是名词「挑战」：face a challenge 面对挑战。高考常考两种词性" data-level="选必">challenge</span> what they had always <span class="tip" data-tip="comfortably|舒舒服服地，安心地｜comfortable 是「舒服的」，comfortably = 舒服地。comfortably believed = 舒舒服服地信着，从不怀疑（因为怀疑太累了）｜同一家：comfort 舒适 → comfortable → comfortably">comfortably</span> believed.</span>
+    <span class="sentence" data-idx="12"><span class="tip" data-tip="In fact|事实上，其实｜用来说一个更有力、更惊人的事实。后面的感叹号说明作者觉得很夸张｜同义 actually。作文好用：In fact, ...">In fact</span>, when Galileo <span class="tip" data-tip="proved|证明｜prove + 句子 = 证明……是对的。proved the idea = 证明了这个想法｜后面还会遇到 prove Aristotle wrong（证明亚里士多德错了）。同一家：prove 动词 → proof 名词（证据）。作文好用：It has been proved that..." data-level="选必">proved</span> that the Earth was not <span class="tip" data-tip="the centre of|……的中心｜centre 是英式拼写（美式 center）。the centre of the universe = 宇宙的中心｜city centre 市中心，shopping centre 购物中心。课本用英式拼写">the centre of</span> the <span class="tip" data-tip="universe|宇宙｜所有的星星、太阳、地球合在一起，就是一个大整体 = 宇宙。the Earth is not the centre of the universe = 地球不是宇宙的中心｜同义 space（太空）。Earth 大写，指地球" data-level="拓展">universe</span>, <span class="tip" data-tip="instead of believing him|不去相信他，而是……｜instead of + 名词 / doing = 而不是……。instead of believing him = 没有相信他，反而去信别的｜例：Let's walk instead of taking a bus. 高考常考">instead of believing him</span>, people <span class="tip" data-tip="chose to believe|选择去相信｜chose 是 choose 的过去式（choose → chose → chosen）。chose to believe = 宁愿去信这些｜choose to do sth 选择做某事。高考常考不规则变化">chose to believe</span> views that were almost 2,000 years old!</span>
+    <div class="translation-inline">然而，在17世纪，当弗朗西斯·培根（1561–1626）提出这种思维方式才是获得知识的途径时，他是在和当时的主流看法唱反调。虽然培根在英格兰国王詹姆斯的宫廷里担任要职，但他真正的兴趣并不在政府那种日复一日、缓慢又低效的办事作风，而在值得去做的求知探索。这当然不是当时大多数人的兴趣。那时候，人们相信教会胜过相信事实，像伽利略·伽利莱（1564–1642）这样的人，他证明了“地球不是宇宙的中心”这一观点，却常常因此被教会惩罚，没有人出来为他们辩护。教会和许多人往往无视事实，不愿质疑他们一直安心相信的东西。事实上，当伽利略证明地球不是宇宙的中心时，人们不相信他，反而选择去相信那些已经有将近2000年历史的观点！</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">让一步 · 先跳过</span><span class="sb-ins">Although Bacon held an important rank in King James' royal court of England,</span> <span class="sb-chip sb-core-chip">他的兴趣不是……</span><span class="sb-core">his true interest was not the day-to-day, slow and inefficient working style of the government,</span> <span class="sb-chip sb-core-chip">而是……</span><span class="sb-core">but the worthy search for knowledge.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>his true interest was not ..., but ...</em><span class="arrow">→</span>他真正的兴趣不是……，而是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the day-to-day, slow and inefficient working style of the government</em><span class="arrow">→</span>不是什么：政府日复一日、又慢又低效的办事作风</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>the worthy search for knowledge</em><span class="arrow">→</span>而是什么：值得去做的、对知识的追求</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Although Bacon held an important rank in King James' royal court of England</em><span class="arrow">→</span>虽然他在国王宫廷里官位很高</div></div></div><div class="sb-tip">💡 not A, but B 是「不是 A，而是 B」，重点永远在 but 后面。看到 Although ... 先让一步，再找 not ... but ... 的转折。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">At that time,</span> <span class="sb-chip sb-core-chip">第一件事</span><span class="sb-core">people believed more in the church than in facts,</span> <span class="sb-chip sb-core-chip">第二件事 · 谁</span><span class="sb-core">and people like Galileo Galilei</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">(1564 –1642), who proved the idea that “the Earth is not the centre of the universe”,</span> <span class="sb-chip sb-core-chip">怎么了</span><span class="sb-core">were often punished by the church</span> <span class="sb-chip sb-rest-chip">没人帮</span><span class="sb-rest">with no one coming to their defence.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>people believed more in the church than in facts</em><span class="arrow">→</span>先读第一件事：人们信教会胜过信事实</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and people like Galileo Galilei ... were often punished by the church</em><span class="arrow">→</span>and 后面是第二件事，主干隔得远：像伽利略这样的人常常被教会惩罚</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who proved the idea that “the Earth is not the centre of the universe”</em><span class="arrow">→</span>中间插进来介绍伽利略：他证明了地球不是宇宙的中心</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>with no one coming to their defence</em><span class="arrow">→</span>最后补充：没有人出来替他们说话</div></div></div><div class="sb-tip">💡 主语和谓语中间被 who ... 插进一大段时，先把「who 那一段」用括号圈起来，直接连上 people like Galileo ... were punished，主干立刻就出来了。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="13">It is not <span class="tip" data-tip="surprising|令人吃惊的｜surprise 是「吃惊」，surprising = 令人吃惊的（形容事情），surprised = 感到吃惊的（形容人）。It is not surprising that... = ……一点也不奇怪｜高考常考 -ing 和 -ed 这一对词">surprising</span> that people wanted to believe these <span class="tip" data-tip="primitive|原始的，落后的｜超纲词，靠上下文猜：这些想法已经快 2000 年了（almost 2,000 years old），又老又简单。primitive ideas = 原始、落后的想法｜primitive tools 原始工具。认识就好" data-level="拓展">primitive</span> ideas as they had been <span class="tip" data-tip="put forward|提出（想法、建议）｜put 放 + forward 向前，把想法放到大家面前 = 提出。put forward an idea / a plan 提出想法 / 计划｜意思和 suggest 差不多。had been put forward by = 早就是由……提出来的" data-level="选必">put forward</span> by the great <span class="tip" data-tip="philosopher|哲学家，思想家｜超纲词，认识就好。philosophy 是哲学（研究「世界是怎么回事、人该怎么活」的学问），-er 表示人，philosopher = 研究这种学问的人｜后面有 scientists and philosophers，并排出现，所以是和科学家一类的「大学问家」" data-level="拓展">philosopher</span> <span class="tip" data-tip="Aristotle|亚里士多德，古希腊哲学家（公元前 384–前 322）｜两千多年前的人" data-pn="1" data-level="超纲">Aristotle</span> (384 – 322 <span class="tip" data-tip="BCE|公元前｜意思和 BC 一样。384 – 322 BCE = 公元前 384 年到前 322 年｜所以他比伽利略早了将近两千年，正好对上前面那句 almost 2,000 years old" data-level="超纲">BCE</span>).</span>
+    <span class="sentence" data-idx="14">He said that the Earth must be <span class="tip" data-tip="the centre of|……的中心｜centre 是英式拼写（美式 center）。the centre of the universe = 宇宙的中心｜city centre 市中心，shopping centre 购物中心。课本用英式拼写">the centre of</span> the <span class="tip" data-tip="universe|宇宙｜所有的星星、太阳、地球合在一起，就是一个大整体 = 宇宙。the Earth is not the centre of the universe = 地球不是宇宙的中心｜同义 space（太空）。Earth 大写，指地球" data-level="拓展">universe</span> because it felt like the Earth was <span class="tip" data-tip="standing still|静止不动｜still 在这里是形容词「不动的」。stand still 站着不动｜Keep still! 别动！feel like the Earth was standing still = 感觉上地球是不动的">standing still</span>.</span>
+    <span class="sentence" data-idx="15">Galileo <span class="tip" data-tip="disagreed|不同意｜agree 你认识，前面加 dis-（不）= disagree 不同意。Galileo disagreed = 伽利略不同意亚里士多德的说法｜同一家：agree → disagree，agreement 同意。dis- / in- / un- 加在词前都表否定">disagreed</span>.</span>
+    <span class="sentence" data-idx="16">At first, people <span class="tip" data-tip="approved of|赞成，认可｜approve of sth = 觉得……不错，表示认可。approved of his studies = 起初认可他的研究｜反义：disapprove of 不赞成。别和 prove（证明）搞混，approve of 是「认可」" data-level="拓展">approved of</span> his studies and <span class="tip" data-tip="urged him to continue|催他继续，劝他继续｜urge sb to do sth = 极力劝某人做某事，比 ask 更用力。urged him to continue = 鼓励他把研究接着做下去｜continue 继续，高考常考：continue to do / doing" data-level="拓展">urged him to continue</span>, but later when he <span class="tip" data-tip="proved|证明｜prove + 句子 = 证明……是对的。proved the idea = 证明了这个想法｜后面还会遇到 prove Aristotle wrong（证明亚里士多德错了）。同一家：prove 动词 → proof 名词（证据）。作文好用：It has been proved that..." data-level="选必">proved</span> Aristotle wrong, they <span class="tip" data-tip="grew angry|变得生气｜grow 在这里不是「长大」，是「变得」。grew angry = 变得生气｜grow old 变老，grow tired 变累，grow up 长大。grow + 形容词 = 慢慢变成某种状态">grew angry</span> and put him in <span class="tip" data-tip="prison|监狱｜put him in prison = 把他关进监狱｜in prison 坐牢，go to prison 进监狱，prisoner 囚犯（prison + -er）" data-level="拓展">prison</span>.</span>
+    <span class="sentence" data-idx="17">They didn't want to <span class="tip" data-tip="abandon|放弃，抛弃｜比 give up 更重，是「彻底丢下不要」。abandon what they had always believed = 放下一直相信的东西｜abandon a plan 放弃计划。超纲词，认识就好" data-level="超纲">abandon</span> what they'd always <span class="tip" data-tip="believed to be true|一直认为是对的｜believe sth to be true = 相信某事是真的。what they had always believed to be true = 他们一直当成真理的东西｜believe 动词 → belief 名词（信念，想法），同一家">believed to be true</span>.</span>
+    <span class="sentence" data-idx="18">And this is still often true today.</span>
+    <span class="sentence" data-idx="19">People make the <span class="tip" data-tip="assumption|假设，想当然的看法｜assume 是「想当然地认为」，加 -tion 变名词 assumption。make the assumption that... = 没有证明就认定……｜同一家：assume → assumption。作文好用：on the assumption that... 假定……" data-level="拓展">assumption</span> that if someone important and <span class="tip" data-tip="respected|受人尊敬的｜respect 是「尊敬」，-ed 变成「被尊敬的」。important and respected = 又重要又受人尊敬的｜respect 也是名词：show respect for sb 尊重某人。作文好用：respect teachers" data-level="选必">respected</span> says that something is right, then it <span class="tip" data-tip="must be so|一定是这样｜must 在这里不是「必须」，是「肯定、一定」，表示推测。then it must be so = 那它肯定就是对的｜高考常考：must be 一定是（推测），can't be 不可能是">must be so</span>.</span>
+    <span class="sentence" data-idx="20">But even though Aristotle was a great man who <span class="tip" data-tip="inspired|激励，启发｜inspire sb = 让某人受到启发，来了灵感和干劲。a great man who inspired many great scientists = 一位启发了许多伟大科学家的人｜同一家：inspire → inspiration（灵感）→ inspiring（鼓舞人心的）" data-level="选必">inspired</span> many great scientists and <span class="tip" data-tip="philosopher|哲学家，思想家｜超纲词，认识就好。philosophy 是哲学（研究「世界是怎么回事、人该怎么活」的学问），-er 表示人，philosopher = 研究这种学问的人｜后面有 scientists and philosophers，并排出现，所以是和科学家一类的「大学问家」" data-level="拓展">philosophers</span> after him, he was wrong <span class="tip" data-tip="at times|有时候｜= sometimes，更书面。he was wrong at times = 他有时也会犯错｜注意：at times 和 at the time（当时）看着像，意思不同">at times</span>.</span>
+    <span class="sentence" data-idx="21">And Galileo also made mistakes.</span>
+    <span class="sentence" data-idx="22">He is now known as the father of <span class="tip" data-tip="astronomy|天文学｜研究星星、太阳、月亮、行星的学问。the father of astronomy = 天文学之父，意思是对这门学问贡献最大的人｜超纲词，认识就好" data-level="超纲">astronomy</span> but he believed that the Earth moved round the sun in a <span class="tip" data-tip="perfect circle|正圆｜perfect 是「完美的」，perfect circle = 圆得一点不歪的正圆形。Galileo 相信地球绕着太阳转的路线是这样的圆｜circle 圆圈，in a circle 围成一圈">perfect circle</span>.</span>
+    <span class="sentence" data-idx="23">He was wrong.</span>
+    <div class="translation-inline">人们愿意相信这些原始的观念并不奇怪，因为它们是由伟大的哲学家亚里士多德（公元前384–前322）提出的。他说，地球一定是宇宙的中心，因为感觉上地球是静止不动的。伽利略不同意。起初，人们认可他的研究，还催促他继续；但后来当他证明亚里士多德是错的时，他们就愤怒了，把他关进了监狱。他们不愿意放弃自己一直认为是真的东西。而这在今天也常常如此。人们会想当然地认为：如果某个重要而受人尊敬的人说某件事是对的，那它就一定是对的。但是，即使亚里士多德是一位伟大的人，启发了他之后许多伟大的科学家和哲学家，他有时也会犯错。伽利略同样也犯过错误。他如今被称为“天文学之父”，但他相信地球是沿着一个完美的圆绕太阳转的。他错了。</div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="24"><span class="tip" data-tip="Therefore|因此，所以｜引出结果或结论。前面说「人们会犯错」，所以得出结论：理解一直在变｜同义 so，as a result；比 so 正式，放句首，后面加逗号。作文好用" data-level="选必">Therefore</span>, our <span class="tip" data-tip="understanding|理解，懂｜understand 你认识，加 -ing 变名词，指对事物「明白了其中的道理」。knowledge 是知道的事，understanding 是明白为什么，所以课文总把它们放一起｜understanding 还可以说一个人「通情达理」：an understanding teacher 善解人意的老师">understanding</span> of the world around us is <span class="tip" data-tip="constantly|不断地，持续地｜constant 是「持续不变的」，constantly = 一直不停地。constantly growing and changing = 一直在成长、一直在变｜作文好用，比 always 稳重" data-level="拓展">constantly</span> growing and changing.</span>
+    <span class="sentence" data-idx="25"><span class="tip" data-tip="In other words|换句话说｜用另一种更好懂的说法，再把前面的意思讲一遍。前面说「理解在不断变化」，后面换成「我们每天都在学新东西」｜作文解释观点用，同义 that is to say">In other words</span>, we learn more every day and none of us can ever <span class="tip" data-tip="sit back|往后一靠，不再努力｜sit back = 靠在椅背上休息。sit back and say We know it all = 靠着椅背说「我们什么都懂了」，意思是满足了、不再学习｜sit back 也能指袖手旁观">sit back</span> and say, “We know it all.”</span>
+    <span class="sentence" data-idx="26">We need to thank the great men of the past for their <span class="tip" data-tip="wisdom|智慧｜wise 是「聪明的、有智慧的」，加 -dom 变名词 wisdom。thank them for their wisdom = 感谢他们的智慧｜同一家：wise → wisdom。a wise choice 明智的选择。作文好用：words of wisdom" data-level="拓展">wisdom</span>.</span>
+    <span class="sentence" data-idx="27">They understood that we don't know everything and <span class="tip" data-tip="probably|很可能，大概｜probable 是「很可能的」，probably 说的是「十有八九」。probably never will = 大概永远也不会（知道一切）｜注意 never will 后面省略了 know everything，别当成动词不见了">probably</span> never will, for that would mean a world without questions.</span>
+    <div class="translation-inline">因此，我们对周围世界的理解一直在不断增长、不断变化。换句话说，我们每天都在学到更多，我们当中没有人能够靠在椅背上说：“我们什么都知道了。”我们要感谢过去那些伟大的人的智慧。他们明白，我们并不是什么都知道，而且很可能永远也不会什么都知道，因为那将意味着一个没有问题的世界。</div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence complex" data-idx="28">We <span class="tip" data-tip="owe|欠，把……归功于｜owe money to sb 欠某人钱。We owe so much to them = 我们欠他们太多了，意思是现在的知识很大程度上要感谢他们｜owe sth to sb 把……归功于……。作文表示感谢好用：I owe my success to my parents." data-level="拓展">owe</span> so much of our <span class="tip" data-tip="knowledge|知识｜know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s｜gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge">knowledge</span> and <span class="tip" data-tip="understanding|理解，懂｜understand 你认识，加 -ing 变名词，指对事物「明白了其中的道理」。knowledge 是知道的事，understanding 是明白为什么，所以课文总把它们放一起｜understanding 还可以说一个人「通情达理」：an understanding teacher 善解人意的老师">understanding</span> of the world to people like Bacon and Galileo, who were <span class="tip" data-tip="brave|勇敢的｜brave enough to do sth = 勇敢到敢去做某事。想到的是「不怕危险、不怕压力」｜高考常考 enough to：He was brave enough to speak out. 同义 courageous">brave</span> enough to <span class="tip" data-tip="step out from|走出来，摆脱｜step 是「迈一步」，step out from the shadows = 从阴影里迈步走出来。画面感：别人都躲在老观念的阴影下，他们敢迈出来｜step out of 也可以这么说">step out from</span> the <span class="tip" data-tip="shadows|阴影，影子｜太阳下，人身后黑黑的那一块就是 shadow。the shadows of conventional thought = 老思想的阴影，被它罩着就看不清｜这是比喻：旧观念像阴影一样罩着人" data-level="拓展">shadows</span> of <span class="tip" data-tip="conventional|传统的，守旧的｜convention 是「惯例、习俗」，conventional thought = 大家一直这么想的老套想法｜超纲词，靠上下文猜：它和 step out from（走出来）对着说，说明是被走出来的那种旧想法" data-level="拓展">conventional</span> thought <span class="tip" data-tip="in order to|为了……｜in order to do sth = 为了做某事，表目的。step out from the shadows in order to find... = 走出阴影，是为了找到……｜高考作文超常用，比单独一个 to 更正式；否定说 in order not to do">in order to</span> find the <span class="tip" data-tip="kingdom|王国，领域｜king 国王 + -dom，国王管的地方 = 王国。the kingdom of knowledge = 知识的王国，比喻知识像一个广阔的世界｜the United Kingdom 英国（联合王国）">kingdom</span> of <span class="tip" data-tip="knowledge|知识｜know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s｜gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge">knowledge</span> that today's <span class="tip" data-tip="civilisation|文明｜英式拼写（美式 civilization）。today's civilisation = 今天人类的文明，包括科学、技术、文化｜ancient civilisation 古代文明，Chinese civilisation 中华文明" data-level="拓展">civilisation</span> is <span class="tip" data-tip="is built upon|建立在……之上｜build 建造，be built upon = 以……为基础。the knowledge that today's civilisation is built upon = 今天的文明赖以建立的知识｜built on 也可以。upon 在这里和 on 一样">built upon</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">We owe so much of our knowledge and understanding of the world to people like Bacon and Galileo,</span> <span class="sb-chip sb-ins-chip">插进来夸他们</span><span class="sb-ins">who were brave enough to step out from the shadows of conventional thought</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">in order to find the kingdom of knowledge</span> <span class="sb-chip sb-rest-chip">是哪个王国</span><span class="sb-rest">that today's civilisation is built upon.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>We owe so much ... to people like Bacon and Galileo</em><span class="arrow">→</span>我们欠培根、伽利略这样的人太多了（要感谢他们）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who were brave enough to step out from the shadows of conventional thought</em><span class="arrow">→</span>who 后面介绍他们：勇敢到敢走出老观念的阴影</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in order to find the kingdom of knowledge</em><span class="arrow">→</span>目的：为了找到知识的王国</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>that today's civilisation is built upon</em><span class="arrow">→</span>是哪个王国：今天的文明所建立的基础</div></div></div><div class="sb-tip">💡 这类「感谢」句型：We owe A to B = 我们把 A 归功于 B。后面 who ... 是在说 B 好在哪。作文里感谢老师、父母也能照着用。</div></div>
+    <div class="analysis" id="analysis-28"><p>主干是 We owe so much of our knowledge and understanding of the world to people like Bacon and Galileo，我们的知识和对世界的理解，有太多要归功于培根、伽利略这样的人。</p><p>后面 who 开头的一段是在夸这些人：他们勇敢，敢于走出旧思想的阴影。in order to 是目的：为了找到知识的王国。最后 that today's civilisation is built upon 补充说明这个王国是什么：今天的文明就是建立在它上面的。</p></div>
+    <span class="sentence complex" data-idx="29">These men knew that <span class="tip" data-tip="knowledge|知识｜know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s｜gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge">knowledge</span> and <span class="tip" data-tip="understanding|理解，懂｜understand 你认识，加 -ing 变名词，指对事物「明白了其中的道理」。knowledge 是知道的事，understanding 是明白为什么，所以课文总把它们放一起｜understanding 还可以说一个人「通情达理」：an understanding teacher 善解人意的老师">understanding</span> are things to <span class="tip" data-tip="fight for|为……而奋斗，争取｜fight 是打架、战斗，fight for = 为了一个目标拼命争取。things to fight for = 值得去争取的东西｜fight for freedom 为自由而战，fight for your dream 为梦想而奋斗">fight for</span>; more <span class="tip" data-tip="vital|极其重要的｜比 important 更强，缺了就不行。vital to a man = 对一个人来说至关重要｜be vital to / for sth 对……至关重要。作文好用，比 important 更有力" data-level="拓展">vital</span> to a man, and more <span class="tip" data-tip="beneficial|有益的，有好处的｜benefit 是「好处」，加 -ial 变形容词 beneficial = 有好处的。more beneficial to mankind = 对人类更有益｜be beneficial to sb 对某人有益。同一家：benefit → beneficial。作文好用" data-level="选必">beneficial</span> to <span class="tip" data-tip="mankind|人类｜man 人 + kind 种类 = 整个人类。benefit mankind 造福人类｜同义 humans，human beings。作文好用：the development of mankind 人类的发展" data-level="拓展">mankind</span>, some might say, than all the money in the world.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">These men knew that knowledge and understanding are things to fight for;</span> <span class="sb-chip sb-core-chip">比什么都重要</span><span class="sb-core">more vital to a man, and more beneficial to mankind,</span> <span class="sb-chip sb-ins-chip">有人会说 · 先跳过</span><span class="sb-ins">some might say,</span> <span class="sb-chip sb-rest-chip">比较对象</span><span class="sb-rest">than all the money in the world.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>These men knew that knowledge and understanding are things to fight for</em><span class="arrow">→</span>他们知道知识和理解是值得去争取的</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>more vital to a man, and more beneficial to mankind</em><span class="arrow">→</span>分号后面接着说：对个人更重要，对人类更有益</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>than all the money in the world</em><span class="arrow">→</span>比的是什么：世界上所有的钱</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>some might say</em><span class="arrow">→</span>回头看中间：「有人会说」，只是语气的缓冲，不影响主干</div></div></div><div class="sb-tip">💡 more ... than ... 被 some might say 劈成两半时，把中间那一小段跳过，再把 more ... 和 than ... 接起来读。</div></div>
+    <div class="analysis" id="analysis-29"><p>主干很短：These men knew that knowledge and understanding are things to fight for，这些人知道，知识和理解是值得去拼命争取的东西。分号后面是在说这东西有多重要。</p><p>more vital to a man, and more beneficial to mankind，对一个人来说更重要，对人类来说更有益。中间 some might say 是插进来的一句「有人会说」，就像在说「也许可以这么讲」。最后 than all the money in the world 是比较的对象：比世界上所有的钱都更重要。</p></div>
+    <div class="translation-inline">我们对世界的知识和理解，有太多要归功于培根和伽利略这样的人，他们勇敢地走出了传统思想的阴影，去寻找知识的王国——今天的文明就建立在这个王国之上。这些人知道，知识和理解是值得为之奋斗的东西；对一个人来说更为重要，对人类来说更有益处，有人可能会说，比世界上所有的钱都更有价值。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">We owe so much of our knowledge and understanding of the world to people like Bacon and Galileo,</span> <span class="sb-chip sb-ins-chip">插进来夸他们</span><span class="sb-ins">who were brave enough to step out from the shadows of conventional thought</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">in order to find the kingdom of knowledge</span> <span class="sb-chip sb-rest-chip">是哪个王国</span><span class="sb-rest">that today's civilisation is built upon.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>We owe so much ... to people like Bacon and Galileo</em><span class="arrow">→</span>我们欠培根、伽利略这样的人太多了（要感谢他们）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who were brave enough to step out from the shadows of conventional thought</em><span class="arrow">→</span>who 后面介绍他们：勇敢到敢走出老观念的阴影</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in order to find the kingdom of knowledge</em><span class="arrow">→</span>目的：为了找到知识的王国</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>that today's civilisation is built upon</em><span class="arrow">→</span>是哪个王国：今天的文明所建立的基础</div></div></div><div class="sb-tip">💡 这类「感谢」句型：We owe A to B = 我们把 A 归功于 B。后面 who ... 是在说 B 好在哪。作文里感谢老师、父母也能照着用。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">These men knew that knowledge and understanding are things to fight for;</span> <span class="sb-chip sb-core-chip">比什么都重要</span><span class="sb-core">more vital to a man, and more beneficial to mankind,</span> <span class="sb-chip sb-ins-chip">有人会说 · 先跳过</span><span class="sb-ins">some might say,</span> <span class="sb-chip sb-rest-chip">比较对象</span><span class="sb-rest">than all the money in the world.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>These men knew that knowledge and understanding are things to fight for</em><span class="arrow">→</span>他们知道知识和理解是值得去争取的</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>more vital to a man, and more beneficial to mankind</em><span class="arrow">→</span>分号后面接着说：对个人更重要，对人类更有益</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>than all the money in the world</em><span class="arrow">→</span>比的是什么：世界上所有的钱</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>some might say</em><span class="arrow">→</span>回头看中间：「有人会说」，只是语气的缓冲，不影响主干</div></div></div><div class="sb-tip">💡 more ... than ... 被 some might say 劈成两半时，把中间那一小段跳过，再把 more ... 和 than ... 接起来读。</div></div>
+  </div>
+  <div class="paragraph" id="para-q-galileo">
+    <span class="sentence" data-idx="30">All truths are easy to understand <span class="tip" data-tip="once they are discovered|一旦被发现之后｜once + 一整句话 = 一旦……就……，这里 once 不是「曾经」。Once you start, you will love it. 一旦开始，你就会爱上它｜高考常考 once 引出条件">once they are discovered</span>; <span class="tip" data-tip="the point is to|关键在于去……｜point 在这里是「要点、重点」。the point is to discover them = 重点是去发现它们｜What is the point? 意义是什么？point 还可以是「观点」：point of view">the point is to</span> <span class="tip" data-tip="discovered|发现｜dis-（去掉）+ cover（盖子）= 把盖子拿开 = 发现本来藏着的东西。once they are discovered = 一旦被发现｜同一家：cover 盖 → discover 发现 → discovery 发现（名词）。高考常考：discover that...">discover</span> them.</span>
+    <span class="sentence" data-idx="31">— Galileo Galilei</span>
+    <div class="translation-inline">“一旦真理被发现，都很容易理解；关键是去发现它们。”——伽利略·伽利莱</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（52个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="seems" onclick="vocabClick(this.dataset.w)">seems</span>
+          <span class="vocab-meaning">似乎，好像</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">It seems obvious = 看上去很明显。seem + 形容词 / to do，说的是「看起来这样」，也许实际不是<br>后面还会遇到 seem to be，同一个用法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="knowledge" onclick="vocabClick(this.dataset.w)">knowledge</span>
+          <span class="vocab-meaning">知识</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">know 你认识，加上 -ledge 变名词：知道的东西积累起来 = 知识。knowledge 不可数，不说 a knowledge，也不加 s<br>gain / acquire knowledge 获得知识，knowledge is power 知识就是力量。同一家：know → knowledge</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="understanding" onclick="vocabClick(this.dataset.w)">understanding</span>
+          <span class="vocab-meaning">理解，懂</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">understand 你认识，加 -ing 变名词，指对事物「明白了其中的道理」。knowledge 是知道的事，understanding 是明白为什么，所以课文总把它们放一起<br>understanding 还可以说一个人「通情达理」：an understanding teacher 善解人意的老师</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="consider" onclick="vocabClick(this.dataset.w)">consider</span>
+          <span class="vocab-meaning">考虑，思考</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">好好想一想。consider possible answers = 把可能的答案一个个想一遍<br>高考常考：consider doing sth 考虑做某事（后面接 doing，不接 to do）；consider 后面不能直接接 to do</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="test" onclick="vocabClick(this.dataset.w)">test</span>
+          <span class="vocab-meaning">检验，试验</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">平时你见的是「考试」，这里是动词：拿事实去试一试这个答案对不对。test each = 把每一个都试一遍<br>做实验就是 test 一个想法行不行得通</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="thinkers" onclick="vocabClick(this.dataset.w)">thinkers</span>
+          <span class="vocab-meaning">思想家，爱思考的人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">think 想 + -er = 想东西的人，就像 teach → teacher。scientists and thinkers = 科学家和思想家<br>同一家：think → thinker → thinking</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="luckily" onclick="vocabClick(this.dataset.w)">luckily</span>
+          <span class="vocab-meaning">幸运地，幸好</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">luck 是运气，lucky 是幸运的，lucky + -ly 变副词 luckily = 幸好。luckily for us = 对我们来说真幸运<br>同一家：luck → lucky → luckily，反义 unluckily 不幸地。作文好用：Luckily, ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="century" onclick="vocabClick(this.dataset.w)">century</span>
+          <span class="vocab-meaning">世纪，一百年</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the 17th century = 17 世纪，大约是 1600 年前后的一百年。the 21st century 就是现在这个世纪<br>cent 有「一百」的意思，百分之几的 per cent 也是这个词根</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suggested" onclick="vocabClick(this.dataset.w)">suggested</span>
+          <span class="vocab-meaning">提出（想法），建议</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">suggest that... = 提出一个看法或建议。这里是培根提出：用这种方式思考，才是获得知识的路<br>高考常考：suggest doing sth，suggest that 后面用 (should) + 动词原形。名词 suggestion 建议，作文写建议信好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="day-to-day" onclick="vocabClick(this.dataset.w)">day-to-day</span>
+          <span class="vocab-meaning">日常的，日复一日的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">day to day = 一天接一天，中间加短横线合成一个词来修饰名词。day-to-day work = 每天都要做的日常工作<br>同义 daily，daily life = day-to-day life</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="government" onclick="vocabClick(this.dataset.w)">government</span>
+          <span class="vocab-meaning">政府</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">govern 是「管理（国家）」，加 -ment 变名词 = 管理国家的机构 = 政府。the government = 政府<br>高考话题阅读很常见：the government should... 政府应该……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="search for" onclick="vocabClick(this.dataset.w)">search</span>
+          <span class="vocab-meaning">搜索，寻找</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">search for sth = 到处找某样东西。the search for knowledge = 对知识的探索。<br>search the Internet 上网搜索 &nbsp;·&nbsp; search engine 搜索引擎</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="certainly" onclick="vocabClick(this.dataset.w)">certainly</span>
+          <span class="vocab-meaning">当然，肯定</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">certain 是「确定的」，certainly = 确确实实。certainly not = 肯定不是<br>口语里 Certainly! 是「当然可以！」。这里加强否定的语气：绝对不是大多数人感兴趣的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="punished" onclick="vocabClick(this.dataset.w)">punished</span>
+          <span class="vocab-meaning">惩罚，处罚</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">punish sb for sth = 因为某事惩罚某人。were punished by the church = 被教会惩罚<br>同一家：punish 动词 → punishment 名词（惩罚，加 -ment）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="comfortably" onclick="vocabClick(this.dataset.w)">comfortably</span>
+          <span class="vocab-meaning">舒舒服服地，安心地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">comfortable 是「舒服的」，comfortably = 舒服地。comfortably believed = 舒舒服服地信着，从不怀疑（因为怀疑太累了）<br>同一家：comfort 舒适 → comfortable → comfortably</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surprising" onclick="vocabClick(this.dataset.w)">surprising</span>
+          <span class="vocab-meaning">令人吃惊的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">surprise 是「吃惊」，surprising = 令人吃惊的（形容事情），surprised = 感到吃惊的（形容人）。It is not surprising that... = ……一点也不奇怪<br>高考常考 -ing 和 -ed 这一对词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disagreed" onclick="vocabClick(this.dataset.w)">disagreed</span>
+          <span class="vocab-meaning">不同意</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">agree 你认识，前面加 dis-（不）= disagree 不同意。Galileo disagreed = 伽利略不同意亚里士多德的说法<br>同一家：agree → disagree，agreement 同意。dis- / in- / un- 加在词前都表否定</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="probably" onclick="vocabClick(this.dataset.w)">probably</span>
+          <span class="vocab-meaning">很可能，大概</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">probable 是「很可能的」，probably 说的是「十有八九」。probably never will = 大概永远也不会（知道一切）<br>注意 never will 后面省略了 know everything，别当成动词不见了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="brave" onclick="vocabClick(this.dataset.w)">brave</span>
+          <span class="vocab-meaning">勇敢的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">brave enough to do sth = 勇敢到敢去做某事。想到的是「不怕危险、不怕压力」<br>高考常考 enough to：He was brave enough to speak out. 同义 courageous</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="step out from" onclick="vocabClick(this.dataset.w)">step</span>
+          <span class="vocab-meaning">迈步，步骤</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">step 是「迈一步」，也是「步骤」。step out from = 从某处迈步走出来。<br>step by step 一步一步 &nbsp;·&nbsp; the first step 第一步</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="kingdom" onclick="vocabClick(this.dataset.w)">kingdom</span>
+          <span class="vocab-meaning">王国，领域</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">king 国王 + -dom，国王管的地方 = 王国。the kingdom of knowledge = 知识的王国，比喻知识像一个广阔的世界<br>the United Kingdom 英国（联合王国）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fight for" onclick="vocabClick(this.dataset.w)">fight</span>
+          <span class="vocab-meaning">战斗；为……而奋斗</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fight for = 为了一个目标拼命争取。<br>fight for freedom 为自由而战 &nbsp;·&nbsp; fight for your dream 为梦想而奋斗</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="discovered" onclick="vocabClick(this.dataset.w)">discovered</span>
+          <span class="vocab-meaning">发现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">dis-（去掉）+ cover（盖子）= 把盖子拿开 = 发现本来藏着的东西。once they are discovered = 一旦被发现<br>同一家：cover 盖 → discover 发现 → discovery 发现（名词）。高考常考：discover that...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="obvious" onclick="vocabClick(this.dataset.w)">obvious</span>
+          <span class="vocab-meaning">明显的，显而易见的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">一看就懂，不用多想。It is obvious that... = 很明显……<br>同一家：obvious → obviously（加 -ly 变副词，明显地）。作文好用：It is obvious that...，Obviously, ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="acquire" onclick="vocabClick(this.dataset.w)">acquire</span>
+          <span class="vocab-meaning">获得，学到（知识、技能）</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">比 get 正式。acquire knowledge 获取知识，acquire a new skill 学到新本领<br>意思和 gain 差不多（后面第二段就有 gain knowledge）。作文里写「学到本领」用 acquire，比 get 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="observe" onclick="vocabClick(this.dataset.w)">observe</span>
+          <span class="vocab-meaning">观察</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">认真、仔细地看，像科学家盯着一个东西看变化。observe the world = 仔细观察周围的世界<br>比 look、see 更认真，作文里写观察用它好看：observe carefully 仔细观察</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="proved" onclick="vocabClick(this.dataset.w)">proved</span>
+          <span class="vocab-meaning">证明</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">prove + 句子 = 证明……是对的。proved the idea = 证明了这个想法<br>后面还会遇到 prove Aristotle wrong（证明亚里士多德错了）。同一家：prove 动词 → proof 名词（证据）。作文好用：It has been proved that...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="defence" onclick="vocabClick(this.dataset.w)">defence</span>
+          <span class="vocab-meaning">辩护，保护</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">defend 是「保护、保卫」，defence 是它的名词，英式拼写（美式 defense）。come to sb's defence = 站出来替某人说话<br>no one coming to their defence = 没有人站出来替他们说话</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tended to" onclick="vocabClick(this.dataset.w)">tend</span>
+          <span class="vocab-meaning">倾向于，往往会</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">tend to do sth = 常常会做某事，说的是习惯、倾向。<br>Teenagers tend to stay up late. 青少年往往熬夜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ignore" onclick="vocabClick(this.dataset.w)">ignore</span>
+          <span class="vocab-meaning">忽视，不理会</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">明明看见了，却装作没看见。ignore the facts = 无视事实<br>ignore the advice 不听劝告，ignore the rules 无视规则。作文好用：Don't ignore your health.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="challenge" onclick="vocabClick(this.dataset.w)">challenge</span>
+          <span class="vocab-meaning">质疑，向……挑战</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里 challenge what they had always believed = 对自己一直相信的东西提出质疑<br>平时它是名词「挑战」：face a challenge 面对挑战。高考常考两种词性</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="respected" onclick="vocabClick(this.dataset.w)">respected</span>
+          <span class="vocab-meaning">受人尊敬的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">respect 是「尊敬」，-ed 变成「被尊敬的」。important and respected = 又重要又受人尊敬的<br>respect 也是名词：show respect for sb 尊重某人。作文好用：respect teachers</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="inspired" onclick="vocabClick(this.dataset.w)">inspired</span>
+          <span class="vocab-meaning">激励，启发</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">inspire sb = 让某人受到启发，来了灵感和干劲。a great man who inspired many great scientists = 一位启发了许多伟大科学家的人<br>同一家：inspire → inspiration（灵感）→ inspiring（鼓舞人心的）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Therefore" onclick="vocabClick(this.dataset.w)">Therefore</span>
+          <span class="vocab-meaning">因此，所以</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">引出结果或结论。前面说「人们会犯错」，所以得出结论：理解一直在变<br>同义 so，as a result；比 so 正式，放句首，后面加逗号。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="beneficial" onclick="vocabClick(this.dataset.w)">beneficial</span>
+          <span class="vocab-meaning">有益的，有好处的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">benefit 是「好处」，加 -ial 变形容词 beneficial = 有好处的。more beneficial to mankind = 对人类更有益<br>be beneficial to sb 对某人有益。同一家：benefit → beneficial。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="gain" onclick="vocabClick(this.dataset.w)">gain</span>
+          <span class="vocab-meaning">获得，得到</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">gain knowledge 获得知识，gain experience 获得经验，gain weight 变胖<br>意思和 acquire 差不多，都比 get 正式。作文好用：gain confidence 获得自信</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rank" onclick="vocabClick(this.dataset.w)">rank</span>
+          <span class="vocab-meaning">地位，官职，等级</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">hold an important rank = 担任重要的职位，地位很高<br>rank 还可以做动词「排名」：rank first 排第一，高考阅读里也常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="worthy" onclick="vocabClick(this.dataset.w)">worthy</span>
+          <span class="vocab-meaning">值得的，有价值的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">worth（值得）加 -y 变形容词。the worthy search for knowledge = 值得去做的追求知识的事<br>worth doing 值得做；worthwhile 也是「值得的」。作文好用：It is worth trying.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="universe" onclick="vocabClick(this.dataset.w)">universe</span>
+          <span class="vocab-meaning">宇宙</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">所有的星星、太阳、地球合在一起，就是一个大整体 = 宇宙。the Earth is not the centre of the universe = 地球不是宇宙的中心<br>同义 space（太空）。Earth 大写，指地球</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="primitive" onclick="vocabClick(this.dataset.w)">primitive</span>
+          <span class="vocab-meaning">原始的，落后的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">超纲词，靠上下文猜：这些想法已经快 2000 年了（almost 2,000 years old），又老又简单。primitive ideas = 原始、落后的想法<br>primitive tools 原始工具。认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="philosopher" onclick="vocabClick(this.dataset.w)">philosopher</span>
+          <span class="vocab-meaning">哲学家，思想家</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">超纲词，认识就好。philosophy 是哲学（研究「世界是怎么回事、人该怎么活」的学问），-er 表示人，philosopher = 研究这种学问的人<br>后面有 scientists and philosophers，并排出现，所以是和科学家一类的「大学问家」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="approved of" onclick="vocabClick(this.dataset.w)">approve</span>
+          <span class="vocab-meaning">赞成，认可</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">approve of sth = 觉得……不错，表示认可。<br>反义 disapprove of 不赞成 &nbsp;·&nbsp; 别和 prove（证明）搞混</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prison" onclick="vocabClick(this.dataset.w)">prison</span>
+          <span class="vocab-meaning">监狱</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">put him in prison = 把他关进监狱<br>in prison 坐牢，go to prison 进监狱，prisoner 囚犯（prison + -er）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="assumption" onclick="vocabClick(this.dataset.w)">assumption</span>
+          <span class="vocab-meaning">假设，想当然的看法</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">assume 是「想当然地认为」，加 -tion 变名词 assumption。make the assumption that... = 没有证明就认定……<br>同一家：assume → assumption。作文好用：on the assumption that... 假定……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="constantly" onclick="vocabClick(this.dataset.w)">constantly</span>
+          <span class="vocab-meaning">不断地，持续地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">constant 是「持续不变的」，constantly = 一直不停地。constantly growing and changing = 一直在成长、一直在变<br>作文好用，比 always 稳重</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wisdom" onclick="vocabClick(this.dataset.w)">wisdom</span>
+          <span class="vocab-meaning">智慧</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">wise 是「聪明的、有智慧的」，加 -dom 变名词 wisdom。thank them for their wisdom = 感谢他们的智慧<br>同一家：wise → wisdom。a wise choice 明智的选择。作文好用：words of wisdom</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="owe" onclick="vocabClick(this.dataset.w)">owe</span>
+          <span class="vocab-meaning">欠，把……归功于</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">owe money to sb 欠某人钱。We owe so much to them = 我们欠他们太多了，意思是现在的知识很大程度上要感谢他们<br>owe sth to sb 把……归功于……。作文表示感谢好用：I owe my success to my parents.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shadows" onclick="vocabClick(this.dataset.w)">shadows</span>
+          <span class="vocab-meaning">阴影，影子</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">太阳下，人身后黑黑的那一块就是 shadow。the shadows of conventional thought = 老思想的阴影，被它罩着就看不清<br>这是比喻：旧观念像阴影一样罩着人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="conventional" onclick="vocabClick(this.dataset.w)">conventional</span>
+          <span class="vocab-meaning">传统的，守旧的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">convention 是「惯例、习俗」，conventional thought = 大家一直这么想的老套想法<br>超纲词，靠上下文猜：它和 step out from（走出来）对着说，说明是被走出来的那种旧想法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="civilisation" onclick="vocabClick(this.dataset.w)">civilisation</span>
+          <span class="vocab-meaning">文明</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">英式拼写（美式 civilization）。today's civilisation = 今天人类的文明，包括科学、技术、文化<br>ancient civilisation 古代文明，Chinese civilisation 中华文明</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="vital" onclick="vocabClick(this.dataset.w)">vital</span>
+          <span class="vocab-meaning">极其重要的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">比 important 更强，缺了就不行。vital to a man = 对一个人来说至关重要<br>be vital to / for sth 对……至关重要。作文好用，比 important 更有力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mankind" onclick="vocabClick(this.dataset.w)">mankind</span>
+          <span class="vocab-meaning">人类</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">man 人 + kind 种类 = 整个人类。benefit mankind 造福人类<br>同义 humans，human beings。作文好用：the development of mankind 人类的发展</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出作者的观点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：议论文里「谁说的、转了几次弯」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是一篇讲道理的文章。高考阅读里这种文章，题目最爱问「作者的态度」和「某句话是什么意思」。精读时可以盯着 3 个地方：</p>
+    <p style="margin-bottom:6px;"><strong>① 先找「步骤」：To start with → Then → After that</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一段用三个排序词，把获得知识的办法排成了一条线：提问、观察研究事实、考虑答案并检验。读到 To start with、Then、After that，就在旁边写 1、2、3。细节题常常就问「第二步是什么」。</p>
+    <p style="margin-bottom:6px;"><strong>② 看 However、Although：每次转弯，都是重点</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第二段开头 However 转到「古时候不是这样」，Although Bacon held an important rank... 又让了一步，真正的重点在后面 <em>but the worthy search for knowledge</em>。让步的话（Although 后面）常常是干扰项，转折后面才是作者要说的。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一段，往往是作者的态度</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">倒数两段里 Therefore、In other words 连着出现，帮你把前面一大堆历史故事收成一个观点：我们的理解一直在变，所以不能说「我们什么都知道了」。最后一句说知识比所有的钱都珍贵，是作者的态度：赞美敢质疑、敢探索的人。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">To start with, ... Then, ... After that, ...</div><div class="writing-phrase-cn">首先……然后……之后……</div><div class="writing-phrase-src">原句：<em>To start with, we need questions. Then, to find answers, ... After that, we consider possible answers ...</em></div><div class="writing-phrase-use">作文套用：To start with, <em>I made a plan</em>. Then, <em>I collected the materials</em>. After that, <em>I wrote the first draft</em>. 写步骤、写过程，三个排序词就够了。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is not surprising that ...</div><div class="writing-phrase-cn">……一点也不奇怪</div><div class="writing-phrase-src">原句：<em>It is not surprising that people wanted to believe these primitive ideas ...</em></div><div class="writing-phrase-use">作文套用：It is not surprising that <em>teenagers love music</em>. 先说事实，再用这句话表示「这很正常」，议论文里好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">We owe ... to ...</div><div class="writing-phrase-cn">我们把……归功于……</div><div class="writing-phrase-src">原句：<em>We owe so much of our knowledge and understanding of the world to people like Bacon and Galileo</em></div><div class="writing-phrase-use">作文套用：I owe <em>my progress</em> to <em>my teacher</em>. 感谢信、致谢段落里，比 thank 更有分量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In other words, ...</div><div class="writing-phrase-cn">换句话说……</div><div class="writing-phrase-src">原句：<em>In other words, we learn more every day ...</em></div><div class="writing-phrase-use">作文套用：Reading is a window. In other words, <em>it lets us see the world</em>. 把抽象的观点换成一句好懂的话，作文里加分。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... instead of doing ...</div><div class="writing-phrase-cn">不……，而是……</div><div class="writing-phrase-src">原句：<em>instead of believing him, people chose to believe views that were almost 2,000 years old!</em></div><div class="writing-phrase-use">作文套用：Instead of <em>complaining</em>, we should <em>take action</em>. 写建议、写对比时用，比 but 更自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be brave enough to do ...</div><div class="writing-phrase-cn">勇敢到敢去做……</div><div class="writing-phrase-src">原句：<em>people ... who were brave enough to step out from the shadows of conventional thought</em></div><div class="writing-phrase-use">作文套用：She was brave enough to <em>speak in front of the class</em>. 夸一个人有勇气，用它比 very brave 具体得多。</div></div><div class="writing-phrase"><div class="writing-phrase-en">not A, but B</div><div class="writing-phrase-cn">不是 A，而是 B</div><div class="writing-phrase-src">原句：<em>his true interest was not the day-to-day ... working style of the government, but the worthy search for knowledge.</em></div><div class="writing-phrase-use">作文套用：The key is not <em>how much we study</em>, but <em>how we study</em>. 一句话里放进两个对比，重点放在 but 后面，议论文很常用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">To start with</span><span class="conn-item">Then</span><span class="conn-item">After that</span><span class="conn-item">However</span><span class="conn-item">Although</span><span class="conn-item">In fact</span><span class="conn-item">Therefore</span><span class="conn-item">In other words</span><div class="conn-note">To start with / Then / After that 排步骤，However 转折，Although 让步，In fact 加强事实，Therefore 得结论，In other words 换个说法。作文里把 and / but / so 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Who questions much, shall learn much, and remember much.",
+  "— Francis Bacon",
+  "It seems obvious now how we acquire knowledge and understanding.",
+  "To start with, we need questions.",
+  "Then, to find answers, we observe the world around us and study the facts.",
+  "After that, we consider possible answers and test each to find the right ones.",
+  "Although today we are more used to typing a few key words into a search engine and waiting for the Internet to give us an answer, modern scientists and thinkers are still solving the world's problems with this type of analysis — luckily for us.",
+  "However, in the 17th century when Francis Bacon (1561–1626) suggested that this type of thinking was the way to gain knowledge, he was going against the views of the day.",
+  "Although Bacon held an important rank in King James' royal court of England, his true interest was not the day-to-day, slow and inefficient working style of the government, but the worthy search for knowledge.",
+  "This was certainly not the interest of most people in his days.",
+  "At that time, people believed more in the church than in facts, and people like Galileo Galilei (1564 –1642), who proved the idea that “the Earth is not the centre of the universe”, were often punished by the church with no one coming to their defence.",
+  "The church and many people tended to ignore the facts and didn't want to challenge what they had always comfortably believed.",
+  "In fact, when Galileo proved that the Earth was not the centre of the universe, instead of believing him, people chose to believe views that were almost 2,000 years old!",
+  "It is not surprising that people wanted to believe these primitive ideas as they had been put forward by the great philosopher Aristotle (384 – 322 BCE).",
+  "He said that the Earth must be the centre of the universe because it felt like the Earth was standing still.",
+  "Galileo disagreed.",
+  "At first, people approved of his studies and urged him to continue, but later when he proved Aristotle wrong, they grew angry and put him in prison.",
+  "They didn't want to abandon what they'd always believed to be true.",
+  "And this is still often true today.",
+  "People make the assumption that if someone important and respected says that something is right, then it must be so.",
+  "But even though Aristotle was a great man who inspired many great scientists and philosophers after him, he was wrong at times.",
+  "And Galileo also made mistakes.",
+  "He is now known as the father of astronomy but he believed that the Earth moved round the sun in a perfect circle.",
+  "He was wrong.",
+  "Therefore, our understanding of the world around us is constantly growing and changing.",
+  "In other words, we learn more every day and none of us can ever sit back and say, “We know it all.”",
+  "We need to thank the great men of the past for their wisdom.",
+  "They understood that we don't know everything and probably never will, for that would mean a world without questions.",
+  "We owe so much of our knowledge and understanding of the world to people like Bacon and Galileo, who were brave enough to step out from the shadows of conventional thought in order to find the kingdom of knowledge that today's civilisation is built upon.",
+  "These men knew that knowledge and understanding are things to fight for; more vital to a man, and more beneficial to mankind, some might say, than all the money in the world.",
+  "All truths are easy to understand once they are discovered; the point is to discover them.",
+  "— Galileo Galilei"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X2U5L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi2_x2u5l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi2_x2u5l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi2_x2u5l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

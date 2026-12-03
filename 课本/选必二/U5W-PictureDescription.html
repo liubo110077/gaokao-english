@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必二 · Unit 5 · A Picture Description</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必二 · Unit 5 · A Picture Description</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第二册 · Unit 5 Education · 写作范文</div>
+  <div class="passage-subtitle">A Picture Description</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">When I first look at this picture, it <span class="tip" data-tip="seems to be|似乎是，看上去是｜seem to be = 看起来是，但也许不是真的。it seems to be just a simple drawing = 乍一看只是一幅简单的画｜seem + 形容词 / to do。作文开头写「第一印象」好用，后面常跟 However 转折">seems to be</span> just a <span class="tip" data-tip="pretty simple|相当简单｜pretty 在这里不是「漂亮」，是副词「相当、挺」，放在形容词前面。pretty simple = 挺简单的｜pretty good 挺好，pretty hard 挺难。口语里很常用">pretty simple</span> <span class="tip" data-tip="drawing|画，素描｜draw 你认识（画画），加 -ing 变名词 = 画出来的东西，常指线条画、插图。a simple drawing of a man = 一幅简单的画着一个人的画｜同一家：draw 画 → drawing 画">drawing</span> of a man in a <span class="tip" data-tip="garden|花园，菜园｜在家的房子旁边种花、种菜的地方。in his garden 在他的花园里｜garden 也是动词（做园艺）。图里的那个人所在的地方">garden</span>.</span>
+    <span class="sentence" data-idx="1">However, when looking at it <span class="tip" data-tip="more closely|更仔细地｜close 在这里是「近」（读音是 s 不是 z），closely 是副词：凑近看 = 仔细看。look at it more closely = 靠近点、仔细看｜同一家：close 近 → closely 仔细地。写看图作文常用：On a closer look, ...">more closely</span>, I see something interesting.</span>
+    <div class="translation-inline">我第一次看这幅画时，它似乎只是一幅相当简单的画，画的是花园里的一个人。然而，当我更仔细地看时，我发现了一些有趣的东西。</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence complex" data-idx="2">In the picture, a man is wearing a hat and an <span class="tip" data-tip="apron|围裙｜做饭或干活时系在身前的布。wear an apron 穿围裙｜超纲词，认识就好；在图里就是那个人身上系的那条" data-level="超纲">apron</span>, and is <span class="tip" data-tip="carrying|拿着，带着｜carry 是「拿、带」，carry a bag 背包，carry an umbrella 拿着伞｜carry 是拿在身上走，不一定是提在手里。高考常考：carry out 实施">carrying</span> an <span class="tip" data-tip="umbrella|伞｜下雨天用来挡雨的。carry an umbrella 带伞，take an umbrella 带把伞｜超纲词，认识就好；图里那个人手里举着的就是">umbrella</span> because it is raining <span class="tip" data-tip="heavily|大，厉害地｜heavy 是「重的」，heavily 是副词。rain heavily = 下大雨（雨「重重」地下）｜heavy rain 大雨，heavy traffic 拥堵的交通。同一家：heavy → heavily。写天气作文好用" data-level="超纲">heavily</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">在哪</span><span class="sb-rest">In the picture,</span> <span class="sb-chip sb-core-chip">他在做什么</span><span class="sb-core">a man is wearing a hat and an apron,</span> <span class="sb-chip sb-core-chip">还在做什么</span><span class="sb-core">and is carrying an umbrella</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">because it is raining heavily.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>a man is wearing a hat and an apron</em><span class="arrow">→</span>一个人戴着帽子，系着围裙</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and is carrying an umbrella</em><span class="arrow">→</span>and 后面是他的另一个动作：还拿着一把伞（主语不用重复）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because it is raining heavily</em><span class="arrow">→</span>原因：因为雨下得很大</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>In the picture</em><span class="arrow">→</span>交代说的是画里的内容</div></div></div><div class="sb-tip">💡 and 后面直接跟动词，没写主语，是因为主语和前面是同一个人。看图作文里常这样一口气说一个人做的几件事。</div></div>
+    <div class="analysis" id="analysis-2"><p>这句话有两个动作用 and 连在一起：a man is wearing a hat and an apron，一个人戴着帽子，围着围裙；and is carrying an umbrella，还拿着一把伞。主语只说了一次，就是 a man。</p><p>最后 because it is raining heavily 说明为什么拿伞：因为雨下得很大。看图说话的时候，这种「先说画里的人在做什么，再说原因」的写法最常用。</p></div>
+    <span class="sentence" data-idx="3">He <span class="tip" data-tip="has his back turned to us|背对着我们｜turn 是转，his back turned to us = 他的背转向我们。have + 宾语 + 过去分词，意思是「让某部分处在某种状态」｜看图作文描述人物姿势很好用：with his back to us 也可以这样说">has his back turned to us</span>.</span>
+    <span class="sentence complex" data-idx="4">We can see he is in his <span class="tip" data-tip="garden|花园，菜园｜在家的房子旁边种花、种菜的地方。in his garden 在他的花园里｜garden 也是动词（做园艺）。图里的那个人所在的地方">garden</span>, for he is <span class="tip" data-tip="watering|浇水｜water 作动词是「给……浇水」，water the flowers 浇花。is watering = 正在浇｜water 也是名词「水」，plant 植物，plants 需要 water。同一家：water → watering">watering</span> the flowers with a <span class="tip" data-tip="watering can|喷壶，洒水壶｜watering 浇水 + can（罐子）= 浇水用的罐子。图里那个红色的小罐子就是｜can 在这里是名词「罐」，不是「能」">watering can</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">能看出什么</span><span class="sb-core">We can see</span> <span class="sb-chip sb-core-chip">看到的内容</span><span class="sb-core">he is in his garden,</span> <span class="sb-chip sb-rest-chip">因为</span><span class="sb-rest">for he is watering the flowers with a watering can.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>We can see he is in his garden</em><span class="arrow">→</span>我们能看出他在自己的花园里（see 后面没有 that）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for he is watering the flowers</em><span class="arrow">→</span>for 在这里是「因为」：因为他在浇花</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>with a watering can</em><span class="arrow">→</span>用什么浇：用喷壶</div></div></div><div class="sb-tip">💡 see / know / think 后面可以直接跟一整句话，省略了 that。逗号后面的 for 是「因为」，和 because 差不多，更书面，常用来补充理由。</div></div>
+    <div class="analysis" id="analysis-4"><p>主干是 We can see he is in his garden，我们能看出他在花园里。see 后面省略了 that，后面整句话 he is in his garden 就是「看到的内容」。</p><p>逗号后面的 for 在这里是「因为」，不是「为了」。for he is watering the flowers with a watering can，因为他正在用喷壶浇花。这是在解释：为什么我们看出他是在自己的花园里。</p></div>
+    <span class="sentence" data-idx="5">The <span class="tip" data-tip="drawing|画，素描｜draw 你认识（画画），加 -ing 变名词 = 画出来的东西，常指线条画、插图。a simple drawing of a man = 一幅简单的画着一个人的画｜同一家：draw 画 → drawing 画">drawing</span> is <span class="tip" data-tip="entitled|题名为……，名叫……｜be entitled + 名称 = 标题是……。The drawing is entitled It is Time to Water the Flowers = 这幅画的题目是「该浇花了」｜title 是标题，entitled 就是「被加上标题」，同一家。看图写作要先交代画的名字，用它" data-level="选必">entitled</span> “It's Time to Water the Flowers”.</span>
+    <div class="translation-inline">画中，一个人戴着帽子，系着围裙，因为雨下得很大，他还撑着一把伞。他背对着我们。我们能看出他在自己的花园里，因为他正用喷壶给花浇水。这幅画的题目是《该浇花了》。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">在哪</span><span class="sb-rest">In the picture,</span> <span class="sb-chip sb-core-chip">他在做什么</span><span class="sb-core">a man is wearing a hat and an apron,</span> <span class="sb-chip sb-core-chip">还在做什么</span><span class="sb-core">and is carrying an umbrella</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">because it is raining heavily.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>a man is wearing a hat and an apron</em><span class="arrow">→</span>一个人戴着帽子，系着围裙</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and is carrying an umbrella</em><span class="arrow">→</span>and 后面是他的另一个动作：还拿着一把伞（主语不用重复）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because it is raining heavily</em><span class="arrow">→</span>原因：因为雨下得很大</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>In the picture</em><span class="arrow">→</span>交代说的是画里的内容</div></div></div><div class="sb-tip">💡 and 后面直接跟动词，没写主语，是因为主语和前面是同一个人。看图作文里常这样一口气说一个人做的几件事。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">能看出什么</span><span class="sb-core">We can see</span> <span class="sb-chip sb-core-chip">看到的内容</span><span class="sb-core">he is in his garden,</span> <span class="sb-chip sb-rest-chip">因为</span><span class="sb-rest">for he is watering the flowers with a watering can.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>We can see he is in his garden</em><span class="arrow">→</span>我们能看出他在自己的花园里（see 后面没有 that）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for he is watering the flowers</em><span class="arrow">→</span>for 在这里是「因为」：因为他在浇花</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>with a watering can</em><span class="arrow">→</span>用什么浇：用喷壶</div></div></div><div class="sb-tip">💡 see / know / think 后面可以直接跟一整句话，省略了 that。逗号后面的 for 是「因为」，和 because 差不多，更书面，常用来补充理由。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence complex" data-idx="6">This <span class="tip" data-tip="implies|暗示，意味着｜作者没明说，但从画里看得出来。This implies that... = 这说明……，言下之意是……｜名词 implication 不用管。看图作文分析画面时好用：The picture implies that..." data-level="拓展">implies</span> that this man <span class="tip" data-tip="obviously|显然，明显地｜obvious 是「明显的」，加 -ly 变副词 obviously。obviously loves routines = 明显很爱按老规矩办事｜同一家：obvious → obviously。注意第三段后面还有 the obvious（明摆着的事）" data-level="选必">obviously</span> loves <span class="tip" data-tip="routines|日常惯例，例行的事｜每天按固定顺序做的事就是 routine：起床、刷牙、吃饭。daily routine 每天的日常安排｜超纲词，认识就好：作文里写生活习惯用 daily routine 很自然。后面常用复数 routines" data-level="拓展">routines</span> (and his flowers), and <span class="tip" data-tip="probably|很可能，大概｜probable 是「可能的」，probably 说「十有八九」。probably waters his flowers every day = 大概每天都浇花｜作文里推测用，比 maybe 稳重">probably</span> waters his flowers every day at the same time.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">这说明</span><span class="sb-core">This implies</span> <span class="sb-chip sb-core-chip">他爱什么</span><span class="sb-core">that this man obviously loves routines (and his flowers),</span> <span class="sb-chip sb-core-chip">还会怎样</span><span class="sb-core">and probably waters his flowers every day at the same time.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>This implies that this man obviously loves routines</em><span class="arrow">→</span>这说明这个人明显很爱例行的做事方式</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>(and his flowers)</em><span class="arrow">→</span>括号里是顺口补的：也爱他的花</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and probably waters his flowers every day at the same time</em><span class="arrow">→</span>and 后面再推一件事：大概每天同一时间浇花</div></div></div><div class="sb-tip">💡 This implies that ... 是看图作文里「分析」那一段的标准开头：先说你从画里看出了什么，再用 probably / obviously 带出你的推测。</div></div>
+    <div class="analysis" id="analysis-6"><p>主干是 This implies that this man obviously loves routines，这说明这个人明显很爱按老规矩办事。括号里 and his flowers 是顺口加的一句：也爱他的花。</p><p>后面 and probably waters his flowers every day at the same time 是同一个人的另一件事：大概每天同一时间浇花。这两件事都是作者从画里「推」出来的，所以用了 implies、probably。</p></div>
+    <span class="sentence" data-idx="7">He is doing this even though it is raining <span class="tip" data-tip="heavily|大，厉害地｜heavy 是「重的」，heavily 是副词。rain heavily = 下大雨（雨「重重」地下）｜heavy rain 大雨，heavy traffic 拥堵的交通。同一家：heavy → heavily。写天气作文好用" data-level="超纲">heavily</span>.</span>
+    <span class="sentence" data-idx="8">However, the plants don't need the <span class="tip" data-tip="extra|额外的，多余的｜extra water = 多出来的水，不需要的水。extra time 额外的时间，extra homework 额外的作业｜这里指植物已经有雨水了，再浇就是多余" data-level="选必">extra</span> water he is <span class="tip" data-tip="providing|提供，供给｜provide sth for sb = 给某人提供某物。the extra water he is providing = 他正在给的额外的水｜the water he is providing 里省略了 that：他正在提供的那些水｜同一家：provide → provision（不用管）。作文好用：provide help 提供帮助">providing</span>.</span>
+    <span class="sentence" data-idx="9">He is not seeing <span class="tip" data-tip="the obvious|明摆着的事，显而易见的东西｜obvious 是「明显的」，the + 形容词 = 这类东西。He is not seeing the obvious = 他没看见摆在眼前的事（雨在下，花不需要再浇水）｜同一家：obvious → obviously" data-level="选必">the obvious</span>, but is just <span class="tip" data-tip="going through the motions|走过场，机械地做事｜motion 是「动作」，go through the motions = 把一套动作做完，却不动脑、没有真心。画面：他一遍遍浇花，只是因为到点了｜这是固定说法，没法逐字翻，整体记：只是按流程做做样子" data-level="拓展">going through the motions</span> without thinking.</span>
+    <div class="translation-inline">这说明这个人显然热爱日常惯例（也爱他的花），大概每天同一时间浇花。他甚至在大雨中也这样做。然而，植物并不需要他正在浇的这些额外的水。他没有看到明摆着的事实，只是不假思索地走过场。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">这说明</span><span class="sb-core">This implies</span> <span class="sb-chip sb-core-chip">他爱什么</span><span class="sb-core">that this man obviously loves routines (and his flowers),</span> <span class="sb-chip sb-core-chip">还会怎样</span><span class="sb-core">and probably waters his flowers every day at the same time.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>This implies that this man obviously loves routines</em><span class="arrow">→</span>这说明这个人明显很爱例行的做事方式</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>(and his flowers)</em><span class="arrow">→</span>括号里是顺口补的：也爱他的花</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and probably waters his flowers every day at the same time</em><span class="arrow">→</span>and 后面再推一件事：大概每天同一时间浇花</div></div></div><div class="sb-tip">💡 This implies that ... 是看图作文里「分析」那一段的标准开头：先说你从画里看出了什么，再用 probably / obviously 带出你的推测。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence complex" data-idx="10">The <span class="tip" data-tip="overall|总的，整体的｜over（上面）+ all（全部），从上面把所有都看一遍 = 整体的。overall message = 总体想传达的信息｜写总结、写主旨时好用：Overall, ... 总的来说" data-level="拓展">overall</span> <span class="tip" data-tip="message|信息，寓意｜平时是「口信、短信」，这里指一幅画、一个故事想让你明白的道理。take a message from = 从中读出一个道理｜the message of the picture 这幅画的寓意。看图作文最后一段就是写它">message</span> we can take from this picture is that it is important to have <span class="tip" data-tip="routines|日常惯例，例行的事｜每天按固定顺序做的事就是 routine：起床、刷牙、吃饭。daily routine 每天的日常安排｜超纲词，认识就好：作文里写生活习惯用 daily routine 很自然。后面常用复数 routines" data-level="拓展">routines</span> and <span class="tip" data-tip="timetables|时间表｜time + table（表），课程表、车次表都叫 timetable。a school timetable 课程表｜美国人常说 schedule（后面一句就有），意思差不多" data-level="超纲">timetables</span>, as they can help us stay <span class="tip" data-tip="organised|有条理的｜organise 是「组织、安排」，organised = 安排得井井有条的。stay organised = 保持有条理｜英式拼写（美式 organized）。同一家：organise → organised → organisation 组织。作文好用：well organised" data-level="超纲">organised</span>, but sometimes routines can control us, <span class="tip" data-tip="rather than|而不是｜rather than + 名词 / doing = 而不是……。routines can control us, rather than us controlling the routines = 是习惯在控制我们，而不是我们在控制习惯｜高考常考：prefer A rather than B，would rather do... than do..." data-level="选必">rather than</span> us controlling the routines.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">The overall message</span> <span class="sb-chip sb-ins-chip">插进来 · 先跳过</span><span class="sb-ins">we can take from this picture</span> <span class="sb-chip sb-core-chip">好处</span><span class="sb-core">is that it is important to have routines and timetables,</span> <span class="sb-chip sb-rest-chip">为什么好</span><span class="sb-rest">as they can help us stay organised,</span> <span class="sb-chip sb-core-chip">但是</span><span class="sb-core">but sometimes routines can control us,</span> <span class="sb-chip sb-rest-chip">而不是</span><span class="sb-rest">rather than us controlling the routines.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The overall message ... is that ...</em><span class="arrow">→</span>总体的寓意是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it is important to have routines and timetables, as they can help us stay organised</em><span class="arrow">→</span>先说好处：有习惯和时间表很重要，能帮我们保持有条理</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but sometimes routines can control us, rather than us controlling the routines</em><span class="arrow">→</span>but 后面是重点：有时候是习惯控制了我们</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>we can take from this picture</em><span class="arrow">→</span>回头看中间：这是我们从画里读出来的</div></div></div><div class="sb-tip">💡 The overall message is that ... 是看图作文最后一段的万能开头。后面常常是「好处 + but + 提醒」的两层写法，but 之后才是真正的寓意。</div></div>
+    <div class="analysis" id="analysis-10"><p>先找主干：The overall message is that ...，这幅画想说的总体意思是……。中间 we can take from this picture 是插进来的，说的是「我们能从这幅画里读到的」。</p><p>that 后面有两层意思，用 but 转折。第一层：有习惯和时间表很重要，因为它们帮我们保持有条理（as they can help us stay organised）。第二层：但有时候是习惯在控制我们，而不是我们控制习惯（rather than us controlling the routines）。重点在 but 后面。</p></div>
+    <span class="sentence complex" data-idx="11">It is important not to become too <span class="tip" data-tip="preoccupied with|一门心思放在……上，满脑子都是……｜超纲词，靠上下文猜：后面 because they can make us blind to what is in front of us，说明是太投入、把别的都忽略了。be preoccupied with sth = 被某件事占满脑子｜认识就好" data-level="超纲">preoccupied with</span> routines and <span class="tip" data-tip="schedules|日程安排，时间表｜schedule 是日程，和 timetable 差不多。a busy schedule 忙碌的日程安排｜routines and schedules = 习惯和日程，一对近义词连着用，加强语气" data-level="选必">schedules</span>, because they can make us <span class="tip" data-tip="blind to|对……视而不见｜blind 本来是「失明的」，blind to sth = 对某事看不见，指明明在眼前却没注意到。make us blind to what is in front of us = 让我们看不到眼前的东西｜这里不是真的眼睛看不见，是「只顾着自己的惯例，没发现真实情况」">blind to</span> what is in front of us.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先占位 · 重要的是</span><span class="sb-core">It is important not to become too preoccupied with routines and schedules,</span> <span class="sb-chip sb-rest-chip">因为</span><span class="sb-rest">because they can make us blind</span> <span class="sb-chip sb-rest-chip">看不见什么</span><span class="sb-rest">to what is in front of us.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is important not to become too preoccupied with routines and schedules</em><span class="arrow">→</span>重要的是别太沉迷于习惯和日程（It 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because they can make us blind</em><span class="arrow">→</span>原因：它们会让我们变得「看不见」</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to what is in front of us</em><span class="arrow">→</span>看不见什么：摆在眼前的东西</div></div></div><div class="sb-tip">💡 It is important (not) to do ... 里的 It 只是占位，真正要说的事在 to 后面。写作文提醒别人时，这个句型最常用。</div></div>
+    <div class="analysis" id="analysis-11"><p>主干是 It is important not to become too preoccupied with routines and schedules，重要的是别太过沉迷于习惯和日程。这里 It 只是先占个位置，真正要说的在后面的 not to ... 里。</p><p>because 后面说原因：它们会让我们看不到眼前的东西（blind to what is in front of us）。what is in front of us 就是「摆在我们面前的东西」，指真实情况。</p></div>
+    <span class="sentence" data-idx="12">Sometimes we need to be <span class="tip" data-tip="flexible|灵活的，能变通的｜别死板，可以根据情况改。be flexible = 懂得变通｜flexible timetable 弹性的时间表。作文好用：be flexible and adapt to... 灵活适应" data-level="选必">flexible</span> and <span class="tip" data-tip="adapt to|适应，调整以适应｜adapt to sth = 慢慢适应新的情况。adapt to changing circumstances = 适应不断变化的情况｜adapt to a new school 适应新学校，高考作文好用。注意 to 后面接名词 / doing" data-level="选必">adapt to</span> changing <span class="tip" data-tip="circumstances|情况，环境，形势｜指你周围正在发生的事、条件。changing circumstances = 不断变化的情况｜in these circumstances 在这种情况下，under no circumstances 绝不。超纲词，认识就好；作文里想说「情况变了」可以用它" data-level="拓展">circumstances</span>.</span>
+    <div class="translation-inline">我们能从这幅画中读到的总体寓意是：有习惯和时间表很重要，因为它们能帮助我们保持有条理；但有时候，是习惯在控制我们，而不是我们在控制习惯。重要的是，不要过于沉迷习惯和日程安排，因为它们会让我们对眼前的事物视而不见。有时我们需要灵活变通，适应不断变化的情况。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">The overall message</span> <span class="sb-chip sb-ins-chip">插进来 · 先跳过</span><span class="sb-ins">we can take from this picture</span> <span class="sb-chip sb-core-chip">好处</span><span class="sb-core">is that it is important to have routines and timetables,</span> <span class="sb-chip sb-rest-chip">为什么好</span><span class="sb-rest">as they can help us stay organised,</span> <span class="sb-chip sb-core-chip">但是</span><span class="sb-core">but sometimes routines can control us,</span> <span class="sb-chip sb-rest-chip">而不是</span><span class="sb-rest">rather than us controlling the routines.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The overall message ... is that ...</em><span class="arrow">→</span>总体的寓意是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it is important to have routines and timetables, as they can help us stay organised</em><span class="arrow">→</span>先说好处：有习惯和时间表很重要，能帮我们保持有条理</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but sometimes routines can control us, rather than us controlling the routines</em><span class="arrow">→</span>but 后面是重点：有时候是习惯控制了我们</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>we can take from this picture</em><span class="arrow">→</span>回头看中间：这是我们从画里读出来的</div></div></div><div class="sb-tip">💡 The overall message is that ... 是看图作文最后一段的万能开头。后面常常是「好处 + but + 提醒」的两层写法，but 之后才是真正的寓意。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先占位 · 重要的是</span><span class="sb-core">It is important not to become too preoccupied with routines and schedules,</span> <span class="sb-chip sb-rest-chip">因为</span><span class="sb-rest">because they can make us blind</span> <span class="sb-chip sb-rest-chip">看不见什么</span><span class="sb-rest">to what is in front of us.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is important not to become too preoccupied with routines and schedules</em><span class="arrow">→</span>重要的是别太沉迷于习惯和日程（It 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because they can make us blind</em><span class="arrow">→</span>原因：它们会让我们变得「看不见」</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to what is in front of us</em><span class="arrow">→</span>看不见什么：摆在眼前的东西</div></div></div><div class="sb-tip">💡 It is important (not) to do ... 里的 It 只是占位，真正要说的事在 to 后面。写作文提醒别人时，这个句型最常用。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（18个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="drawing" onclick="vocabClick(this.dataset.w)">drawing</span>
+          <span class="vocab-meaning">画，素描</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">draw 你认识（画画），加 -ing 变名词 = 画出来的东西，常指线条画、插图。a simple drawing of a man = 一幅简单的画着一个人的画<br>同一家：draw 画 → drawing 画</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="garden" onclick="vocabClick(this.dataset.w)">garden</span>
+          <span class="vocab-meaning">花园，菜园</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">在家的房子旁边种花、种菜的地方。in his garden 在他的花园里<br>garden 也是动词（做园艺）。图里的那个人所在的地方</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="carrying" onclick="vocabClick(this.dataset.w)">carrying</span>
+          <span class="vocab-meaning">拿着，带着</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">carry 是「拿、带」，carry a bag 背包，carry an umbrella 拿着伞<br>carry 是拿在身上走，不一定是提在手里。高考常考：carry out 实施</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="umbrella" onclick="vocabClick(this.dataset.w)">umbrella</span>
+          <span class="vocab-meaning">伞</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">下雨天用来挡雨的。carry an umbrella 带伞，take an umbrella 带把伞<br>超纲词，认识就好；图里那个人手里举着的就是</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="watering" onclick="vocabClick(this.dataset.w)">watering</span>
+          <span class="vocab-meaning">浇水</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">water 作动词是「给……浇水」，water the flowers 浇花。is watering = 正在浇<br>water 也是名词「水」，plant 植物，plants 需要 water。同一家：water → watering</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="watering can" onclick="vocabClick(this.dataset.w)">water</span>
+          <span class="vocab-meaning">水；给……浇水</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">water 是名词「水」，也是动词「浇水」。watering can = 浇水用的罐子。<br>water the flowers 浇花 &nbsp;·&nbsp; plant 植物 &nbsp;·&nbsp; drinking water 饮用水</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="probably" onclick="vocabClick(this.dataset.w)">probably</span>
+          <span class="vocab-meaning">很可能，大概</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">probable 是「可能的」，probably 说「十有八九」。probably waters his flowers every day = 大概每天都浇花<br>作文里推测用，比 maybe 稳重</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="providing" onclick="vocabClick(this.dataset.w)">providing</span>
+          <span class="vocab-meaning">提供，供给</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">provide sth for sb = 给某人提供某物。the extra water he is providing = 他正在给的额外的水<br>the water he is providing 里省略了 that：他正在提供的那些水<br>同一家：provide → provision（不用管）。作文好用：provide help 提供帮助</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="message" onclick="vocabClick(this.dataset.w)">message</span>
+          <span class="vocab-meaning">信息，寓意</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">平时是「口信、短信」，这里指一幅画、一个故事想让你明白的道理。take a message from = 从中读出一个道理<br>the message of the picture 这幅画的寓意。看图作文最后一段就是写它</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="entitled" onclick="vocabClick(this.dataset.w)">entitled</span>
+          <span class="vocab-meaning">题名为……，名叫……</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">be entitled + 名称 = 标题是……。The drawing is entitled It is Time to Water the Flowers = 这幅画的题目是「该浇花了」<br>title 是标题，entitled 就是「被加上标题」，同一家。看图写作要先交代画的名字，用它</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="obviously" onclick="vocabClick(this.dataset.w)">obviously</span>
+          <span class="vocab-meaning">显然，明显地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">obvious 是「明显的」，加 -ly 变副词 obviously。obviously loves routines = 明显很爱按老规矩办事<br>同一家：obvious → obviously。注意第三段后面还有 the obvious（明摆着的事）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extra" onclick="vocabClick(this.dataset.w)">extra</span>
+          <span class="vocab-meaning">额外的，多余的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extra water = 多出来的水，不需要的水。extra time 额外的时间，extra homework 额外的作业<br>这里指植物已经有雨水了，再浇就是多余</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="schedules" onclick="vocabClick(this.dataset.w)">schedules</span>
+          <span class="vocab-meaning">日程安排，时间表</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">schedule 是日程，和 timetable 差不多。a busy schedule 忙碌的日程安排<br>routines and schedules = 习惯和日程，一对近义词连着用，加强语气</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flexible" onclick="vocabClick(this.dataset.w)">flexible</span>
+          <span class="vocab-meaning">灵活的，能变通的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">别死板，可以根据情况改。be flexible = 懂得变通<br>flexible timetable 弹性的时间表。作文好用：be flexible and adapt to... 灵活适应</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="implies" onclick="vocabClick(this.dataset.w)">implies</span>
+          <span class="vocab-meaning">暗示，意味着</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">作者没明说，但从画里看得出来。This implies that... = 这说明……，言下之意是……<br>名词 implication 不用管。看图作文分析画面时好用：The picture implies that...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="routines" onclick="vocabClick(this.dataset.w)">routines</span>
+          <span class="vocab-meaning">日常惯例，例行的事</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">每天按固定顺序做的事就是 routine：起床、刷牙、吃饭。daily routine 每天的日常安排<br>超纲词，认识就好：作文里写生活习惯用 daily routine 很自然。后面常用复数 routines</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="overall" onclick="vocabClick(this.dataset.w)">overall</span>
+          <span class="vocab-meaning">总的，整体的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">over（上面）+ all（全部），从上面把所有都看一遍 = 整体的。overall message = 总体想传达的信息<br>写总结、写主旨时好用：Overall, ... 总的来说</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="circumstances" onclick="vocabClick(this.dataset.w)">circumstances</span>
+          <span class="vocab-meaning">情况，环境，形势</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">指你周围正在发生的事、条件。changing circumstances = 不断变化的情况<br>in these circumstances 在这种情况下，under no circumstances 绝不。超纲词，认识就好；作文里想说「情况变了」可以用它</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出三段分别写什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：看图写作的三段套路<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇范文没有题目要做，但它的结构很清楚，高考写作里写「看图说话」「描述一件事再谈看法」的作文都可以借来用。读的时候，可以自己把它拆成 3 块：</p>
+    <p style="margin-bottom:6px;"><strong>① 先说「画里有什么」（第 1–2 段）</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">开头先给个总印象（<em>it seems to be just ...</em>），再用 <em>However</em> 转到「仔细看，有趣」，然后才一点一点交代：谁、穿什么、拿什么、在哪、在做什么。每句都用现在时（is wearing, is carrying）。</p>
+    <p style="margin-bottom:6px;"><strong>② 再说「我从里面看出了什么」（第 3 段）</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这一段的标志词是 <em>implies、obviously、probably</em>：作者在推测，不是看见了什么就写什么。<em>He is doing this even though it is raining heavily</em> 就是在用画里的细节做证据。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后说「想教我们什么」（第 4 段）</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">用 <em>The overall message ... is that ...</em> 开头，先说好处（有习惯能保持有条理），再用 <em>but</em> 提醒（别被习惯控制）。结尾再用 <em>Sometimes we need to be flexible</em> 给出一条建议。先描述、再分析、最后讲道理，三步走。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">When I first look at this picture, it seems to be ...</div><div class="writing-phrase-cn">我第一次看这幅画时，它似乎……</div><div class="writing-phrase-src">原句：<em>When I first look at this picture, it seems to be just a pretty simple drawing of a man in a garden.</em></div><div class="writing-phrase-use">作文套用：When I first look at the picture, it seems to be <em>a boy reading in a park</em>. 开头先给一个总印象，后面再用 However 转到细节。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In the picture, a man is wearing ... and is carrying ...</div><div class="writing-phrase-cn">画中，一个人穿着……拿着……</div><div class="writing-phrase-src">原句：<em>In the picture, a man is wearing a hat and an apron, and is carrying an umbrella ...</em></div><div class="writing-phrase-use">作文套用：In the picture, a girl is <em>wearing a red coat</em> and is <em>carrying a school bag</em>. 描述画面用现在时，一个人做的几件事用 and 连起来。</div></div><div class="writing-phrase"><div class="writing-phrase-en">We can see (that) ..., for / because ...</div><div class="writing-phrase-cn">我们能看出……，因为……</div><div class="writing-phrase-src">原句：<em>We can see he is in his garden, for he is watering the flowers with a watering can.</em></div><div class="writing-phrase-use">作文套用：We can see she is <em>in a hurry</em>, because she is <em>running to the bus stop</em>. 先说看出什么，再用画面细节当理由。</div></div><div class="writing-phrase"><div class="writing-phrase-en">This implies that ...</div><div class="writing-phrase-cn">这说明……</div><div class="writing-phrase-src">原句：<em>This implies that this man obviously loves routines ...</em></div><div class="writing-phrase-use">作文套用：This implies that <em>the boy is eager to learn</em>. 看图作文分析段的开头，后面可以加 probably / obviously。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., but is just going through the motions without thinking.</div><div class="writing-phrase-cn">……，只是不假思索地走过场</div><div class="writing-phrase-src">原句：<em>He is not seeing the obvious, but is just going through the motions without thinking.</em></div><div class="writing-phrase-use">作文套用：Many students <em>copy the answers</em> without thinking. 想批评「机械做事」时，用 without thinking 就够了。</div></div><div class="writing-phrase"><div class="writing-phrase-en">The overall message we can take from this picture is that ...</div><div class="writing-phrase-cn">我们从这幅画读到的总体寓意是……</div><div class="writing-phrase-src">原句：<em>The overall message we can take from this picture is that it is important to have routines and timetables ...</em></div><div class="writing-phrase-use">作文套用：The overall message we can take from this picture is that <em>small things can make a big difference</em>. 最后一段点明寓意的万能开头。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is important (not) to ..., because ...</div><div class="writing-phrase-cn">……很重要（不要……），因为……</div><div class="writing-phrase-src">原句：<em>It is important not to become too preoccupied with routines and schedules, because they can make us blind to what is in front of us.</em></div><div class="writing-phrase-use">作文套用：It is important <em>to stay flexible</em>, because <em>plans can change</em>. 作文里给建议、讲道理的句型，理由放在 because 后面。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">However</span><span class="conn-item">because</span><span class="conn-item">for</span><span class="conn-item">rather than</span><span class="conn-item">even though</span><span class="conn-item">as</span><span class="conn-item">Sometimes</span><div class="conn-note">However 转折，because / for / as 都表原因（for 最书面），even though 表让步，rather than 表对比。作文里换着用，比一直 and / but 好看</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "When I first look at this picture, it seems to be just a pretty simple drawing of a man in a garden.",
+  "However, when looking at it more closely, I see something interesting.",
+  "In the picture, a man is wearing a hat and an apron, and is carrying an umbrella because it is raining heavily.",
+  "He has his back turned to us.",
+  "We can see he is in his garden, for he is watering the flowers with a watering can.",
+  "The drawing is entitled “It's Time to Water the Flowers”.",
+  "This implies that this man obviously loves routines (and his flowers), and probably waters his flowers every day at the same time.",
+  "He is doing this even though it is raining heavily.",
+  "However, the plants don't need the extra water he is providing.",
+  "He is not seeing the obvious, but is just going through the motions without thinking.",
+  "The overall message we can take from this picture is that it is important to have routines and timetables, as they can help us stay organised, but sometimes routines can control us, rather than us controlling the routines.",
+  "It is important not to become too preoccupied with routines and schedules, because they can make us blind to what is in front of us.",
+  "Sometimes we need to be flexible and adapt to changing circumstances."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X2U5W/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi2_x2u5w_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi2_x2u5w_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi2_x2u5w_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

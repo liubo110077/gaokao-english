@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北师大版课本 · 课文精读</title>
+<style>
+:root {
+  --bg:       #f8f7f4;
+  --surface:  #ffffff;
+  --border:   #e5e3de;
+  --text:     #1a1917;
+  --muted:    #6b6865;
+  --accent:   #2563eb;
+  --accent-l: #eff6ff;
+  --green:    #16a34a;
+  --green-l:  #dcfce7;
+  --orange:   #d97706;
+  --orange-l: #fef3c7;
+  --red:      #dc2626;
+  --red-l:    #fee2e2;
+  --radius:   10px;
+  --shadow:   0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+}
+[data-theme=dark] {
+  --bg:      #18181b;
+  --surface: #27272a;
+  --border:  #3f3f46;
+  --text:    #fafafa;
+  --muted:   #a1a1aa;
+  --accent:  #60a5fa;
+  --accent-l:#1e3a5f;
+  --green:   #4ade80;
+  --green-l: #052e16;
+  --orange:  #fbbf24;
+  --orange-l:#451a03;
+  --red:     #f87171;
+  --red-l:   #450a0a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+/* ── Layout ── */
+.wrapper { max-width: min(960px, 92vw); margin: 0 auto; padding: 32px 0 64px; }
+
+/* ── Header ── */
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.header-left h1 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
+.header-left .subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.total-badge { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: var(--accent-l); color: var(--accent); }
+.total-badge.has-due { background: var(--orange-l); color: var(--orange); }
+.theme-btn { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.theme-btn:hover { background: var(--border); }
+
+/* ── Overall progress bar ── */
+.overall-bar { margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+.overall-bar-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.overall-bar-label span { font-size: 13px; color: var(--muted); }
+.overall-bar-label strong { font-size: 14px; font-weight: 600; }
+.bar-track { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; display: flex; }
+.bar-seg { height: 100%; border-radius: 0; transition: width .4s ease; }
+.bar-seg.known  { background: var(--green); }
+.bar-seg.due    { background: var(--orange); }
+
+/* ── Cards grid ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+
+/* ── Passage card ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12), 0 8px 32px rgba(0,0,0,.08); }
+
+.card-top { padding: 18px 18px 14px; flex: 1; }
+.card-tags { display: flex; gap: 6px; margin-bottom: 10px; }
+.tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; letter-spacing: .3px; text-transform: uppercase; }
+.tag-a { background: #fce7f3; color: #9d174d; }
+.tag-b { background: #e0f2fe; color: #0369a1; }
+.tag-c { background: #f0fdf4; color: #15803d; }
+.tag-d { background: #fdf4ff; color: #7e22ce; }
+[data-theme=dark] .tag-a { background: #4a0d2a; color: #f9a8d4; }
+[data-theme=dark] .tag-b { background: #0c2d47; color: #7dd3fc; }
+[data-theme=dark] .tag-c { background: #0a2d1a; color: #86efac; }
+[data-theme=dark] .tag-d { background: #2e1a40; color: #d8b4fe; }
+.tag-t { background: #fef3c7; color: #92400e; }
+[data-theme=dark] .tag-t { background: #451a03; color: #fcd34d; }
+.tag-q { background: var(--accent-l); color: var(--accent); font-weight: 600; }
+
+.card-title { font-size: 17px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+.card-desc  { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+
+/* Vocab progress section */
+.vocab-progress { margin-bottom: 10px; }
+.vocab-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.vocab-label { font-size: 12px; color: var(--muted); }
+.vocab-counts { font-size: 12px; display: flex; gap: 8px; }
+.vc-known  { color: var(--green); font-weight: 600; }
+.vc-due    { color: var(--orange); font-weight: 600; }
+.vc-unseen { color: var(--muted); }
+.mini-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; display: flex; }
+.mini-seg { height: 100%; transition: width .4s ease; }
+.mini-seg.known { background: var(--green); }
+.mini-seg.due   { background: var(--orange); }
+
+/* Status line */
+.card-status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.dot.started { background: var(--green); }
+.dot.due     { background: var(--orange); }
+
+/* Card footer */
+.card-foot { border-top: 1px solid var(--border); padding: 12px 18px; }
+.card-btn { display: block; width: 100%; padding: 9px; border-radius: 8px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; transition: all .15s; }
+.card-btn-primary  { background: var(--accent); color: #fff; }
+.card-btn-primary:hover  { opacity: .9; }
+.card-btn-secondary { background: var(--accent-l); color: var(--accent); }
+.card-btn-secondary:hover { opacity: .85; }
+.card-btn-new { background: var(--border); color: var(--muted); }
+.card-btn-new:hover { background: var(--muted); color: var(--surface); }
+
+/* Due pill */
+.due-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: var(--orange-l); color: var(--orange); }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .wrapper { padding: 20px 0 40px; }
+  header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ── Larger type for iPad / desktop (>=700px) ── */
+@media (min-width:700px){
+  .wrapper{max-width:min(1100px,97vw)}
+  .header-left h1{font-size:26px}.header-left .subtitle{font-size:16px}.total-badge{font-size:15px}
+  .overall-bar-label span{font-size:16px}.overall-bar-label strong{font-size:17px}
+  .tag{font-size:13px}.card-title{font-size:21px}.card-desc{font-size:16px}
+  .vocab-label,.vocab-counts,.card-status{font-size:14px}
+  .card-btn{font-size:17px;padding:11px}.due-pill{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="header-left">
+      <h1>北师大版课本 · 课文精读</h1>
+      <div class="subtitle">选一本书开始 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 高考真题精读</a></div>
+    </div>
+    <div class="header-right">
+      <span class="total-badge" id="totalBadge">加载中…</span>
+      <button class="theme-btn" id="themeBtn" title="切换主题">☀︎</button>
+    </div>
+  </header>
+
+  <div class="overall-bar">
+    <div class="overall-bar-label">
+      <span>词汇进度</span>
+      <strong id="overallText">—</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-seg known" id="overallKnown" style="width:0%"></div>
+      <div class="bar-seg due"   id="overallDue"   style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="cards" id="cards">
+    <!-- filled by JS -->
+  </div>
+
+</div>
+
+<script>
+const BOOKS = [
+ {
+  "id": "b1",
+  "name": "必修一",
+  "full": "北师大版必修第一册",
+  "dir": "必修一",
+  "units": "Unit 1–3",
+  "built": 15,
+  "total": 15,
+  "lessons": [
+   {
+    "prefix": "srs_bixiu1_u1l1_",
+    "total": 37
+   },
+   {
+    "prefix": "srs_bixiu1_u1l3_",
+    "total": 44
+   },
+   {
+    "prefix": "srs_bixiu1_u1w_",
+    "total": 16
+   },
+   {
+    "prefix": "srs_bixiu1_u1rc1_",
+    "total": 35
+   },
+   {
+    "prefix": "srs_bixiu1_u1rc2_",
+    "total": 28
+   },
+   {
+    "prefix": "srs_bixiu1_u2l1_",
+    "total": 35
+   },
+   {
+    "prefix": "srs_bixiu1_u2l3_",
+    "total": 49
+   },
+   {
+    "prefix": "srs_bixiu1_u2w_",
+    "total": 23
+   },
+   {
+    "prefix": "srs_bixiu1_u2rc_",
+    "total": 33
+   },
+   {
+    "prefix": "srs_bixiu1_u3l1_",
+    "total": 37
+   },
+   {
+    "prefix": "srs_bixiu1_u3l3_",
+    "total": 46
+   },
+   {
+    "prefix": "srs_bixiu1_u3w_",
+    "total": 28
+   },
+   {
+    "prefix": "srs_bixiu1_u3rc1_",
+    "total": 24
+   },
+   {
+    "prefix": "srs_bixiu1_u3rc2_",
+    "total": 22
+   },
+   {
+    "prefix": "srs_bixiu1_u3lit_",
+    "total": 53
+   }
+  ]
+ },
+ {
+  "id": "b2",
+  "name": "必修二",
+  "full": "北师大版必修第二册",
+  "dir": "必修二",
+  "units": "Unit 4–6",
+  "built": 16,
+  "total": 16,
+  "lessons": [
+   {
+    "prefix": "srs_bixiu2_b2u4l1_",
+    "total": 42
+   },
+   {
+    "prefix": "srs_bixiu2_b2u4l3_",
+    "total": 57
+   },
+   {
+    "prefix": "srs_bixiu2_b2u4w_",
+    "total": 22
+   },
+   {
+    "prefix": "srs_bixiu2_b2u4rc1_",
+    "total": 29
+   },
+   {
+    "prefix": "srs_bixiu2_b2u4rc2_",
+    "total": 38
+   },
+   {
+    "prefix": "srs_bixiu2_b2u5l1_",
+    "total": 39
+   },
+   {
+    "prefix": "srs_bixiu2_b2u5l3_",
+    "total": 58
+   },
+   {
+    "prefix": "srs_bixiu2_b2u5w_",
+    "total": 21
+   },
+   {
+    "prefix": "srs_bixiu2_b2u5rc1_",
+    "total": 23
+   },
+   {
+    "prefix": "srs_bixiu2_b2u5rc2_",
+    "total": 32
+   },
+   {
+    "prefix": "srs_bixiu2_b2u6l1_",
+    "total": 59
+   },
+   {
+    "prefix": "srs_bixiu2_b2u6l3_",
+    "total": 61
+   },
+   {
+    "prefix": "srs_bixiu2_b2u6w_",
+    "total": 26
+   },
+   {
+    "prefix": "srs_bixiu2_b2u6rc1_",
+    "total": 44
+   },
+   {
+    "prefix": "srs_bixiu2_b2u6rc2_",
+    "total": 37
+   },
+   {
+    "prefix": "srs_bixiu2_b2u6lit_",
+    "total": 32
+   }
+  ]
+ },
+ {
+  "id": "b3",
+  "name": "必修三",
+  "full": "北师大版必修第三册",
+  "dir": "必修三",
+  "units": "Unit 7–9",
+  "built": 16,
+  "total": 16,
+  "lessons": [
+   {
+    "prefix": "srs_bixiu3_b3u7l1_",
+    "total": 52
+   },
+   {
+    "prefix": "srs_bixiu3_b3u7l3_",
+    "total": 36
+   },
+   {
+    "prefix": "srs_bixiu3_b3u7w_",
+    "total": 15
+   },
+   {
+    "prefix": "srs_bixiu3_b3u7rc1_",
+    "total": 27
+   },
+   {
+    "prefix": "srs_bixiu3_b3u7rc2_",
+    "total": 44
+   },
+   {
+    "prefix": "srs_bixiu3_b3u8l1_",
+    "total": 34
+   },
+   {
+    "prefix": "srs_bixiu3_b3u8l3_",
+    "total": 54
+   },
+   {
+    "prefix": "srs_bixiu3_b3u8w_",
+    "total": 32
+   },
+   {
+    "prefix": "srs_bixiu3_b3u8rc1_",
+    "total": 30
+   },
+   {
+    "prefix": "srs_bixiu3_b3u8rc2_",
+    "total": 54
+   },
+   {
+    "prefix": "srs_bixiu3_b3u9l1_",
+    "total": 45
+   },
+   {
+    "prefix": "srs_bixiu3_b3u9l3_",
+    "total": 27
+   },
+   {
+    "prefix": "srs_bixiu3_b3u9w_",
+    "total": 19
+   },
+   {
+    "prefix": "srs_bixiu3_b3u9rc1_",
+    "total": 28
+   },
+   {
+    "prefix": "srs_bixiu3_b3u9rc2_",
+    "total": 45
+   },
+   {
+    "prefix": "srs_bixiu3_b3u9lit_",
+    "total": 52
+   }
+  ]
+ },
+ {
+  "id": "x1",
+  "name": "选必一",
+  "full": "北师大版选择性必修第一册",
+  "dir": "选必一",
+  "units": "Unit 1–3",
+  "built": 16,
+  "total": 16,
+  "lessons": [
+   {
+    "prefix": "srs_xuanbi1_x1u1l1_",
+    "total": 47
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u1l3_",
+    "total": 47
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u1w_",
+    "total": 27
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u1rc1_",
+    "total": 45
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u1rc2_",
+    "total": 46
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u2l1_",
+    "total": 43
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u2l3_",
+    "total": 44
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u2w_",
+    "total": 20
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u2rc1_",
+    "total": 38
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u2rc2_",
+    "total": 56
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u3l1_",
+    "total": 47
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u3l3_",
+    "total": 31
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u3w_",
+    "total": 38
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u3rc1_",
+    "total": 25
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u3rc2_",
+    "total": 36
+   },
+   {
+    "prefix": "srs_xuanbi1_x1u3lit_",
+    "total": 67
+   }
+  ]
+ },
+ {
+  "id": "x2",
+  "name": "选必二",
+  "full": "北师大版选择性必修第二册",
+  "dir": "选必二",
+  "units": "Unit 4–6",
+  "built": 16,
+  "total": 16,
+  "lessons": [
+   {
+    "prefix": "srs_xuanbi2_x2u4l1_",
+    "total": 42
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u4l3_",
+    "total": 61
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u4w_",
+    "total": 19
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u4rc1_",
+    "total": 44
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u4rc2_",
+    "total": 42
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u5l1_",
+    "total": 47
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u5l3_",
+    "total": 52
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u5w_",
+    "total": 18
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u5rc1_",
+    "total": 27
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u5rc2_",
+    "total": 47
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u6l1_",
+    "total": 54
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u6l3_",
+    "total": 76
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u6w_",
+    "total": 46
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u6rc1_",
+    "total": 15
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u6rc2_",
+    "total": 33
+   },
+   {
+    "prefix": "srs_xuanbi2_x2u6lit_",
+    "total": 37
+   }
+  ]
+ },
+ {
+  "id": "x3",
+  "name": "选必三",
+  "full": "北师大版选择性必修第三册",
+  "dir": "选必三",
+  "units": "Unit 7–9",
+  "built": 16,
+  "total": 16,
+  "lessons": [
+   {
+    "prefix": "srs_xuanbi3_x3u7l1_",
+    "total": 52
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u7l3_",
+    "total": 31
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u7w_",
+    "total": 24
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u7rc1_",
+    "total": 35
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u7rc2_",
+    "total": 30
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u8l1_",
+    "total": 41
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u8l3_",
+    "total": 73
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u8w_",
+    "total": 19
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u8rc1_",
+    "total": 32
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u8rc2_",
+    "total": 30
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u9l1_",
+    "total": 61
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u9l3_",
+    "total": 48
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u9w_",
+    "total": 40
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u9rc1_",
+    "total": 50
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u9rc2_",
+    "total": 50
+   },
+   {
+    "prefix": "srs_xuanbi3_x3u9lit_",
+    "total": 51
+   }
+  ]
+ },
+ {
+  "id": "x4",
+  "name": "选必四",
+  "full": "北师大版选择性必修第四册",
+  "dir": "选必四",
+  "units": "Unit 10–12",
+  "built": 16,
+  "total": 16,
+  "lessons": [
+   {
+    "prefix": "srs_xuanbi4_x4u10l1_",
+    "total": 68
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u10l3_",
+    "total": 51
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u10w_",
+    "total": 22
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u10rc1_",
+    "total": 30
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u10rc2_",
+    "total": 55
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u11l1_",
+    "total": 55
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u11l3_",
+    "total": 52
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u11w_",
+    "total": 36
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u11rc1_",
+    "total": 32
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u11rc2_",
+    "total": 46
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u12l1_",
+    "total": 93
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u12l3_",
+    "total": 52
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u12w_",
+    "total": 29
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u12rc1_",
+    "total": 32
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u12rc2_",
+    "total": 56
+   },
+   {
+    "prefix": "srs_xuanbi4_x4u12lit_",
+    "total": 37
+   }
+  ]
+ }
+];
+
+// ── SRS helpers ──
+function getSrsStats(prefix, total) {
+  const now = Date.now();
+  let known = 0, due = 0, lastStudied = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k.startsWith(prefix)) continue;
+    try {
+      const s = JSON.parse(localStorage.getItem(k));
+      if (!s) continue;
+      if (s.nextReview) lastStudied = Math.max(lastStudied, s.nextReview - (s.interval || 1) * 86400000);
+      if (now >= (s.nextReview || 0)) due++;
+      else known++;
+    } catch {}
+  }
+  const unseen = Math.max(0, total - known - due);
+  return { known, due, unseen, total, lastStudied };
+}
+
+function formatDate(ts) {
+  if (!ts) return null;
+  const d = new Date(ts);
+  const now = new Date();
+  const diffDays = Math.floor((now - d) / 86400000);
+  if (diffDays === 0) return '今天';
+  if (diffDays === 1) return '昨天';
+  if (diffDays < 7)  return diffDays + '天前';
+  return `${d.getMonth()+1}/${d.getDate()}`;
+}
+
+// ── Render cards ──
+function render() {
+  const container = document.getElementById('cards');
+  container.innerHTML = '';
+  let totalKnown = 0, totalDue = 0, totalAll = 0;
+  BOOKS.forEach(b => {
+    let known = 0, due = 0, total = 0;
+    b.lessons.forEach(l => {
+      const st = getSrsStats(l.prefix, l.total);
+      known += st.known; due += st.due; total += l.total;
+    });
+    totalKnown += known; totalDue += due; totalAll += total;
+    const unseen = Math.max(0, total - known - due);
+    const kp = total ? (known / total * 100).toFixed(1) : 0, dp = total ? (due / total * 100).toFixed(1) : 0;
+    const card = document.createElement('div');
+    card.className = 'card';
+    if (!b.built) card.style.opacity = '.55';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-tags"><span class="tag tag-t">${b.units}</span>${due > 0 ? `<span class="due-pill">📌 ${due}待复习</span>` : ''}</div>
+        <div class="card-title">${b.name}</div>
+        <div class="card-desc">${b.full}　${b.built} / ${b.total} 篇已做</div>
+        ${b.built ? `<div class="vocab-progress">
+          <div class="vocab-row"><span class="vocab-label">词汇（${total}词）</span>
+            <div class="vocab-counts"><span class="vc-known">${known} 已掌握</span>${due > 0 ? `<span class="vc-due">${due} 待复习</span>` : ''}${unseen > 0 ? `<span class="vc-unseen">${unseen} 未学</span>` : ''}</div></div>
+          <div class="mini-bar"><div class="mini-seg known" style="width:${kp}%"></div><div class="mini-seg due" style="width:${dp}%"></div></div>
+        </div>` : ''}
+      </div>
+      <div class="card-foot">${b.built ? `<a class="card-btn card-btn-primary" href="${b.dir}/index.html">打开</a>` : `<span class="card-btn card-btn-new">待添加</span>`}</div>`;
+    container.appendChild(card);
+  });
+  const pctK = totalAll ? (totalKnown / totalAll * 100).toFixed(1) : 0, pctD = totalAll ? (totalDue / totalAll * 100).toFixed(1) : 0;
+  document.getElementById('overallKnown').style.width = pctK + '%';
+  document.getElementById('overallDue').style.width = pctD + '%';
+  document.getElementById('overallText').textContent = `${totalKnown} 已掌握 / ${totalDue} 待复习 / ${totalAll - totalKnown - totalDue} 未学`;
+  const badge = document.getElementById('totalBadge');
+  if (totalDue > 0) { badge.textContent = `📌 共 ${totalDue} 词待复习`; badge.className = 'total-badge has-due'; }
+  else if (totalKnown > 0) { badge.textContent = `✓ ${totalKnown}/${totalAll} 词已掌握`; badge.className = 'total-badge'; }
+  else { badge.textContent = `共 ${totalAll} 个词汇`; badge.className = 'total-badge'; }
+}
+
+// ── Theme ──
+const THEME_KEY = 'theme';
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.getElementById('themeBtn').textContent = dark ? '☀︎' : '☽';
+}
+let dark = localStorage.getItem(THEME_KEY) === '1' ||
+  (localStorage.getItem(THEME_KEY) === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+applyTheme(dark);
+document.getElementById('themeBtn').addEventListener('click', () => {
+  dark = !dark;
+  applyTheme(dark);
+  localStorage.setItem(THEME_KEY, dark ? '1' : '0');
+});
+
+render();
+
+
+</script>
+</body>
+</html>

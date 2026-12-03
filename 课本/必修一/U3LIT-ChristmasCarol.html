@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修一 · Unit 3 · A Christmas Carol</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修一 · Unit 3 · A Christmas Carol</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第一册 · Unit 3 Celebrations · 文学欣赏</div>
+  <div class="passage-subtitle">A Christmas Carol</div>
+
+  <div class="restaurant-name">作者简介</div>
+  <div class="paragraph" id="para-bio1">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Charles Dickens|查尔斯·狄更斯，英国十九世纪的大作家｜他写了很多关于穷人生活的小说，下面这篇故事就是他写的" data-pn="1" data-level="超纲">Charles Dickens</span> (1812–1870) was an English writer and <span class="tip" data-tip="social critic|社会评论家｜critic 是「批评、评论别人的人」，social 是「社会的」。social critic = 盯着社会上不对劲的地方，写文章指出来的人。狄更斯就是这样的作家｜critic 还能指影评人、书评人：film critic｜同一家：criticize 批评，critical thinking 批判性思维" data-level="拓展">social critic</span>.</span>
+    <span class="sentence" data-idx="1">He is the writer of many <span class="tip" data-tip="beloved|深受喜爱的｜love 你认识，be- 加在前面，beloved = 被很多人爱着的。a beloved teacher 大家都爱的老师｜写作文夸人、夸作品都能用，比 popular 更有感情" data-level="超纲">beloved</span> <span class="tip" data-tip="classics|经典作品｜classic 本来是「一流的」，经过很多年大家还在读、还喜欢的书或电影，就是 classics。这里是狄更斯的几部经典小说｜a classic 一部经典，classic 也能当形容词：a classic film 经典老电影" data-level="拓展">classics</span>, <span class="tip" data-tip="including|包括｜include（包括）你应该见过，including 后面跟着的是例子，不一定是全部。many countries, including China = 很多国家，其中有中国｜高考常考：including 前面是整体，后面是举例">including</span>: <span class="tip" data-tip="Oliver Twist|《雾都孤儿》，狄更斯的长篇小说｜讲一个孤儿的故事" data-pn="1" data-level="超纲">Oliver Twist</span>, <span class="tip" data-tip="David Copperfield|《大卫·科波菲尔》，狄更斯的长篇小说｜以一个男孩长大成人的经历为主线" data-pn="1" data-level="超纲">David Copperfield</span>, <span class="tip" data-tip="A Tale of Two Cities|《双城记》，狄更斯的长篇小说｜两座城市指伦敦和巴黎" data-pn="1" data-level="拓展">A Tale of Two Cities</span>, <span class="tip" data-tip="Great Expectations|《远大前程》，狄更斯的长篇小说｜讲一个穷孩子的人生起伏" data-pn="1">Great Expectations</span> and <span class="tip" data-tip="A Christmas Carol|《圣诞颂歌》，狄更斯 1843 年写的中篇故事｜carol 是圣诞节时唱的颂歌（圣诞歌），这个故事就用它做题目" data-pn="1" data-level="超纲">A Christmas Carol</span>.</span>
+    <div class="translation-inline">查尔斯·狄更斯（1812–1870）是一位英国作家和社会评论家。他写了许多深受喜爱的经典作品，包括《雾都孤儿》《大卫·科波菲尔》《双城记》《远大前程》和《圣诞颂歌》。</div>
+  </div>
+  <div class="paragraph" id="para-bio2">
+    <span class="sentence" data-idx="2"><span class="tip" data-tip="Despite|尽管，不管｜Despite his success = 尽管他成功了。后面接名词，不接句子，和 in spite of 一个意思。Despite 一出现，后面一定有转弯：but 的意思｜作文好用：Despite the rain, we had a great time. 尽管下雨，我们玩得很开心" data-level="选必">Despite</span> his <span class="tip" data-tip="success|成功｜succeed 是「成功」（动词），success 是名词，successful 是形容词「成功的」。同一家：succeed → success → successful｜success 一般不加 a：his success 他的成功；a success 才是「一个成功的事例」">success</span>, Dickens’ <span class="tip" data-tip="teenage|十几岁的｜teen 是十几岁，thirteen 到 nineteen 都有 -teen。teenage years = 十几岁那几年。teenager 是十几岁的孩子｜一页里同一家：teen → teenage → teenager" data-level="选必">teenage</span> years weren’t easy.</span>
+    <span class="sentence complex" data-idx="3">His father was <span class="tip" data-tip="put in prison|被关进监狱｜prison 是监狱，go to prison 进监狱。was put in prison = 被关进去。这里 put 是过去分词，和 put 长得一样，是「被……放进」的意思｜prisoner 囚犯" data-level="拓展">put in prison</span> for <span class="tip" data-tip="debt|债务，欠的钱｜欠别人的钱就是 debt。in debt 欠着债，pay off debts 还清债。字母 b 不发音，读 det｜这个词是课本脚注里的词，认识就好。他爸爸因为欠钱被抓，所以全家日子很难" data-level="拓展">debt</span>, so he had to <span class="tip" data-tip="leave school|离开学校，不再上学｜leave school 不是「放学」，是「不再读了，退学」。他得赶紧去赚钱，所以只能离开学校｜对比：leave the school 是离开那栋楼；school 前面没有 the，说的是「上学」这件事">leave school</span> to work in a <span class="tip" data-tip="factory|工厂｜fact 想成 make（做），工厂就是做东西的地方。work in a factory 在工厂里干活，factory worker 工人｜car factory 汽车厂。这里说十几岁的孩子就要进工厂干活，很辛苦">factory</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">原因</span><span class="sb-core">His father was put in prison for debt,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">so he had to leave school</span> <span class="sb-chip sb-rest-chip">去干什么</span><span class="sb-rest">to work in a factory.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>His father was put in prison for debt</em><span class="arrow">→</span>他爸爸因为欠债被关进了监狱</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>so he had to leave school</em><span class="arrow">→</span>so 后面是结果：所以他不得不退学（这个 he 是狄更斯）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to work in a factory</em><span class="arrow">→</span>退学去干什么：去工厂干活</div></div></div><div class="sb-tip">💡 so 前面是原因，后面是结果。读到 so，先停一下问：因为什么，所以怎样？这种「原因 + so + 结果」的句子，高考阅读里问「他为什么……」的时候特别爱考。</div></div>
+    <div class="analysis" id="analysis-3"><p>这句话里有两件事，用 so 连起来。前半句是原因：His father was put in prison for debt，他爸爸因为欠债被关进了监狱。后半句是结果：so he had to leave school to work in a factory。</p><p>注意 so 后面的 he 是狄更斯自己，不是他爸爸。他不得不退学，去工厂干活。最后的 to work in a factory 是说退学去干什么。</p></div>
+    <span class="sentence" data-idx="4">This <span class="tip" data-tip="dark time|黑暗的日子｜dark 是黑暗，这里不是天黑，是「很难熬的一段日子」。dark times = 艰难时期｜a dark day 糟糕的一天。作文里写「那段难熬的时光」可以用">dark time</span> in his life <span class="tip" data-tip="influenced|影响｜influence 当动词是「对……产生影响」，influenced much of his work = 他的大部分作品都受了那段日子的影响｜高考常考：have an influence on = 对……有影响，a good influence 好的影响｜作文写「谁影响了我」非常好用">influenced</span> much of his work.</span>
+    <span class="sentence" data-idx="5">Many of Dickens’ stories were about the <span class="tip" data-tip="hardships|艰难，困苦｜hard 是「难」，加上 -ship 变成名词，表示「难的状态」，就像 friend → friendship。hardships = 各种艰难困苦（说起来常用复数）｜同一家：hard → hardship。作文里写克服困难：overcome hardships">hardships</span> of <span class="tip" data-tip="poverty|贫穷｜poor 你认识，把 poor 变成名词，就是 poverty（贫穷）。live in poverty 生活在贫困里｜escape poverty 摆脱贫穷。反义：wealth 财富。同一家：poor → poverty" data-level="超纲">poverty</span> and <span class="tip" data-tip="child labour|童工｜labour 是「劳动」，child labour = 让小孩子去做工，一件很不公平的事。这是英式拼写，美国拼成 labor｜Labour Day 劳动节（5月1日）。高考常考：labour 也是 work 的书面说法" data-level="拓展">child labour</span>.</span>
+    <div class="translation-inline">尽管取得了成功，狄更斯的少年时代并不轻松。他的父亲因为欠债被关进了监狱，所以他不得不离开学校，到工厂里去做工。他人生中的这段黑暗时光，影响了他的大部分作品。狄更斯的许多故事写的就是穷人的艰难生活和童工问题。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">原因</span><span class="sb-core">His father was put in prison for debt,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">so he had to leave school</span> <span class="sb-chip sb-rest-chip">去干什么</span><span class="sb-rest">to work in a factory.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>His father was put in prison for debt</em><span class="arrow">→</span>他爸爸因为欠债被关进了监狱</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>so he had to leave school</em><span class="arrow">→</span>so 后面是结果：所以他不得不退学（这个 he 是狄更斯）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to work in a factory</em><span class="arrow">→</span>退学去干什么：去工厂干活</div></div></div><div class="sb-tip">💡 so 前面是原因，后面是结果。读到 so，先停一下问：因为什么，所以怎样？这种「原因 + so + 结果」的句子，高考阅读里问「他为什么……」的时候特别爱考。</div></div>
+  </div>
+  <div class="paragraph" id="para-bio3">
+    <span class="sentence" data-idx="6"><span class="tip" data-tip="A Christmas Carol|《圣诞颂歌》，狄更斯 1843 年写的中篇故事｜carol 是圣诞节时唱的颂歌（圣诞歌），这个故事就用它做题目" data-pn="1" data-level="超纲">A Christmas Carol</span> (1843) <span class="tip" data-tip="only took a month for Dickens to write|狄更斯只花了一个月就写完｜It takes sb + 时间 + to do 的变化：某事花了某人多长时间。这里 for Dickens to write 说的是「让狄更斯来写」，所以 took a month for Dickens to write = 狄更斯写它只花了一个月｜高考必会句型：It took me an hour to finish it." data-level="超纲">only took a month for Dickens to write</span>.</span>
+    <span class="sentence" data-idx="7">It is a <span class="tip" data-tip="parable|寓言故事｜书里括号已经解释了：一个很短的故事，里面藏着一个道理。像「龟兔赛跑」就是这类故事｜超纲词，认识就好" data-level="超纲">parable</span> (a short story with a <span class="tip" data-tip="moral lesson|道德启示，寓意｜moral 是「道德的」，moral lesson = 故事想教给你的做人道理。the moral of the story = 故事的寓意｜高考阅读里常问：What can we learn from the story? 就是在问 moral" data-level="拓展">moral</span> lesson) about the <span class="tip" data-tip="importance|重要性｜important（重要的）你认识，把 -ant 换成 -ance 就是名词。the importance of generosity = 慷慨有多重要｜同一家：important → importance。作文好用：stress the importance of ...">importance</span> of <span class="tip" data-tip="generosity|慷慨，大方｜generous 是「大方的，肯给的」，名词是 generosity。一个人肯把自己的钱、时间分给别人，就是有 generosity｜同一家：generous → generosity。作文夸人：He is generous with his time. 他很舍得花时间帮别人" data-level="选必">generosity</span> and <span class="tip" data-tip="compassion|同情心，怜悯｜看到别人难过，自己心里也难受，想去帮他，就是 compassion。show compassion for the poor = 同情穷人｜超纲词，认识就好，作文用 sympathy 更保险" data-level="超纲">compassion</span>.</span>
+    <div class="translation-inline">《圣诞颂歌》（1843）狄更斯只花了一个月就写完了。这是一则寓言（一个带有道理的短故事），讲的是慷慨和同情心的重要。</div>
+  </div>
+  <div class="restaurant-name">A Christmas Carol</div>
+  <div class="paragraph" id="para-s1">
+    <span class="sentence" data-idx="8">It was <span class="tip" data-tip="Christmas Eve|平安夜，12月24日晚上｜eve 是「前夜」，Christmas Eve 就是圣诞节前一天的晚上。西方人在这天晚上聚在一起，第二天才是 Christmas Day｜同理：New Year Eve 是除夕夜" data-level="选必">Christmas Eve</span>.</span>
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="Ebenezer Scrooge|埃比尼泽·斯克鲁奇，这个故事的主人公｜一个老先生，开着一家办公室，后面的剧情都围绕他" data-pn="1" data-level="超纲">Ebenezer Scrooge</span> was in his office, the office of Scrooge and <span class="tip" data-tip="Marley|马利，Scrooge 的生意伙伴，名字叫 Jacob Marley｜公司的名字用了他们两个人的姓" data-pn="1" data-level="超纲">Marley</span>.</span>
+    <span class="sentence complex" data-idx="10">His <span class="tip" data-tip="clerk|职员，办事员｜在办公室里抄写、记账、处理文件的小职员。Scrooge 开公司，clerk 就是帮他干活的人，薪水不高｜bank clerk 银行职员，shop clerk（美式）店员" data-level="拓展">clerk</span>, <span class="tip" data-tip="poor|可怜的｜poor 常见意思是「穷」，但在人名前面，poor Bob 是「可怜的鲍勃」，作者带着同情在说他。poor thing 可怜的家伙｜遇到 poor + 人名，想想是不是在表达同情">poor</span> <span class="tip" data-tip="Bob Cratchit|鲍勃·克拉奇特，Scrooge 办公室里的职员｜姓是 Cratchit，故事里常称呼他 Bob" data-pn="1" data-level="超纲">Bob Cratchit</span>, was working, when Scrooge’s <span class="tip" data-tip="nephew|侄子，外甥｜哥哥姐姐、弟弟妹妹的儿子，就是 nephew。Scrooge’s nephew 是 Scrooge 的外甥或侄子，所以他叫 Scrooge「Uncle」｜女孩叫 niece（侄女，外甥女）" data-level="拓展">nephew</span> came in.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">他是谁 · 先跳过</span><span class="sb-ins">His clerk,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">poor Bob Cratchit, was working,</span> <span class="sb-chip sb-rest-chip">这时候</span><span class="sb-rest">when Scrooge’s nephew came in.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>poor Bob Cratchit was working</em><span class="arrow">→</span>可怜的 Bob 在干活</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when Scrooge’s nephew came in</em><span class="arrow">→</span>when 后面是时间：就在这时候，Scrooge 的外甥进来了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>His clerk</em><span class="arrow">→</span>His clerk 是在介绍 Bob 是谁，Scrooge 的职员</div></div></div><div class="sb-tip">💡 句子开头先出现一个「他的什么人」，后面又跟人名，多半是在介绍这个人。当遇到名词 + 逗号 + 人名，把它当作括号。</div></div>
+    <div class="analysis" id="analysis-10"><p>这句话里夹着一句介绍。His clerk 是在说 Bob 是谁：Scrooge 的职员。poor Bob Cratchit 才是主角，was working 说他在干活。</p><p>最后 when Scrooge’s nephew came in 是说「就在这时候」，Scrooge 的外甥进来了。所以整句就是：可怜的 Bob 正在干活，这时 Scrooge 的外甥进来了。</p></div>
+    <div class="translation-inline">那天是圣诞夜。埃比尼泽·斯克鲁奇在他的办公室里，那是斯克鲁奇和马利的办公室。他的职员，可怜的鲍勃·克拉奇特，正在干活，这时斯克鲁奇的外甥进来了。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">他是谁 · 先跳过</span><span class="sb-ins">His clerk,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">poor Bob Cratchit, was working,</span> <span class="sb-chip sb-rest-chip">这时候</span><span class="sb-rest">when Scrooge’s nephew came in.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>poor Bob Cratchit was working</em><span class="arrow">→</span>可怜的 Bob 在干活</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when Scrooge’s nephew came in</em><span class="arrow">→</span>when 后面是时间：就在这时候，Scrooge 的外甥进来了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>His clerk</em><span class="arrow">→</span>His clerk 是在介绍 Bob 是谁，Scrooge 的职员</div></div></div><div class="sb-tip">💡 句子开头先出现一个「他的什么人」，后面又跟人名，多半是在介绍这个人。当遇到名词 + 逗号 + 人名，把它当作括号。</div></div>
+  </div>
+  <div class="paragraph" id="para-s2">
+    <span class="sentence" data-idx="11">“Hello Uncle. Merry Christmas!” he said.</span>
+    <span class="sentence" data-idx="12">“Do you want to have Christmas dinner with us tomorrow?”</span>
+    <div class="translation-inline">“你好，舅舅。圣诞快乐！”他说，“您明天想和我们一起吃圣诞晚餐吗？”</div>
+  </div>
+  <div class="paragraph" id="para-s3">
+    <span class="sentence" data-idx="13">“Christmas?” Scrooge <span class="tip" data-tip="replied|回答，答复｜reply = 回答，replied 是过去式（y 变 ied）。replied a boy = 一个男孩回答说｜reply to sb / sth 回复某人、某事。和 answer 近义，reply 常放在引语后面｜名词也是 reply：in reply to 作为对……的回复">replied</span>.</span>
+    <span class="sentence" data-idx="14">“<span class="tip" data-tip="Bah|呸，哼（不屑的叫声）｜就是一声不耐烦的叫，好比「切！」「哼！」。Scrooge 一听到 Christmas 就这样叫，说明他多讨厌节日｜只出现在老式英语里，认识就好" data-level="超纲">Bah</span>! <span class="tip" data-tip="Humbug|胡说，废话｜书里脚注写：胡说的老式说法。Bah! Humbug! 连起来就是「呸！胡扯！」，Scrooge 的口头禅。后来英文里 humbug 还能当「骗子」｜老式词，认识就好" data-level="超纲">Humbug</span>!”</span>
+    <span class="sentence" data-idx="15">Scrooge hated Christmas, so he <span class="tip" data-tip="refused|拒绝｜refuse + to do 或 + 名词。refused his nephew’s invitation = 拒绝外甥的邀请，refused to give a penny = 不肯给一分钱｜同一家：refuse 拒绝（动词）→ refusal（名词）。高考近义：turn down，reject">refused</span> his nephew’s <span class="tip" data-tip="invitation|邀请｜invite（邀请）你认识，变成名词 invitation。accept an invitation 接受邀请，refuse an invitation 拒绝邀请｜同一家：invite → invitation。作文里写邀请信常用：Thank you for your invitation.">invitation</span>.</span>
+    <div class="translation-inline">“圣诞节？”斯克鲁奇回答说，“呸！胡说八道！”斯克鲁奇讨厌圣诞节，所以拒绝了外甥的邀请。</div>
+  </div>
+  <div class="paragraph" id="para-s4">
+    <span class="sentence" data-idx="16">Later, two men came to the office, <span class="tip" data-tip="asking for|要求，请求（给）｜ask for + 东西 = 开口要某样东西。asking for money = 来要钱，ask for help 请求帮助，ask for a day off 请假｜注意和 ask sb 的区别：ask for 后面直接接要的东西">asking for</span> money for <span class="tip" data-tip="the poor|穷人｜the + 形容词 = 这一类人。the poor 穷人，the rich 富人，the young 年轻人，the old 老年人。注意要当复数用：The poor need help.｜高考常考这个用法">the poor</span>.</span>
+    <span class="sentence" data-idx="17">“Bah! <span class="tip" data-tip="Are there no prisons|难道没有监狱吗？｜这是气话，反问的口气：难道这些人没地方去，监狱不是正好吗？Scrooge 的意思是：穷人就该进监狱，别来烦我。后面这句话还会再出现一次，注意是谁说的｜Are there no ... ? = 难道没有……吗？" data-level="拓展">Are there no prisons</span> for these people?”</span>
+    <span class="sentence" data-idx="18">Scrooge refused to give <span class="tip" data-tip="even a penny|连一便士都（不肯给）｜penny 是英国最小的硬币，一便士，就是几分钱的小钱。even a penny 连一个小钱都……，前面是 refused to give，所以是「一分钱都不给」｜even 加最小的东西，表示极端：even a word 一句话都（不说）" data-level="超纲">even a penny</span>.</span>
+    <div class="translation-inline">后来，有两个人来到办公室，为穷人募捐。“呸！难道这些人没有监狱可去吗？”斯克鲁奇连一个便士也不肯给。</div>
+  </div>
+  <div class="paragraph" id="para-s5">
+    <span class="sentence" data-idx="19">When it was time to <span class="tip" data-tip="close the office|关门下班｜office 你认识，close the office 就是办公室关门，今天不干了。When it was time to close = 到了下班时间｜close 当动词读 klohz，是「关上」；和形容词 close（近的）不是一个读音">close the office</span>, Bob Cratchit <span class="tip" data-tip="asking for|要求，请求（给）｜ask for + 东西 = 开口要某样东西。asking for money = 来要钱，ask for help 请求帮助，ask for a day off 请假｜注意和 ask sb 的区别：ask for 后面直接接要的东西">asked for</span> Christmas <span class="tip" data-tip="day off|休息日，请的假｜off 是「离开工作」，a day off = 一天不用上班的日子。ask for a day off 请一天假，take a day off 休息一天｜高考常考：have a day off。Christmas day off = 圣诞节那天放假">day off</span>.</span>
+    <span class="sentence" data-idx="20">“<span class="tip" data-tip="All right|好吧，行｜同意别人的话时用，口气可以是「好，行」也可以是勉强答应。Scrooge 说 All right, but... 是不情愿地答应了｜后面的 but 才是他的真实态度">All right</span>,” Scrooge said, “but be here early the next morning!”</span>
+    <div class="translation-inline">到了该关门下班的时候，鲍勃·克拉奇特请求圣诞节那天放假。“好吧，”斯克鲁奇说，“但是第二天早上要早点到！”</div>
+  </div>
+  <div class="paragraph" id="para-s6">
+    <span class="sentence" data-idx="21">That evening, Scrooge was sitting by the fire at home when a <span class="tip" data-tip="ghost|鬼，幽灵｜你在万圣节故事里见过的那种。the ghost of Marley = Marley 的鬼魂｜故事里 ghost 是来帮 Scrooge 的，不是来吓人的" data-level="超纲">ghost</span> <span class="tip" data-tip="appeared|出现｜appear = 出现，disappear = 消失（dis- 表示「不、相反」），appeared 的反面就是 disappeared｜同一家：appear → disappear，appearance 外表｜高考近义：turn up，show up">appeared</span>.</span>
+    <span class="sentence" data-idx="22">“Who are you?” Scrooge asked <span class="tip" data-tip="nervously|紧张地，不安地｜nerve 是神经，nervous 是「神经紧绷的」= 紧张的，加 -ly 变副词 nervously。asked nervously = 紧张地问｜同一家：nerve → nervous → nervously。-ly 加在形容词后面，变成说明动作的副词">nervously</span>.</span>
+    <div class="translation-inline">那天晚上，斯克鲁奇正坐在家里的炉火旁，这时一个鬼出现了。“你是谁？”斯克鲁奇紧张地问。</div>
+  </div>
+  <div class="paragraph" id="para-s7">
+    <span class="sentence" data-idx="23">“Jacob Marley, your <span class="tip" data-tip="partner|合伙人，搭档｜一起做生意、一起干事的人。business partner 生意伙伴，dance partner 舞伴｜Marley 和 Scrooge 一起开公司，所以公司叫 Scrooge and Marley" data-level="选必">partner</span>.</span>
+    <span class="sentence complex" data-idx="24">I am wearing these <span class="tip" data-tip="chains|锁链，铁链｜自行车链条就是 chain。wearing these chains = 身上缠着这些铁链，是被惩罚的样子。chain 还能指连锁店：a chain of shops｜chain 后面加 s，表示不止一条" data-level="选必">chains</span> and can never be <span class="tip" data-tip="in peace|安宁地，平静地｜peace 是和平、安宁，be in peace = 心里平静。can never be in peace = 永远不得安宁（因为他活着时只想钱，现在受苦）｜rest in peace 安息。同一家：peace → peaceful 平静的">in peace</span>, because when I lived, I only thought about money.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">现在的样子</span><span class="sb-core">I am wearing these chains and can never be in peace,</span> <span class="sb-chip sb-rest-chip">因为</span><span class="sb-rest">because</span> <span class="sb-chip sb-ins-chip">什么时候 · 先跳过</span><span class="sb-ins">when I lived,</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">I only thought about money.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I am wearing these chains and can never be in peace</em><span class="arrow">→</span>我戴着这些链子，永远不得安宁</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because I only thought about money</em><span class="arrow">→</span>because 后面说原因：我只想着钱</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>when I lived</em><span class="arrow">→</span>中间插的是时间：我活着的时候</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>because when I lived, I only thought about money</em><span class="arrow">→</span>合起来就是——活着时只想钱，所以现在受苦</div></div></div><div class="sb-tip">💡 because 后面又跟 when 的时候，不要慌：when I lived 只是交代时间，真正的原因在逗号后面。看到 when 引出的一小段，先把它当括号。</div></div>
+    <div class="analysis" id="analysis-24"><p>主干是 I am wearing these chains and can never be in peace，我身上缠着这些链子，永远不得安宁。接下来 because 说原因：when I lived, I only thought about money。</p><p>when I lived 只是在交代「我活着的时候」，先跳过也行。后面 I only thought about money 才是原因：我只想着钱。这是鬼在告诉 Scrooge：我现在受苦，是因为我活着的时候只想钱。</p></div>
+    <span class="sentence" data-idx="25">But I am here to help you.</span>
+    <span class="sentence" data-idx="26">You have a <span class="tip" data-tip="chance|机会｜have a chance to do sth = 有机会做某事，give sb a chance 给某人一个机会。This is your chance. 这是你的机会｜高考作文常用：I hope I will have a chance to ...">chance</span> to <span class="tip" data-tip="escape|逃脱，躲开｜escape from prison 从监狱逃出来。这里 escape my terrible destiny = 躲开我那种可怕的下场｜名词也是 escape：a narrow escape 死里逃生。高考常考：escape + 名词，不加 from" data-level="选必">escape</span> my <span class="tip" data-tip="terrible|可怕的，糟糕的｜terrible 是非常不好的事。a terrible storm 可怕的暴风雨，terrible weather 糟透了的天气｜口语里还能说「糟透了」：I feel terrible. 我难受极了。作文里写不好的事，比 bad 更有力">terrible</span> <span class="tip" data-tip="destiny|命运，下场｜destination（目的地）你见过吧？两个词是一家，dest- 有「早就定好」的意思：destination = 命中注定要去的地方，destiny = 命中注定的结局｜同一家：destination → destiny。这里 Marley 说的 my terrible destiny = 我那个可怕的结局" data-level="超纲">destiny</span>.</span>
+    <span class="sentence" data-idx="27">Tonight three ghosts will visit you.”</span>
+    <span class="sentence" data-idx="28">Then the <span class="tip" data-tip="ghost|鬼，幽灵｜你在万圣节故事里见过的那种。the ghost of Marley = Marley 的鬼魂｜故事里 ghost 是来帮 Scrooge 的，不是来吓人的" data-level="超纲">ghost</span> of Marley <span class="tip" data-tip="disappeared|消失｜appear 是出现，前面加 dis-（相反）就是 disappear = 消失。鬼出现，说完话又消失，appeared 和 disappeared 一对｜同一家：appear → disappear，appearance 外表｜高考近义：vanish 消失">disappeared</span>.</span>
+    <div class="translation-inline">“雅各布·马利，你的合伙人。我身上缠着这些锁链，永远得不到安宁，因为我活着的时候，只想着钱。但我是来帮你的。你有机会逃脱我那可怕的下场。今晚会有三个鬼来拜访你。”然后马利的鬼魂消失了。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">现在的样子</span><span class="sb-core">I am wearing these chains and can never be in peace,</span> <span class="sb-chip sb-rest-chip">因为</span><span class="sb-rest">because</span> <span class="sb-chip sb-ins-chip">什么时候 · 先跳过</span><span class="sb-ins">when I lived,</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">I only thought about money.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I am wearing these chains and can never be in peace</em><span class="arrow">→</span>我戴着这些链子，永远不得安宁</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because I only thought about money</em><span class="arrow">→</span>because 后面说原因：我只想着钱</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>when I lived</em><span class="arrow">→</span>中间插的是时间：我活着的时候</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>because when I lived, I only thought about money</em><span class="arrow">→</span>合起来就是——活着时只想钱，所以现在受苦</div></div></div><div class="sb-tip">💡 because 后面又跟 when 的时候，不要慌：when I lived 只是交代时间，真正的原因在逗号后面。看到 when 引出的一小段，先把它当括号。</div></div>
+  </div>
+  <div class="paragraph" id="para-s8">
+    <span class="sentence" data-idx="29">Scrooge went to bed and <span class="tip" data-tip="fell asleep|睡着了｜fall asleep = 睡着，注意是「掉进」睡眠里，一下子睡着。fell 是 fall 的过去式。fall asleep 说的是「睡着的那一下」，be asleep 才是睡着的状态｜对比：go to bed 上床，不一定睡着">fell asleep</span>.</span>
+    <span class="sentence" data-idx="30">But in the night, he <span class="tip" data-tip="woke up|醒来｜wake up = 醒来，woke 是过去式。he woke up = 他醒了。wake sb up 把某人叫醒｜注意：go to sleep 入睡，wake up 醒来，是一对">woke up</span>.</span>
+    <span class="sentence" data-idx="31">The <span class="tip" data-tip="figure|身影，人影｜figure 在这里是「模模糊糊的一个人的轮廓」。The figure of a strange old man = 一个奇怪老人的身影，半夜出现在床边，有点吓人｜figure 还有「数字」的意思：sales figures 销售数据" data-level="选必">figure</span> of a <span class="tip" data-tip="strange|奇怪的，陌生的｜strange 是「怪」，也是「没见过的」。a strange old man 一个奇怪的老头｜同一家：strange → stranger 陌生人（没见过的人）。高考常考：It is strange that... 奇怪的是……">strange</span> old man was near his bed.</span>
+    <div class="translation-inline">斯克鲁奇上床睡着了。但到了夜里，他醒了过来。床边有一个奇怪老人的身影。</div>
+  </div>
+  <div class="paragraph" id="para-s9">
+    <span class="sentence" data-idx="32">“I am the <span class="tip" data-tip="Ghost of Christmas Past|圣诞过去之灵｜故事里一个鬼的名字。Past 是「过去」，这个鬼会带 Scrooge 回到过去看事情｜这三个鬼：Past 过去，Present 现在，Future 未来" data-pn="1" data-level="超纲">Ghost of Christmas Past</span>.</span>
+    <span class="sentence" data-idx="33">Of your past,” it told Scrooge.</span>
+    <span class="sentence" data-idx="34">The <span class="tip" data-tip="ghost|鬼，幽灵｜你在万圣节故事里见过的那种。the ghost of Marley = Marley 的鬼魂｜故事里 ghost 是来帮 Scrooge 的，不是来吓人的" data-level="超纲">ghost</span> took Scrooge to <span class="tip" data-tip="scenes|场景，情景｜scene 是电影里的一个场景，一段画面。scenes of Christmases from the past = 过去几个圣诞节的画面｜in one scene 在其中一幕里。scenery 风景是同一家，但意思不同" data-level="选必">scenes</span> of Christmases from the past.</span>
+    <span class="sentence" data-idx="35">In one <span class="tip" data-tip="scenes|场景，情景｜scene 是电影里的一个场景，一段画面。scenes of Christmases from the past = 过去几个圣诞节的画面｜in one scene 在其中一幕里。scenery 风景是同一家，但意思不同" data-level="选必">scene</span>, Scrooge <span class="tip" data-tip="saw himself as|看到作为……的自己｜saw himself as a boy = 看到自己小时候的样子。see oneself as = 看到自己是……，常见于回忆画面｜himself 就是 Scrooge 自己，和 Scrooge 是同一个人">saw himself as</span> a boy at school.</span>
+    <span class="sentence" data-idx="36">All the other boys <span class="tip" data-tip="had gone home|早就回家了｜had + gone = 在那个时候之前已经回去了。All the other boys had gone home = 其他孩子都已经回家了，只剩 Scrooge 一个人留在学校｜had + 过去分词：说的是比「那时候」更早发生的事">had gone home</span> for Christmas.</span>
+    <span class="sentence" data-idx="37">In another, Scrooge saw himself as a young man.</span>
+    <span class="sentence complex" data-idx="38">He was talking to his girlfriend, who he didn’t <span class="tip" data-tip="marry|和……结婚，娶｜marry sb 直接接人，不加 with。he didn’t marry her = 他没有和她结婚｜get married 结婚，be married to sb 和某人结了婚。高考常考：marry sb；wedding 婚礼是同一家">marry</span> because she was poor.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">He was talking to his girlfriend,</span> <span class="sb-chip sb-ins-chip">介绍她 · 先跳过</span><span class="sb-ins">who he didn’t marry</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">because she was poor.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He was talking to his girlfriend</em><span class="arrow">→</span>他在和女朋友说话</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who he didn’t marry</em><span class="arrow">→</span>who 插进来介绍她：他后来没有娶她</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because she was poor</em><span class="arrow">→</span>没娶她的原因：因为她穷</div></div></div><div class="sb-tip">💡 人名或名词后面跟 who ...，是在补充介绍这个人。who he didn’t marry = 他没有娶的那个人。先找到主干，再回头看这一段插入的介绍。</div></div>
+    <div class="analysis" id="analysis-38"><p>主干：He was talking to his girlfriend，他正在和女朋友说话。后面 who he didn’t marry 是在介绍这个女朋友：他最后没有娶她。</p><p>who 就是指「这个女朋友」，在 marry 后面做对象。最后 because she was poor 是原因：因为她穷。整句的意思是：他在和那个后来没娶成的女朋友说话，没娶她的原因是她穷。</p></div>
+    <span class="sentence" data-idx="39">Scrooge felt <span class="tip" data-tip="sadder and sadder|越来越难过｜比较级 + and + 比较级 = 越来越……。sadder and sadder 越来越伤心，colder and colder 越来越冷，better and better 越来越好｜作文里写变化过程好用：The weather got hotter and hotter.">sadder and sadder</span>.</span>
+    <div class="translation-inline">“我是圣诞过去之灵。是你的过去。”它对斯克鲁奇说。鬼带斯克鲁奇去看过去几个圣诞节的场景。在其中一个场景里，斯克鲁奇看到小时候在学校的自己。其他的男孩都已经回家过圣诞节了。在另一个场景里，斯克鲁奇看到自己是个年轻人。他正在和女朋友说话，而他没有娶她，因为她很穷。斯克鲁奇感到越来越难过。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">He was talking to his girlfriend,</span> <span class="sb-chip sb-ins-chip">介绍她 · 先跳过</span><span class="sb-ins">who he didn’t marry</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">because she was poor.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He was talking to his girlfriend</em><span class="arrow">→</span>他在和女朋友说话</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who he didn’t marry</em><span class="arrow">→</span>who 插进来介绍她：他后来没有娶她</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because she was poor</em><span class="arrow">→</span>没娶她的原因：因为她穷</div></div></div><div class="sb-tip">💡 人名或名词后面跟 who ...，是在补充介绍这个人。who he didn’t marry = 他没有娶的那个人。先找到主干，再回头看这一段插入的介绍。</div></div>
+  </div>
+  <div class="paragraph" id="para-s10">
+    <span class="sentence" data-idx="40">“Stop! Show me no more!” he <span class="tip" data-tip="cried|大喊｜cry 最常见是「哭」，但在引语后面，he cried 是「他喊道」。Stop! Show me no more! he cried. = 他大声喊：别放了！｜看上下文：说话时用 cried 是喊，眼泪流下来才是哭">cried</span>.</span>
+    <span class="sentence" data-idx="41">The <span class="tip" data-tip="ghost|鬼，幽灵｜你在万圣节故事里见过的那种。the ghost of Marley = Marley 的鬼魂｜故事里 ghost 是来帮 Scrooge 的，不是来吓人的" data-level="超纲">ghost</span> <span class="tip" data-tip="brought|带来，送回来｜bring 是「带到说话人这里」，brought 是过去式。The ghost brought him home = 鬼把他带回家。take 是带走，bring 是带来｜bring sb home 送某人回家，bring up 养大">brought</span> him home and Scrooge <span class="tip" data-tip="fell asleep|睡着了｜fall asleep = 睡着，注意是「掉进」睡眠里，一下子睡着。fell 是 fall 的过去式。fall asleep 说的是「睡着的那一下」，be asleep 才是睡着的状态｜对比：go to bed 上床，不一定睡着">fell asleep</span> again.</span>
+    <span class="sentence" data-idx="42">Later that night, he <span class="tip" data-tip="woke up|醒来｜wake up = 醒来，woke 是过去式。he woke up = 他醒了。wake sb up 把某人叫醒｜注意：go to sleep 入睡，wake up 醒来，是一对">woke up</span> again.</span>
+    <div class="translation-inline">“住手！别再给我看了！”他喊道。鬼把他带回了家，斯克鲁奇又睡着了。那天夜里晚些时候，他又醒了。</div>
+  </div>
+  <div class="paragraph" id="para-s11">
+    <span class="sentence" data-idx="43">“I am the <span class="tip" data-tip="Ghost of Christmas Present|圣诞现在之灵｜第二个鬼的名字。这里 Present 不是「礼物」，是「现在」，和 past（过去）、future（未来）是一组｜它会带 Scrooge 看现在正在发生的事" data-pn="1" data-level="超纲">Ghost of Christmas Present</span>.</span>
+    <span class="sentence" data-idx="44">Look at me!” said the second <span class="tip" data-tip="ghost|鬼，幽灵｜你在万圣节故事里见过的那种。the ghost of Marley = Marley 的鬼魂｜故事里 ghost 是来帮 Scrooge 的，不是来吓人的" data-level="超纲">ghost</span>, laughing.</span>
+    <span class="sentence" data-idx="45">He was a large man wearing a green <span class="tip" data-tip="robe|长袍｜一件宽大的、长长的衣服。a green robe = 一件绿色长袍。浴袍是 bathrobe（bath 洗澡 + robe）｜超纲词，认识就好" data-level="超纲">robe</span>.</span>
+    <span class="sentence" data-idx="46">He took Scrooge to the house of Bob Cratchit.</span>
+    <span class="sentence" data-idx="47">The house was cold and Bob and his family were <span class="tip" data-tip="sitting around|围坐在……周围｜around 是「周围」，sitting around a pudding = 围着布丁坐着。sit around the table 围着桌子坐｜sit around 单独用有时是「无所事事地闲坐」，这里是围着坐">sitting around</span> a very small Christmas <span class="tip" data-tip="pudding|布丁｜一种软软的、甜的点心。Christmas pudding 是英国人圣诞节必吃的传统点心。a very small pudding = 很小的一个，说明他们家吃不起大的｜画面里能看到：这家人很穷" data-level="选必">pudding</span>.</span>
+    <div class="translation-inline">“我是圣诞现在之灵。看着我！”第二个鬼笑着说。他是个高大的男人，穿着一件绿色的长袍。他带斯克鲁奇去了鲍勃·克拉奇特的家。那房子很冷，鲍勃和家人围坐在一个很小的圣诞布丁旁边。</div>
+  </div>
+  <div class="paragraph" id="para-s12">
+    <span class="sentence" data-idx="48">“<span class="tip" data-tip="What a wonderful pudding|多好吃的布丁啊｜What a + 形容词 + 名词 = 多么……啊！感叹句。What a nice day! 多好的天气！｜注意：名词是可数单数才加 a；Bob 家只有这么一点，还这么夸，说明他心态好" data-level="选必">What a wonderful pudding</span>.</span>
+    <span class="sentence" data-idx="49">Merry Christmas everyone!” said Bob.</span>
+    <span class="sentence" data-idx="50">Scrooge felt bad, because he could see <span class="tip" data-tip="how poor the Cratchits were|看出 Cratchit 一家有多穷｜how + 形容词 + 他们怎么样 = 多么……。could see how poor ... were = 看出他们有多穷。这里 how poor 先说，后面再讲谁穷｜I know how important it is. 我知道这有多重要" data-level="超纲">how poor the Cratchits were</span>.</span>
+    <span class="sentence" data-idx="51">Bob’s <span class="tip" data-tip="youngest|最小的，最年轻的｜young 加 -est 变成最高级，youngest = 在几个孩子里最小的。Bob’s youngest child = Bob 最小的孩子｜两个人比较用 younger，三个以上用 youngest">youngest</span> child, <span class="tip" data-tip="Tiny Tim|小蒂姆，Bob 最小的孩子｜Tiny 是「很小的」，是大家对他的称呼" data-pn="1" data-level="超纲">Tiny Tim</span>, was <span class="tip" data-tip="weak|虚弱的，弱的｜strong 的反义词。weak and ill = 又虚弱又生病。a weak voice 微弱的声音｜同一家：weak → weakness 弱点。高考常考：weak 也能说成绩不好：weak in maths">weak</span> and <span class="tip" data-tip="ill|生病的｜ill = sick。be ill 生病，fall ill 病倒，illness 疾病（名词）。ill 一般放在 be 后面，不放在名词前面｜Tiny Tim 又弱又病，是后面剧情的一个伏笔">ill</span>.</span>
+    <span class="sentence" data-idx="52">The ghost <span class="tip" data-tip="finally|最后，终于｜finally 说的是「过了一阵」之后的最后一步。The ghost finally took Scrooge out = 鬼最后带他走出屋子｜作文好用的顺序词：first, then, finally">finally</span> took Scrooge out into the street.</span>
+    <span class="sentence" data-idx="53">There were two poor children <span class="tip" data-tip="out in the cold|在寒冷的室外｜cold 前面加 the，是指「冷的天气」。out in the cold = 在外面冷风里。two poor children out in the cold = 两个穷孩子在外面挨冻｜in the cold 冒着寒冷，in the rain 淋着雨，句式相同">out in the cold</span>.</span>
+    <div class="translation-inline">“多好吃的布丁啊。大家圣诞快乐！”鲍勃说。斯克鲁奇心里很难受，因为他看得出克拉奇特一家有多穷。鲍勃最小的孩子，小蒂姆，身体虚弱，还生着病。鬼最后带斯克鲁奇走到街上。外面寒冷的天气里，有两个穷孩子。</div>
+  </div>
+  <div class="paragraph" id="para-s13">
+    <span class="sentence" data-idx="54">“Can’t we <span class="tip" data-tip="do something to help|做点什么来帮助｜do something to do sth = 做点事去……。Can’t we do something to help these children? = 难道我们不能帮帮这些孩子吗？｜这是 Scrooge 第一次想帮别人，和开头拒绝给钱对比，看出他开始变了">do something to help</span> these children?” he asked the ghost, who <span class="tip" data-tip="repeated|重复，重说｜re- 是「再」，repeat = 再说一遍。repeated Scrooge’s words = 把 Scrooge 之前说的话再说一遍。Please repeat. 请再说一遍｜名词 repetition 重复。这里用同一句话还给他，让 Scrooge 难受">repeated</span> Scrooge’s words.</span>
+    <span class="sentence" data-idx="55">“<span class="tip" data-tip="Are there no prisons|难道没有监狱吗？｜这是气话，反问的口气：难道这些人没地方去，监狱不是正好吗？Scrooge 的意思是：穷人就该进监狱，别来烦我。后面这句话还会再出现一次，注意是谁说的｜Are there no ... ? = 难道没有……吗？" data-level="拓展">Are there no prisons</span>?”</span>
+    <span class="sentence" data-idx="56">The ghost laughed and <span class="tip" data-tip="disappeared|消失｜appear 是出现，前面加 dis-（相反）就是 disappear = 消失。鬼出现，说完话又消失，appeared 和 disappeared 一对｜同一家：appear → disappear，appearance 外表｜高考近义：vanish 消失">disappeared</span>.</span>
+    <div class="translation-inline">“难道我们不能做点什么来帮助这些孩子吗？”他问鬼，鬼重复着斯克鲁奇之前说过的话。“难道没有监狱吗？”鬼笑了笑，消失了。</div>
+  </div>
+  <div class="paragraph" id="para-s14">
+    <span class="sentence" data-idx="57">Then, the third ghost <span class="tip" data-tip="appeared|出现｜appear = 出现，disappear = 消失（dis- 表示「不、相反」），appeared 的反面就是 disappeared｜同一家：appear → disappear，appearance 外表｜高考近义：turn up，show up">appeared</span>.</span>
+    <span class="sentence" data-idx="58">He was <span class="tip" data-tip="dressed in black|穿着黑色衣服｜dress 是动词「穿」，be dressed in + 颜色/衣服 = 穿着……。dressed in black 全身黑｜She was dressed in red. 她穿着红衣服。这个鬼穿黑衣，不说话，气氛很吓人">dressed in black</span>.</span>
+    <span class="sentence" data-idx="59">“Are you the <span class="tip" data-tip="Ghost of Christmas Future|圣诞未来之灵｜第三个鬼的名字。Future 是未来，它会带 Scrooge 看将来发生的事｜前两个鬼：过去之灵、现在之灵" data-pn="1" data-level="超纲">Ghost of Christmas Future</span>?” Scrooge asked.</span>
+    <div class="translation-inline">然后，第三个鬼出现了。他穿着黑衣服。“你是圣诞未来之灵吗？”斯克鲁奇问。</div>
+  </div>
+  <div class="paragraph" id="para-s15">
+    <span class="sentence" data-idx="60">The ghost did not answer.</span>
+    <span class="sentence" data-idx="61">It took Scrooge and showed him <span class="tip" data-tip="scenes|场景，情景｜scene 是电影里的一个场景，一段画面。scenes of Christmases from the past = 过去几个圣诞节的画面｜in one scene 在其中一幕里。scenery 风景是同一家，但意思不同" data-level="选必">scenes</span> of the future.</span>
+    <span class="sentence" data-idx="62">In one, people talked about Scrooge’s <span class="tip" data-tip="death|死亡｜die（死）→ dead（死的）→ death（死亡），是一家。talked about Scrooge’s death = 人们在谈论 Scrooge 的死｜同一家：die → dead → death。高考常考：death 是名词，die 是动词，dead 是形容词" data-level="选必">death</span>, but nobody was unhappy.</span>
+    <span class="sentence" data-idx="63">The ghost also took him to the Cratchit family.</span>
+    <span class="sentence" data-idx="64">The family was very sad, because the little boy, Tiny Tim, <span class="tip" data-tip="had died|已经死了｜had died = 在那时候之前就死了。die 是动词，一次完成，过去式 died。The little boy had died = 那个小男孩已经死了（Scrooge 看到这个画面时）｜同一家：die → dead → death">had died</span>.</span>
+    <div class="translation-inline">鬼没有回答。它带着斯克鲁奇，让他看未来的场景。在其中一个场景里，人们谈论着斯克鲁奇的死，但没有一个人难过。鬼还带他去看了克拉奇特一家。那一家人非常悲伤，因为那个小男孩小蒂姆已经死了。</div>
+  </div>
+  <div class="paragraph" id="para-s16">
+    <span class="sentence" data-idx="65">The next morning, Scrooge opened his window and asked, “What day is it today?”</span>
+    <span class="sentence" data-idx="66">“Why sir? It’s Christmas Day,” <span class="tip" data-tip="replied|回答，答复｜reply = 回答，replied 是过去式（y 变 ied）。replied a boy = 一个男孩回答说｜reply to sb / sth 回复某人、某事。和 answer 近义，reply 常放在引语后面｜名词也是 reply：in reply to 作为对……的回复">replied</span> a boy in the street.</span>
+    <div class="translation-inline">第二天早上，斯克鲁奇打开窗户问：“今天是几号？”“怎么，先生？今天是圣诞节呀。”街上的一个男孩回答。</div>
+  </div>
+  <div class="paragraph" id="para-s17">
+    <span class="sentence" data-idx="67">Scrooge <span class="tip" data-tip="felt different|觉得不一样了｜feel + 形容词 = 感觉怎么样。felt different = 感觉自己和以前不一样了，心里变了｜后面做的事（给钱买火鸡）就是在证明：他真的不一样了">felt different</span>.</span>
+    <span class="sentence" data-idx="68">He gave money to the boy to buy an <span class="tip" data-tip="enormous|巨大的｜比 big、large 更夸张，等于 very very big。an enormous turkey 一只特别大的火鸡｜近义：huge。作文里描写「大得惊人」时用｜Scrooge 要给穷人家一只最大的" data-level="拓展">enormous</span> <span class="tip" data-tip="turkey|火鸡｜西方人圣诞节要吃的大菜，一家人围着吃。Christmas turkey 圣诞火鸡｜注意：Turkey 首字母大写时是国家「土耳其」，两个词是同一个拼写">turkey</span> for the Cratchit family.</span>
+    <div class="translation-inline">斯克鲁奇觉得自己不一样了。他给了那个男孩钱，让他去买一只特别大的火鸡，送给克拉奇特一家。</div>
+  </div>
+  <div class="paragraph" id="para-s18">
+    <span class="sentence" data-idx="69">Then he went outside.</span>
+    <span class="sentence" data-idx="70">“Merry Christmas! Merry Christmas!” He <span class="tip" data-tip="wished everybody he saw Merry Christmas|对见到的每个人都说圣诞快乐｜wish sb + 好事 = 祝某人……。wished everybody Merry Christmas = 祝每个人圣诞快乐。中间 he saw 是插进来说「他见到的」，everybody he saw = 他看见的每一个人｜wish you good luck 祝你好运" data-level="选必">wished everybody he saw Merry Christmas</span>.</span>
+    <span class="sentence complex" data-idx="71">He met the two men who had come to his office the day before and gave them <span class="tip" data-tip="a large sum of money|一大笔钱｜sum 在这里是「一笔钱」，a large sum of money = 一大笔钱，a small sum = 一小笔｜sum 还有「总和」：the sum of 2 and 3 is 5。写作文说「一大笔钱」就用它，比 much money 好" data-level="拓展">a large sum of money</span> for <span class="tip" data-tip="the poor|穷人｜the + 形容词 = 这一类人。the poor 穷人，the rich 富人，the young 年轻人，the old 老年人。注意要当复数用：The poor need help.｜高考常考这个用法">the poor</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">遇到谁</span><span class="sb-core">He met the two men</span> <span class="sb-chip sb-ins-chip">哪两个人 · 先跳过</span><span class="sb-ins">who had come to his office the day before</span> <span class="sb-chip sb-core-chip">给了什么</span><span class="sb-core">and gave them a large sum of money for the poor.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He met the two men</em><span class="arrow">→</span>他遇到了那两个人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and gave them a large sum of money for the poor</em><span class="arrow">→</span>and 后面：还给了他们一大笔钱，用来帮穷人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who had come to his office the day before</em><span class="arrow">→</span>回头看中间：哪两个人？前一天来过他办公室的那两个</div></div></div><div class="sb-tip">💡 the two men who had come ... 里 who 后面是在说「哪两个人」。who had come 的 had 表示「在那之前就来过了」，所以是前一天的事，不是今天。</div></div>
+    <div class="analysis" id="analysis-71"><p>主干分两步：He met the two men 和 gave them a large sum of money for the poor。他遇到了那两个人，又给了他们一大笔钱，是给穷人的。</p><p>中间的 who had come to his office the day before 是在说「哪两个人」：就是前一天来过他办公室的那两个。读的时候可以先跳过它，读完主干再回头补。</p></div>
+    <span class="sentence" data-idx="72">Then he visited his nephew and <span class="tip" data-tip="stayed for|留下来（吃/参加）｜stay for dinner = 留下来吃饭，stay for a while 待一会儿。他不只是去拜访，还留下来一起吃了晚饭｜注意：stay 是待在那里不走，不是去">stayed for</span> Christmas dinner.</span>
+    <div class="translation-inline">然后他走到外面。“圣诞快乐！圣诞快乐！”他对遇见的每一个人都说圣诞快乐。他遇到了前一天来过他办公室的那两个人，给了他们一大笔钱捐给穷人。然后他去拜访外甥，并留下来吃了圣诞晚餐。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">遇到谁</span><span class="sb-core">He met the two men</span> <span class="sb-chip sb-ins-chip">哪两个人 · 先跳过</span><span class="sb-ins">who had come to his office the day before</span> <span class="sb-chip sb-core-chip">给了什么</span><span class="sb-core">and gave them a large sum of money for the poor.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He met the two men</em><span class="arrow">→</span>他遇到了那两个人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and gave them a large sum of money for the poor</em><span class="arrow">→</span>and 后面：还给了他们一大笔钱，用来帮穷人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who had come to his office the day before</em><span class="arrow">→</span>回头看中间：哪两个人？前一天来过他办公室的那两个</div></div></div><div class="sb-tip">💡 the two men who had come ... 里 who 后面是在说「哪两个人」。who had come 的 had 表示「在那之前就来过了」，所以是前一天的事，不是今天。</div></div>
+  </div>
+  <div class="paragraph" id="para-s19">
+    <span class="sentence" data-idx="73">The next day he went to his office early to <span class="tip" data-tip="wait for|等｜wait for sb = 等某人，for 后面是等的人。wait for Bob Cratchit = 等 Bob 来，不加 for 就错了｜高考常考：wait for sb to do sth 等某人做某事">wait for</span> Bob Cratchit.</span>
+    <span class="sentence" data-idx="74">“You are late!” said Scrooge <span class="tip" data-tip="angrily|生气地｜angry 你认识，加 -ly 变成 angrily，说明「怎么说」。said angrily = 生气地说｜同一家：angry → angrily。-ly 把形容词变副词，和 nervously 一样；注意 y 变 i 再加 -ly">angrily</span>.</span>
+    <span class="sentence" data-idx="75">“Yes, I’m very sorry …” <span class="tip" data-tip="replied|回答，答复｜reply = 回答，replied 是过去式（y 变 ied）。replied a boy = 一个男孩回答说｜reply to sb / sth 回复某人、某事。和 answer 近义，reply 常放在引语后面｜名词也是 reply：in reply to 作为对……的回复">replied</span> <span class="tip" data-tip="poor|可怜的｜poor 常见意思是「穷」，但在人名前面，poor Bob 是「可怜的鲍勃」，作者带着同情在说他。poor thing 可怜的家伙｜遇到 poor + 人名，想想是不是在表达同情">poor</span> Bob.</span>
+    <span class="sentence" data-idx="76">“<span class="tip" data-tip="In that case|既然这样，那样的话｜case 是「情况」，In that case = 在这种情况下，也就是「既然你迟到了，那……」。引出结果、结论｜作文里表示「这样的话」：In that case, we should ..." data-level="选必">In that case</span>, I’m <span class="tip" data-tip="afraid|恐怕，抱歉地说｜I am afraid ... 不是「我害怕」，是客气地说坏消息，意思是「恐怕……」。I’m afraid I can’t come. 我恐怕来不了｜这里 Scrooge 在逗 Bob，先吓他一下，下一句才是惊喜｜高考常见：I’m afraid so / not.">afraid</span> I’m going to … <span class="tip" data-tip="increase|增加，提高｜increase your salary = 给你涨工资。increase 反义是 decrease（de- 是「下」，往下减）｜同一家：increase 增加，decrease 减少。高考作文常用：The number of ... has increased. ... 的数量增加了">increase</span> your <span class="tip" data-tip="salary|工资，薪水｜每个月拿到的钱。increase your salary 给你涨工资，a high salary 高薪｜近义：pay，wage（按小时发的）。高考常考：salary 常指固定的月薪" data-level="拓展">salary</span>.</span>
+    <span class="sentence" data-idx="77">Merry Christmas, Bob!”</span>
+    <div class="translation-inline">第二天，他早早地来到办公室，等鲍勃·克拉奇特。“你迟到了！”斯克鲁奇生气地说。“是的，我非常抱歉……”可怜的鲍勃回答。“既然这样，恐怕我要……给你涨工资！圣诞快乐，鲍勃！”</div>
+  </div>
+  <div class="paragraph" id="para-s20">
+    <span class="sentence" data-idx="78"><span class="tip" data-tip="From that day on|从那天起｜on 在这里是「一直」，From that day on = 从那天开始一直……。接的句子说的是一直保持的变化｜作文结尾好用：From that day on, I have read English every morning.">From that day on</span>, Scrooge <span class="tip" data-tip="was changed|变了，被改变了｜was changed 说的是整个人都和以前不一样了，不是换衣服的那种换。Scrooge was changed = Scrooge 变了个人｜change 还能做名词：make a change 做出改变">was changed</span>.</span>
+    <span class="sentence" data-idx="79">He gave money to <span class="tip" data-tip="the poor|穷人｜the + 形容词 = 这一类人。the poor 穷人，the rich 富人，the young 年轻人，the old 老年人。注意要当复数用：The poor need help.｜高考常考这个用法">the poor</span>.</span>
+    <span class="sentence" data-idx="80">He helped Bob Cratchit’s family.</span>
+    <span class="sentence" data-idx="81">And people always said, “He knew how to <span class="tip" data-tip="celebrate|庆祝，过（节）｜celebration 庆祝（名词）。celebrate Christmas = 过圣诞节，celebrate one’s birthday 庆祝生日｜knew how to celebrate = 懂得怎么庆祝。人们的评价，是在说：他学会了真正的过节方式——分享和帮助别人">celebrate</span> Christmas.”</span>
+    <div class="translation-inline">从那天起，斯克鲁奇变了。他给穷人钱，他帮助鲍勃·克拉奇特一家。人们总是说：“他懂得怎么过圣诞节。”</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（53个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="including" onclick="vocabClick(this.dataset.w)">including</span>
+          <span class="vocab-meaning">包括</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">include（包括）你应该见过，including 后面跟着的是例子，不一定是全部。many countries, including China = 很多国家，其中有中国<br>高考常考：including 前面是整体，后面是举例</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="success" onclick="vocabClick(this.dataset.w)">success</span>
+          <span class="vocab-meaning">成功</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">succeed 是「成功」（动词），success 是名词，successful 是形容词「成功的」。同一家：succeed → success → successful<br>success 一般不加 a：his success 他的成功；a success 才是「一个成功的事例」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="factory" onclick="vocabClick(this.dataset.w)">factory</span>
+          <span class="vocab-meaning">工厂</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fact 想成 make（做），工厂就是做东西的地方。work in a factory 在工厂里干活，factory worker 工人<br>car factory 汽车厂。这里说十几岁的孩子就要进工厂干活，很辛苦</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="influenced" onclick="vocabClick(this.dataset.w)">influenced</span>
+          <span class="vocab-meaning">影响</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">influence 当动词是「对……产生影响」，influenced much of his work = 他的大部分作品都受了那段日子的影响<br>高考常考：have an influence on = 对……有影响，a good influence 好的影响<br>作文写「谁影响了我」非常好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hardships" onclick="vocabClick(this.dataset.w)">hardships</span>
+          <span class="vocab-meaning">艰难，困苦</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hard 是「难」，加上 -ship 变成名词，表示「难的状态」，就像 friend → friendship。hardships = 各种艰难困苦（说起来常用复数）<br>同一家：hard → hardship。作文里写克服困难：overcome hardships</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="importance" onclick="vocabClick(this.dataset.w)">importance</span>
+          <span class="vocab-meaning">重要性</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">important（重要的）你认识，把 -ant 换成 -ance 就是名词。the importance of generosity = 慷慨有多重要<br>同一家：important → importance。作文好用：stress the importance of ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="poor" onclick="vocabClick(this.dataset.w)">poor</span>
+          <span class="vocab-meaning">可怜的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">poor 常见意思是「穷」，但在人名前面，poor Bob 是「可怜的鲍勃」，作者带着同情在说他。poor thing 可怜的家伙<br>遇到 poor + 人名，想想是不是在表达同情</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="replied" onclick="vocabClick(this.dataset.w)">replied</span>
+          <span class="vocab-meaning">回答，答复</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">reply = 回答，replied 是过去式（y 变 ied）。replied a boy = 一个男孩回答说<br>reply to sb / sth 回复某人、某事。和 answer 近义，reply 常放在引语后面<br>名词也是 reply：in reply to 作为对……的回复</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="refused" onclick="vocabClick(this.dataset.w)">refused</span>
+          <span class="vocab-meaning">拒绝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">refuse + to do 或 + 名词。refused his nephew’s invitation = 拒绝外甥的邀请，refused to give a penny = 不肯给一分钱<br>同一家：refuse 拒绝（动词）→ refusal（名词）。高考近义：turn down，reject</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="invitation" onclick="vocabClick(this.dataset.w)">invitation</span>
+          <span class="vocab-meaning">邀请</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">invite（邀请）你认识，变成名词 invitation。accept an invitation 接受邀请，refuse an invitation 拒绝邀请<br>同一家：invite → invitation。作文里写邀请信常用：Thank you for your invitation.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appeared" onclick="vocabClick(this.dataset.w)">appeared</span>
+          <span class="vocab-meaning">出现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear = 出现，disappear = 消失（dis- 表示「不、相反」），appeared 的反面就是 disappeared<br>同一家：appear → disappear，appearance 外表<br>高考近义：turn up，show up</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nervously" onclick="vocabClick(this.dataset.w)">nervously</span>
+          <span class="vocab-meaning">紧张地，不安地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nerve 是神经，nervous 是「神经紧绷的」= 紧张的，加 -ly 变副词 nervously。asked nervously = 紧张地问<br>同一家：nerve → nervous → nervously。-ly 加在形容词后面，变成说明动作的副词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="in peace" onclick="vocabClick(this.dataset.w)">peace</span>
+          <span class="vocab-meaning">和平；安宁</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">peace 是和平，也是心里的平静。can never be in peace = 永远不得安宁。<br>rest in peace 安息 &nbsp;·&nbsp; peaceful 平静的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="chance" onclick="vocabClick(this.dataset.w)">chance</span>
+          <span class="vocab-meaning">机会</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">have a chance to do sth = 有机会做某事，give sb a chance 给某人一个机会。This is your chance. 这是你的机会<br>高考作文常用：I hope I will have a chance to ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="terrible" onclick="vocabClick(this.dataset.w)">terrible</span>
+          <span class="vocab-meaning">可怕的，糟糕的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">terrible 是非常不好的事。a terrible storm 可怕的暴风雨，terrible weather 糟透了的天气<br>口语里还能说「糟透了」：I feel terrible. 我难受极了。作文里写不好的事，比 bad 更有力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappeared" onclick="vocabClick(this.dataset.w)">disappeared</span>
+          <span class="vocab-meaning">消失</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是出现，前面加 dis-（相反）就是 disappear = 消失。鬼出现，说完话又消失，appeared 和 disappeared 一对<br>同一家：appear → disappear，appearance 外表<br>高考近义：vanish 消失</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fell asleep" onclick="vocabClick(this.dataset.w)">asleep</span>
+          <span class="vocab-meaning">睡着的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">asleep = 睡着的，fall asleep = 睡着了（一下子入睡）。<br>be fast asleep 睡得很沉 &nbsp;·&nbsp; 反义：awake 醒着的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="strange" onclick="vocabClick(this.dataset.w)">strange</span>
+          <span class="vocab-meaning">奇怪的，陌生的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">strange 是「怪」，也是「没见过的」。a strange old man 一个奇怪的老头<br>同一家：strange → stranger 陌生人（没见过的人）。高考常考：It is strange that... 奇怪的是……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="marry" onclick="vocabClick(this.dataset.w)">marry</span>
+          <span class="vocab-meaning">和……结婚，娶</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">marry sb 直接接人，不加 with。he didn’t marry her = 他没有和她结婚<br>get married 结婚，be married to sb 和某人结了婚。高考常考：marry sb；wedding 婚礼是同一家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cried" onclick="vocabClick(this.dataset.w)">cried</span>
+          <span class="vocab-meaning">大喊</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cry 最常见是「哭」，但在引语后面，he cried 是「他喊道」。Stop! Show me no more! he cried. = 他大声喊：别放了！<br>看上下文：说话时用 cried 是喊，眼泪流下来才是哭</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="brought" onclick="vocabClick(this.dataset.w)">brought</span>
+          <span class="vocab-meaning">带来，送回来</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bring 是「带到说话人这里」，brought 是过去式。The ghost brought him home = 鬼把他带回家。take 是带走，bring 是带来<br>bring sb home 送某人回家，bring up 养大</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="youngest" onclick="vocabClick(this.dataset.w)">youngest</span>
+          <span class="vocab-meaning">最小的，最年轻的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">young 加 -est 变成最高级，youngest = 在几个孩子里最小的。Bob’s youngest child = Bob 最小的孩子<br>两个人比较用 younger，三个以上用 youngest</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="weak" onclick="vocabClick(this.dataset.w)">weak</span>
+          <span class="vocab-meaning">虚弱的，弱的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">strong 的反义词。weak and ill = 又虚弱又生病。a weak voice 微弱的声音<br>同一家：weak → weakness 弱点。高考常考：weak 也能说成绩不好：weak in maths</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ill" onclick="vocabClick(this.dataset.w)">ill</span>
+          <span class="vocab-meaning">生病的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ill = sick。be ill 生病，fall ill 病倒，illness 疾病（名词）。ill 一般放在 be 后面，不放在名词前面<br>Tiny Tim 又弱又病，是后面剧情的一个伏笔</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="finally" onclick="vocabClick(this.dataset.w)">finally</span>
+          <span class="vocab-meaning">最后，终于</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">finally 说的是「过了一阵」之后的最后一步。The ghost finally took Scrooge out = 鬼最后带他走出屋子<br>作文好用的顺序词：first, then, finally</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="repeated" onclick="vocabClick(this.dataset.w)">repeated</span>
+          <span class="vocab-meaning">重复，重说</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re- 是「再」，repeat = 再说一遍。repeated Scrooge’s words = 把 Scrooge 之前说的话再说一遍。Please repeat. 请再说一遍<br>名词 repetition 重复。这里用同一句话还给他，让 Scrooge 难受</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dressed in black" onclick="vocabClick(this.dataset.w)">dress</span>
+          <span class="vocab-meaning">穿衣；连衣裙</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">dress 当动词是「穿衣服」，be dressed in black = 穿着黑衣服。<br>dress up 盛装打扮 &nbsp;·&nbsp; 名词 dress 是「连衣裙」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="turkey" onclick="vocabClick(this.dataset.w)">turkey</span>
+          <span class="vocab-meaning">火鸡</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">西方人圣诞节要吃的大菜，一家人围着吃。Christmas turkey 圣诞火鸡<br>注意：Turkey 首字母大写时是国家「土耳其」，两个词是同一个拼写</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="angrily" onclick="vocabClick(this.dataset.w)">angrily</span>
+          <span class="vocab-meaning">生气地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">angry 你认识，加 -ly 变成 angrily，说明「怎么说」。said angrily = 生气地说<br>同一家：angry → angrily。-ly 把形容词变副词，和 nervously 一样；注意 y 变 i 再加 -ly</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="afraid" onclick="vocabClick(this.dataset.w)">afraid</span>
+          <span class="vocab-meaning">恐怕，抱歉地说</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">I am afraid ... 不是「我害怕」，是客气地说坏消息，意思是「恐怕……」。I’m afraid I can’t come. 我恐怕来不了<br>这里 Scrooge 在逗 Bob，先吓他一下，下一句才是惊喜<br>高考常见：I’m afraid so / not.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="increase" onclick="vocabClick(this.dataset.w)">increase</span>
+          <span class="vocab-meaning">增加，提高</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">increase your salary = 给你涨工资。increase 反义是 decrease（de- 是「下」，往下减）<br>同一家：increase 增加，decrease 减少。高考作文常用：The number of ... has increased. ... 的数量增加了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="celebrate" onclick="vocabClick(this.dataset.w)">celebrate</span>
+          <span class="vocab-meaning">庆祝，过（节）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">celebration 庆祝（名词）。celebrate Christmas = 过圣诞节，celebrate one’s birthday 庆祝生日<br>knew how to celebrate = 懂得怎么庆祝。人们的评价，是在说：他学会了真正的过节方式——分享和帮助别人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Despite" onclick="vocabClick(this.dataset.w)">Despite</span>
+          <span class="vocab-meaning">尽管，不管</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">Despite his success = 尽管他成功了。后面接名词，不接句子，和 in spite of 一个意思。Despite 一出现，后面一定有转弯：but 的意思<br>作文好用：Despite the rain, we had a great time. 尽管下雨，我们玩得很开心</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="teenage" onclick="vocabClick(this.dataset.w)">teenage</span>
+          <span class="vocab-meaning">十几岁的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">teen 是十几岁，thirteen 到 nineteen 都有 -teen。teenage years = 十几岁那几年。teenager 是十几岁的孩子<br>一页里同一家：teen → teenage → teenager</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="generosity" onclick="vocabClick(this.dataset.w)">generosity</span>
+          <span class="vocab-meaning">慷慨，大方</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">generous 是「大方的，肯给的」，名词是 generosity。一个人肯把自己的钱、时间分给别人，就是有 generosity<br>同一家：generous → generosity。作文夸人：He is generous with his time. 他很舍得花时间帮别人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Christmas Eve" onclick="vocabClick(this.dataset.w)">eve</span>
+          <span class="vocab-meaning">前夕</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">eve = 节日的前一天晚上，Christmas Eve = 平安夜。<br>New Year Eve 除夕夜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="partner" onclick="vocabClick(this.dataset.w)">partner</span>
+          <span class="vocab-meaning">合伙人，搭档</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">一起做生意、一起干事的人。business partner 生意伙伴，dance partner 舞伴<br>Marley 和 Scrooge 一起开公司，所以公司叫 Scrooge and Marley</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="chains" onclick="vocabClick(this.dataset.w)">chains</span>
+          <span class="vocab-meaning">锁链，铁链</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">自行车链条就是 chain。wearing these chains = 身上缠着这些铁链，是被惩罚的样子。chain 还能指连锁店：a chain of shops<br>chain 后面加 s，表示不止一条</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="escape" onclick="vocabClick(this.dataset.w)">escape</span>
+          <span class="vocab-meaning">逃脱，躲开</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">escape from prison 从监狱逃出来。这里 escape my terrible destiny = 躲开我那种可怕的下场<br>名词也是 escape：a narrow escape 死里逃生。高考常考：escape + 名词，不加 from</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="figure" onclick="vocabClick(this.dataset.w)">figure</span>
+          <span class="vocab-meaning">身影，人影</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">figure 在这里是「模模糊糊的一个人的轮廓」。The figure of a strange old man = 一个奇怪老人的身影，半夜出现在床边，有点吓人<br>figure 还有「数字」的意思：sales figures 销售数据</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="scenes" onclick="vocabClick(this.dataset.w)">scenes</span>
+          <span class="vocab-meaning">场景，情景</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">scene 是电影里的一个场景，一段画面。scenes of Christmases from the past = 过去几个圣诞节的画面<br>in one scene 在其中一幕里。scenery 风景是同一家，但意思不同</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pudding" onclick="vocabClick(this.dataset.w)">pudding</span>
+          <span class="vocab-meaning">布丁</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">一种软软的、甜的点心。Christmas pudding 是英国人圣诞节必吃的传统点心。a very small pudding = 很小的一个，说明他们家吃不起大的<br>画面里能看到：这家人很穷</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="death" onclick="vocabClick(this.dataset.w)">death</span>
+          <span class="vocab-meaning">死亡</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">die（死）→ dead（死的）→ death（死亡），是一家。talked about Scrooge’s death = 人们在谈论 Scrooge 的死<br>同一家：die → dead → death。高考常考：death 是名词，die 是动词，dead 是形容词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="social critic" onclick="vocabClick(this.dataset.w)">critic</span>
+          <span class="vocab-meaning">批评家，评论家</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">critic 是「批评、评论别人的人」，social critic = 盯着社会问题、写文章指出来的人。<br>film critic 影评人 &nbsp;·&nbsp; criticize 批评 &nbsp;·&nbsp; critical thinking 批判性思维</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="classics" onclick="vocabClick(this.dataset.w)">classics</span>
+          <span class="vocab-meaning">经典作品</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">classic 本来是「一流的」，经过很多年大家还在读、还喜欢的书或电影，就是 classics。这里是狄更斯的几部经典小说<br>a classic 一部经典，classic 也能当形容词：a classic film 经典老电影</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="put in prison" onclick="vocabClick(this.dataset.w)">prison</span>
+          <span class="vocab-meaning">监狱</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">prison = 监狱，be put in prison = 被关进监狱。<br>go to prison 入狱 &nbsp;·&nbsp; prisoner 囚犯</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="debt" onclick="vocabClick(this.dataset.w)">debt</span>
+          <span class="vocab-meaning">债务，欠的钱</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">欠别人的钱就是 debt。in debt 欠着债，pay off debts 还清债。字母 b 不发音，读 det<br>这个词是课本脚注里的词，认识就好。他爸爸因为欠钱被抓，所以全家日子很难</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="child labour" onclick="vocabClick(this.dataset.w)">labour</span>
+          <span class="vocab-meaning">劳动；劳工</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">labour 是「劳动」，child labour = 童工。英式拼写 labour，美式 labor。<br>Labour Day 劳动节</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="clerk" onclick="vocabClick(this.dataset.w)">clerk</span>
+          <span class="vocab-meaning">职员，办事员</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">在办公室里抄写、记账、处理文件的小职员。Scrooge 开公司，clerk 就是帮他干活的人，薪水不高<br>bank clerk 银行职员，shop clerk（美式）店员</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nephew" onclick="vocabClick(this.dataset.w)">nephew</span>
+          <span class="vocab-meaning">侄子，外甥</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">哥哥姐姐、弟弟妹妹的儿子，就是 nephew。Scrooge’s nephew 是 Scrooge 的外甥或侄子，所以他叫 Scrooge「Uncle」<br>女孩叫 niece（侄女，外甥女）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="enormous" onclick="vocabClick(this.dataset.w)">enormous</span>
+          <span class="vocab-meaning">巨大的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">比 big、large 更夸张，等于 very very big。an enormous turkey 一只特别大的火鸡<br>近义：huge。作文里描写「大得惊人」时用<br>Scrooge 要给穷人家一只最大的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a large sum of money" onclick="vocabClick(this.dataset.w)">sum</span>
+          <span class="vocab-meaning">总数；一笔钱</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">sum 在这里是「一笔钱」，a large sum of money = 一大笔钱。<br>sum 还有「总和」：the sum of 2 and 3 is 5</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="salary" onclick="vocabClick(this.dataset.w)">salary</span>
+          <span class="vocab-meaning">工资，薪水</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">每个月拿到的钱。increase your salary 给你涨工资，a high salary 高薪<br>近义：pay，wage（按小时发的）。高考常考：salary 常指固定的月薪</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出 Scrooge 前后的变化</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：读故事，盯住「谁变了、为什么变」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一篇故事，高考阅读里的记叙文（尤其是人物故事）常常考「某人前后有什么变化」「为什么变」。读这种文章可以问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 开头的人，是什么样的？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">Scrooge 一出场：<em>hated Christmas</em>、<em>refused his nephew’s invitation</em>、<em>refused to give even a penny</em>。三件事，三个动作，一看就是个小气、冷冰冰的人。记叙文里，作者常用「做了什么」来告诉你人物的性格，不会直接说。</p>
+    <p style="margin-bottom:6px;"><strong>② 是什么让他变的？按顺序找。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">三个鬼就是三个「推一把」：<em>Past</em> 让他看到自己的遗憾，<em>Present</em> 让他看到穷人的苦，<em>Future</em> 让他看到没人为他难过。高考做「变化原因」题，就是把这样的几步按顺序找出来。</p>
+    <p style="margin-bottom:6px;"><strong>③ 前后有没有呼应？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;"><em>Are there no prisons?</em> 这句话出现了两次：第一次是 Scrooge 自己说的，第二次是鬼重复他的话，让他听到自己说得有多难听。同一句话前后出现，常常就是作者想强调的地方。最后一句 <em>He knew how to celebrate Christmas</em> 也和开头的 <em>Bah! Humbug!</em> 形成对比。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Despite ..., ...</div><div class="writing-phrase-cn">尽管……，……</div><div class="writing-phrase-src">原句：<em>Despite his success, Dickens’ teenage years weren’t easy.</em></div><div class="writing-phrase-use">作文套用：<em>Despite</em> the heavy rain, we still went to the park. Despite 后面接名词，表示转折，比 but 更高级，北京卷作文里很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It took sb + 时间 + to do sth</div><div class="writing-phrase-cn">某人做某事花了多长时间</div><div class="writing-phrase-src">原句：<em>A Christmas Carol only took a month for Dickens to write.</em></div><div class="writing-phrase-use">作文套用：It <em>took me two weeks to finish</em> the book. 写读书经历、学习经历时，用这个句型说「花了多久」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">have a chance to do sth</div><div class="writing-phrase-cn">有机会做某事</div><div class="writing-phrase-src">原句：<em>You have a chance to escape my terrible destiny.</em></div><div class="writing-phrase-use">作文套用：I hope I will <em>have a chance to</em> visit your school. 书信里表达「希望有机会」，礼貌又自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">比较级 and 比较级</div><div class="writing-phrase-cn">越来越……</div><div class="writing-phrase-src">原句：<em>Scrooge felt sadder and sadder.</em></div><div class="writing-phrase-use">作文套用：The days got <em>shorter and shorter</em>. 写心情或环境的变化过程，一个 and 就能表现「慢慢变化」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">From that day on, ...</div><div class="writing-phrase-cn">从那天起，……</div><div class="writing-phrase-src">原句：<em>From that day on, Scrooge was changed.</em></div><div class="writing-phrase-use">作文套用：<em>From that day on</em>, I have read English for half an hour every day. 作文结尾写「从此改变」，非常好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">know how to do sth</div><div class="writing-phrase-cn">懂得怎样做某事</div><div class="writing-phrase-src">原句：<em>He knew how to celebrate Christmas.</em></div><div class="writing-phrase-use">作文套用：She <em>knows how to</em> make people feel at home. 夸一个人有本事、会做人，比 can 更具体。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be put in / be changed（被动）</div><div class="writing-phrase-cn">被……；变了</div><div class="writing-phrase-src">原句：<em>His father was put in prison for debt.</em></div><div class="writing-phrase-use">作文套用：My view of the city <em>was changed</em> by this trip. 写「某件事改变了我」，用被动语态更自然。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Despite</span><span class="conn-item">so</span><span class="conn-item">because</span><span class="conn-item">Later</span><span class="conn-item">Then</span><span class="conn-item">finally</span><span class="conn-item">In that case</span><span class="conn-item">From that day on</span><div class="conn-note">Despite 转折，because / so 说原因和结果，Then / Later / finally 排顺序，From that day on 写变化。作文里把 but / and / then 换成它们，句子立刻高级</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Charles Dickens (1812–1870) was an English writer and social critic.",
+  "He is the writer of many beloved classics, including: Oliver Twist, David Copperfield, A Tale of Two Cities, Great Expectations and A Christmas Carol.",
+  "Despite his success, Dickens’ teenage years weren’t easy.",
+  "His father was put in prison for debt, so he had to leave school to work in a factory.",
+  "This dark time in his life influenced much of his work.",
+  "Many of Dickens’ stories were about the hardships of poverty and child labour.",
+  "A Christmas Carol (1843) only took a month for Dickens to write.",
+  "It is a parable (a short story with a moral lesson) about the importance of generosity and compassion.",
+  "It was Christmas Eve.",
+  "Ebenezer Scrooge was in his office, the office of Scrooge and Marley.",
+  "His clerk, poor Bob Cratchit, was working, when Scrooge’s nephew came in.",
+  "“Hello Uncle. Merry Christmas!” he said.",
+  "“Do you want to have Christmas dinner with us tomorrow?”",
+  "“Christmas?” Scrooge replied.",
+  "“Bah! Humbug!”",
+  "Scrooge hated Christmas, so he refused his nephew’s invitation.",
+  "Later, two men came to the office, asking for money for the poor.",
+  "“Bah! Are there no prisons for these people?”",
+  "Scrooge refused to give even a penny.",
+  "When it was time to close the office, Bob Cratchit asked for Christmas day off.",
+  "“All right,” Scrooge said, “but be here early the next morning!”",
+  "That evening, Scrooge was sitting by the fire at home when a ghost appeared.",
+  "“Who are you?” Scrooge asked nervously.",
+  "“Jacob Marley, your partner.",
+  "I am wearing these chains and can never be in peace, because when I lived, I only thought about money.",
+  "But I am here to help you.",
+  "You have a chance to escape my terrible destiny.",
+  "Tonight three ghosts will visit you.”",
+  "Then the ghost of Marley disappeared.",
+  "Scrooge went to bed and fell asleep.",
+  "But in the night, he woke up.",
+  "The figure of a strange old man was near his bed.",
+  "“I am the Ghost of Christmas Past.",
+  "Of your past,” it told Scrooge.",
+  "The ghost took Scrooge to scenes of Christmases from the past.",
+  "In one scene, Scrooge saw himself as a boy at school.",
+  "All the other boys had gone home for Christmas.",
+  "In another, Scrooge saw himself as a young man.",
+  "He was talking to his girlfriend, who he didn’t marry because she was poor.",
+  "Scrooge felt sadder and sadder.",
+  "“Stop! Show me no more!” he cried.",
+  "The ghost brought him home and Scrooge fell asleep again.",
+  "Later that night, he woke up again.",
+  "“I am the Ghost of Christmas Present.",
+  "Look at me!” said the second ghost, laughing.",
+  "He was a large man wearing a green robe.",
+  "He took Scrooge to the house of Bob Cratchit.",
+  "The house was cold and Bob and his family were sitting around a very small Christmas pudding.",
+  "“What a wonderful pudding.",
+  "Merry Christmas everyone!” said Bob.",
+  "Scrooge felt bad, because he could see how poor the Cratchits were.",
+  "Bob’s youngest child, Tiny Tim, was weak and ill.",
+  "The ghost finally took Scrooge out into the street.",
+  "There were two poor children out in the cold.",
+  "“Can’t we do something to help these children?” he asked the ghost, who repeated Scrooge’s words.",
+  "“Are there no prisons?”",
+  "The ghost laughed and disappeared.",
+  "Then, the third ghost appeared.",
+  "He was dressed in black.",
+  "“Are you the Ghost of Christmas Future?” Scrooge asked.",
+  "The ghost did not answer.",
+  "It took Scrooge and showed him scenes of the future.",
+  "In one, people talked about Scrooge’s death, but nobody was unhappy.",
+  "The ghost also took him to the Cratchit family.",
+  "The family was very sad, because the little boy, Tiny Tim, had died.",
+  "The next morning, Scrooge opened his window and asked, “What day is it today?”",
+  "“Why sir? It’s Christmas Day,” replied a boy in the street.",
+  "Scrooge felt different.",
+  "He gave money to the boy to buy an enormous turkey for the Cratchit family.",
+  "Then he went outside.",
+  "“Merry Christmas! Merry Christmas!” He wished everybody he saw Merry Christmas.",
+  "He met the two men who had come to his office the day before and gave them a large sum of money for the poor.",
+  "Then he visited his nephew and stayed for Christmas dinner.",
+  "The next day he went to his office early to wait for Bob Cratchit.",
+  "“You are late!” said Scrooge angrily.",
+  "“Yes, I’m very sorry …” replied poor Bob.",
+  "“In that case, I’m afraid I’m going to … increase your salary.",
+  "Merry Christmas, Bob!”",
+  "From that day on, Scrooge was changed.",
+  "He gave money to the poor.",
+  "He helped Bob Cratchit’s family.",
+  "And people always said, “He knew how to celebrate Christmas.”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/U3LIT/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu1_u3lit_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu1_u3lit_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu1_u3lit_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

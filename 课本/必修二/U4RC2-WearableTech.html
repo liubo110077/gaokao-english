@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修二 · Unit 4 · Wearable Technology</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修二 · Unit 4 · Wearable Technology</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第二册 · Unit 4 Information Technology · 拓展阅读 2</div>
+  <div class="passage-subtitle">Wearable Technology</div>
+
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="0">Do you know that <span class="tip" data-tip="wearable technology|可穿戴的科技｜wear 穿、戴你认识，加 -able = 能……的，wearable = 能穿在身上的。手表、手环这类戴在身上就能用的电子产品，就是 wearable technology｜同一类后缀：comfortable 舒服的，readable 好读的，available 能买到的（下面就有）">wearable technology</span> is going to be the next big technology <span class="tip" data-tip="trend|趋势，潮流｜说的是「大家都往这个方向走」。the next big trend = 下一个大潮流｜高考阅读和作文常见：a growing trend 越来越明显的趋势，follow the trend 跟着潮流走，fashion trend 时尚潮流" data-level="拓展">trend</span>?</span>
+    <span class="sentence" data-idx="1">It will help make your life much easier and more <span class="tip" data-tip="convenient|方便的｜It is convenient to do sth. = 做某事很方便。more convenient = 更方便｜convenience store 便利店，inconvenient 不方便的（in- = 不）｜作文好用：It is convenient for us to ..." data-level="选必">convenient</span>.</span>
+    <div class="translation-inline">你知道吗？可穿戴科技将成为下一个大的科技潮流。它会让你的生活轻松得多，也方便得多。</div>
+  </div>
+  <div class="restaurant-name">Smartwatch Fitness Tracker</div>
+  <div class="paragraph" id="para-ad">
+    <span class="sentence" data-idx="2">Do you need help with your exercise <span class="tip" data-tip="routine|固定的安排，日常的一套流程｜每天都照着做的那一套步骤。daily routine 日常作息，exercise routine = 固定的锻炼安排：几点跑步、练哪些动作｜高考读写常见：morning routine 早晨那一套流程，follow a routine 照着固定流程做" data-level="拓展">routine</span>?</span>
+    <span class="sentence" data-idx="3">Do you want to <span class="tip" data-tip="keep track of|记录，随时掌握｜track 是「轨迹、踪迹」，像火车轨道，一路跟着走。keep track of = 一直跟着、随时知道最新情况。keep track of your diet = 随时记着自己吃了什么｜反过来 lose track of = 跟丢了、搞不清了：lose track of time 忘了时间｜同一家：track → tracker（-er = 做……的东西，追踪器）→ tracks（动词，追踪记录）" data-level="选必">keep track of</span> your <span class="tip" data-tip="diet|饮食，节食｜平时吃什么、吃多少的整体安排。a healthy diet 健康饮食，be on a diet 在节食减肥｜高考话题常考：a balanced diet 均衡饮食。这里 your diet = 你平时吃的东西" data-level="选必">diet</span>?</span>
+    <span class="sentence" data-idx="4">Do you want quick and easy <span class="tip" data-tip="access|获取的途径，使用的机会｜have access to sth = 能够得到、用得上某样东西。quick access to information = 很快就能拿到信息｜have access to the Internet 能上网。作文好用：Everyone should have access to education. 人人都该有受教育的机会" data-level="拓展">access</span> to information about health and <span class="tip" data-tip="fitness|健康，健身｜fit 是「身体棒的」（keep fit 保持健康），加 -ness 变名词，fitness = 身体棒的状态，也指健身｜fitness centre 健身房｜-ness 变名词：kind → kindness，sad → sadness">fitness</span>?</span>
+    <span class="sentence complex" data-idx="5">If you answered “yes” to any of these questions, the <span class="tip" data-tip="Smartwatch Fitness Tracker|智能手表健身追踪器｜这是广告里这款产品的名字：smart（聪明的、智能的）+ watch（手表）= 智能手表；fitness 是健身；tracker 是追踪记录的东西（track 追踪 + -er）。合起来 = 能帮你记录健身情况的智能手表" data-pn="1" data-level="超纲">Smartwatch Fitness Tracker</span> is right for you.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">条件·先跳过</span><span class="sb-ins">If you answered “yes” to any of these questions,</span> <span class="sb-chip sb-core-chip">结论</span><span class="sb-core">the Smartwatch Fitness Tracker is right for you.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the Smartwatch Fitness Tracker is right for you</em><span class="arrow">→</span>这款手表适合你</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If you answered “yes” to any of these questions</em><span class="arrow">→</span>这是条件：前面三个问题，只要有一个回答是</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>any of these questions</em><span class="arrow">→</span>any of 是「其中任何一个」，不用三个都说是</div></div></div><div class="sb-tip">💡 广告常用「If 你……，就……适合你」。逗号前是条件，逗号后才是它想卖的东西。</div></div>
+    <div class="analysis" id="analysis-5"><p>这句话前半截 If you answered yes to any of these questions，意思是「如果前面这些问题里有任何一个你回答是」，先把条件摆出来。逗号后面才是重点。</p><p>主干很短：the Smartwatch Fitness Tracker is right for you，这款手表就适合你。广告就是这个套路：先问你三个问题，只要有一个你点头，就告诉你「那你需要它」。</p></div>
+    <span class="sentence" data-idx="6">It's <span class="tip" data-tip="tough|结实耐用的｜说东西「摔不坏、用得久」。tough rubber wristband = 结实的橡胶腕带。tough 说人是「坚强的」：a tough man 硬汉，说事是「艰难的」：a tough decision 艰难的决定｜广告里爱用来夸产品结实" data-level="选必">tough</span>, <span class="tip" data-tip="stylish|时尚的，好看的｜style 风格、样式你认识，加 -ish 变成「有风格的」，说东西好看有品味。a stylish coat 时髦的外套｜同一家：style → stylish，fashion → fashionable 也是「时髦」。广告里夸外观常用" data-level="选必">stylish</span> and easy to use.</span>
+    <span class="sentence" data-idx="7">And the best thing?</span>
+    <span class="sentence" data-idx="8">It's <span class="tip" data-tip="available|能买到的，可以选的｜available in shops = 商店里买得到；available in six colours = 有六种颜色可选；I am available. 我有空｜作文好用：Tickets are available online. 网上就能买票" data-level="拓展">available</span> in shops now!</span>
+    <div class="translation-inline">你需要有人帮你安排锻炼计划吗？你想记录自己的饮食吗？你想快速、轻松地获取健康和健身方面的信息吗？如果这些问题里有任何一个你的回答是“是”，那么这款智能手表健身追踪器就适合你。它结实耐用、时尚好看，而且容易使用。最棒的是什么呢？现在商店里就能买到！</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">条件·先跳过</span><span class="sb-ins">If you answered “yes” to any of these questions,</span> <span class="sb-chip sb-core-chip">结论</span><span class="sb-core">the Smartwatch Fitness Tracker is right for you.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the Smartwatch Fitness Tracker is right for you</em><span class="arrow">→</span>这款手表适合你</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If you answered “yes” to any of these questions</em><span class="arrow">→</span>这是条件：前面三个问题，只要有一个回答是</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>any of these questions</em><span class="arrow">→</span>any of 是「其中任何一个」，不用三个都说是</div></div></div><div class="sb-tip">💡 广告常用「If 你……，就……适合你」。逗号前是条件，逗号后才是它想卖的东西。</div></div>
+  </div>
+  <div class="restaurant-name">Features</div>
+  <div class="paragraph" id="para-features">
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="tough|结实耐用的｜说东西「摔不坏、用得久」。tough rubber wristband = 结实的橡胶腕带。tough 说人是「坚强的」：a tough man 硬汉，说事是「艰难的」：a tough decision 艰难的决定｜广告里爱用来夸产品结实" data-level="选必">Tough</span> <span class="tip" data-tip="rubber|橡胶｜软软的、有弹性的那种材料，轮胎、雨靴、橡皮筋都是橡胶做的。rubber band 橡皮筋，rubber boots 橡胶雨靴｜英式英语里 rubber 还指橡皮擦" data-level="拓展">rubber</span> <span class="tip" data-tip="wristband|腕带，表带｜wrist 是手腕，band 是带子（rubber band 橡皮筋）。wrist + band = 套在手腕上的带子｜超纲词，拆开就懂：手表那条带子就是 wristband" data-level="超纲">wristband</span> <span class="tip" data-tip="available|能买到的，可以选的｜available in shops = 商店里买得到；available in six colours = 有六种颜色可选；I am available. 我有空｜作文好用：Tickets are available online. 网上就能买票" data-level="拓展">available</span> in six cool colours</span>
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="Waterproof|防水的｜water 水 + proof「防……的、不怕……的」，waterproof = 水泼不进去。同样的用法：fireproof 防火的，soundproof 隔音的｜高考里 proof 还当名词「证据」，认识就好" data-level="超纲">Waterproof</span> case with <span class="tip" data-tip="metal frame|金属边框｜metal 是金属（铁、铜、铝都是 metal），frame 是框、架子（picture frame 相框）。metal frame = 金属做的边框，用来保护表壳" data-level="超纲">metal frame</span></span>
+    <span class="sentence" data-idx="11"><span class="tip" data-tip="Glass|玻璃｜a glass of water 一杯水，杯子本来就是玻璃做的；glasses 复数 = 眼镜（两块玻璃）｜glass door 玻璃门，glass 做形容词放在名词前面：glass bottle 玻璃瓶">Glass</span> <span class="tip" data-tip="touch-screen|触摸屏｜touch 是碰、摸，screen 是屏幕，手指一碰就能操作的屏幕，手机就是 touch-screen｜touch 作名词也是「联系」：keep in touch 保持联系（高考常考）">touch-screen</span> <span class="tip" data-tip="display|显示屏；展示｜这里 touch-screen display = 用来显示内容的触摸屏，也就是屏幕本身。display 作动词 = 展示：display photos 展出照片｜高考常考：on display 在展出" data-level="拓展">display</span></span>
+    <span class="sentence" data-idx="12">Large <span class="tip" data-tip="app|手机应用程序｜application 的缩写，就是手机里的 App，微信、地图都是。app icon 应用图标｜application 还有「申请」的意思：job application 求职申请，高考写申请信会用" data-level="超纲">app</span> <span class="tip" data-tip="icons|图标｜屏幕上那些小小的图案，点一下就打开程序。large app icons = 又大又清楚的应用图标，一眼就能找到｜icon 也指「代表性人物」：a pop icon 流行偶像" data-level="超纲">icons</span></span>
+    <span class="sentence" data-idx="13"><span class="tip" data-tip="Easy-to-use|好用的，容易操作的｜把 easy to use 用连字符连成一个词，放在名词前面当形容词。广告爱这样写短短的卖点：easy-to-use 好用，long-lasting 耐用，ready-to-eat 即食｜作文里写产品优点可以照着造">Easy-to-use</span> smart <span class="tip" data-tip="button|按钮；纽扣｜衣服上的纽扣和机器上的按钮都叫 button，都是「一按就扣上/打开」。smart button = 智能按键｜press the button 按按钮，push the button 同义" data-level="选必">button</span></span>
+    <span class="sentence" data-idx="14"><span class="tip" data-tip="Long-lasting|持久的，耐用的｜last 在这里是「持续」，不是「最后的」。long-lasting = 能持续很久的。long-lasting battery = 一次充电能用很久｜last 作动词：The film lasts two hours. 电影持续两小时">Long-lasting</span> <span class="tip" data-tip="battery|电池｜手机、手表、玩具里装的电。The battery is dead. 电池没电了｜charge the battery 给电池充电；low battery 电量低" data-level="选必">battery</span></span>
+    <div class="translation-inline">结实的橡胶腕带，有六种酷炫的颜色可选。防水表壳，带金属边框。玻璃触摸屏显示。大号的应用图标。好用的智能按键。持久耐用的电池。</div>
+  </div>
+  <div class="restaurant-name">Apps</div>
+  <div class="paragraph" id="para-apps">
+    <span class="sentence" data-idx="15">A <span class="tip" data-tip="calendar|日历｜墙上挂的、手机里的日历都是 calendar。这里是个应用，帮你把锻炼安排标在日期上｜calendar 记计划，diary 记发生过的事，别混">calendar</span> to help you <span class="tip" data-tip="keep track of|记录，随时掌握｜track 是「轨迹、踪迹」，像火车轨道，一路跟着走。keep track of = 一直跟着、随时知道最新情况。keep track of your diet = 随时记着自己吃了什么｜反过来 lose track of = 跟丢了、搞不清了：lose track of time 忘了时间｜同一家：track → tracker（-er = 做……的东西，追踪器）→ tracks（动词，追踪记录）" data-level="选必">keep track of</span> your <span class="tip" data-tip="progress|进步，进展｜keep track of your progress = 随时掌握自己进步到哪儿了｜高考作文超常用：make progress 取得进步，make great progress 取得巨大进步。progress 不可数，不能说 a progress">progress</span> and plan your exercise <span class="tip" data-tip="routine|固定的安排，日常的一套流程｜每天都照着做的那一套步骤。daily routine 日常作息，exercise routine = 固定的锻炼安排：几点跑步、练哪些动作｜高考读写常见：morning routine 早晨那一套流程，follow a routine 照着固定流程做" data-level="拓展">routine</span>.</span>
+    <span class="sentence complex" data-idx="16">A <span class="tip" data-tip="database|数据库｜data 是数据（信息、数字），base 是基地、基础；data + base = 存放数据的「基地」，要找什么信息都能查。课本注释：database n. 数据库｜data 你可能在 big data（大数据）里见过" data-level="拓展">database</span> with helpful information on healthy eating, <span class="tip" data-tip="including|包括……在内｜include 是「包括」，including daily meal plans = 其中还包括每天的饮食计划。后面接的是整体里的一部分｜作文好用：many countries, including China 许多国家，包括中国">including</span> daily <span class="tip" data-tip="meal plans|膳食计划，吃饭安排｜meal 是一顿饭（breakfast、lunch、dinner 都是 meal），plan 是计划。meal plan = 一天几顿吃什么的安排｜enjoy your meal 祝你用餐愉快">meal plans</span> to <span class="tip" data-tip="achieve|实现，达到｜achieve your goals = 实现你的目标。achieve 强调「努力之后做成了」｜同一家：achieve → achievement 成就（-ment 变名词）｜高考写作常用：achieve success 获得成功，achieve one dream 实现梦想">achieve</span> your <span class="tip" data-tip="goals|目标｜足球里的进球叫 goal，进球就是达成目标。set a goal 设定目标，reach a goal 达到目标｜goal 和 aim、target 意思相近，作文里可以换着用" data-level="选必">goals</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">是什么</span><span class="sb-core">A database with helpful information on healthy eating,</span> <span class="sb-chip sb-rest-chip">包括什么</span><span class="sb-rest">including daily meal plans</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to achieve your goals.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>A database with helpful information on healthy eating</em><span class="arrow">→</span>一个有健康饮食信息的数据库</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>including daily meal plans</em><span class="arrow">→</span>including 后面是举例：里面还有每天吃什么的计划</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to achieve your goals</em><span class="arrow">→</span>to 后面说用处：帮你达成目标</div></div></div><div class="sb-tip">💡 没有动词的广告语，就是在给名词加东西：with 什么，including 什么，to 干什么，一段一段往后接。</div></div>
+    <div class="analysis" id="analysis-16"><p>这句话没有动词，是一个功能介绍的小标题：A database with helpful information on healthy eating，一个有健康饮食信息的数据库。</p><p>后面 including daily meal plans，其中包括每天的饮食计划；to achieve your goals，是为了帮你实现目标。读的时候一块一块往后接就行。</p></div>
+    <span class="sentence" data-idx="17"><span class="tip" data-tip="Descriptions|描述，说明｜describe 是「描述」，description 是名词。这里指每个动作配的文字说明｜-tion 变名词：describe → description｜高考写作：give a description of ... 对……做描述">Descriptions</span>, photos and videos of <span class="tip" data-tip="a wide range of|各种各样的｜range 是「范围」，a wide range of = 范围很广的 = 各种各样的。a wide range of exercises = 种类很多的锻炼动作｜同义：a variety of，all kinds of（作文好用，比 many 高级）" data-level="选必">a wide range of</span> exercises.</span>
+    <span class="sentence complex" data-idx="18">This app includes <span class="tip" data-tip="workout|锻炼，健身训练｜work out 本来是「锻炼」，连成一个词 workout 是名词：一次健身训练。workout routines = 一套套健身训练安排｜work out 还有「想出办法、算出来」：work out a plan 想出一个计划（高考常考）" data-level="超纲">workout</span> <span class="tip" data-tip="routine|固定的安排，日常的一套流程｜每天都照着做的那一套步骤。daily routine 日常作息，exercise routine = 固定的锻炼安排：几点跑步、练哪些动作｜高考读写常见：morning routine 早晨那一套流程，follow a routine 照着固定流程做" data-level="拓展">routines</span> that you can <span class="tip" data-tip="adapt|调整，改编｜adapt A to suit B = 把 A 调整一下，让它合 B。这里：把训练安排改一改，让它合你的情况｜adapt to 适应：adapt to new life 适应新生活（高考常考，作文好用）｜形容词 adaptable 容易适应的" data-level="选必">adapt</span> to <span class="tip" data-tip="suit|适合，满足｜suit 在这里是动词：suit your needs = 合你的需要，满足你。suit 还是「一套西装」：a suit｜The colour suits you. 这颜色很适合你。别和 fit 混：fit 说大小合适，suit 说风格、情况合适" data-level="拓展">suit</span> your needs.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">有什么</span><span class="sb-core">This app includes workout routines</span> <span class="sb-chip sb-rest-chip">什么样的</span><span class="sb-rest">that you can adapt</span> <span class="sb-chip sb-rest-chip">改成啥样</span><span class="sb-rest">to suit your needs.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>This app includes workout routines</em><span class="arrow">→</span>这个应用里有健身训练安排</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that you can adapt</em><span class="arrow">→</span>that 在补充说明：这些训练安排你可以调整</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to suit your needs</em><span class="arrow">→</span>调整成什么样：合你的需要</div></div></div><div class="sb-tip">💡 名词后面跟 that + 一小段，就是在说「这个东西是什么样的」，把 that 前面的名词先抓住，再往后读。</div></div>
+    <div class="analysis" id="analysis-18"><p>主干是 This app includes workout routines，这个应用里有一套套健身训练安排。</p><p>后面 that you can adapt to suit your needs，是在介绍这些训练安排是什么样的：你可以改一改，让它合你的需要。that 前面是 workout routines，that 后面说的就是它们。</p></div>
+    <span class="sentence" data-idx="19">A <span class="tip" data-tip="tool|工具｜锤子、螺丝刀是 tools，手机里能帮你做事的小程序也叫 tool。a tool that tracks ... = 一个能追踪……的工具｜that 后面说的是这个工具具体能做什么">tool</span> that <span class="tip" data-tip="tracks|追踪并记录｜track 当动词 = 一路跟着、记下来。a tool that tracks your pulse rate = 一个一直盯着你脉搏的工具｜和 keep track of 里的 track 同一个词，同一家：track → tracker 追踪器，keep track of 随时掌握" data-level="选必">tracks</span> and shows your <span class="tip" data-tip="pulse rate|脉搏率，心率｜pulse 是脉搏，手指放在手腕上感觉到的一跳一跳，就是 pulse。课本注释：pulse n. 脉搏。rate 是「比率、速度」，pulse rate = 每分钟跳几下｜heart rate 心率，意思差不多" data-level="超纲">pulse rate</span> while you exercise.</span>
+    <span class="sentence" data-idx="20">An <span class="tip" data-tip="accurate|准确的，精确的｜说测量、数据、时间一点不差。an accurate stopwatch = 计时很准的秒表｜反义：inaccurate 不准的（in- = 不），名词 accuracy 准确度，高考阅读常见" data-level="拓展">accurate</span> and <span class="tip" data-tip="Easy-to-use|好用的，容易操作的｜把 easy to use 用连字符连成一个词，放在名词前面当形容词。广告爱这样写短短的卖点：easy-to-use 好用，long-lasting 耐用，ready-to-eat 即食｜作文里写产品优点可以照着造">easy-to-use</span> <span class="tip" data-tip="stopwatch|秒表｜stop 停 + watch 表，按一下开始、按一下停，量出跑了多少秒。课本注释：stopwatch n. 秒表" data-level="超纲">stopwatch</span> and <span class="tip" data-tip="timer|计时器｜time 时间 + -er（做……的东西）= 计时的东西。厨房定时器、手机倒计时都是 timer｜stopwatch 是从零开始往上数，timer 一般是倒着数，到点就提醒你">timer</span>.</span>
+    <span class="sentence" data-idx="21">A <span class="tip" data-tip="GPS|定位系统｜三个字母的缩写，手机地图能知道你在哪儿，靠的就是它。a GPS app = 带定位功能的应用，认识就好" data-level="超纲">GPS</span> app that <span class="tip" data-tip="maps|把……画在地图上｜map 是地图（名词），这里 maps 是动词：把你跑过的路线画到地图上。a GPS app that maps your routes = 能把你走过的路线画出来的应用｜名词当动词用的例子还有 water 浇水，book 预订">maps</span> your <span class="tip" data-tip="routes|路线，路径｜你从家到学校走的那条路就是 route。bus route 公交线路｜高考常考：choose the best route 选一条最好的路线" data-level="拓展">routes</span> and <span class="tip" data-tip="records|记录下来｜record 有两种读法：名词 /ˈrekɔːd/ 是「记录、纪录」（world record 世界纪录），动词 /rɪˈkɔːd/ 是「记下来、录下来」。这里是动词：records your times = 把你用了多少时间记下来｜高考常考：break the record 打破纪录">records</span> your times and <span class="tip" data-tip="distances|距离，路程｜far（远）的名词是 distance，就是两点之间有多远。records your distances = 记下你跑了多远｜in the distance 在远处，long-distance 长途的（长跑 long-distance running）" data-level="选必">distances</span>.</span>
+    <span class="sentence" data-idx="22">Perfect for <span class="tip" data-tip="jogging|慢跑｜jog 是慢慢地跑，不是冲刺。jogging = 慢跑锻炼｜go jogging 去慢跑（和 go shopping 一样的 go + doing）；run 是跑，jog 是跑得更慢更轻松" data-level="选必">jogging</span> or <span class="tip" data-tip="cycling|骑自行车（运动）｜bike 你认识，cycle 是更书面的说法。cycling = 骑车锻炼｜go cycling 去骑车，cyclist 骑车的人" data-level="拓展">cycling</span>.</span>
+    <div class="translation-inline">日历：帮你记录进步、安排锻炼计划的日历。营养：一个有健康饮食信息的数据库，包括帮你实现目标的每日饮食计划。健身：各种锻炼动作的说明、照片和视频。这个应用里有一套套健身训练安排，你可以调整它们来满足自己的需要。脉搏：一个在你锻炼时追踪并显示脉搏率的工具。秒表：准确又好用的秒表和计时器。路线：一个 GPS 应用，能把你的路线画在地图上，并记录你的用时和距离。特别适合慢跑或骑车。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">是什么</span><span class="sb-core">A database with helpful information on healthy eating,</span> <span class="sb-chip sb-rest-chip">包括什么</span><span class="sb-rest">including daily meal plans</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to achieve your goals.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>A database with helpful information on healthy eating</em><span class="arrow">→</span>一个有健康饮食信息的数据库</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>including daily meal plans</em><span class="arrow">→</span>including 后面是举例：里面还有每天吃什么的计划</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to achieve your goals</em><span class="arrow">→</span>to 后面说用处：帮你达成目标</div></div></div><div class="sb-tip">💡 没有动词的广告语，就是在给名词加东西：with 什么，including 什么，to 干什么，一段一段往后接。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">有什么</span><span class="sb-core">This app includes workout routines</span> <span class="sb-chip sb-rest-chip">什么样的</span><span class="sb-rest">that you can adapt</span> <span class="sb-chip sb-rest-chip">改成啥样</span><span class="sb-rest">to suit your needs.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>This app includes workout routines</em><span class="arrow">→</span>这个应用里有健身训练安排</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that you can adapt</em><span class="arrow">→</span>that 在补充说明：这些训练安排你可以调整</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to suit your needs</em><span class="arrow">→</span>调整成什么样：合你的需要</div></div></div><div class="sb-tip">💡 名词后面跟 that + 一小段，就是在说「这个东西是什么样的」，把 that 前面的名词先抓住，再往后读。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（38个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fitness" onclick="vocabClick(this.dataset.w)">fitness</span>
+          <span class="vocab-meaning">健康，健身</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fit 是「身体棒的」（keep fit 保持健康），加 -ness 变名词，fitness = 身体棒的状态，也指健身<br>fitness centre 健身房<br>-ness 变名词：kind → kindness，sad → sadness</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Glass" onclick="vocabClick(this.dataset.w)">Glass</span>
+          <span class="vocab-meaning">玻璃</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a glass of water 一杯水，杯子本来就是玻璃做的；glasses 复数 = 眼镜（两块玻璃）<br>glass door 玻璃门，glass 做形容词放在名词前面：glass bottle 玻璃瓶</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="touch-screen" onclick="vocabClick(this.dataset.w)">touch-screen</span>
+          <span class="vocab-meaning">触摸屏</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">touch 是碰、摸，screen 是屏幕，手指一碰就能操作的屏幕，手机就是 touch-screen<br>touch 作名词也是「联系」：keep in touch 保持联系（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Easy-to-use" onclick="vocabClick(this.dataset.w)">Easy-to-use</span>
+          <span class="vocab-meaning">好用的，容易操作的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">把 easy to use 用连字符连成一个词，放在名词前面当形容词。广告爱这样写短短的卖点：easy-to-use 好用，long-lasting 耐用，ready-to-eat 即食<br>作文里写产品优点可以照着造</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Long-lasting" onclick="vocabClick(this.dataset.w)">Long-lasting</span>
+          <span class="vocab-meaning">持久的，耐用的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">last 在这里是「持续」，不是「最后的」。long-lasting = 能持续很久的。long-lasting battery = 一次充电能用很久<br>last 作动词：The film lasts two hours. 电影持续两小时</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="calendar" onclick="vocabClick(this.dataset.w)">calendar</span>
+          <span class="vocab-meaning">日历</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">墙上挂的、手机里的日历都是 calendar。这里是个应用，帮你把锻炼安排标在日期上<br>calendar 记计划，diary 记发生过的事，别混</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="progress" onclick="vocabClick(this.dataset.w)">progress</span>
+          <span class="vocab-meaning">进步，进展</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">keep track of your progress = 随时掌握自己进步到哪儿了<br>高考作文超常用：make progress 取得进步，make great progress 取得巨大进步。progress 不可数，不能说 a progress</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="including" onclick="vocabClick(this.dataset.w)">including</span>
+          <span class="vocab-meaning">包括……在内</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">include 是「包括」，including daily meal plans = 其中还包括每天的饮食计划。后面接的是整体里的一部分<br>作文好用：many countries, including China 许多国家，包括中国</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="achieve" onclick="vocabClick(this.dataset.w)">achieve</span>
+          <span class="vocab-meaning">实现，达到</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">achieve your goals = 实现你的目标。achieve 强调「努力之后做成了」<br>同一家：achieve → achievement 成就（-ment 变名词）<br>高考写作常用：achieve success 获得成功，achieve one dream 实现梦想</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Descriptions" onclick="vocabClick(this.dataset.w)">Descriptions</span>
+          <span class="vocab-meaning">描述，说明</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">describe 是「描述」，description 是名词。这里指每个动作配的文字说明<br>-tion 变名词：describe → description<br>高考写作：give a description of ... 对……做描述</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tool" onclick="vocabClick(this.dataset.w)">tool</span>
+          <span class="vocab-meaning">工具</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">锤子、螺丝刀是 tools，手机里能帮你做事的小程序也叫 tool。a tool that tracks ... = 一个能追踪……的工具<br>that 后面说的是这个工具具体能做什么</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="timer" onclick="vocabClick(this.dataset.w)">timer</span>
+          <span class="vocab-meaning">计时器</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">time 时间 + -er（做……的东西）= 计时的东西。厨房定时器、手机倒计时都是 timer<br>stopwatch 是从零开始往上数，timer 一般是倒着数，到点就提醒你</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="maps" onclick="vocabClick(this.dataset.w)">maps</span>
+          <span class="vocab-meaning">把……画在地图上</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">map 是地图（名词），这里 maps 是动词：把你跑过的路线画到地图上。a GPS app that maps your routes = 能把你走过的路线画出来的应用<br>名词当动词用的例子还有 water 浇水，book 预订</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="records" onclick="vocabClick(this.dataset.w)">records</span>
+          <span class="vocab-meaning">记录下来</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">record 有两种读法：名词 /ˈrekɔːd/ 是「记录、纪录」（world record 世界纪录），动词 /rɪˈkɔːd/ 是「记下来、录下来」。这里是动词：records your times = 把你用了多少时间记下来<br>高考常考：break the record 打破纪录</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="convenient" onclick="vocabClick(this.dataset.w)">convenient</span>
+          <span class="vocab-meaning">方便的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">It is convenient to do sth. = 做某事很方便。more convenient = 更方便<br>convenience store 便利店，inconvenient 不方便的（in- = 不）<br>作文好用：It is convenient for us to ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="keep track of" onclick="vocabClick(this.dataset.w)">track</span>
+          <span class="vocab-meaning">轨迹；追踪</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">track 本来是「轨迹、铁轨」，一路跟着走。keep track of = 随时掌握、记录。<br>lose track of 跟丢了 &nbsp;·&nbsp; track 作动词：追踪并记录</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="diet" onclick="vocabClick(this.dataset.w)">diet</span>
+          <span class="vocab-meaning">饮食，节食</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">平时吃什么、吃多少的整体安排。a healthy diet 健康饮食，be on a diet 在节食减肥<br>高考话题常考：a balanced diet 均衡饮食。这里 your diet = 你平时吃的东西</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tough" onclick="vocabClick(this.dataset.w)">tough</span>
+          <span class="vocab-meaning">结实耐用的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">说东西「摔不坏、用得久」。tough rubber wristband = 结实的橡胶腕带。tough 说人是「坚强的」：a tough man 硬汉，说事是「艰难的」：a tough decision 艰难的决定<br>广告里爱用来夸产品结实</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stylish" onclick="vocabClick(this.dataset.w)">stylish</span>
+          <span class="vocab-meaning">时尚的，好看的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">style 风格、样式你认识，加 -ish 变成「有风格的」，说东西好看有品味。a stylish coat 时髦的外套<br>同一家：style → stylish，fashion → fashionable 也是「时髦」。广告里夸外观常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="button" onclick="vocabClick(this.dataset.w)">button</span>
+          <span class="vocab-meaning">按钮；纽扣</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">衣服上的纽扣和机器上的按钮都叫 button，都是「一按就扣上/打开」。smart button = 智能按键<br>press the button 按按钮，push the button 同义</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="battery" onclick="vocabClick(this.dataset.w)">battery</span>
+          <span class="vocab-meaning">电池</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">手机、手表、玩具里装的电。The battery is dead. 电池没电了<br>charge the battery 给电池充电；low battery 电量低</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="goals" onclick="vocabClick(this.dataset.w)">goals</span>
+          <span class="vocab-meaning">目标</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">足球里的进球叫 goal，进球就是达成目标。set a goal 设定目标，reach a goal 达到目标<br>goal 和 aim、target 意思相近，作文里可以换着用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a wide range of" onclick="vocabClick(this.dataset.w)">range</span>
+          <span class="vocab-meaning">范围；（在一定范围内）变动</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">range 是名词「范围」。a wide range of = 范围很广的 = 各种各样的。<br>range from A to B 范围从 A 到 B &nbsp;·&nbsp; a wide range of 各种各样的（作文好用，比 many 高级）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adapt" onclick="vocabClick(this.dataset.w)">adapt</span>
+          <span class="vocab-meaning">调整，改编</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">adapt A to suit B = 把 A 调整一下，让它合 B。这里：把训练安排改一改，让它合你的情况<br>adapt to 适应：adapt to new life 适应新生活（高考常考，作文好用）<br>形容词 adaptable 容易适应的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tracks" onclick="vocabClick(this.dataset.w)">tracks</span>
+          <span class="vocab-meaning">追踪并记录</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">track 当动词 = 一路跟着、记下来。a tool that tracks your pulse rate = 一个一直盯着你脉搏的工具<br>和 keep track of 里的 track 同一个词，同一家：track → tracker 追踪器，keep track of 随时掌握</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="distances" onclick="vocabClick(this.dataset.w)">distances</span>
+          <span class="vocab-meaning">距离，路程</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">far（远）的名词是 distance，就是两点之间有多远。records your distances = 记下你跑了多远<br>in the distance 在远处，long-distance 长途的（长跑 long-distance running）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="jogging" onclick="vocabClick(this.dataset.w)">jogging</span>
+          <span class="vocab-meaning">慢跑</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">jog 是慢慢地跑，不是冲刺。jogging = 慢跑锻炼<br>go jogging 去慢跑（和 go shopping 一样的 go + doing）；run 是跑，jog 是跑得更慢更轻松</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="trend" onclick="vocabClick(this.dataset.w)">trend</span>
+          <span class="vocab-meaning">趋势，潮流</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">说的是「大家都往这个方向走」。the next big trend = 下一个大潮流<br>高考阅读和作文常见：a growing trend 越来越明显的趋势，follow the trend 跟着潮流走，fashion trend 时尚潮流</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="routine" onclick="vocabClick(this.dataset.w)">routine</span>
+          <span class="vocab-meaning">固定的安排，日常的一套流程</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">每天都照着做的那一套步骤。daily routine 日常作息，exercise routine = 固定的锻炼安排：几点跑步、练哪些动作<br>高考读写常见：morning routine 早晨那一套流程，follow a routine 照着固定流程做</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="access" onclick="vocabClick(this.dataset.w)">access</span>
+          <span class="vocab-meaning">获取的途径，使用的机会</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">have access to sth = 能够得到、用得上某样东西。quick access to information = 很快就能拿到信息<br>have access to the Internet 能上网。作文好用：Everyone should have access to education. 人人都该有受教育的机会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="available" onclick="vocabClick(this.dataset.w)">available</span>
+          <span class="vocab-meaning">能买到的，可以选的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">available in shops = 商店里买得到；available in six colours = 有六种颜色可选；I am available. 我有空<br>作文好用：Tickets are available online. 网上就能买票</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rubber" onclick="vocabClick(this.dataset.w)">rubber</span>
+          <span class="vocab-meaning">橡胶</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">软软的、有弹性的那种材料，轮胎、雨靴、橡皮筋都是橡胶做的。rubber band 橡皮筋，rubber boots 橡胶雨靴<br>英式英语里 rubber 还指橡皮擦</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="display" onclick="vocabClick(this.dataset.w)">display</span>
+          <span class="vocab-meaning">显示屏；展示</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">这里 touch-screen display = 用来显示内容的触摸屏，也就是屏幕本身。display 作动词 = 展示：display photos 展出照片<br>高考常考：on display 在展出</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="database" onclick="vocabClick(this.dataset.w)">database</span>
+          <span class="vocab-meaning">数据库</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">data 是数据（信息、数字），base 是基地、基础；data + base = 存放数据的「基地」，要找什么信息都能查。课本注释：database n. 数据库<br>data 你可能在 big data（大数据）里见过</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suit" onclick="vocabClick(this.dataset.w)">suit</span>
+          <span class="vocab-meaning">适合，满足</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">suit 在这里是动词：suit your needs = 合你的需要，满足你。suit 还是「一套西装」：a suit<br>The colour suits you. 这颜色很适合你。别和 fit 混：fit 说大小合适，suit 说风格、情况合适</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accurate" onclick="vocabClick(this.dataset.w)">accurate</span>
+          <span class="vocab-meaning">准确的，精确的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">说测量、数据、时间一点不差。an accurate stopwatch = 计时很准的秒表<br>反义：inaccurate 不准的（in- = 不），名词 accuracy 准确度，高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="routes" onclick="vocabClick(this.dataset.w)">routes</span>
+          <span class="vocab-meaning">路线，路径</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">你从家到学校走的那条路就是 route。bus route 公交线路<br>高考常考：choose the best route 选一条最好的路线</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cycling" onclick="vocabClick(this.dataset.w)">cycling</span>
+          <span class="vocab-meaning">骑自行车（运动）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bike 你认识，cycle 是更书面的说法。cycling = 骑车锻炼<br>go cycling 去骑车，cyclist 骑车的人</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出手表有哪几个应用</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：广告怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">广告是高考阅读里常见的一类文章（还有海报、通知），题目多是细节题：它适合谁、有什么功能、怎么买。读这篇可以试试 3 招：</p>
+    <p style="margin-bottom:6px;"><strong>① 先看它在问你什么。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">开头三个问句 <em>Do you need help with your exercise routine?</em> 其实就是「它想卖给谁」：想安排锻炼的人、想管饮食的人、想要健康信息的人。后面的 <em>If you answered “yes” ...</em> 把条件收了口。</p>
+    <p style="margin-bottom:6px;"><strong>② 卖点都是短短一串词。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">像 <em>Long-lasting battery</em>、<em>Waterproof case with metal frame</em> 没有动词，就是「形容词 + 名词 + with 什么」。读的时候别找主语，把每一条当成一个标签：耐用电池、防水金属壳，数一数有几条卖点就行。</p>
+    <p style="margin-bottom:6px;"><strong>③ 找「谁用来干什么」。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">应用介绍里常见「A tool that tracks ...」「An app that maps ...」，that 后面就是这个功能的用处。题目问「哪个应用能帮你做饮食计划」，直接找 <em>meal plans</em> 所在的那一条（Nutrition 营养）。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Do you want to ...? / Do you need ...?</div><div class="writing-phrase-cn">你想要……吗？你需要……吗？</div><div class="writing-phrase-src">原句：<em>Do you want to keep track of your diet?</em></div><div class="writing-phrase-use">作文套用：Do you want to <em>improve your English</em>? 写社团海报、倡议书，开头先抛一个问题，一下抓住读者。</div></div><div class="writing-phrase"><div class="writing-phrase-en">If you ..., ... is right for you.</div><div class="writing-phrase-cn">如果你……，……就适合你</div><div class="writing-phrase-src">原句：<em>If you answered “yes” to any of these questions, the Smartwatch Fitness Tracker is right for you.</em></div><div class="writing-phrase-use">作文套用：If you love reading, <em>our book club is right for you</em>. 写社团、活动的推荐信，这一句就能做结尾。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., a tool/app that helps you ...</div><div class="writing-phrase-cn">……，一个能帮你……的工具</div><div class="writing-phrase-src">原句：<em>A tool that tracks and shows your pulse rate while you exercise.</em></div><div class="writing-phrase-use">作文套用：This is an app <em>that helps you learn English words</em>. 介绍一样东西「能干什么」，用 that 后面接一小段就够。</div></div><div class="writing-phrase"><div class="writing-phrase-en">keep track of ...</div><div class="writing-phrase-cn">随时掌握……，记录……</div><div class="writing-phrase-src">原句：<em>A calendar to help you keep track of your progress ...</em></div><div class="writing-phrase-use">作文套用：I use a notebook to <em>keep track of my homework</em>. 写学习计划、时间管理，比 record 更有味道。</div></div><div class="writing-phrase"><div class="writing-phrase-en">a wide range of ...</div><div class="writing-phrase-cn">各种各样的……</div><div class="writing-phrase-src">原句：<em>Descriptions, photos and videos of a wide range of exercises.</em></div><div class="writing-phrase-use">作文套用：Our club offers <em>a wide range of activities</em>. 比 many 高级，介绍活动、课程很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., including ...</div><div class="writing-phrase-cn">……，包括……在内</div><div class="writing-phrase-src">原句：<em>including daily meal plans to achieve your goals</em></div><div class="writing-phrase-use">作文套用：We have many sports, <em>including football and basketball</em>. 举例用 including，不用写成一长串 and。</div></div><div class="writing-phrase"><div class="writing-phrase-en">available in ... / Perfect for ...</div><div class="writing-phrase-cn">有……可选 / 特别适合……</div><div class="writing-phrase-src">原句：<em>available in six cool colours; Perfect for jogging or cycling.</em></div><div class="writing-phrase-use">作文套用：This bag is <em>available in</em> three colours. It is <em>perfect for</em> school. 介绍物品，两个短句就够。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Do you know that wearable technology is going to be the next big technology trend?",
+  "It will help make your life much easier and more convenient.",
+  "Do you need help with your exercise routine?",
+  "Do you want to keep track of your diet?",
+  "Do you want quick and easy access to information about health and fitness?",
+  "If you answered “yes” to any of these questions, the Smartwatch Fitness Tracker is right for you.",
+  "It's tough, stylish and easy to use.",
+  "And the best thing?",
+  "It's available in shops now!",
+  "Tough rubber wristband available in six cool colours",
+  "Waterproof case with metal frame",
+  "Glass touch-screen display",
+  "Large app icons",
+  "Easy-to-use smart button",
+  "Long-lasting battery",
+  "A calendar to help you keep track of your progress and plan your exercise routine.",
+  "A database with helpful information on healthy eating, including daily meal plans to achieve your goals.",
+  "Descriptions, photos and videos of a wide range of exercises.",
+  "This app includes workout routines that you can adapt to suit your needs.",
+  "A tool that tracks and shows your pulse rate while you exercise.",
+  "An accurate and easy-to-use stopwatch and timer.",
+  "A GPS app that maps your routes and records your times and distances.",
+  "Perfect for jogging or cycling."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B2U4RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu2_b2u4rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu2_b2u4rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu2_b2u4rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

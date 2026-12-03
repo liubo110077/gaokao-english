@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 8 · A Continuation of a Story</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 8 · A Continuation of a Story</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 8 Literature · 写作范文</div>
+  <div class="passage-subtitle">A Continuation of a Story</div>
+
+  <div class="restaurant-name">A Continuation of 20,000 Leagues Under the Sea</div>
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">We were <span class="tip" data-tip="aboard|在船上，在（交通工具）上｜a- 是「在……上」，board 是「木板、甲板」，aboard = 在甲板上，也就是上了船。Welcome aboard! 欢迎登船/登机｜高考阅读常见：aboard the ship 在船上" data-level="超纲">aboard</span> the <span class="tip" data-tip="machine|机器｜这里指前面故事里那艘神秘的水下船，叙述者还不知道它是什么，就只称它为「机器」｜washing machine 洗衣机">machine</span> now, and I <span class="tip" data-tip="shook|发抖，颤抖｜shake（摇、抖）的过去式：shake → shook → shaken。shake hands 握手。shook with cold = 冷得直哆嗦｜还可以是 shake with fear 吓得发抖，写紧张的场面好用">shook</span> with cold in the darkness.</span>
+    <span class="sentence" data-idx="1">My eyes could see nothing.</span>
+    <span class="sentence" data-idx="2">We were alone.</span>
+    <span class="sentence complex" data-idx="3">I couldn't say where I was, <span class="tip" data-tip="nor could I imagine|我也想象不出来｜nor 是「也不」。前面说了否定（couldn't say），后面用 nor + 助动词 + 主语：nor could I imagine = 我也想象不出。注意 could 放在 I 前面｜同类：Neither do I. 我也不｜作文里能加一点书面味">nor could I</span> imagine.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">说不出在哪</span><span class="sb-core">I couldn't say where I was,</span> <span class="sb-chip sb-rest-chip">也想不出</span><span class="sb-rest">nor could I imagine.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I couldn't say where I was</em><span class="arrow">→</span>我说不出我在哪里</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>nor could I imagine</em><span class="arrow">→</span>nor 开头：我也想象不出来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>nor could I</em><span class="arrow">→</span>顺序倒过来了：nor + could + I，等于「and I couldn't, either」</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>I couldn't ..., nor could I ...</em><span class="arrow">→</span>回头看整句：前面说了不，后面接 nor，意思是「也不」</div></div></div><div class="sb-tip">💡 看到 nor 就想：前面说了否定，这里是「也不」；后面的助动词会跑到主语前面。作文里偶尔用一次，会很显功底。</div></div>
+    <div class="analysis" id="analysis-3"><p>这句话是说叙述者在黑暗里的感受：说不出自己在哪儿，也想象不出来。前半句 I couldn't say where I was 很好懂，后半句 nor could I imagine 的顺序有点奇怪，看起来是 could 跑到 I 前面去了。</p><p>这是因为前面有了「不」，后面用 nor 接上，意思是「也不」，顺序要倒一下。翻成中文就是：我既说不清在哪，也想象不出来。</p></div>
+    <span class="sentence complex" data-idx="4">All was black, and I was <span class="tip" data-tip="amazed|吃惊的，惊讶的｜amaze 是「使惊讶」，amazed 是「人感到惊讶」。I was amazed that ... = 我吃惊的是……｜同一家：amaze → amazed（人）→ amazing（事物令人惊叹）。高考常考：be amazed at/by" data-level="选必">amazed</span> that even after some minutes, my eyes had not been able to see even the smallest <span class="tip" data-tip="shape|形状，轮廓｜圆的、方的就是形状。这里 the smallest shape = 最小的轮廓，意思是连一点影子都看不见｜in the shape of 呈……形，keep in shape 保持健康体形">shape</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">一片漆黑，我吃惊</span><span class="sb-core">All was black, and I was amazed that</span> <span class="sb-chip sb-ins-chip">几分钟后 · 跳过</span><span class="sb-ins">even after some minutes,</span> <span class="sb-chip sb-rest-chip">吃惊的内容</span><span class="sb-rest">my eyes had not been able to see even the smallest shape.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>All was black, and I was amazed</em><span class="arrow">→</span>一片漆黑，我很吃惊</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that ... my eyes had not been able to see</em><span class="arrow">→</span>that 后面说吃惊的内容：我的眼睛看不见</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>even the smallest shape</em><span class="arrow">→</span>连最小的轮廓都看不见</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>even after some minutes</em><span class="arrow">→</span>回头看插话：哪怕过了几分钟也一样</div></div></div><div class="sb-tip">💡 be amazed that + 一整句话，后面说的是「吃惊的内容」。中间夹的时间说明，先跳过。写作文时，把感受和原因这样连起来，句子立刻有层次。</div></div>
+    <div class="analysis" id="analysis-4"><p>这句话有两层：先说一片漆黑，然后说我很吃惊。吃惊什么？后面 that 开头的整句话告诉你：过了好几分钟，我的眼睛还是什么轮廓都看不见。</p><p>中间的 even after some minutes 是在补充时间：连过了几分钟之后，都……读的时候把它先跳过，句子就顺了：我很吃惊，我的眼睛一点轮廓都看不见。</p></div>
+    <span class="sentence" data-idx="5">I could hear <span class="tip" data-tip="Ned|内德，《海底两万里》里的人物之一｜是个人名，和叙述者一起被困" data-pn="1" data-level="超纲">Ned</span> and <span class="tip" data-tip="Conseil|康塞尔，《海底两万里》里的人物之一｜是个人名，和叙述者一起被困" data-pn="1" data-level="超纲">Conseil</span> <span class="tip" data-tip="breathing|呼吸｜breathe 呼吸（e 结尾），breathing 是它加 -ing。I could hear Ned and Conseil breathing = 我能听到他们的呼吸声｜用 hear sb doing 写「听到某人正在做某事」，是写感官细节的好办法" data-level="选必">breathing</span> quickly.</span>
+    <span class="sentence" data-idx="6">They were <span class="tip" data-tip="nervous|紧张的，不安的｜nerve 是神经，nervous = 神经绷紧的。考试前、面试前，你心跳加快，就是 nervous｜be nervous about 对……紧张｜同一家：nerve → nervous → nervously">nervous</span>, too.</span>
+    <div class="translation-inline">我们现在在那台机器上了，我在黑暗中冷得发抖。我的眼睛什么也看不见。我们是孤零零的。我说不出自己在哪里，也想象不出来。四周一片漆黑，让我吃惊的是，哪怕过了几分钟，我的眼睛连最小的轮廓都看不见。我能听到内德和康塞尔急促的呼吸声。他们也很紧张。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">说不出在哪</span><span class="sb-core">I couldn't say where I was,</span> <span class="sb-chip sb-rest-chip">也想不出</span><span class="sb-rest">nor could I imagine.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I couldn't say where I was</em><span class="arrow">→</span>我说不出我在哪里</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>nor could I imagine</em><span class="arrow">→</span>nor 开头：我也想象不出来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>nor could I</em><span class="arrow">→</span>顺序倒过来了：nor + could + I，等于「and I couldn't, either」</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>I couldn't ..., nor could I ...</em><span class="arrow">→</span>回头看整句：前面说了不，后面接 nor，意思是「也不」</div></div></div><div class="sb-tip">💡 看到 nor 就想：前面说了否定，这里是「也不」；后面的助动词会跑到主语前面。作文里偶尔用一次，会很显功底。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">一片漆黑，我吃惊</span><span class="sb-core">All was black, and I was amazed that</span> <span class="sb-chip sb-ins-chip">几分钟后 · 跳过</span><span class="sb-ins">even after some minutes,</span> <span class="sb-chip sb-rest-chip">吃惊的内容</span><span class="sb-rest">my eyes had not been able to see even the smallest shape.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>All was black, and I was amazed</em><span class="arrow">→</span>一片漆黑，我很吃惊</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that ... my eyes had not been able to see</em><span class="arrow">→</span>that 后面说吃惊的内容：我的眼睛看不见</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>even the smallest shape</em><span class="arrow">→</span>连最小的轮廓都看不见</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>even after some minutes</em><span class="arrow">→</span>回头看插话：哪怕过了几分钟也一样</div></div></div><div class="sb-tip">💡 be amazed that + 一整句话，后面说的是「吃惊的内容」。中间夹的时间说明，先跳过。写作文时，把感受和原因这样连起来，句子立刻有层次。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="7">Our <span class="tip" data-tip="prison|监狱，牢房｜关犯人的地方。这里是比喻：叙述者觉得自己被关起来了，所以说 our prison｜go to prison 坐牢，prisoner 犯人｜同一家：prison → prisoner" data-level="拓展">prison</span> was suddenly <span class="tip" data-tip="lit|被照亮｜light 除了「光」，还是动词「点亮」：light → lit → lit。Our prison was suddenly lit = 牢房一下子亮了｜lit 是 light 的过去分词，在这里表被动｜同一家：light → lighter → lighten">lit</span>, and we closed our eyes <span class="tip" data-tip="painfully|痛苦地，疼地｜pain 是「疼」，painful 疼的，painfully 疼地。closed our eyes painfully = 眼睛被光刺得发疼，只好闭上｜同一家：pain → painful → painfully｜作文好用：用副词写出动作的感受">painfully</span> at the light.</span>
+    <span class="sentence complex" data-idx="8">Then came the sound of a heavy door opening, and two <span class="tip" data-tip="seamen|水手，海员｜sea 海 + man 人，seaman 是水手，复数 seamen（man 变 men）。two seamen = 两个水手" data-level="超纲">seamen</span> appeared.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先听到声音</span><span class="sb-core">Then came the sound of a heavy door opening,</span> <span class="sb-chip sb-core-chip">然后人出现</span><span class="sb-core">and two seamen appeared.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Then came the sound of ...</em><span class="arrow">→</span>然后传来了……的声音</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>a heavy door opening</em><span class="arrow">→</span>什么声音：一扇沉重的门在开</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and two seamen appeared</em><span class="arrow">→</span>然后：两个水手出现了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Then came ...</em><span class="arrow">→</span>came 提前了，等于 The sound ... then came</div></div></div><div class="sb-tip">💡 Then came + 名词 = 紧接着出现了……。把声音放在最前面，像电影里先听到脚步声，再看到人。写紧张场面时试试，比 Then I heard 有味道得多。</div></div>
+    <div class="analysis" id="analysis-8"><p>这句话用了「声音先到，人后到」的写法。Then came the sound of a heavy door opening，然后传来一扇沉重的门开启的声音。came 提到了句子前面，所以读起来是反的。</p><p>后半句 and two seamen appeared 是顺着说：两个水手出现了。整个画面：先听到声音，再看到人，很有电影感。</p></div>
+    <span class="sentence" data-idx="9">They <span class="tip" data-tip="examined|仔细查看，检查｜exam 是考试，examine 本来是「考查」，也指认真看清楚。examine sb = 上下打量某人｜医生检查身体也是 examine｜同一家：exam → examine → examination">examined</span> us <span class="tip" data-tip="with great attention|非常专注地｜attention 是「注意力」，with great attention = 带着很大的注意力 = 十分仔细。pay attention to 注意｜with + 抽象名词 = 副词作用：with care 小心地，with joy 高兴地｜作文好用">with great attention</span>, without saying a word.</span>
+    <span class="sentence" data-idx="10">Then they <span class="tip" data-tip="shut|关上｜shut 和 close 差不多，shut 更用力一点。shut the door 关门。shut → shut → shut，过去式不变形｜shut up 闭嘴（不礼貌）">shut</span> the door again and left.</span>
+    <div class="translation-inline">我们的牢房突然亮了，光线刺得我们痛苦地闭上了眼睛。接着传来一扇沉重的门打开的声音，两个水手出现了。他们一句话也没说，非常仔细地打量我们。然后他们又把门关上，走了。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先听到声音</span><span class="sb-core">Then came the sound of a heavy door opening,</span> <span class="sb-chip sb-core-chip">然后人出现</span><span class="sb-core">and two seamen appeared.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Then came the sound of ...</em><span class="arrow">→</span>然后传来了……的声音</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>a heavy door opening</em><span class="arrow">→</span>什么声音：一扇沉重的门在开</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and two seamen appeared</em><span class="arrow">→</span>然后：两个水手出现了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Then came ...</em><span class="arrow">→</span>came 提前了，等于 The sound ... then came</div></div></div><div class="sb-tip">💡 Then came + 名词 = 紧接着出现了……。把声音放在最前面，像电影里先听到脚步声，再看到人。写紧张场面时试试，比 Then I heard 有味道得多。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="11">“We will die in this <span class="tip" data-tip="prison|监狱，牢房｜关犯人的地方。这里是比喻：叙述者觉得自己被关起来了，所以说 our prison｜go to prison 坐牢，prisoner 犯人｜同一家：prison → prisoner" data-level="拓展">prison</span>!” cried Ned.</span>
+    <div class="translation-inline">“我们会死在这座牢房里的！”内德喊道。</div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="12">“<span class="tip" data-tip="Nonsense|胡说，没这回事｜non- 是「没有」，sense 是「意义、道理」，nonsense = 没道理的话。听到丧气话时脱口而出：Nonsense!｜talk nonsense 胡说八道｜同一家：sense → sensible（明智的）→ nonsense">Nonsense</span>!” I said.</span>
+    <span class="sentence" data-idx="13">“We have <span class="tip" data-tip="survived|挺过来，活下来｜sur- 是「超过」，viv 是「活」，survive = 比危险活得更久 = 熬过去。survive a crash 在撞击中活下来｜同一家：survive → survivor（幸存者）｜We have survived worse. = 更糟的我们都熬过来了" data-level="选必">survived</span> worse than this!”</span>
+    <span class="sentence complex" data-idx="14">I did not <span class="tip" data-tip="completely|完全地｜complete 是「完整的」，加 -ly 变副词：完完整整地 = 完全。not completely 不完全，just 有一点点｜I did not completely believe = 我不是完全相信｜同类：totally, entirely">completely</span> believe the words I said, but I knew they would <span class="tip" data-tip="comfort|安慰，使宽心｜comfortable 舒服的，你认识吧？去掉 -able 就是 comfort：让人舒服 = 安慰。comfort sb 安慰某人｜名词：a comfort 一种安慰｜同一家：comfort → comfortable" data-level="拓展">comfort</span> Ned and Conseil.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我不完全信这些话</span><span class="sb-core">I did not completely believe the words</span> <span class="sb-chip sb-ins-chip">我说的 · 先跳过</span><span class="sb-ins">I said,</span> <span class="sb-chip sb-core-chip">但我知道</span><span class="sb-core">but I knew</span> <span class="sb-chip sb-rest-chip">它们能安慰人</span><span class="sb-rest">they would comfort Ned and Conseil.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I did not completely believe the words</em><span class="arrow">→</span>我并不完全相信这些话</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>I said</em><span class="arrow">→</span>哪些话：我说出口的那些话，先跳过</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but I knew they would comfort Ned and Conseil</em><span class="arrow">→</span>but 后面：可我知道它们能安慰另外两个人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>I knew ... they would</em><span class="arrow">→</span>回头看：knew 后面省略了 that，直接说内容</div></div></div><div class="sb-tip">💡 the words I said：名词后面直接跟「I + 动词」，是在说「我说的那些话」。knew 后面也常省略 that。读到这种「名词 + 一句话」，别当成两个主语。</div></div>
+    <div class="analysis" id="analysis-14"><p>先抓主干：I did not completely believe the words，我并没有完全相信这些话。I said 是在说是哪些话：我自己说出口的话，后面跳过它。</p><p>but 后面是另一半：I knew they would comfort Ned and Conseil，我知道这些话会安慰内德和康塞尔。I knew 后面直接就是内容，没有 that，意思不变。这句话把「嘴上说的」和「心里想的」对比起来，很有人物感。</p></div>
+    <div class="translation-inline">“胡说！”我说，“比这更糟的我们都熬过来了！”我自己并不完全相信这些话，但我知道它们会安慰内德和康塞尔。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我不完全信这些话</span><span class="sb-core">I did not completely believe the words</span> <span class="sb-chip sb-ins-chip">我说的 · 先跳过</span><span class="sb-ins">I said,</span> <span class="sb-chip sb-core-chip">但我知道</span><span class="sb-core">but I knew</span> <span class="sb-chip sb-rest-chip">它们能安慰人</span><span class="sb-rest">they would comfort Ned and Conseil.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I did not completely believe the words</em><span class="arrow">→</span>我并不完全相信这些话</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>I said</em><span class="arrow">→</span>哪些话：我说出口的那些话，先跳过</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but I knew they would comfort Ned and Conseil</em><span class="arrow">→</span>but 后面：可我知道它们能安慰另外两个人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>I knew ... they would</em><span class="arrow">→</span>回头看：knew 后面省略了 that，直接说内容</div></div></div><div class="sb-tip">💡 the words I said：名词后面直接跟「I + 动词」，是在说「我说的那些话」。knew 后面也常省略 that。读到这种「名词 + 一句话」，别当成两个主语。</div></div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="15">The door opened again, and the men <span class="tip" data-tip="returned|回来，返回｜return 是「回」：return home 回家，return a book 还书。re- 是「回」｜同一家：return → returned → return（名词）｜在作文里 return 比 come back 更书面">returned</span> with water and dry <span class="tip" data-tip="biscuits|饼干｜英式说法。美式叫 cookies 或 crackers｜dry biscuits = 干饼干，是最简单的食物｜后面 Hardly a large meal = 根本算不上一顿饭，说的就是这点东西">biscuits</span>.</span>
+    <span class="sentence complex" data-idx="16"><span class="tip" data-tip="Hardly|几乎不，根本算不上｜hardly 的意思是「几乎没有」，不是 hard（努力）的副词。Hardly a large meal = 根本算不上一顿大餐｜hardly any 几乎没有，hardly ever 几乎从不｜高考常考">Hardly</span> a large meal, but it made me <span class="tip" data-tip="realise|意识到，认识到｜real 是「真的」，realise = 真的明白了。I realised how hungry I was = 我才发现自己有多饿｜英式拼写 -ise，美式 realize｜同一家：real → realise → realisation｜作文好用：It made me realise ...">realise</span> just how hungry I was.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">不算大餐</span><span class="sb-rest">Hardly a large meal,</span> <span class="sb-chip sb-core-chip">但它让我意识到</span><span class="sb-core">but it made me realise</span> <span class="sb-chip sb-rest-chip">我有多饿</span><span class="sb-rest">just how hungry I was.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>but it made me realise</em><span class="arrow">→</span>但它让我意识到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>just how hungry I was</em><span class="arrow">→</span>意识到什么：我究竟有多饿</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Hardly a large meal</em><span class="arrow">→</span>根本算不上一顿饭，省略了 It was</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>Hardly</em><span class="arrow">→</span>hardly = 几乎不，带否定意思</div></div></div><div class="sb-tip">💡 开头没有动词的短句，多半是对前面东西的评价：Hardly a large meal = 算不上大餐。make sb realise = 让某人意识到，是写感悟的好用句型。</div></div>
+    <div class="analysis" id="analysis-16"><p>这句话没有完整的主语，是口语式的省略：Hardly a large meal，其实是 It was hardly a large meal，这根本算不上一顿大餐。开头的 Hardly 是「几乎不、根本不」。</p><p>逗号后面才是重点：but it made me realise just how hungry I was，但它让我意识到自己有多饿。just how hungry I was 是「我到底有多饿」，整句话说明：东西很少，却让我发现自己早就饿坏了。</p></div>
+    <span class="sentence" data-idx="17">We ate <span class="tip" data-tip="in silence|默默地，一声不响地｜silence 是「安静」，in silence = 一点声音也没有。sit in silence 默默坐着。in + 名词表示状态：in surprise 吃惊地｜形容词：silent 安静的｜同一家：silent → silence">in silence</span>.</span>
+    <div class="translation-inline">门又开了，那些人带着水和干饼干回来了。这算不上一顿大餐，但它让我意识到自己有多饿。我们默默地吃着。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">不算大餐</span><span class="sb-rest">Hardly a large meal,</span> <span class="sb-chip sb-core-chip">但它让我意识到</span><span class="sb-core">but it made me realise</span> <span class="sb-chip sb-rest-chip">我有多饿</span><span class="sb-rest">just how hungry I was.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>but it made me realise</em><span class="arrow">→</span>但它让我意识到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>just how hungry I was</em><span class="arrow">→</span>意识到什么：我究竟有多饿</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Hardly a large meal</em><span class="arrow">→</span>根本算不上一顿饭，省略了 It was</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>Hardly</em><span class="arrow">→</span>hardly = 几乎不，带否定意思</div></div></div><div class="sb-tip">💡 开头没有动词的短句，多半是对前面东西的评价：Hardly a large meal = 算不上大餐。make sb realise = 让某人意识到，是写感悟的好用句型。</div></div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="18">“Tomorrow, we take you home,” said one of the men in a <span class="tip" data-tip="deep voice|低沉的嗓音｜deep 常见是「深的」，用在声音上是「低沉的」，像大叔、大熊那样的声音。a deep voice 低沉的嗓音，反义：a high voice｜作文里写人物说话，常用 in a deep voice 加一点细节">deep voice</span>.</span>
+    <span class="sentence" data-idx="19">“But first, you must tell us how you found our machine.”</span>
+    <span class="sentence" data-idx="20">I smiled.</span>
+    <span class="sentence" data-idx="21">I would never again <span class="tip" data-tip="take my home for granted|把家当成理所当然｜take sth for granted = 觉得是应该有的，从不珍惜。take my home for granted = 把家当成理所当然的东西。经历过危险后，才懂得有家多好｜高考常考：take ... for granted" data-level="超纲">take my home for granted</span>.</span>
+    <div class="translation-inline">“明天，我们送你们回家，”其中一个人用低沉的嗓音说，“不过首先，你们必须告诉我们，你们是怎么发现我们这台机器的。”我笑了。我再也不会把自己的家当成理所当然的了。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（19个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="machine" onclick="vocabClick(this.dataset.w)">machine</span>
+          <span class="vocab-meaning">机器</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里指前面故事里那艘神秘的水下船，叙述者还不知道它是什么，就只称它为「机器」<br>washing machine 洗衣机</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shook" onclick="vocabClick(this.dataset.w)">shook</span>
+          <span class="vocab-meaning">发抖，颤抖</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">shake（摇、抖）的过去式：shake → shook → shaken。shake hands 握手。shook with cold = 冷得直哆嗦<br>还可以是 shake with fear 吓得发抖，写紧张的场面好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shape" onclick="vocabClick(this.dataset.w)">shape</span>
+          <span class="vocab-meaning">形状，轮廓</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">圆的、方的就是形状。这里 the smallest shape = 最小的轮廓，意思是连一点影子都看不见<br>in the shape of 呈……形，keep in shape 保持健康体形</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nervous" onclick="vocabClick(this.dataset.w)">nervous</span>
+          <span class="vocab-meaning">紧张的，不安的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nerve 是神经，nervous = 神经绷紧的。考试前、面试前，你心跳加快，就是 nervous<br>be nervous about 对……紧张<br>同一家：nerve → nervous → nervously</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lit" onclick="vocabClick(this.dataset.w)">lit</span>
+          <span class="vocab-meaning">被照亮</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">light 除了「光」，还是动词「点亮」：light → lit → lit。Our prison was suddenly lit = 牢房一下子亮了<br>lit 是 light 的过去分词，在这里表被动<br>同一家：light → lighter → lighten</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="painfully" onclick="vocabClick(this.dataset.w)">painfully</span>
+          <span class="vocab-meaning">痛苦地，疼地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">pain 是「疼」，painful 疼的，painfully 疼地。closed our eyes painfully = 眼睛被光刺得发疼，只好闭上<br>同一家：pain → painful → painfully<br>作文好用：用副词写出动作的感受</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="examined" onclick="vocabClick(this.dataset.w)">examined</span>
+          <span class="vocab-meaning">仔细查看，检查</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">exam 是考试，examine 本来是「考查」，也指认真看清楚。examine sb = 上下打量某人<br>医生检查身体也是 examine<br>同一家：exam → examine → examination</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shut" onclick="vocabClick(this.dataset.w)">shut</span>
+          <span class="vocab-meaning">关上</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">shut 和 close 差不多，shut 更用力一点。shut the door 关门。shut → shut → shut，过去式不变形<br>shut up 闭嘴（不礼貌）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Nonsense" onclick="vocabClick(this.dataset.w)">Nonsense</span>
+          <span class="vocab-meaning">胡说，没这回事</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">non- 是「没有」，sense 是「意义、道理」，nonsense = 没道理的话。听到丧气话时脱口而出：Nonsense!<br>talk nonsense 胡说八道<br>同一家：sense → sensible（明智的）→ nonsense</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="completely" onclick="vocabClick(this.dataset.w)">completely</span>
+          <span class="vocab-meaning">完全地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">complete 是「完整的」，加 -ly 变副词：完完整整地 = 完全。not completely 不完全，just 有一点点<br>I did not completely believe = 我不是完全相信<br>同类：totally, entirely</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="returned" onclick="vocabClick(this.dataset.w)">returned</span>
+          <span class="vocab-meaning">回来，返回</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">return 是「回」：return home 回家，return a book 还书。re- 是「回」<br>同一家：return → returned → return（名词）<br>在作文里 return 比 come back 更书面</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="biscuits" onclick="vocabClick(this.dataset.w)">biscuits</span>
+          <span class="vocab-meaning">饼干</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">英式说法。美式叫 cookies 或 crackers<br>dry biscuits = 干饼干，是最简单的食物<br>后面 Hardly a large meal = 根本算不上一顿饭，说的就是这点东西</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Hardly" onclick="vocabClick(this.dataset.w)">Hardly</span>
+          <span class="vocab-meaning">几乎不，根本算不上</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hardly 的意思是「几乎没有」，不是 hard（努力）的副词。Hardly a large meal = 根本算不上一顿大餐<br>hardly any 几乎没有，hardly ever 几乎从不<br>高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="realise" onclick="vocabClick(this.dataset.w)">realise</span>
+          <span class="vocab-meaning">意识到，认识到</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">real 是「真的」，realise = 真的明白了。I realised how hungry I was = 我才发现自己有多饿<br>英式拼写 -ise，美式 realize<br>同一家：real → realise → realisation<br>作文好用：It made me realise ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="amazed" onclick="vocabClick(this.dataset.w)">amazed</span>
+          <span class="vocab-meaning">吃惊的，惊讶的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">amaze 是「使惊讶」，amazed 是「人感到惊讶」。I was amazed that ... = 我吃惊的是……<br>同一家：amaze → amazed（人）→ amazing（事物令人惊叹）。高考常考：be amazed at/by</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="breathing" onclick="vocabClick(this.dataset.w)">breathing</span>
+          <span class="vocab-meaning">呼吸</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">breathe 呼吸（e 结尾），breathing 是它加 -ing。I could hear Ned and Conseil breathing = 我能听到他们的呼吸声<br>用 hear sb doing 写「听到某人正在做某事」，是写感官细节的好办法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="survived" onclick="vocabClick(this.dataset.w)">survived</span>
+          <span class="vocab-meaning">挺过来，活下来</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">sur- 是「超过」，viv 是「活」，survive = 比危险活得更久 = 熬过去。survive a crash 在撞击中活下来<br>同一家：survive → survivor（幸存者）<br>We have survived worse. = 更糟的我们都熬过来了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prison" onclick="vocabClick(this.dataset.w)">prison</span>
+          <span class="vocab-meaning">监狱，牢房</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">关犯人的地方。这里是比喻：叙述者觉得自己被关起来了，所以说 our prison<br>go to prison 坐牢，prisoner 犯人<br>同一家：prison → prisoner</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="comfort" onclick="vocabClick(this.dataset.w)">comfort</span>
+          <span class="vocab-meaning">安慰，使宽心</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">comfortable 舒服的，你认识吧？去掉 -able 就是 comfort：让人舒服 = 安慰。comfort sb 安慰某人<br>名词：a comfort 一种安慰<br>同一家：comfort → comfortable</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清续写每段在写什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">写作技巧：续写故事，抓住这 4 点<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是课本给的续写范文：接着前面《海底两万里》那段（教授落水、被拉进一台机器）往下写。课本的 Writing Help 说续写要做到几件事，这篇正好都做到了，对照着看：</p>
+    <p style="margin-bottom:6px;"><strong>① 接着前面的情节写，人物和语气都不变。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">原故事是教授（<em>I</em>）自己讲的，续写也用 <em>I</em>；人物还是 Ned 和 Conseil，时态也和原文一样用过去时。第一句 <em>We were aboard the machine now</em> 直接接着「被拉进机器」，一点都不突兀。</p>
+    <p style="margin-bottom:6px;"><strong>② 用感官、动作和想法写细节。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">看到的：<em>My eyes could see nothing</em>；听到的：<em>I could hear Ned and Conseil breathing quickly</em>；动作：<em>closed our eyes painfully</em>；想法：<em>I did not completely believe the words I said</em>。把这几类圈出来，你就知道「细节」是什么。</p>
+    <p style="margin-bottom:6px;"><strong>③ 对话要像真人说的。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">Ned 吓坏了，喊 <em>We will die in this prison!</em>；教授知道是假话，还是回答 <em>Nonsense!</em>。两句话，一个害怕，一个故作镇定，人物一下子就立住了。</p>
+    <p style="margin-bottom:6px;"><strong>④ 开头接上，结尾落一句感悟。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">结尾 <em>I would never again take my home for granted.</em> 把「回家」和刚才的经历连起来，一句话给故事收了个口，也让人有点感动。写续写时，别只写到「发生了什么」就停，最后补一句人物的变化。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">I could hear / see ... doing</div><div class="writing-phrase-cn">我能听到/看到……在做……</div><div class="writing-phrase-src">原句：<em>I could hear Ned and Conseil breathing quickly.</em></div><div class="writing-phrase-use">作文套用：I could hear <em>the rain beating on the roof</em>. 写感官细节最简单的句型：hear / see / feel + 人/物 + doing，一句话有声音有画面。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., and we closed our eyes painfully at the light.</div><div class="writing-phrase-cn">……，我们在光线下痛苦地闭上了眼</div><div class="writing-phrase-src">原句：<em>Our prison was suddenly lit, and we closed our eyes painfully at the light.</em></div><div class="writing-phrase-use">作文套用：The door opened <em>suddenly</em>, and she stepped back <em>nervously</em>. 用 suddenly、painfully 这类副词写动作，比直接写 she was scared 更生动。</div></div><div class="writing-phrase"><div class="writing-phrase-en">They ... with great attention, without saying a word.</div><div class="writing-phrase-cn">他们非常专注地……，一句话也没说</div><div class="writing-phrase-src">原句：<em>They examined us with great attention, without saying a word.</em></div><div class="writing-phrase-use">作文套用：He looked at me <em>with great care</em>, <em>without saying a word</em>. with + 名词 + without + doing，两个短语叠起来，写神态很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Then came the sound of ...</div><div class="writing-phrase-cn">接着传来……的声音</div><div class="writing-phrase-src">原句：<em>Then came the sound of a heavy door opening, and two seamen appeared.</em></div><div class="writing-phrase-use">作文套用：Then came <em>the sound of footsteps</em>. 先写声音再写人，营造紧张感，比 Then I heard 高级。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I did not completely believe ..., but I knew ...</div><div class="writing-phrase-cn">我不完全相信……，但我知道……</div><div class="writing-phrase-src">原句：<em>I did not completely believe the words I said, but I knew they would comfort Ned and Conseil.</em></div><div class="writing-phrase-use">作文套用：I did not completely <em>feel as brave as I looked</em>, but I knew <em>I had to stay calm</em>. 写心理活动，把「嘴上说的」和「心里想的」对比。</div></div><div class="writing-phrase"><div class="writing-phrase-en">We ate in silence.</div><div class="writing-phrase-cn">我们默默地吃着</div><div class="writing-phrase-src">原句：<em>We ate in silence.</em></div><div class="writing-phrase-use">作文套用：We walked <em>in silence</em>. in + 名词表示状态：in silence, in surprise, in excitement。短句收尾，节奏很利落。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I would never again take ... for granted.</div><div class="writing-phrase-cn">我再也不会把……当成理所当然</div><div class="writing-phrase-src">原句：<em>I would never again take my home for granted.</em></div><div class="writing-phrase-use">作文套用：I would never again <em>take my friends for granted</em>. 结尾写人物的变化和感悟，把故事收住；take ... for granted 是高考常见搭配。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Then</span><span class="conn-item">nor</span><span class="conn-item">but</span><span class="conn-item">again</span><div class="conn-note">续写里用 Then 把动作串起来；用 but 做转折（嘴上说一套，心里想一套）；nor 是「也不」；again 表示事情又发生了一次</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "We were aboard the machine now, and I shook with cold in the darkness.",
+  "My eyes could see nothing.",
+  "We were alone.",
+  "I couldn't say where I was, nor could I imagine.",
+  "All was black, and I was amazed that even after some minutes, my eyes had not been able to see even the smallest shape.",
+  "I could hear Ned and Conseil breathing quickly.",
+  "They were nervous, too.",
+  "Our prison was suddenly lit, and we closed our eyes painfully at the light.",
+  "Then came the sound of a heavy door opening, and two seamen appeared.",
+  "They examined us with great attention, without saying a word.",
+  "Then they shut the door again and left.",
+  "“We will die in this prison!” cried Ned.",
+  "“Nonsense!” I said.",
+  "“We have survived worse than this!”",
+  "I did not completely believe the words I said, but I knew they would comfort Ned and Conseil.",
+  "The door opened again, and the men returned with water and dry biscuits.",
+  "Hardly a large meal, but it made me realise just how hungry I was.",
+  "We ate in silence.",
+  "“Tomorrow, we take you home,” said one of the men in a deep voice.",
+  "“But first, you must tell us how you found our machine.”",
+  "I smiled.",
+  "I would never again take my home for granted."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U8W/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u8w_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u8w_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u8w_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

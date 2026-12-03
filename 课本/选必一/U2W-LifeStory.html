@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必一 · Unit 2 · A Life Story</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必一 · Unit 2 · A Life Story</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第一册 · Unit 2 Success · 写作范文</div>
+  <div class="passage-subtitle">A Life Story</div>
+
+  <div class="restaurant-name">Iron Hammer</div>
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Lang Ping|郎平｜中国女排的传奇人物，既当过队员，也当过主教练。Lang 是姓，Ping 是名" data-pn="1" data-level="超纲">Lang Ping</span> is one of <span class="tip" data-tip="China|中国｜亚洲东部的国家，就是我们生活的地方" data-pn="1">China</span>'s most <span class="tip" data-tip="recognised|知名的，被公认的｜recognise 是「认出来」，recognised = 大家都认得、都认可的。one of China's most recognised athletes = 中国最知名的运动员之一｜英式拼写（美式 recognized）。同一家：recognise → recognised → recognition（认可）" data-level="选必">recognised</span> <span class="tip" data-tip="athletes|运动员｜athlete 指靠体育拼搏的人，跑步、打球、游泳都算｜a volleyball star 排球明星，athletes 就是做体育的人。作文写体育人物很常用" data-level="选必">athletes</span>.</span>
+    <span class="sentence complex" data-idx="1">She has been a <span class="tip" data-tip="volleyball|排球｜volley 是凌空打，ball 是球。排球就是隔着网把球打来打去、不让它落地的运动｜basketball 篮球，football 足球，volleyball 排球。一整篇围绕它">volleyball</span> star for more than thirty-five years and has <span class="tip" data-tip="contributed greatly to|对……做出了巨大贡献｜contribute to = 为……出力。greatly 是「大大地」，great 加 -ly。contribute greatly to the sport = 为这项运动立下大功｜名词 contribution 贡献。同一家：contribute → contribution。作文写人物事迹好用" data-level="选必">contributed greatly to</span> the sport, which has made her the most popular <span class="tip" data-tip="figure|人物｜figure 本来是「数字，图形」，在这里指「有名的人物」。the most popular figure in China's volleyball history = 中国排球史上最受欢迎的人物｜a public figure 公众人物" data-level="选必">figure</span> in China's volleyball <span class="tip" data-tip="history|历史｜story 故事你认识，history 就是「过去的大故事」。China's volleyball history = 中国排球的历史｜in history 在历史上，make history 创造历史（作文好用）">history</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">当了多年明星</span><span class="sb-core">She has been a volleyball star for more than thirty-five years</span> <span class="sb-chip sb-core-chip">还做了贡献</span><span class="sb-core">and has contributed greatly to the sport,</span> <span class="sb-chip sb-rest-chip">结果怎样</span><span class="sb-rest">which has made her the most popular figure in China's volleyball history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She has been a volleyball star for more than thirty-five years</em><span class="arrow">→</span>她当了三十五年多的排球明星</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and has contributed greatly to the sport</em><span class="arrow">→</span>and 后面是第二件事：还为这项运动做了很大贡献</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which has made her the most popular figure</em><span class="arrow">→</span>which 补一句结果：这些让她成了最受欢迎的人物</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>in China's volleyball history</em><span class="arrow">→</span>最受欢迎到什么范围：中国排球史上</div></div></div><div class="sb-tip">💡 逗号 + which，which 指的是前面整件事，补一句「结果怎么样」。作文里写完事迹，用 which has made ... 收一句评价，很好用。</div></div>
+    <div class="analysis" id="analysis-1"><p>主干：She has been a volleyball star for more than thirty-five years，她当了三十五年多的排球明星，and has contributed greatly to the sport，并且为这项运动做了巨大的贡献。用 and 连起来的是两件事。</p><p>最后 which has made her the most popular figure in China's volleyball history，which 指的是前面整件事：当明星、做贡献，这一切让她成为中国排球史上最受欢迎的人物。which 前面有个逗号，像一个括号，补充一句「结果怎么样」。</p></div>
+    <div class="translation-inline">郎平是中国最知名的运动员之一。三十五年多来，她一直是排球明星，并为这项运动做出了巨大贡献，这使她成为中国排球史上最受欢迎的人物。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">当了多年明星</span><span class="sb-core">She has been a volleyball star for more than thirty-five years</span> <span class="sb-chip sb-core-chip">还做了贡献</span><span class="sb-core">and has contributed greatly to the sport,</span> <span class="sb-chip sb-rest-chip">结果怎样</span><span class="sb-rest">which has made her the most popular figure in China's volleyball history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She has been a volleyball star for more than thirty-five years</em><span class="arrow">→</span>她当了三十五年多的排球明星</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and has contributed greatly to the sport</em><span class="arrow">→</span>and 后面是第二件事：还为这项运动做了很大贡献</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which has made her the most popular figure</em><span class="arrow">→</span>which 补一句结果：这些让她成了最受欢迎的人物</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>in China's volleyball history</em><span class="arrow">→</span>最受欢迎到什么范围：中国排球史上</div></div></div><div class="sb-tip">💡 逗号 + which，which 指的是前面整件事，补一句「结果怎么样」。作文里写完事迹，用 which has made ... 收一句评价，很好用。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="2">Lang Ping played on China's <span class="tip" data-tip="national volleyball team|国家排球队｜national 是「国家的」，nation 是国家。national team = 代表整个国家去比赛的队伍，国家队｜national flag 国旗，national day 国庆日。同一家：nation → national">national volleyball team</span> during the 1980s.</span>
+    <span class="sentence" data-idx="3">Her strong and <span class="tip" data-tip="powerful|强有力的｜power 是力量，-ful 是「充满……的」，powerful = 充满力量的。strong and powerful = 又强壮又有爆发力｜同一类：helpful 有帮助的，careful 小心的" data-level="选必">powerful</span> playing <span class="tip" data-tip="playing style|打法，风格｜style 是「风格，样式」，playing style = 打球的风格。her strong and powerful playing style = 她刚猛有力的打法｜hair style 发型，life style 生活方式" data-level="选必">style</span> <span class="tip" data-tip="earned|赢得，换来｜earn 本来是「挣钱」，earn money 挣钱。这里是「靠本事换来」：Her playing style earned her the name = 她的打法为她换来了这个外号｜earn respect 赢得尊重，earn a living 谋生。作文好用" data-level="选必">earned</span> her the name “Iron Hammer”.</span>
+    <span class="sentence complex" data-idx="4">Lang Ping was a member of the team when they <span class="tip" data-tip="achieved|取得，实现｜achieve success 取得成功，achieve a goal 实现目标。achieved a series of success = 取得了一连串的成功｜名词 achievement 成就。同一家：achieve → achievement。比 get 高级">achieved</span> <span class="tip" data-tip="a series of|一系列的｜series 是「一连串」，a series of success = 一个接一个的胜利｜series 单数复数同形：a TV series 电视连续剧，a series of events 一系列事件。作文好用" data-level="选必">a series of</span> success including <span class="tip" data-tip="gold medals|金牌｜gold 是金子，medal 是奖牌。gold medal 金牌（第一），silver medal 银牌（第二），bronze medal 铜牌（第三）｜体育话题的核心词，作文写比赛成绩用" data-level="选必">gold medals</span> at the 1984 <span class="tip" data-tip="Olympics|奥运会｜Olympic Games 的简称，四年一届，世界上最大的综合体育赛事。the 1984 Olympics = 1984 年那一届奥运会" data-pn="1">Olympics</span>, the 1982 <span class="tip" data-tip="World Championship|世界锦标赛｜champion 是冠军，championship 是冠军赛，锦标赛。the 1982 World Championship = 1982 年那一届世界锦标赛｜同一家：champion → championship" data-level="超纲">World Championship</span> and the 1981 and 1985 <span class="tip" data-tip="World Cups|世界杯｜cup 是杯子，也是比赛的奖杯。World Cup = 以杯为奖的世界级比赛，不只有足球，排球、乒乓球也有｜这里是复数，指 1981 和 1985 年两届排球世界杯">World Cups</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">郎平是队员</span><span class="sb-core">Lang Ping was a member of the team</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">when they achieved a series of success</span> <span class="sb-chip sb-rest-chip">都有哪些</span><span class="sb-rest">including gold medals at the 1984 Olympics, the 1982 World Championship and the 1981 and 1985 World Cups.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Lang Ping was a member of the team</em><span class="arrow">→</span>郎平是球队的一员</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when they achieved a series of success</em><span class="arrow">→</span>什么时候：球队取得一连串成功的时候</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>including gold medals at the 1984 Olympics</em><span class="arrow">→</span>including 开始举例：1984 年奥运会金牌</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the 1982 World Championship and the 1981 and 1985 World Cups</em><span class="arrow">→</span>还有：1982 年世锦赛、1981 年和 1985 年世界杯</div></div></div><div class="sb-tip">💡 including 后面是举例清单，一项一项用逗号和 and 连着。写作文介绍一个人的成绩，可以学：先说「一系列成就」，再用 including 点出三四个。</div></div>
+    <div class="analysis" id="analysis-4"><p>主干：Lang Ping was a member of the team，郎平是队里的一员。when they achieved a series of success 交代时间：当她们取得一连串成功的时候。</p><p>including 后面是举例，列了几项：1984 年奥运会金牌、1982 年世锦赛、1981 年和 1985 年世界杯。读的时候先看主干，including 后面的数字和比赛当作清单扫过去就行。</p></div>
+    <span class="sentence" data-idx="5">Lang Ping became a star in China because of her success, her positive <span class="tip" data-tip="attitude|态度｜positive attitude 积极的态度，negative attitude 消极的态度。attitude to / towards sth = 对某事的态度｜高考阅读常考「作者的态度」，作文写人物品质好用" data-level="选必">attitude</span> and her ability to <span class="tip" data-tip="take on challenges|迎接挑战，接受挑战｜take on = 把事情揽到自己身上，不躲。take on a challenge = 接下一项难事。her ability to take on challenges = 她敢接难题的本事｜take on 还可以是「雇用」，这里是「承担」。作文好用：take on challenges" data-level="选必">take on challenges</span>.</span>
+    <div class="translation-inline">20世纪80年代，郎平效力于中国国家女排。她强劲有力的打法为她赢得了“铁榔头”的称号。球队取得了一系列成功，包括1984年奥运会金牌、1982年世界锦标赛冠军，以及1981年和1985年世界杯冠军，郎平是其中的一员。郎平之所以成为中国的明星，是因为她的成绩、她积极的态度和她敢于迎接挑战的能力。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">郎平是队员</span><span class="sb-core">Lang Ping was a member of the team</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">when they achieved a series of success</span> <span class="sb-chip sb-rest-chip">都有哪些</span><span class="sb-rest">including gold medals at the 1984 Olympics, the 1982 World Championship and the 1981 and 1985 World Cups.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Lang Ping was a member of the team</em><span class="arrow">→</span>郎平是球队的一员</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when they achieved a series of success</em><span class="arrow">→</span>什么时候：球队取得一连串成功的时候</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>including gold medals at the 1984 Olympics</em><span class="arrow">→</span>including 开始举例：1984 年奥运会金牌</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the 1982 World Championship and the 1981 and 1985 World Cups</em><span class="arrow">→</span>还有：1982 年世锦赛、1981 年和 1985 年世界杯</div></div></div><div class="sb-tip">💡 including 后面是举例清单，一项一项用逗号和 and 连着。写作文介绍一个人的成绩，可以学：先说「一系列成就」，再用 including 点出三四个。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="6">After <span class="tip" data-tip="retiring|退役，退休｜re- 是「回去」，tire 是累。干完了，退下来 = retire。After retiring as an athlete = 从运动员岗位退下来之后｜retire from sth 从……退休，名词 retirement 退休" data-level="选必">retiring</span> as an athlete in 1986, she became a successful volleyball <span class="tip" data-tip="coach|教练｜coach 你可能在体育课上见过，指带运动员训练的人。a successful volleyball coach = 一位成功的排球教练｜head coach 主教练。coach 也可做动词：coach the team 指导球队">coach</span> in the <span class="tip" data-tip="United States|美国｜北美洲的大国，全称 the United States of America" data-pn="1" data-level="超纲">United States</span> and <span class="tip" data-tip="Italy|意大利｜欧洲南部的国家，形状像一只靴子，足球和排球都很强" data-pn="1">Italy</span>.</span>
+    <span class="sentence" data-idx="7">However, Lang Ping's <span class="tip" data-tip="commitment|投入，承诺｜commit 是「全心投入」，commitment 是名词。Lang Ping's commitment to Chinese volleyball = 郎平对中国排球全身心的投入｜同一家：commit → commitment。commitment to sth 对某事的投入，作文写奉献精神好用" data-level="拓展">commitment</span> to Chinese volleyball brought her back home.</span>
+    <span class="sentence" data-idx="8">In 1995, she returned as <span class="tip" data-tip="coach|教练｜coach 你可能在体育课上见过，指带运动员训练的人。a successful volleyball coach = 一位成功的排球教练｜head coach 主教练。coach 也可做动词：coach the team 指导球队">coach</span> of the women's national team when the team was <span class="tip" data-tip="struggling|处境艰难，挣扎｜struggle 是「奋力挣扎」，when the team was struggling = 球队正处在困难时期，成绩不好｜struggle to do sth 努力做某事，struggle with sth 与……搏斗。作文好用" data-level="选必">struggling</span>.</span>
+    <span class="sentence complex" data-idx="9">Under her <span class="tip" data-tip="leadership|领导，带领｜lead 是「带领」，leader 是领导者，-ship 表示「状态，能力」。under her leadership = 在她的带领下｜Under the leadership of ... 在……的带领下，作文好用。同一家：lead → leader → leadership" data-level="拓展">leadership</span>, the team <span class="tip" data-tip="came back to the top|重回顶峰｜come back 是回来，to the top 是到顶端。came back to the top = 又回到最高处｜come back 常用：come back to life 恢复生机">came back to the top</span>, winning the 2015 <span class="tip" data-tip="World Cups|世界杯｜cup 是杯子，也是比赛的奖杯。World Cup = 以杯为奖的世界级比赛，不只有足球，排球、乒乓球也有｜这里是复数，指 1981 和 1985 年两届排球世界杯">World Cup</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">Under her leadership,</span> <span class="sb-chip sb-core-chip">球队重回顶峰</span><span class="sb-core">the team came back to the top,</span> <span class="sb-chip sb-rest-chip">成绩是什么</span><span class="sb-rest">winning the 2015 World Cup.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the team came back to the top</em><span class="arrow">→</span>球队重回顶峰</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>winning the 2015 World Cup</em><span class="arrow">→</span>具体怎么回：赢得了2015年世界杯</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Under her leadership</em><span class="arrow">→</span>在她的带领下</div></div></div><div class="sb-tip">💡 逗号后面 -ing 开头的一块，是在补充「具体成绩/结果」。作文写完一个结果，可以用 , winning ... / , making ... 再补一句。</div></div>
+    <div class="analysis" id="analysis-9"><p>主干：the team came back to the top，球队重回顶峰。开头 Under her leadership 是交代背景：在她的带领下。</p><p>最后 winning the 2015 World Cup 是补充：怎么回到顶峰的？赢得了 2015 年世界杯。-ing 开头的这一块，说的是「顶峰」具体是什么成绩。</p></div>
+    <div class="translation-inline">1986年退役后，她在美国和意大利成为一名成功的排球教练。然而，郎平对中国排球的投入把她带回了家。1995年，她在球队陷入困境时回来执教中国女排。在她的带领下，球队重回巅峰，赢得了2015年世界杯。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">Under her leadership,</span> <span class="sb-chip sb-core-chip">球队重回顶峰</span><span class="sb-core">the team came back to the top,</span> <span class="sb-chip sb-rest-chip">成绩是什么</span><span class="sb-rest">winning the 2015 World Cup.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the team came back to the top</em><span class="arrow">→</span>球队重回顶峰</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>winning the 2015 World Cup</em><span class="arrow">→</span>具体怎么回：赢得了2015年世界杯</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Under her leadership</em><span class="arrow">→</span>在她的带领下</div></div></div><div class="sb-tip">💡 逗号后面 -ing 开头的一块，是在补充「具体成绩/结果」。作文写完一个结果，可以用 , winning ... / , making ... 再补一句。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="10">That year, Lang Ping was given the Best <span class="tip" data-tip="coach|教练｜coach 你可能在体育课上见过，指带运动员训练的人。a successful volleyball coach = 一位成功的排球教练｜head coach 主教练。coach 也可做动词：coach the team 指导球队">Coach</span> and the Sports Special <span class="tip" data-tip="Sports Special Contribution|体育特别贡献｜contribute 是「贡献」，contribution 是名词。Sports Special Contribution award = 体育特别贡献奖，奖励在体育方面做出特别大贡献的人｜同一家：contribute → contribution" data-level="选必">Contribution</span> <span class="tip" data-tip="awards|奖，奖项｜award 是「奖」，也可做动词「授奖」。Best Coach award = 最佳教练奖｜win an award 获奖，be given an award 被授予奖项。作文写人物获奖用" data-level="选必">awards</span> at the <span class="tip" data-tip="CCTV Sports Personality Awards|央视体育人物奖｜CCTV 是中国中央电视台，Sports Personality Awards = 体育人物颁奖典礼" data-pn="1" data-level="超纲">CCTV Sports Personality Awards</span>.</span>
+    <span class="sentence" data-idx="11">She was also named “<span class="tip" data-tip="Touching China Personality|感动中国人物｜「感动中国」是中国央视每年评选的人物奖，表彰感人的人和事" data-pn="1" data-level="选必">Touching China Personality</span>” of 2015.</span>
+    <span class="sentence complex" data-idx="12">She is loved not only because of her <span class="tip" data-tip="devotion|投入，热爱，奉献｜devote 是「把……献给」，devotion = 全部心血都放上去。her devotion to her career = 她对事业的全身心投入｜devote oneself to sth 献身于某事。同一家：devote → devotion" data-level="拓展">devotion</span> to her <span class="tip" data-tip="career|职业，事业｜career 指一个人一生中从事的事业。her career = 她的运动和教练生涯｜choose a career 选择职业，career plan 职业规划。作文好用" data-level="拓展">career</span>, but also because of her huge <span class="tip" data-tip="influence|影响｜influence on sth = 对……的影响。her huge influence on the sport = 她对这项运动的巨大影响｜名词和动词一样写：influence people 影响别人，have an influence on 对……有影响（高考常考）">influence</span> on the sport of volleyball.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">她受喜爱</span><span class="sb-core">She is loved</span> <span class="sb-chip sb-rest-chip">不仅因为</span><span class="sb-rest">not only because of her devotion to her career,</span> <span class="sb-chip sb-rest-chip">而且因为</span><span class="sb-rest">but also because of her huge influence on the sport of volleyball.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She is loved</em><span class="arrow">→</span>她受到大家的喜爱</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>not only because of her devotion to her career</em><span class="arrow">→</span>原因一：她对事业的投入</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but also because of her huge influence on the sport of volleyball</em><span class="arrow">→</span>原因二：她对排球运动的巨大影响</div></div></div><div class="sb-tip">💡 not only because of A, but also because of B：两个原因并排，作文写「为什么喜欢某人」就能套。A 和 B 要用同样的形式（都是 her + 名词）。</div></div>
+    <div class="analysis" id="analysis-12"><p>主干：She is loved，她被大家喜爱。为什么？not only because of ..., but also because of ... 给了两个原因，一个是她对事业的投入，另一个是她对排球这项运动的巨大影响。</p><p>not only ... but also ... 的意思是「不仅……而且……」，两个原因都重要，后一个往往更重一点。</p></div>
+    <div class="translation-inline">那一年，郎平在央视体育人物颁奖典礼上被授予最佳教练奖和体育特别贡献奖。她还被评为2015年度“感动中国人物”。她深受爱戴，不仅因为她对事业的奉献，也因为她对排球运动的巨大影响。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">她受喜爱</span><span class="sb-core">She is loved</span> <span class="sb-chip sb-rest-chip">不仅因为</span><span class="sb-rest">not only because of her devotion to her career,</span> <span class="sb-chip sb-rest-chip">而且因为</span><span class="sb-rest">but also because of her huge influence on the sport of volleyball.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She is loved</em><span class="arrow">→</span>她受到大家的喜爱</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>not only because of her devotion to her career</em><span class="arrow">→</span>原因一：她对事业的投入</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but also because of her huge influence on the sport of volleyball</em><span class="arrow">→</span>原因二：她对排球运动的巨大影响</div></div></div><div class="sb-tip">💡 not only because of A, but also because of B：两个原因并排，作文写「为什么喜欢某人」就能套。A 和 B 要用同样的形式（都是 her + 名词）。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（20个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="volleyball" onclick="vocabClick(this.dataset.w)">volleyball</span>
+          <span class="vocab-meaning">排球</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">volley 是凌空打，ball 是球。排球就是隔着网把球打来打去、不让它落地的运动<br>basketball 篮球，football 足球，volleyball 排球。一整篇围绕它</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="history" onclick="vocabClick(this.dataset.w)">history</span>
+          <span class="vocab-meaning">历史</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">story 故事你认识，history 就是「过去的大故事」。China's volleyball history = 中国排球的历史<br>in history 在历史上，make history 创造历史（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="achieved" onclick="vocabClick(this.dataset.w)">achieved</span>
+          <span class="vocab-meaning">取得，实现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">achieve success 取得成功，achieve a goal 实现目标。achieved a series of success = 取得了一连串的成功<br>名词 achievement 成就。同一家：achieve → achievement。比 get 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="coach" onclick="vocabClick(this.dataset.w)">coach</span>
+          <span class="vocab-meaning">教练</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">coach 你可能在体育课上见过，指带运动员训练的人。a successful volleyball coach = 一位成功的排球教练<br>head coach 主教练。coach 也可做动词：coach the team 指导球队</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="influence" onclick="vocabClick(this.dataset.w)">influence</span>
+          <span class="vocab-meaning">影响</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">influence on sth = 对……的影响。her huge influence on the sport = 她对这项运动的巨大影响<br>名词和动词一样写：influence people 影响别人，have an influence on 对……有影响（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recognised" onclick="vocabClick(this.dataset.w)">recognised</span>
+          <span class="vocab-meaning">知名的，被公认的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">recognise 是「认出来」，recognised = 大家都认得、都认可的。one of China's most recognised athletes = 中国最知名的运动员之一<br>英式拼写（美式 recognized）。同一家：recognise → recognised → recognition（认可）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="athletes" onclick="vocabClick(this.dataset.w)">athletes</span>
+          <span class="vocab-meaning">运动员</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">athlete 指靠体育拼搏的人，跑步、打球、游泳都算<br>a volleyball star 排球明星，athletes 就是做体育的人。作文写体育人物很常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="contributed greatly to" onclick="vocabClick(this.dataset.w)">contribute</span>
+          <span class="vocab-meaning">贡献；促成</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">contribute to = 为……出力、做贡献。<br>contribution 贡献（名词） &nbsp;·&nbsp; make a contribution to 对……做贡献（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="figure" onclick="vocabClick(this.dataset.w)">figure</span>
+          <span class="vocab-meaning">人物</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">figure 本来是「数字，图形」，在这里指「有名的人物」。the most popular figure in China's volleyball history = 中国排球史上最受欢迎的人物<br>a public figure 公众人物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="powerful" onclick="vocabClick(this.dataset.w)">powerful</span>
+          <span class="vocab-meaning">强有力的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">power 是力量，-ful 是「充满……的」，powerful = 充满力量的。strong and powerful = 又强壮又有爆发力<br>同一类：helpful 有帮助的，careful 小心的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="earned" onclick="vocabClick(this.dataset.w)">earned</span>
+          <span class="vocab-meaning">赢得，换来</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">earn 本来是「挣钱」，earn money 挣钱。这里是「靠本事换来」：Her playing style earned her the name = 她的打法为她换来了这个外号<br>earn respect 赢得尊重，earn a living 谋生。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a series of" onclick="vocabClick(this.dataset.w)">series</span>
+          <span class="vocab-meaning">一系列，连续</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">series 是「一连串」。a series of = 一系列的，后面接复数名词。<br>a TV series 电视连续剧 &nbsp;·&nbsp; 单数复数同形</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attitude" onclick="vocabClick(this.dataset.w)">attitude</span>
+          <span class="vocab-meaning">态度</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">positive attitude 积极的态度，negative attitude 消极的态度。attitude to / towards sth = 对某事的态度<br>高考阅读常考「作者的态度」，作文写人物品质好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="retiring" onclick="vocabClick(this.dataset.w)">retiring</span>
+          <span class="vocab-meaning">退役，退休</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re- 是「回去」，tire 是累。干完了，退下来 = retire。After retiring as an athlete = 从运动员岗位退下来之后<br>retire from sth 从……退休，名词 retirement 退休</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="struggling" onclick="vocabClick(this.dataset.w)">struggling</span>
+          <span class="vocab-meaning">处境艰难，挣扎</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">struggle 是「奋力挣扎」，when the team was struggling = 球队正处在困难时期，成绩不好<br>struggle to do sth 努力做某事，struggle with sth 与……搏斗。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="awards" onclick="vocabClick(this.dataset.w)">awards</span>
+          <span class="vocab-meaning">奖，奖项</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">award 是「奖」，也可做动词「授奖」。Best Coach award = 最佳教练奖<br>win an award 获奖，be given an award 被授予奖项。作文写人物获奖用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="commitment" onclick="vocabClick(this.dataset.w)">commitment</span>
+          <span class="vocab-meaning">投入，承诺</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">commit 是「全心投入」，commitment 是名词。Lang Ping's commitment to Chinese volleyball = 郎平对中国排球全身心的投入<br>同一家：commit → commitment。commitment to sth 对某事的投入，作文写奉献精神好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="leadership" onclick="vocabClick(this.dataset.w)">leadership</span>
+          <span class="vocab-meaning">领导，带领</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">lead 是「带领」，leader 是领导者，-ship 表示「状态，能力」。under her leadership = 在她的带领下<br>Under the leadership of ... 在……的带领下，作文好用。同一家：lead → leader → leadership</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="devotion" onclick="vocabClick(this.dataset.w)">devotion</span>
+          <span class="vocab-meaning">投入，热爱，奉献</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">devote 是「把……献给」，devotion = 全部心血都放上去。her devotion to her career = 她对事业的全身心投入<br>devote oneself to sth 献身于某事。同一家：devote → devotion</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="career" onclick="vocabClick(this.dataset.w)">career</span>
+          <span class="vocab-meaning">职业，事业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">career 指一个人一生中从事的事业。her career = 她的运动和教练生涯<br>choose a career 选择职业，career plan 职业规划。作文好用</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 四段分工说不清</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：人物小传怎么读（也是怎么写）<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是教材给的「人生故事」范文，也是一篇很好学的人物介绍：四段、一个人、一条线。读完你自己就能照着写。可以盯三件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 四段各管一件事。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段：她是谁、多有名（一句话介绍）。第 2 段：运动员时期的大事。第 3 段：退役后当教练的大事。第 4 段：奖项和别人为什么喜欢她。段落分工清楚，是这篇最值得学的地方。</p>
+    <p style="margin-bottom:6px;"><strong>② 时间词把人生串起来。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;"><em>for more than thirty-five years</em>、<em>during the 1980s</em>、<em>After retiring ... in 1986</em>、<em>In 1995</em>、<em>That year</em>：一个人的一生，靠时间词排队。教材 Sentence Builder 专门讲了 for / during / after / that year，后面写自己的作文就套。</p>
+    <p style="margin-bottom:6px;"><strong>③ 事实要具体，评价只要一句。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">每段都有年份、比赛名、奖项名，这些是「证据」；评价只在最后用 <em>She is loved not only because of ..., but also because of ...</em> 收一句。叙述用过去时，写现在的评价才换成现在时。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">X is one of the most ... </div><div class="writing-phrase-cn">……是最……的人（之一）</div><div class="writing-phrase-src">原句：<em>Lang Ping is one of China's most recognised athletes.</em></div><div class="writing-phrase-use">作文套用：My grandfather is one of the <em>most respected</em> teachers in our village. 人物介绍第一句，先给一个有分量的定位。</div></div><div class="writing-phrase"><div class="writing-phrase-en">After doing ..., he / she became ...</div><div class="writing-phrase-cn">做完……之后，他/她成为了……</div><div class="writing-phrase-src">原句：<em>After retiring as an athlete in 1986, she became a successful volleyball coach ...</em></div><div class="writing-phrase-use">作文套用：After <em>graduating from university</em>, he became a doctor. 叙述人生转折，用 After + doing 开头，比 and then 简洁。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A earned B the name ...</div><div class="writing-phrase-cn">A 为 B 赢得了……的称号</div><div class="writing-phrase-src">原句：<em>Her strong and powerful playing style earned her the name "Iron Hammer".</em></div><div class="writing-phrase-use">作文套用：His kindness <em>earned him the name</em> "Little Sun". 说一个人的外号、美名是怎么来的，一句话讲清原因。</div></div><div class="writing-phrase"><div class="writing-phrase-en">X's commitment to ... brought her back ...</div><div class="writing-phrase-cn">X 对……的投入，让她回到了……</div><div class="writing-phrase-src">原句：<em>Lang Ping's commitment to Chinese volleyball brought her back home.</em></div><div class="writing-phrase-use">作文套用：His love for music <em>brought him back</em> to the stage. 用「抽象名词当主语」讲原因，比 because 句子紧凑，是高分表达。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Under her leadership, ...</div><div class="writing-phrase-cn">在她的带领下，……</div><div class="writing-phrase-src">原句：<em>Under her leadership, the team came back to the top, winning the 2015 World Cup.</em></div><div class="writing-phrase-use">作文套用：Under <em>our teacher's guidance</em>, we finished the project. 写集体取得成绩，把功劳放在「带领」上。</div></div><div class="writing-phrase"><div class="writing-phrase-en">contribute (greatly) to ...</div><div class="writing-phrase-cn">对……做出（巨大）贡献</div><div class="writing-phrase-src">原句：<em>has contributed greatly to the sport</em></div><div class="writing-phrase-use">作文套用：He has contributed greatly to <em>our school</em>. 介绍一个人的事迹，或写感谢信、推荐信时很合适。</div></div><div class="writing-phrase"><div class="writing-phrase-en">She is loved not only because of ..., but also because of ...</div><div class="writing-phrase-cn">她受喜爱，不仅因为……，也因为……</div><div class="writing-phrase-src">原句：<em>She is loved not only because of her devotion to her career, but also because of her huge influence on the sport of volleyball.</em></div><div class="writing-phrase-use">作文套用：He is respected not only because of <em>his knowledge</em>, but also because of <em>his kindness</em>. 人物文章收尾点评：一句话给出两个理由。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">However</span><span class="conn-item">because of</span><span class="conn-item">not only ... but also</span><span class="conn-item">including</span><span class="conn-item">After</span><span class="conn-item">That year</span><div class="conn-note">However 转折，because of 给原因，including 举例，After / That year 排时间顺序。人物故事里，时间词和 however 是骨架</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Lang Ping is one of China's most recognised athletes.",
+  "She has been a volleyball star for more than thirty-five years and has contributed greatly to the sport, which has made her the most popular figure in China's volleyball history.",
+  "Lang Ping played on China's national volleyball team during the 1980s.",
+  "Her strong and powerful playing style earned her the name “Iron Hammer”.",
+  "Lang Ping was a member of the team when they achieved a series of success including gold medals at the 1984 Olympics, the 1982 World Championship and the 1981 and 1985 World Cups.",
+  "Lang Ping became a star in China because of her success, her positive attitude and her ability to take on challenges.",
+  "After retiring as an athlete in 1986, she became a successful volleyball coach in the United States and Italy.",
+  "However, Lang Ping's commitment to Chinese volleyball brought her back home.",
+  "In 1995, she returned as coach of the women's national team when the team was struggling.",
+  "Under her leadership, the team came back to the top, winning the 2015 World Cup.",
+  "That year, Lang Ping was given the Best Coach and the Sports Special Contribution awards at the CCTV Sports Personality Awards.",
+  "She was also named “Touching China Personality” of 2015.",
+  "She is loved not only because of her devotion to her career, but also because of her huge influence on the sport of volleyball."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X1U2W/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi1_x1u2w_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi1_x1u2w_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi1_x1u2w_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

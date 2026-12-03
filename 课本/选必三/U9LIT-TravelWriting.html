@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 9 · The Shepherd Andreas</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 9 · The Shepherd Andreas</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 9 Human Biology · 文学欣赏</div>
+  <div class="passage-subtitle">The Shepherd Andreas</div>
+
+  <div class="restaurant-name">Travel Writing · 背景简介</div>
+  <div class="paragraph" id="para-i1">
+    <span class="sentence" data-idx="0">There is a long <span class="tip" data-tip="tradition|传统｜a long tradition of travel writing = 游记这种写法有很长的传统，很早以前就有人写，一代一代传下来｜traditional 传统的，你在课本里见过，tradition 是名词。同一家：tradition → traditional｜作文常用：Chinese traditions 中国的传统" data-level="选必">tradition</span> of <span class="tip" data-tip="travel writing|游记，旅行文学｜travel 是旅行，writing 是写作，合起来 = 把旅途中的见闻和感受写下来的文字。不是旅游攻略，而是「我走到哪、遇见谁、心里想了什么」｜后面会出现 travel writer 游记作家，travel books 游记书">travel writing</span> in English.</span>
+    <span class="sentence" data-idx="1">It <span class="tip" data-tip="dates back to|追溯到，从……就有了｜date 你认识是「日期」，dates back to the 14th century = 日期往回数，数到十四世纪 = 从十四世纪起就有了｜用法：The festival dates back to the Tang Dynasty. 这个节日可追溯到唐朝。介绍传统文化的作文好用">dates back to</span> the 14th <span class="tip" data-tip="century|世纪，一百年｜the 14th century = 第十四个一百年（1300 年代），the 20th century = 二十世纪（1900 年代）。注意 21 世纪是从 2000 年开始的｜高考常考：in the 21st century 在二十一世纪，for centuries 好几百年来">century</span> with <span class="tip" data-tip="Sir John Mandeville|约翰·曼德维尔爵士｜14 世纪的英国作家。Sir 是对有爵位的男士的称呼｜后面斜体的 Travels 是他那本书的名字" data-pn="1" data-level="超纲">Sir John Mandeville’s</span> <span class="tip" data-tip="Travels|《游记》｜书名。Travels 是 travel（旅行）的复数，意思是「一次又一次的旅行」。课本里书名用斜体" data-pn="1">Travels</span>.</span>
+    <span class="sentence" data-idx="2">In the 18th <span class="tip" data-tip="century|世纪，一百年｜the 14th century = 第十四个一百年（1300 年代），the 20th century = 二十世纪（1900 年代）。注意 21 世纪是从 2000 年开始的｜高考常考：in the 21st century 在二十一世纪，for centuries 好几百年来">century</span>, travel <span class="tip" data-tip="literature|文学，文学作品｜travel literature = 游记文学。这一页的栏目名 Literature Spot 就是「文学小栏目」｜高考阅读常见：English literature 英国文学，a work of literature 一部文学作品" data-level="选必">literature</span> started to become popular.</span>
+    <span class="sentence complex" data-idx="3"><span class="tip" data-tip="Among|在……当中｜Among great travel writers were ... = 在伟大的游记作家当中有……。这句话是把「人」放到后面才说：先交代范围，再一个个点名，像「同学们当中有：小王、小李……」｜among 用于三个以上的人或物，between 用于两个之间">Among</span> great travel writers of the 20th <span class="tip" data-tip="century|世纪，一百年｜the 14th century = 第十四个一百年（1300 年代），the 20th century = 二十世纪（1900 年代）。注意 21 世纪是从 2000 年开始的｜高考常考：in the 21st century 在二十一世纪，for centuries 好几百年来">century</span> were: <span class="tip" data-tip="Robert Byron|罗伯特·拜伦｜20 世纪的英国作家，写过去中亚一带旅行的书" data-pn="1" data-level="超纲">Robert Byron</span> who <span class="tip" data-tip="journeyed|旅行，行走｜journey 你认识（旅程），这里当动词用：journeyed across Central Asia = 走着穿过了中亚｜journey 和 journal（日记）都来自法语的 jour（一天）：一天一天走的路，一天一天写的记录｜高考常考：a long journey 一段长途旅行">journeyed</span> across <span class="tip" data-tip="Central Asia|中亚｜亚洲中部的一大片地方，在中国的西边。central 是「中间的」，Central Asia = 亚洲的中间" data-pn="1">Central Asia</span>; <span class="tip" data-tip="Freya Stark|弗蕾亚·斯塔克｜20 世纪的英国女作家，以到处旅行、写旅行的书出名" data-pn="1" data-level="超纲">Freya Stark</span> who travelled <span class="tip" data-tip="widely|广泛地，到很多地方｜wide 是「宽的」，加 -ly 变副词 widely = 范围很宽地。travelled widely = 到过很多地方｜同一家：wide → widely → width（宽度）。widely known 广为人知，widely used 广泛使用，作文好用">widely</span> in <span class="tip" data-tip="Arab countries|阿拉伯国家｜西亚和北非一带说阿拉伯语的国家，比如沙特、埃及" data-pn="1" data-level="超纲">Arab countries</span>; <span class="tip" data-tip="Bruce Chatwin|布鲁斯·查特文｜20 世纪的英国作家，旅行书写得很有名" data-pn="1" data-level="超纲">Bruce Chatwin</span> whose travel books are <span class="tip" data-tip="a mixture of|……的混合，兼有……｜mix 是「混合」，mixture 是混在一起的东西。a mixture of anthropology, philosophy and fiction = 几样东西搅在一起｜同一家：mix → mixture，mixed 混合的｜作文好用：a mixture of joy and worry 又高兴又担心" data-level="拓展">a mixture of</span> <span class="tip" data-tip="anthropology|人类学｜研究人类的生活方式、文化和历史的学问｜超纲词，认识就好：它和 philosophy、fiction 并列，知道是一门学问或一种写法就行，不影响读懂这句" data-level="超纲">anthropology</span>, <span class="tip" data-tip="philosophy|哲学｜研究人生和世界「到底是怎么回事」的学问。philo 是「爱」，sophy 是「智慧」，合起来 = 爱智慧｜超纲词，认识就好｜philosopher 哲学家" data-level="拓展">philosophy</span> and <span class="tip" data-tip="fiction|小说，虚构的故事｜fiction 是编出来的故事，和真人真事相对。science fiction 科幻小说｜高考阅读常见：fiction 和 non-fiction 的区别就是「编的」和「真的」" data-level="拓展">fiction</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">先划范围</span><span class="sb-ins">Among great travel writers of the 20th century were:</span> <span class="sb-chip sb-core-chip">第一个人</span><span class="sb-core">Robert Byron who journeyed across Central Asia;</span> <span class="sb-chip sb-core-chip">第二个人</span><span class="sb-core">Freya Stark who travelled widely in Arab countries;</span> <span class="sb-chip sb-core-chip">第三个人</span><span class="sb-core">Bruce Chatwin whose travel books are a mixture of anthropology, philosophy and fiction.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>were: Robert Byron ...; Freya Stark ...; Bruce Chatwin ...</em><span class="arrow">→</span>有三个人，名字放在 were 后面，用分号隔开</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who journeyed across Central Asia</em><span class="arrow">→</span>who 后面是插进来介绍他的：他穿越了中亚</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>whose travel books are a mixture of ...</em><span class="arrow">→</span>whose 后面是介绍他的书：人类学、哲学和小说混在一起</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Among great travel writers of the 20th century</em><span class="arrow">→</span>二十世纪的伟大游记作家当中</div></div></div><div class="sb-tip">💡 Among ... were ... 是先说范围、后点名字的倒装顺序，读的时候把 were 后面当成名单。名字后面的 who / whose 是在介绍这个人，插进来的。</div></div>
+    <div class="analysis" id="analysis-3"><p>这句话把顺序倒过来了：开头 Among great travel writers of the 20th century were，意思是「二十世纪伟大的游记作家当中有」，先划个范围，名字放到后面再一个个点。读的时候把 were 后面当成「名单」。</p><p>名单里有三个人，用分号隔开，每个人后面都跟一小段介绍：拜伦 who journeyed across Central Asia，穿越了中亚；斯塔克 who travelled widely in Arab countries，在阿拉伯国家到处旅行；查特文 whose travel books are a mixture of anthropology, philosophy and fiction，他的游记是人类学、哲学和小说的混合。who 和 whose 后面都是插进来介绍这个人的。</p></div>
+    <div class="translation-inline">英语里的游记写作有很长的传统，可以追溯到十四世纪约翰·曼德维尔爵士的《游记》。十八世纪，游记文学开始流行起来。二十世纪的伟大游记作家有：罗伯特·拜伦，他穿越了中亚；弗蕾亚·斯塔克，她在阿拉伯国家到处旅行；布鲁斯·查特文，他的游记是人类学、哲学和小说的混合。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">先划范围</span><span class="sb-ins">Among great travel writers of the 20th century were:</span> <span class="sb-chip sb-core-chip">第一个人</span><span class="sb-core">Robert Byron who journeyed across Central Asia;</span> <span class="sb-chip sb-core-chip">第二个人</span><span class="sb-core">Freya Stark who travelled widely in Arab countries;</span> <span class="sb-chip sb-core-chip">第三个人</span><span class="sb-core">Bruce Chatwin whose travel books are a mixture of anthropology, philosophy and fiction.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>were: Robert Byron ...; Freya Stark ...; Bruce Chatwin ...</em><span class="arrow">→</span>有三个人，名字放在 were 后面，用分号隔开</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who journeyed across Central Asia</em><span class="arrow">→</span>who 后面是插进来介绍他的：他穿越了中亚</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>whose travel books are a mixture of ...</em><span class="arrow">→</span>whose 后面是介绍他的书：人类学、哲学和小说混在一起</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Among great travel writers of the 20th century</em><span class="arrow">→</span>二十世纪的伟大游记作家当中</div></div></div><div class="sb-tip">💡 Among ... were ... 是先说范围、后点名字的倒装顺序，读的时候把 were 后面当成名单。名字后面的 who / whose 是在介绍这个人，插进来的。</div></div>
+  </div>
+  <div class="paragraph" id="para-i2">
+    <span class="sentence" data-idx="4"><span class="tip" data-tip="Karen Connelly|凯伦·康奈利｜加拿大女作家，写游记，也写诗" data-pn="1" data-level="超纲">Karen Connelly</span> was born in <span class="tip" data-tip="Alberta|艾伯塔省｜加拿大西部的一个省" data-pn="1" data-level="超纲">Alberta</span>, <span class="tip" data-tip="Canada|加拿大｜北美洲的国家，在美国北边" data-pn="1">Canada</span>.</span>
+    <span class="sentence" data-idx="5">She is a travel writer and <span class="tip" data-tip="poet|诗人｜poem 你认识（一首诗），poet = 写诗的人。同一家：poem → poet → poetry（诗歌的总称）｜teacher 老师，writer 作家，poet 诗人，都是表示「人」的词" data-level="拓展">poet</span>.</span>
+    <span class="sentence" data-idx="6">She has <span class="tip" data-tip="published|出版，发表｜publish 是把书或文章印出来给大家看。She has published three books. 她出版了三本书｜同一家：publish → publisher 出版社，publication 出版物｜高考阅读常见：was published in 2020 于 2020 年出版" data-level="选必">published</span> <span class="tip" data-tip="award-winning|获奖的｜award 是「奖」，win 是「赢」，award-winning = 赢过奖的。an award-winning film 一部获奖电影｜award 也能当动词「授予」：be awarded a prize 获奖｜用连字符把两个词变成一个形容词，作文好用" data-level="选必">award-winning</span> travel books such as <span class="tip" data-tip="Touch the Dragon: A Thai Journal|《触摸龙：泰国日记》｜书名。Thai 是「泰国的」，journal 是「日记」，副标题 = 一本泰国日记" data-pn="1" data-level="选必">Touch the Dragon: A Thai Journal</span> and <span class="tip" data-tip="One Room in a Castle|《城堡里的一间屋》｜书名，直译就是「城堡里的一个房间」" data-pn="1" data-level="拓展">One Room in a Castle</span>.</span>
+    <span class="sentence" data-idx="7">In her books, she writes <span class="tip" data-tip="extensively|广泛地，大量地｜extend 是「延伸、扩展」（把手伸长就是 extend your hand），extensive 是「广泛的」，加 -ly 变副词 extensively。writes extensively about = 写了很多很多，范围很广｜同一家：extend → extensive → extensively。比 a lot 高级，作文好用" data-level="超纲">extensively</span> about her experiences in Canada, <span class="tip" data-tip="Greece|希腊｜欧洲东南部的国家，在地中海边，有很多小岛" data-pn="1">Greece</span> and <span class="tip" data-tip="Thailand|泰国｜东南亚的国家，首都是曼谷" data-pn="1">Thailand</span>.</span>
+    <div class="translation-inline">凯伦·康奈利出生在加拿大的艾伯塔省。她是游记作家，也是诗人。她出版过获奖的游记，如《触摸龙：泰国日记》和《城堡里的一间屋》。在她的书里，她大量地写到自己在加拿大、希腊和泰国的经历。</div>
+  </div>
+  <div class="restaurant-name">The Shepherd Andreas · 选段</div>
+  <div class="paragraph" id="para-s1">
+    <span class="sentence" data-idx="8">The <span class="tip" data-tip="sleek|（毛发）油亮光滑的｜课本注释：头发、皮毛油亮光滑。a sleek black donkey = 一头毛又黑又亮的驴，看着就精神｜sleek 也能形容线条流畅的东西：a sleek car 流线型的车" data-level="超纲">sleek</span> black <span class="tip" data-tip="donkey|驴｜像小马，耳朵很长，常用来驮东西或给人骑｜animals：horse 马，donkey 驴，sheep 羊，这一页里它们都会出现" data-level="超纲">donkey</span> is called <span class="tip" data-tip="Marcos|马科斯｜这头黑驴的名字" data-pn="1" data-level="超纲">Marcos</span>, and the old man who rides him is called <span class="tip" data-tip="Andreas|安德烈亚斯｜骑驴老人的名字，希腊人常见的男名。后面会写成 Barba Andreas" data-pn="1" data-level="超纲">Andreas</span>.</span>
+    <span class="sentence complex" data-idx="9">They appear early one morning while I am sitting outside, my back against the wall of the <span class="tip" data-tip="spitaki|希腊语：牧羊人住的单间小屋｜课本注释写了，是一个房间的牧羊人小屋｜作者就靠着这间小屋的墙坐在外面" data-level="超纲">spitaki</span>, a cup of tea <span class="tip" data-tip="cradled|托着，捧着｜课本注释写成「夹着」，在这里就是稳稳托在手里。cradle 本来是「摇篮」，摇篮稳稳托住小宝宝｜a cup of tea cradled in my hands = 一杯茶被我双手捧着｜cradle a baby in her arms 把婴儿抱在怀里" data-level="超纲">cradled</span> in my hands.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁 · 出现</span><span class="sb-core">They appear early one morning</span> <span class="sb-chip sb-rest-chip">那时我在干嘛</span><span class="sb-rest">while I am sitting outside,</span> <span class="sb-chip sb-ins-chip">我的样子</span><span class="sb-ins">my back against the wall of the spitaki, a cup of tea cradled in my hands.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They appear early one morning</em><span class="arrow">→</span>一天清早，他们出现了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>while I am sitting outside</em><span class="arrow">→</span>那时我正坐在外面</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>my back against the wall ..., a cup of tea cradled in my hands</em><span class="arrow">→</span>最后补画面：背靠着墙，手里捧着一杯茶（这里没有动词，只是描绘我的样子）</div></div></div><div class="sb-tip">💡 逗号后面跟一串「名词 + 一小段」，没有动词，不用着急找，它是在补一张照片：背靠着墙、手捧着茶。</div></div>
+    <div class="analysis" id="analysis-9"><p>先抓主干：They appear early one morning，一天清早，他们出现了。they 就是前面说的黑驴和老人。while I am sitting outside 告诉你出现的时候作者在干什么：我正坐在外面。</p><p>逗号后面没有动词，只是在补画面：my back against the wall of the spitaki，我的背靠着小屋的墙；a cup of tea cradled in my hands，一杯茶捧在我手里。这两小段是在描绘我坐着的样子，像一张照片，不用去找动词。</p></div>
+    <span class="sentence" data-idx="10">The gate is on the other side of the house, <span class="tip" data-tip="out of immediate view|一时看不到，不在眼前｜immediate 是「立刻的、眼前的」，in view 是「在视线里」，out of ... view = 不在视线里。大门在房子另一头，所以此刻看不到｜immediately 马上。高考常考 immediate 的意思：立刻的" data-level="超纲">out of immediate view</span>.</span>
+    <span class="sentence" data-idx="11">I hear <span class="tip" data-tip="hooves|蹄子（复数）｜hoof 是马、驴、羊这类动物的蹄子，复数是 hooves（f 变 v，像 knife → knives）｜超纲词，靠上下文猜：蹄子敲在石头上，听声音就知道有驴来了" data-level="超纲">hooves</span> <span class="tip" data-tip="knock against|敲在……上，磕在……上｜knock 你认识（knock on the door 敲门），knock against = 磕到某个东西上，发出「咔嗒」声｜knock into 撞到，knock down 撞倒">knock against</span> the stones that mark the <span class="tip" data-tip="threshold|门槛，门口｜课本注释：门口、门槛。stones that mark the threshold of the gate = 标出大门口位置的那几块石头｜超纲词，课本给了注释" data-level="超纲">threshold</span> of the gate.</span>
+    <span class="sentence complex" data-idx="12"><span class="tip" data-tip="To give me warning|给我提个醒，让我有准备｜warn 是「警告」，warning = 提前告诉你「要来了」。give sb warning 提前通知某人｜这里是说老人大声喊话，是为了提前让她知道有人来了｜高考常见：a warning sign 警告牌" data-level="拓展">To give me warning</span>, the old man shouts some <span class="tip" data-tip="unintelligible|听不懂的，没法理解的｜un-（不）+ intelligible（能被理解的）。老人说的是希腊语，作者一个字也听不懂｜超纲词，靠上下文猜：后面作者马上去拿词典，就是因为听不懂｜同一家：intelligent 聪明的" data-level="选必">unintelligible</span> <span class="tip" data-tip="greeting|问候语，打招呼｜greet 是「向……打招呼」，greeting 是打招呼时说的话，像 Hello、Good morning｜同一家：greet → greeting。作文里写信的开头问候就是 greetings" data-level="拓展">greeting</span> that <span class="tip" data-tip="scares me out of my wits|把我吓得魂都没了｜scare 是吓，wits 是「头脑、理智」，scare sb out of one wits = 吓得人没了理智 = 吓破胆。夸张的说法，意思就是「吓了我一大跳」｜类似：frighten sb to death 吓死某人" data-level="超纲">scares me out of my wits</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">为什么 · 先跳过</span><span class="sb-ins">To give me warning,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">the old man shouts some unintelligible greeting</span> <span class="sb-chip sb-rest-chip">结果</span><span class="sb-rest">that scares me out of my wits.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the old man shouts some unintelligible greeting</em><span class="arrow">→</span>老人喊了一句听不懂的问候</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that scares me out of my wits</em><span class="arrow">→</span>这句话的结果：把我吓得魂都没了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>To give me warning</em><span class="arrow">→</span>他喊是为了给我提个醒</div></div></div><div class="sb-tip">💡 名词后面跟 that + 动词，常常是在说「这个东西造成了什么」：a greeting that scares me = 一句吓到我的问候。</div></div>
+    <div class="analysis" id="analysis-12"><p>主干是：the old man shouts some unintelligible greeting，老人喊了一句听不懂的问候。开头 To give me warning 是在说他为什么喊：为了给我提个醒，别被突然出现的人吓到。</p><p>最后 that scares me out of my wits 是在说这句问候的结果：把我吓得魂都没了。that 前面的 greeting 是被介绍的东西，that 后面说它造成了什么。</p></div>
+    <span class="sentence" data-idx="13">I <span class="tip" data-tip="spill|洒出，弄洒｜spill tea on my lap = 茶洒到我腿上了。被吓了一跳，手一抖，茶就洒了｜spill water 把水洒出来｜过去式 spilt 或 spilled 都行" data-level="超纲">spill</span> tea on my <span class="tip" data-tip="lap|（坐着时的）大腿｜还记得 laptop 吗？lap 就是你坐下来时，大腿并起来的那个平面，top 是上面 → 放在腿上的电脑｜on my lap 在我的大腿上" data-level="选必">lap</span>.</span>
+    <div class="translation-inline">那头油亮的黑驴叫马科斯，骑着它的老人叫安德烈亚斯。一天清早，我正坐在外面，背靠着小屋的墙，手里捧着一杯茶，他们出现了。大门在房子的另一头，一时看不到。我听到蹄子敲在门口的石头上。为了提醒我，老人喊了一句听不懂的问候，吓得我魂飞魄散。我把茶洒在了腿上。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁 · 出现</span><span class="sb-core">They appear early one morning</span> <span class="sb-chip sb-rest-chip">那时我在干嘛</span><span class="sb-rest">while I am sitting outside,</span> <span class="sb-chip sb-ins-chip">我的样子</span><span class="sb-ins">my back against the wall of the spitaki, a cup of tea cradled in my hands.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They appear early one morning</em><span class="arrow">→</span>一天清早，他们出现了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>while I am sitting outside</em><span class="arrow">→</span>那时我正坐在外面</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>my back against the wall ..., a cup of tea cradled in my hands</em><span class="arrow">→</span>最后补画面：背靠着墙，手里捧着一杯茶（这里没有动词，只是描绘我的样子）</div></div></div><div class="sb-tip">💡 逗号后面跟一串「名词 + 一小段」，没有动词，不用着急找，它是在补一张照片：背靠着墙、手捧着茶。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">为什么 · 先跳过</span><span class="sb-ins">To give me warning,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">the old man shouts some unintelligible greeting</span> <span class="sb-chip sb-rest-chip">结果</span><span class="sb-rest">that scares me out of my wits.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the old man shouts some unintelligible greeting</em><span class="arrow">→</span>老人喊了一句听不懂的问候</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that scares me out of my wits</em><span class="arrow">→</span>这句话的结果：把我吓得魂都没了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>To give me warning</em><span class="arrow">→</span>他喊是为了给我提个醒</div></div></div><div class="sb-tip">💡 名词后面跟 that + 动词，常常是在说「这个东西造成了什么」：a greeting that scares me = 一句吓到我的问候。</div></div>
+  </div>
+  <div class="paragraph" id="para-s2">
+    <span class="sentence" data-idx="14">“<span class="tip" data-tip="Kaleemera|希腊语「早上好」｜老人用希腊语打招呼，就像我们说「早上好」。作者用英文字母把读音拼了出来，你可以照着念" data-pn="1" data-level="超纲">Kaleemera</span>,” he says <span class="tip" data-tip="gruffly|粗声粗气地｜课本注释：粗暴地；粗声地。gruff 是声音低沉、听着不太客气，加 -ly 变副词 gruffly｜不一定真的生气，后面还跟着一个小心的微笑｜同一家：gruff → gruffly" data-level="超纲">gruffly</span>, with a <span class="tip" data-tip="cautious|小心的，谨慎的｜caution 是「小心」，加 -ous 变形容词 cautious。a cautious smile = 小心翼翼的微笑，像是在试探｜同一家：caution → cautious → cautiously｜高考常见：be cautious about 对……小心" data-level="超纲">cautious</span> smile.</span>
+    <div class="translation-inline">“Kaleemera（早上好），”他粗声粗气地说，脸上带着小心翼翼的微笑。</div>
+  </div>
+  <div class="paragraph" id="para-s3">
+    <span class="sentence" data-idx="15">“Kaleemera,” I <span class="tip" data-tip="return the greeting|回礼，回应问候｜return 在这里不是「回去」，是「回报」：你向我打招呼，我也向你打招呼｜return a smile 回以微笑，return a call 回电话" data-level="拓展">return the greeting</span> and <span class="tip" data-tip="reach for|伸手去拿｜reach 是「够到」，reach for = 朝着……伸手去够。reach for my dictionary = 伸手去拿词典，因为听不懂｜reach for the sky 伸手摸天（形容目标很高）">reach for</span> my dictionary.</span>
+    <div class="translation-inline">“Kaleemera，”我回了他一句，伸手去拿我的词典。</div>
+  </div>
+  <div class="paragraph" id="para-s4">
+    <span class="sentence" data-idx="16">He pulls his <span class="tip" data-tip="cane|手杖，拐棍｜老人腿脚不方便，要靠它撑着走路｜近义：walking stick 拐杖" data-level="超纲">cane</span> from its resting place in the ropes of the <span class="tip" data-tip="saddle|（马、驴的）鞍｜骑马、骑驴时垫在背上、人坐在上面的那一块｜in the ropes of the saddle = 插在鞍子的绳子里，拐杖平时放在那里" data-level="超纲">saddle</span>, <span class="tip" data-tip="maneuvers|小心地移动，操纵｜课本注释：巧妙地移动（尤指大而重的物体）。maneuvers Marcos to a stone = 小心地把驴牵到一块石头旁边，然后人从驴背上下来｜超纲词，课本给了注释｜英式拼写是 manoeuvre" data-level="超纲">maneuvers</span> Marcos to a stone, where he <span class="tip" data-tip="aims|把……对准｜aim 作名词是「目标」（My aim is to ...），作动词是「瞄准」。aims the cane = 把拐杖对准那块石头｜aim at 瞄准，aim to do 打算做" data-level="选必">aims</span> the cane, then <span class="tip" data-tip="slides off|滑下来｜slide 是「滑」，像滑梯 slide 那样一溜滑下来，off 是「离开」。slides off the donkey back = 从驴背上滑下来｜get off 下来，fall off 摔下来" data-level="选必">slides off</span> the donkey’s back.</span>
+    <span class="sentence" data-idx="17">His lower left leg and foot are <span class="tip" data-tip="deformed|变了形的，畸形的｜课本注释：（使）变形。de- 表示「去掉」，form 是「形状」，deform = 把原来的形状弄坏。deformed foot = 变了形的脚｜同一家：form → deform → deformed｜超纲词，课本给了注释" data-level="超纲">deformed</span>; the foot fits into a black boot cut open to <span class="tip" data-tip="accommodate|容纳，适应｜to accommodate its dimensions = 为了容得下它的尺寸。靴子被割开一道口，是为了给变了形的脚留出地方｜accommodate 也指提供住处：hotel accommodation 酒店住宿，高考阅读常见｜超纲词" data-level="超纲">accommodate</span> its <span class="tip" data-tip="dimensions|尺寸，大小｜dimension 是量出来的长、宽、高。its dimensions = 它的大小｜three-dimensional 三维的（3D）" data-level="拓展">dimensions</span>.</span>
+    <span class="sentence" data-idx="18">How to <span class="tip" data-tip="describe|描述，形容｜describe 是「把……用语言说出来」。How to describe Barba Andreas? = 怎么形容安德烈亚斯大叔才好呢？｜同一家：describe → description 描述（名词）｜作文常用：describe a picture 描述图片">describe</span> <span class="tip" data-tip="Barba|希腊语里对年长男人的称呼，像「大叔」｜Barba Andreas = 安德烈亚斯大叔，是一种亲切又尊敬的叫法" data-pn="1" data-level="超纲">Barba</span> Andreas, the old <span class="tip" data-tip="shepherd|牧羊人｜sheep（羊）+ herd（一群动物）= 看着羊群的人。这一页的标题 The Shepherd Andreas 就是「牧羊人安德烈亚斯」｜课本注释里 shepherd 的小屋 = 牧羊人的屋子" data-level="超纲">shepherd</span>?</span>
+    <span class="sentence" data-idx="19">A yellow piece of <span class="tip" data-tip="cloth|布，布料｜a piece of cloth 一块布。cloth 是布料本身，clothes 是衣服，别混｜tablecloth 桌布" data-level="拓展">cloth</span> is <span class="tip" data-tip="wrapped around|缠在……周围，裹着｜wrap 是「包、裹」，包礼物就是 wrap a gift。A yellow piece of cloth is wrapped around his head = 一块黄布缠在他头上｜wrap up 包好，wrapped in 裹在……里" data-level="拓展">wrapped around</span> his head of white hair.</span>
+    <span class="sentence" data-idx="20">He has a big white <span class="tip" data-tip="moustache|小胡子，上唇的胡子｜长在上嘴唇上方的胡子。a big white moustache = 一大撇白胡子｜美式拼写 mustache｜beard 是下巴上的大胡子，别混" data-level="超纲">moustache</span>, blue eyes, a <span class="tip" data-tip="dandy|讲究穿着的男人｜dandy 是特别爱打扮、把自己收拾得很漂亮的人。a dandy flower 是这种人才会别的花——老人穿的是绿色旧军装外套，却别着一朵花｜超纲词，靠上下文猜" data-level="超纲">dandy</span>’s flower <span class="tip" data-tip="stuck in|插在……里｜stick 是「插、粘」，stuck 是它的过去分词（stick - stuck - stuck）。a flower stuck in the lapel = 插在翻领上的一朵花｜get stuck 被卡住，高考常见">stuck in</span> the <span class="tip" data-tip="lapel|（西装、外套的）翻领｜衣服胸前翻出来的那一块，花常常别在这里｜超纲词，靠上下文猜：a flower stuck in the ... of his jacket，一定是衣服上的某个部位" data-level="超纲">lapel</span> of his green army jacket.</span>
+    <span class="sentence" data-idx="21">Hands.</span>
+    <span class="sentence" data-idx="22">What will I love most here, what will I <span class="tip" data-tip="dream about|梦到，（想起来就）梦到｜dream about sth = 梦见某事。what will I dream about years later = 多年以后，我会梦到什么？｜dream of 是「梦想」，dream about 是「做梦梦到」，高考常考区别" data-level="超纲">dream about</span> years later, <span class="tip" data-tip="to return me to|把我带回……｜return 平时是「回去」，这里当「使……回去」用：return me to this place = 把我带回这个地方。意思是：多年后会梦到、会想念的东西，能让我再回到这里｜return sth to sb 把东西还给某人">to return me to</span> this place?</span>
+    <span class="sentence" data-idx="23">The hands of the <span class="tip" data-tip="islanders|岛上的居民，岛民｜island 是岛，加 -er（……的人）= 住在岛上的人。构词像 teacher 教书的人，runner 跑步的人｜同一家：island → islander｜island 里的 s 不发音" data-level="超纲">islanders</span>.</span>
+    <span class="sentence" data-idx="24">Their <span class="tip" data-tip="thickness|粗，厚（的程度）｜thick 是「粗的、厚的」，加 -ness 变名词：thick → thickness，表示「……的样子」。接下来的 thickness、roughness、ugliness 是同一种变法｜同一家：thick → thickness，rough → roughness，ugly → ugliness">thickness</span>, their <span class="tip" data-tip="roughness|粗糙｜rough 是「粗糙的」（rough hands 粗糙的手），加 -ness 变名词。同一家：rough → roughness｜rough 还有「大概的」意思：a rough idea 大概的想法，高考常见">roughness</span>, their <span class="tip" data-tip="ugliness|丑，难看｜ugly 是「丑的」，y 变 i 再加 -ness（像 happy → happiness）。同一家：ugly → ugliness｜反义：beautiful → beauty">ugliness</span>.</span>
+    <span class="sentence" data-idx="25">Nails <span class="tip" data-tip="broken below the quick|断在了指甲下面的嫩肉处｜这里的 quick 不是「快」，是指甲底下那块软软的嫩肉。Nails broken below the quick = 指甲劈断，劈到了肉里。从手上能看出这个人干了多少粗活｜平时 quick 是「快的」，这里是少见的意思，认识就好">broken below the quick</span>.</span>
+    <span class="sentence" data-idx="26"><span class="tip" data-tip="Scars|伤疤｜scar 是伤口好了以后留下的印子。一道道伤疤，说明这双手受过很多伤｜scare（吓）和 scar（伤疤）长得像，别混" data-level="超纲">Scars</span>.</span>
+    <span class="sentence" data-idx="27">Missing <span class="tip" data-tip="fingertips|指尖｜finger 手指 + tip 尖端 = 指尖。Missing fingertips = 有的指尖没有了｜tip 还有「小费」「小窍门」的意思；tiptoe 是踮着脚尖走" data-level="超纲">fingertips</span> and lines of <span class="tip" data-tip="dirt|泥土，污垢｜lines of dirt = 嵌在皮肤纹路里的一道道泥。常年干农活的手，洗不干净｜同一家：dirt → dirty 脏的" data-level="超纲">dirt</span>.</span>
+    <div class="translation-inline">他从鞍子的绳圈里抽出他的拐杖，小心地把马科斯牵到一块石头旁，在那里他把拐杖对准石头，然后从驴背上滑下来。他的左小腿和左脚是变了形的；那只脚套进一只被割开的黑靴子里，好容得下它的尺寸。怎么形容老牧羊人巴巴·安德烈亚斯呢？一块黄布缠在他白发苍苍的头上。他有一撇白色的大胡子，蓝色的眼睛，绿色军装外套的翻领上插着一朵花，像个讲究的老先生。手。我在这里最爱的是什么，多年以后我会梦到什么，把我带回这个地方？是岛民们的手。它们的粗大，它们的粗糙，它们的丑陋。指甲断到了嫩肉下面。伤疤。缺了的指尖和一道道泥垢。</div>
+  </div>
+  <div class="paragraph" id="para-s5">
+    <span class="sentence" data-idx="28">Barba Andreas <span class="tip" data-tip="names|说出……的名字｜name 平时是「名字」，这里当动词：names the plants = 把植物的名字一样一样说给她听。作者听不懂希腊语，老人就指着植物念名字｜name sth after sb 以某人的名字命名">names</span> the plants for me, pointing with his cane and <span class="tip" data-tip="leaning down|弯下腰｜lean 是「倾斜、靠」，lean down = 身体往下弯。前面作者 back against the wall 就是背靠着墙（lean against the wall 靠墙）｜lean forward 向前倾，lean on 依靠" data-level="超纲">leaning down</span> to <span class="tip" data-tip="pluck off|摘下，掐下｜课本注释：摘去，掐去。pluck 是用手指一下子把花、果子摘下来｜pick 也是摘，pluck 更像用指尖「掐」下来｜pluck off the blooms = 把花一朵朵掐下来" data-level="超纲">pluck off</span> the <span class="tip" data-tip="chamomile|甘菊｜课本注释：甘菊。一种小花，白色花瓣、黄色花心，晒干后可以泡茶｜超纲词，课本给了中文" data-level="超纲">chamomile</span> <span class="tip" data-tip="blooms|花，花朵｜bloom 在这里就是开出来的花（比 flower 书面一点）。chamomile blooms = 甘菊花｜bloom 作动词是「开花」；in full bloom 盛开" data-level="超纲">blooms</span>.</span>
+    <span class="sentence" data-idx="29">Sitting on a <span class="tip" data-tip="milk crate|装牛奶瓶的板条箱｜crate 是装货用的大木箱或塑料箱，很结实，倒过来可以当凳子坐。milk crate = 装牛奶的箱子｜超纲词，看到 sitting on a ... 就知道它是个能坐的东西" data-level="超纲">milk crate</span>, he <span class="tip" data-tip="lifts|抬起，举起｜lift 是「抬」。lifts his bad leg up = 把受伤的那条腿抬起来｜lift 在英国英语里还是「电梯」（美国说 elevator）｜lift a box 搬起箱子，lift your hand 举手">lifts</span> his bad leg up to <span class="tip" data-tip="rest on|搁在……上｜rest 你知道是「休息」，这里是「让腿搁在……上歇着」。lifts his bad leg up to rest on a stone = 把伤腿抬起来，搁在石头上歇着｜rest on 还有「依靠」的意思：rest on one's support">rest on</span> a stone.</span>
+    <span class="sentence" data-idx="30">I <span class="tip" data-tip="remain|仍然，保持（某种状态）｜remain sitting = 继续坐着，不动。remain + 形容词 / doing = 保持不变｜同义：stay｜高考常考：remain silent 保持沉默，remain calm 保持冷静">remain</span> sitting against the house in the <span class="tip" data-tip="shade|阴凉处，背阴的地方｜in the shade = 在太阳晒不到的地方。sit in the shade 坐在阴凉处｜shade 和 shadow（影子）是一家人，shadow 在这一段的最后一句里就出现了" data-level="拓展">shade</span>.</span>
+    <span class="sentence complex" data-idx="31">We both <span class="tip" data-tip="take in|看进眼里，欣赏｜take in the view = 把风景一眼收进来，慢慢看。take 在这里不是「拿」，是「吸收进来」｜take in 还可以是「理解、吸收」：I can not take it all in. 我一下子消化不了">take in</span> the view before us: <span class="tip" data-tip="slender|纤细的，苗条的｜slender Marcos = 瘦瘦长长的驴子马科斯。常用来形容腰、手指、腿细长好看｜thin 是「瘦」（不一定好听），slender 带点夸「好看」" data-level="超纲">slender</span> Marcos, eating my melon <span class="tip" data-tip="rinds|（瓜果的）皮｜melon rinds = 吃剩的瓜皮。驴正在吃作者留下的瓜皮｜orange rind 橙子皮｜超纲词，靠上下文猜：eating ... 说明是能吃的东西" data-level="超纲">rinds</span> and <span class="tip" data-tip="shifting|慢慢挪动，来回走动｜shift 是「移动、转换」。shifting in my front yard = 在这块地上慢慢踱来踱去｜shift 还有「轮班」的意思：night shift 夜班" data-level="拓展">shifting</span> in what is, <span class="tip" data-tip="effectively|实际上，其实｜effect 是「效果」，effectively 在这里 = 从效果上看 = 实际上就是。what is, effectively, my front yard = 其实就相当于我的前院｜这里不是「有效地」。前后有逗号、放在句子中间的 effectively，常常是「实际上」" data-level="选必">effectively</span> my front yard: <span class="tip" data-tip="poppies|罂粟花，虞美人｜一种红色的小花，田野里很常见｜poppy 是单数，y 变 ies 变复数（city → cities）" data-level="超纲">poppies</span>; <span class="tip" data-tip="olive trees|橄榄树｜olive 是橄榄，橄榄树叶子灰绿色，果子能榨油。地中海一带的岛上到处都是｜olive oil 橄榄油，olive branch 橄榄枝（和平的象征）" data-level="超纲">olive trees</span>; the <span class="tip" data-tip="curved|弯曲的，弧形的｜curve 是「曲线、弯」，curved 是形容词。the curved body of the land = 弯弯曲曲、起伏的地形｜同一家：curve → curved。a curved road 一条弯路" data-level="超纲">curved</span> and <span class="tip" data-tip="plummeting|陡直下落的｜plummet 是「直直地掉下去」。the plummeting body of the land = 地势陡陡地往下掉｜新闻里常见：plummeting prices 价格暴跌，认识就好" data-level="超纲">plummeting</span> body of the land, its shapes of green, <span class="tip" data-tip="sage-green|灰绿色，鼠尾草的颜色｜sage 是一种叶子灰灰绿绿的香草，sage-green 就是这种淡淡的、带点灰的绿。连字符把两个词连成一个颜色词｜这一串 green, sage-green, yellow, almond 都是作者在数山坡上的颜色" data-level="超纲">sage-green</span>, yellow, <span class="tip" data-tip="almond|杏仁（色）｜almond 是杏仁，这里指杏仁那种淡淡的黄褐色｜超纲词，课本没给注释，靠前后文猜：green, sage-green, yellow, almond 一串全是颜色" data-level="超纲">almond</span>; rose and purple and gray shadow.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干 · 看风景</span><span class="sb-core">We both take in the view before us:</span> <span class="sb-chip sb-rest-chip">先看到驴</span><span class="sb-rest">slender Marcos, eating my melon rinds and shifting in what is, effectively my front yard:</span> <span class="sb-chip sb-rest-chip">院里有什么</span><span class="sb-rest">poppies; olive trees;</span> <span class="sb-chip sb-rest-chip">远处的地形</span><span class="sb-rest">the curved and plummeting body of the land, its shapes of green, sage-green, yellow, almond; rose and purple and gray shadow.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>We both take in the view before us</em><span class="arrow">→</span>我们俩都在看眼前的风景</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>slender Marcos, eating my melon rinds ...</em><span class="arrow">→</span>冒号后面是在数看到什么：先是瘦瘦的驴，在啃瓜皮</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>poppies; olive trees;</em><span class="arrow">→</span>然后是罂粟花、橄榄树，分号隔开</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the curved and plummeting body of the land ...</em><span class="arrow">→</span>最后是起伏的地形，上面有各种颜色</div></div></div><div class="sb-tip">💡 冒号 : 后面常常是一份清单。看到长长的一串，先问：这是在数什么？数的是风景里的东西，不用每个词都翻译。</div></div>
+    <div class="analysis" id="analysis-31"><p>这是整段里最长的一句。主干很短：We both take in the view before us，我们俩都在看眼前的风景。冒号后面全是「看到了什么」，像一份清单。</p><p>清单里有三样：一是瘦瘦的驴子 Marcos，在啃我的瓜皮，在我的前院里走来走去；二是罂粟花和橄榄树，用分号隔开；三是弯弯曲曲、陡陡往下的地形，上面有各种颜色。读的时候别想把每个词都翻出来，先知道「他在数风景」就行。</p></div>
+    <span class="sentence" data-idx="32">The sky opens over everything like wide blue hands.</span>
+    <span class="sentence" data-idx="33">And all around us, <span class="tip" data-tip="lassoing|像用套索一样套住｜lasso 是牛仔套牛用的绳圈，lasso 当动词 = 用绳圈套住。lassoing the entire island, the sea = 海像一个大绳圈，把整座岛套在里面。作者用这个比喻写「海围着岛」｜超纲词，认识就好" data-level="超纲">lassoing</span> the entire island, the sea.</span>
+    <div class="translation-inline">巴巴·安德烈亚斯一边用拐杖指着，一边弯下腰掐下甘菊花，把这些植物的名字一一说给我听。他坐在一只牛奶箱上，把伤腿抬起来搁在一块石头上。我仍旧靠着房子，坐在阴凉里。我们俩一起欣赏眼前的景色：瘦长的马科斯在吃我的瓜皮，在其实就是我前院的地方慢慢踱步：罂粟花；橄榄树；弯曲而陡然下落的大地，有绿色、灰绿色、黄色、杏仁色的形状；玫瑰红、紫色和灰色的阴影。天空像一双双宽阔的蓝手在一切之上展开。而在我们四周，像套索一样套住整座岛的，是大海。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干 · 看风景</span><span class="sb-core">We both take in the view before us:</span> <span class="sb-chip sb-rest-chip">先看到驴</span><span class="sb-rest">slender Marcos, eating my melon rinds and shifting in what is, effectively my front yard:</span> <span class="sb-chip sb-rest-chip">院里有什么</span><span class="sb-rest">poppies; olive trees;</span> <span class="sb-chip sb-rest-chip">远处的地形</span><span class="sb-rest">the curved and plummeting body of the land, its shapes of green, sage-green, yellow, almond; rose and purple and gray shadow.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>We both take in the view before us</em><span class="arrow">→</span>我们俩都在看眼前的风景</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>slender Marcos, eating my melon rinds ...</em><span class="arrow">→</span>冒号后面是在数看到什么：先是瘦瘦的驴，在啃瓜皮</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>poppies; olive trees;</em><span class="arrow">→</span>然后是罂粟花、橄榄树，分号隔开</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the curved and plummeting body of the land ...</em><span class="arrow">→</span>最后是起伏的地形，上面有各种颜色</div></div></div><div class="sb-tip">💡 冒号 : 后面常常是一份清单。看到长长的一串，先问：这是在数什么？数的是风景里的东西，不用每个词都翻译。</div></div>
+  </div>
+  <div class="paragraph" id="para-s6">
+    <span class="sentence" data-idx="34">A <span class="tip" data-tip="bearish|像熊一样的｜bear 是熊，-ish 表示「像……的」。a bearish sound = 像熊吼一样低沉、粗哑的声音｜-ish 很常见：childish 孩子气的，reddish 微红的" data-level="超纲">bearish</span> sound comes from Barba Andreas’ <span class="tip" data-tip="throat|喉咙，嗓子｜sore throat 喉咙痛。comes from his throat = 声音是从喉咙里发出来的，这里是低低的、含糊的声音｜clear your throat 清清嗓子" data-level="超纲">throat</span>.</span>
+    <span class="sentence" data-idx="35"><span class="tip" data-tip="As though|好像，仿佛｜As though bored with the view = 好像对这风景看腻了。as though = as if，后面说的是「看起来像这样」，不一定是真的｜作文好用：He looked at me as though he knew me. 他看着我，好像认识我">As though</span> <span class="tip" data-tip="bored|厌烦的，腻了的｜bored 是「人感到无聊」，boring 是「事让人觉得无聊」。bored with the view = 对风景看腻了｜同一家：bore → bored → boring，高考常考这对词｜be bored with / of 对……感到厌烦">bored</span> with the view — how <span class="tip" data-tip="familiar|熟悉的｜family 是家，familiar = 像家里人一样熟。how familiar it must be to him = 这景色对他来说一定熟得不能再熟了（must be = 一定是）｜be familiar to sb 对某人来说很熟悉；be familiar with sth 某人熟悉某物，高考常考" data-level="选必">familiar</span> it must be to him — he turns back to me and says something I don’t understand.</span>
+    <span class="sentence" data-idx="36">He points in my direction with his cane.</span>
+    <span class="sentence" data-idx="37">Is he pointing to the low table between us?</span>
+    <span class="sentence" data-idx="38">I look at the table.</span>
+    <span class="sentence" data-idx="39">Is he pointing to my books on the table?</span>
+    <span class="sentence" data-idx="40">I offer him a book, which he <span class="tip" data-tip="wisely|明智地｜wise 是「聪明的、明智的」，加 -ly 变副词。which he wisely refuses to touch = 他明智地不肯去碰（那本书）｜同一家：wise → wisely → wisdom 智慧">wisely</span> <span class="tip" data-tip="refuses|拒绝，不肯｜refuse to do sth = 不肯做某事。refuses to touch = 不肯碰｜同一家：refuse → refusal（名词，拒绝）｜高考常考：refuse to do，不能写 refuse doing">refuses</span> to touch.</span>
+    <span class="sentence" data-idx="41">He <span class="tip" data-tip="pantomimes|用动作比划｜课本注释：打手势；演哑剧。pantomime 是不说话、全靠动作表演的戏。he pantomimes a motion = 他用动作比划出一个动作，想让她明白｜超纲词，课本给了注释" data-level="超纲">pantomimes</span> a <span class="tip" data-tip="motion|动作｜motion 是「动、运动」。a motion = 一个动作。pantomimes a motion = 比划出一个动作｜in motion 在运动中，slow motion 慢动作" data-level="拓展">motion</span>, but I don’t understand.</span>
+    <span class="sentence" data-idx="42">Once more, he <span class="tip" data-tip="directly|直接地｜direct 是「直接的」，directly 是副词。directly asks for something = 不绕弯子，直接要东西｜反义：indirectly 间接地｜同一家：direct → directly → direction 方向">directly</span> asks for something and <span class="tip" data-tip="pokes|戳，捅｜课本注释：戳、捅。pokes his finger against his chest = 用手指戳自己的胸口，像在说「我、我要」｜poke 也能指用手指轻轻戳一下别人" data-level="超纲">pokes</span> his finger against his chest.</span>
+    <span class="sentence" data-idx="43">I don’t understand.</span>
+    <span class="sentence" data-idx="44">Finally, smiling but clearly <span class="tip" data-tip="frustrated|沮丧的，着急的｜frustrate 是「使人受挫」，frustrated = 想做的事老做不成，心里又急又憋。smiling but clearly frustrated = 脸上带着笑，但明显急了｜frustrated 修饰人，frustrating 修饰事｜同一家：frustrate → frustrated → frustrating → frustration" data-level="超纲">frustrated</span>, he <span class="tip" data-tip="grabs|一把抓住｜grab 是「快速地抓」。grabs the tea-pot = 一把抓起茶壶｜grab a bite 随便吃点东西，grab a seat 找个座位坐｜比 take 更快更用力" data-level="拓展">grabs</span> the <span class="tip" data-tip="tea-pot|茶壶｜tea 是茶，pot 是壶（flower pot 花盆，pot 是装东西的器皿）｜也可以写成一个词 teapot" data-level="拓展">tea-pot</span> with one large hand, <span class="tip" data-tip="pours|倒（液体）｜pour tea into a cup 往杯里倒茶。pours tea into the palm = 把茶倒进手心里｜pour 还能形容大雨：It is pouring. 倾盆大雨" data-level="拓展">pours</span> tea into the <span class="tip" data-tip="palm|手掌，手心｜palm 是你把手伸开时有掌纹的那一面。pours tea into the palm of the other = 把茶倒进另一只手的手心里，他是在用动作表示「我要喝茶」｜palm 也是「棕榈树」，认识就好" data-level="超纲">palm</span> of the other, and <span class="tip" data-tip="raises|举起，抬起｜raise 是「举高」，raises it to his lips = 把手心里的茶举到嘴边｜raise your hand 举手，raise money 筹钱，raise a question 提出问题，高考常考">raises</span> it to his <span class="tip" data-tip="lips|嘴唇｜上下两片，所以常用复数 lips。raises it to his lips = 举到嘴边，准备喝｜lipstick 口红：lip + stick（棒）" data-level="超纲">lips</span>.</span>
+    <span class="sentence" data-idx="45">“<span class="tip" data-tip="Ena poteeri|希腊语「一杯」｜ena 是「一」，poteeri 是「杯子」。老人喊的就是这句，作者用英文字母把读音拼了出来" data-pn="1" data-level="超纲">Ena poteeri</span>!” he <span class="tip" data-tip="cries|大声喊｜cry 平时是「哭」，这里是「大声叫」：「……！」he cries = 他喊道。看引号前后就能分清｜shout 是喊，cry out 是喊出来">cries</span>, and <span class="tip" data-tip="bangs|砰地敲，猛敲｜bang 是「砰」的一声。bangs his cane on the ground = 用拐杖在地上砰砰地敲｜bang the table 拍桌子，bang the door 砰地关门" data-level="超纲">bangs</span> his cane on the ground, <span class="tip" data-tip="demanding|要求，索要｜demand 是「强烈要求」，比 ask 语气强，不客气。demanding a cup = 要一杯茶，一副不容拒绝的样子｜demand 也是名词：in demand 需求大，高考常考 demand that ... 要求……" data-level="拓展">demanding</span> a cup.</span>
+    <div class="translation-inline">巴巴·安德烈亚斯的喉咙里发出像熊一样的声音。他好像对这风景看腻了——对他来说这一定再熟悉不过——转过身来对我说了句我听不懂的话。他用拐杖指着我这边。他是在指我们之间那张矮桌子吗？我看看桌子。他是在指我放在桌上的书吗？我递给他一本书，他明智地不肯碰。他比划了一个动作，但我还是不明白。他又一次直接开口要东西，还用手指戳自己的胸口。我还是不明白。最后，他面带微笑，却明显很着急，一只大手抓起茶壶，把茶倒进另一只手的手心里，举到嘴边。“Ena poteeri（一杯）！”他喊道，用拐杖在地上砰砰敲着，要一杯茶。</div>
+  </div>
+  <div class="paragraph" id="para-s7">
+    <span class="sentence" data-idx="46"><span class="tip" data-tip="Embarrassed|尴尬的，难为情的｜embarrass 是「使人尴尬」，embarrassed = 觉得丢脸、不好意思。作者终于明白老人要的是茶，对自己半天没懂很不好意思｜拼写：两个 r，两个 s｜embarrassed 修饰人，embarrassing 修饰事｜同一家：embarrass → embarrassed → embarrassing → embarrassment" data-level="拓展">Embarrassed</span>, I jump up and go into the little house for another cup.</span>
+    <span class="sentence" data-idx="47">I come out, pour tea, <span class="tip" data-tip="hand|递给｜hand 平时是「手」，这里是动词：hand it to him = 把它递给他。hand sth to sb 把东西递给某人｜hand in 上交（作业），hand out 分发，高考常考">hand</span> it to him.</span>
+    <span class="sentence" data-idx="48">He <span class="tip" data-tip="waves away|挥手表示不用了｜wave 是挥手，away 是走开。waves away my apologies = 挥挥手，意思是「别道歉了，没事」｜wave goodbye 挥手告别" data-level="拓展">waves away</span> my <span class="tip" data-tip="apologies|道歉｜apology 是「道歉」，复数 apologies。apologize 是动词：apologize to sb for sth 为某事向某人道歉｜同一家：apologize → apology｜作文书信常用：I apologize for ..." data-level="超纲">apologies</span>.</span>
+    <span class="sentence" data-idx="49">He drinks the tea <span class="tip" data-tip="in one go|一口气，一下子｜go 在这里是名词「一次」，in one go = 一次完成。drinks the tea in one go = 一口把茶喝光｜同义：in one breath，all at once｜作文好用：finish it in one go">in one go</span>.</span>
+    <span class="sentence" data-idx="50">How many <span class="tip" data-tip="Greek|希腊的；希腊语｜Greek words = 希腊语的词。作者正在希腊的小岛上，学着说当地话" data-pn="1">Greek</span> words do I know now?</span>
+    <span class="sentence" data-idx="51">How many?</span>
+    <span class="sentence" data-idx="52">Not enough, never enough.</span>
+    <span class="sentence" data-idx="53">To learn another language one must <span class="tip" data-tip="re-acquire|重新获得｜re-（再）+ acquire（获得，学到）。re-acquire = 再一次拥有｜acquire 是通过努力得到知识、技能：acquire knowledge 获得知识，高考常考｜re- 表示「再」：rewrite 重写，rebuild 重建" data-level="选必">re-acquire</span> the <span class="tip" data-tip="greedy|贪心的，贪婪的｜greedy 是总觉得不够、还想要更多，像吃东西停不下来。the greedy hunger of a child = 小孩子那种什么都想要、怎么都吃不饱的劲儿｜同一家：greed（贪心）→ greedy｜be greedy for 贪图……" data-level="拓展">greedy</span> <span class="tip" data-tip="hunger|饥饿，渴望｜hungry 是「饿的」，hunger 是名词「饿」。这里是比喻：对语言的「饥饿」，像饿了的人一样想要｜同一家：hungry → hunger｜作文好用：hunger for knowledge 渴求知识">hunger</span> of a child.</span>
+    <span class="sentence" data-idx="54">I want, I want, I want.</span>
+    <span class="sentence" data-idx="55">Every <span class="tip" data-tip="desire|欲望，渴望｜desire = 非常想要某样东西的心情。Every desire begins and ends with a word. = 每个想要的东西，都从一个词开始，也靠一个词结束，意思是想要什么，都得先能「说出来」｜同义：wish，want｜作文：a strong desire to learn 强烈的求知欲" data-level="选必">desire</span> begins and ends with a word.</span>
+    <span class="sentence" data-idx="56">I want to ask a thousand questions.</span>
+    <span class="sentence complex" data-idx="57">Where does the <span class="tip" data-tip="path|小路，小径｜path 是人走出来的窄路，比 road 窄。mountain path 山间小路｜follow the path 沿着小路走" data-level="选必">path</span> behind the house <span class="tip" data-tip="lead|通向｜lead 平时是「带领」，这里是路「通到」哪里：Where does the path lead? = 这条小路通到哪儿？｜lead to 通向；也可以是「导致」：lead to success，高考常考">lead</span> and who lived here before and how do you make cheese and are the sheep in the <span class="tip" data-tip="neighbouring|附近的，邻近的｜neighbour 是邻居，neighbouring 就是「像邻居一样挨着的」。the neighbouring field = 隔壁的那块地｜英式拼写 neighbouring，美式 neighboring｜同一家：neighbour → neighbourhood 街区" data-level="超纲">neighbouring</span> field yours and what is this place, <span class="tip" data-tip="truly|真正地，到底｜true 是「真的」，truly 是副词（注意 e 去掉）。what is this place, truly = 这个地方到底是什么样的｜书信结尾的 Yours truly（你真诚的）也是它，作文好用">truly</span>, and how do I go to the mountains behind the house?</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">问路通哪</span><span class="sb-rest">Where does the path behind the house lead</span> <span class="sb-chip sb-rest-chip">问谁住过</span><span class="sb-rest">and who lived here before</span> <span class="sb-chip sb-rest-chip">问奶酪</span><span class="sb-rest">and how do you make cheese</span> <span class="sb-chip sb-rest-chip">问羊</span><span class="sb-rest">and are the sheep in the neighbouring field yours</span> <span class="sb-chip sb-rest-chip">问这地方</span><span class="sb-rest">and what is this place, truly,</span> <span class="sb-chip sb-core-chip">最想问的</span><span class="sb-core">and how do I go to the mountains behind the house?</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>Where does the path ... lead</em><span class="arrow">→</span>先读第一个问题：房子后面的小路通到哪儿</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and who lived here before and how do you make cheese</em><span class="arrow">→</span>每个 and 后面是新问题：谁住过，奶酪怎么做</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and are the sheep ... yours and what is this place, truly</em><span class="arrow">→</span>再问：羊是不是你的，这地方到底是什么样的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and how do I go to the mountains behind the house?</em><span class="arrow">→</span>回头看最后：她最想问的，怎么去山里</div></div></div><div class="sb-tip">💡 and 连着好几个问题时，每个 and 就是「还有」，一个一个数。这种一连串的问法，是在写作者心里问题太多、一下子涌出来的感觉。</div></div>
+    <div class="analysis" id="analysis-57"><p>这其实是一连串问题，用 and 一个接一个连起来，像作者脑子里一股脑儿冒出来的问题，连标点都顾不上了。前面五个：这条小路通到哪儿，以前谁住在这儿，奶酪怎么做，那些羊是不是你的，这个地方到底是什么样的。</p><p>最后一个才是她最想问的：how do I go to the mountains behind the house，我怎么去房子后面的山里？读的时候把每个 and 当成「还有」，一个问题一个问题往下数就行。</p></div>
+    <span class="sentence" data-idx="58">Because there is a gate <span class="tip" data-tip="closing off|封住，把……隔开｜close 是关，off 是隔开。a gate closing off the field = 一道门把田地封了起来，不让人随便进｜block off 封锁，cut off 切断">closing off</span> the field that leads to the mountains, and I am afraid to walk through it.</span>
+    <div class="translation-inline">我尴尬极了，一跃而起，跑进小屋再拿一个杯子。我走出来，倒上茶，递给他。他挥挥手，示意不用道歉。他一口气把茶喝光。我现在认识多少希腊语的词？有多少？不够，永远不够。要学另一种语言，人必须重新拥有孩子那种贪婪的渴求。我要，我要，我要。每一个愿望都始于一个词，也终于一个词。我想问一千个问题。房子后面的小路通向哪里，以前谁住在这里，奶酪怎么做，隔壁田里的羊是不是你的，这个地方到底是什么样的，我怎么才能到房子后面的山里去？因为有一道门把通向山里的那片田封住了，而我不敢走过去。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">问路通哪</span><span class="sb-rest">Where does the path behind the house lead</span> <span class="sb-chip sb-rest-chip">问谁住过</span><span class="sb-rest">and who lived here before</span> <span class="sb-chip sb-rest-chip">问奶酪</span><span class="sb-rest">and how do you make cheese</span> <span class="sb-chip sb-rest-chip">问羊</span><span class="sb-rest">and are the sheep in the neighbouring field yours</span> <span class="sb-chip sb-rest-chip">问这地方</span><span class="sb-rest">and what is this place, truly,</span> <span class="sb-chip sb-core-chip">最想问的</span><span class="sb-core">and how do I go to the mountains behind the house?</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>Where does the path ... lead</em><span class="arrow">→</span>先读第一个问题：房子后面的小路通到哪儿</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and who lived here before and how do you make cheese</em><span class="arrow">→</span>每个 and 后面是新问题：谁住过，奶酪怎么做</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and are the sheep ... yours and what is this place, truly</em><span class="arrow">→</span>再问：羊是不是你的，这地方到底是什么样的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and how do I go to the mountains behind the house?</em><span class="arrow">→</span>回头看最后：她最想问的，怎么去山里</div></div></div><div class="sb-tip">💡 and 连着好几个问题时，每个 and 就是「还有」，一个一个数。这种一连串的问法，是在写作者心里问题太多、一下子涌出来的感觉。</div></div>
+  </div>
+  <div class="paragraph" id="para-s8">
+    <span class="sentence" data-idx="59">He understands my last, <span class="tip" data-tip="garbled|含混不清的，说乱了的｜garble 是把话说得颠三倒四、不成样子。my last, garbled question = 我最后那个说得乱七八糟的问题｜超纲词，靠上下文猜：他居然还是听懂了，说明这个问题虽然乱，但意思大概出来了" data-level="超纲">garbled</span> question.</span>
+    <span class="sentence" data-idx="60">“How do you go to the mountains?” he <span class="tip" data-tip="parrots back|像鹦鹉一样重复｜parrot 是鹦鹉，会学人说话。parrots back to me = 像鹦鹉一样把我的话原样说回给我｜超纲词。parrot 当动词 = 不动脑子地照着重复" data-level="超纲">parrots back</span> to me, almost shouting.</span>
+    <span class="sentence complex" data-idx="61">It is an <span class="tip" data-tip="international|国际的，世界各国通用的｜inter-（在……之间）+ national（国家的）= 国与国之间的 = 国际的。an international assumption = 全世界人都会有的一种想法｜同一家：nation → national → international｜international school 国际学校">international</span> <span class="tip" data-tip="assumption|想当然的看法，假设｜assume 是「想当然地认为」，assumption 是名词。It is an assumption that ... = 人们总以为……，但不一定对｜同一家：assume → assumption｜高考阅读常见：make an assumption 做出假设" data-level="拓展">assumption</span> that when people don’t hear and understand our language, we think they can’t hear at all.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先占位 · 判断</span><span class="sb-core">It is an international assumption</span> <span class="sb-chip sb-ins-chip">什么时候 · 先跳过</span><span class="sb-ins">that when people don't hear and understand our language,</span> <span class="sb-chip sb-core-chip">想法的内容</span><span class="sb-core">we think they can't hear at all.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is an international assumption</em><span class="arrow">→</span>这是个全世界都有的想法（It 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>we think they can't hear at all</em><span class="arrow">→</span>想法的内容：我们觉得他们根本听不见</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>when people don't hear and understand our language</em><span class="arrow">→</span>什么时候这样想：当对方听不懂我们的语言时</div></div></div><div class="sb-tip">💡 It is ... that ... 里的 It 先占位，真正说的内容在 that 后面。这里 that 后面还插了一个 when，先跳过，直接读 we think ... 就行。</div></div>
+    <div class="analysis" id="analysis-61"><p>先抓主干：It is an international assumption，这是一种全世界都有的想法。It 先占位，真正的内容在后面 that 的整句里，不用翻译 It。</p><p>that 后面先讲条件：when people don't hear and understand our language，当人们听不见也听不懂我们的语言时，再说想法：we think they can't hear at all，我们就觉得他们根本听不见。就是说，对方听不懂我们的话，我们就以为他耳朵不好，于是不自觉地大声喊。</p></div>
+    <span class="sentence" data-idx="62">“How do you go up to the mountains?”</span>
+    <span class="sentence" data-idx="63">Now a slow laugh <span class="tip" data-tip="rumbles|发出隆隆声｜课本注释：发出隆隆声。像远处打雷或肚子咕噜叫一样低沉的声音。a slow laugh rumbles in his throat = 一阵低低的笑声在他喉咙里滚动｜rumble 也是名词：the rumble of thunder 雷声" data-level="超纲">rumbles</span> in his <span class="tip" data-tip="throat|喉咙，嗓子｜sore throat 喉咙痛。comes from his throat = 声音是从喉咙里发出来的，这里是低低的、含糊的声音｜clear your throat 清清嗓子" data-level="超纲">throat</span>.</span>
+    <span class="sentence" data-idx="64">“<span class="tip" data-tip="Me ta podia|希腊语的一句话｜意思课本会在后面用英文告诉你，先照着读音念一念" data-pn="1" data-level="超纲">Me ta podia</span>!” he <span class="tip" data-tip="cries|大声喊｜cry 平时是「哭」，这里是「大声叫」：「……！」he cries = 他喊道。看引号前后就能分清｜shout 是喊，cry out 是喊出来">cries</span>.</span>
+    <span class="sentence" data-idx="65">Every line of his face <span class="tip" data-tip="proclaims|明明白白地表现出来，宣告｜pro-（向前）+ claim（声称）= 大声宣布出来。Every line of his face proclaims laughter = 他脸上每一道皱纹都在说「我在大笑」｜超纲词，靠上下文猜：整张脸都在笑｜同一家：claim 声称" data-level="超纲">proclaims</span> laughter.</span>
+    <span class="sentence" data-idx="66">He <span class="tip" data-tip="slaps|拍打｜slap 是用手掌「啪」地拍。slaps his knees = 啪啪地拍自己的膝盖，笑得不行时人们常这样｜slap sb in the face 打某人耳光" data-level="超纲">slaps</span> his knees, <span class="tip" data-tip="guffawing|哈哈大笑｜课本注释：大笑。guffaw 是放开嗓子、毫不收敛的大笑，比 laugh 响得多｜超纲词｜笑有很多种：smile 微笑，laugh 笑，giggle 咯咯笑，guffaw 哈哈大笑" data-level="超纲">guffawing</span>.</span>
+    <div class="translation-inline">他听懂了我那最后一个乱七八糟的问题。“你怎么去山里？”他像鹦鹉学舌一样对我重复，几乎是在喊。这是一种全世界都有的想法：人家听不见、听不懂我们的语言时，我们就以为他们根本听不见。“你怎么上山里去？”这时一阵低低的笑声在他喉咙里滚动。“Me ta podia！”他喊道。他脸上每一道皱纹都在宣告着笑。他拍着自己的膝盖，哈哈大笑。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先占位 · 判断</span><span class="sb-core">It is an international assumption</span> <span class="sb-chip sb-ins-chip">什么时候 · 先跳过</span><span class="sb-ins">that when people don't hear and understand our language,</span> <span class="sb-chip sb-core-chip">想法的内容</span><span class="sb-core">we think they can't hear at all.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is an international assumption</em><span class="arrow">→</span>这是个全世界都有的想法（It 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>we think they can't hear at all</em><span class="arrow">→</span>想法的内容：我们觉得他们根本听不见</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>when people don't hear and understand our language</em><span class="arrow">→</span>什么时候这样想：当对方听不懂我们的语言时</div></div></div><div class="sb-tip">💡 It is ... that ... 里的 It 先占位，真正说的内容在 that 后面。这里 that 后面还插了一个 when，先跳过，直接读 we think ... 就行。</div></div>
+  </div>
+  <div class="paragraph" id="para-e1">
+    <span class="sentence" data-idx="67">How do you go to the mountains?</span>
+    <div class="translation-inline">你怎么去山里？</div>
+  </div>
+  <div class="paragraph" id="para-e2">
+    <span class="sentence" data-idx="68">Me ta podia. With your feet.</span>
+    <div class="translation-inline">Me ta podia（用你的脚）。</div>
+  </div>
+  <div class="paragraph" id="para-e3">
+    <span class="sentence" data-idx="69">Open the gate, go through it, close it behind you. And walk to the mountains.</span>
+    <div class="translation-inline">打开大门，穿过去，在身后把它关上。然后向山里走去。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（51个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="century" onclick="vocabClick(this.dataset.w)">century</span>
+          <span class="vocab-meaning">世纪，一百年</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the 14th century = 第十四个一百年（1300 年代），the 20th century = 二十世纪（1900 年代）。注意 21 世纪是从 2000 年开始的<br>高考常考：in the 21st century 在二十一世纪，for centuries 好几百年来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Among" onclick="vocabClick(this.dataset.w)">Among</span>
+          <span class="vocab-meaning">在……当中</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Among great travel writers were ... = 在伟大的游记作家当中有……。这句话是把「人」放到后面才说：先交代范围，再一个个点名，像「同学们当中有：小王、小李……」<br>among 用于三个以上的人或物，between 用于两个之间</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="journeyed" onclick="vocabClick(this.dataset.w)">journeyed</span>
+          <span class="vocab-meaning">旅行，行走</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">journey 你认识（旅程），这里当动词用：journeyed across Central Asia = 走着穿过了中亚<br>journey 和 journal（日记）都来自法语的 jour（一天）：一天一天走的路，一天一天写的记录<br>高考常考：a long journey 一段长途旅行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="widely" onclick="vocabClick(this.dataset.w)">widely</span>
+          <span class="vocab-meaning">广泛地，到很多地方</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wide 是「宽的」，加 -ly 变副词 widely = 范围很宽地。travelled widely = 到过很多地方<br>同一家：wide → widely → width（宽度）。widely known 广为人知，widely used 广泛使用，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="describe" onclick="vocabClick(this.dataset.w)">describe</span>
+          <span class="vocab-meaning">描述，形容</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">describe 是「把……用语言说出来」。How to describe Barba Andreas? = 怎么形容安德烈亚斯大叔才好呢？<br>同一家：describe → description 描述（名词）<br>作文常用：describe a picture 描述图片</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="thickness" onclick="vocabClick(this.dataset.w)">thickness</span>
+          <span class="vocab-meaning">粗，厚（的程度）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">thick 是「粗的、厚的」，加 -ness 变名词：thick → thickness，表示「……的样子」。接下来的 thickness、roughness、ugliness 是同一种变法<br>同一家：thick → thickness，rough → roughness，ugly → ugliness</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="roughness" onclick="vocabClick(this.dataset.w)">roughness</span>
+          <span class="vocab-meaning">粗糙</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">rough 是「粗糙的」（rough hands 粗糙的手），加 -ness 变名词。同一家：rough → roughness<br>rough 还有「大概的」意思：a rough idea 大概的想法，高考常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ugliness" onclick="vocabClick(this.dataset.w)">ugliness</span>
+          <span class="vocab-meaning">丑，难看</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ugly 是「丑的」，y 变 i 再加 -ness（像 happy → happiness）。同一家：ugly → ugliness<br>反义：beautiful → beauty</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="names" onclick="vocabClick(this.dataset.w)">names</span>
+          <span class="vocab-meaning">说出……的名字</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">name 平时是「名字」，这里当动词：names the plants = 把植物的名字一样一样说给她听。作者听不懂希腊语，老人就指着植物念名字<br>name sth after sb 以某人的名字命名</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lifts" onclick="vocabClick(this.dataset.w)">lifts</span>
+          <span class="vocab-meaning">抬起，举起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lift 是「抬」。lifts his bad leg up = 把受伤的那条腿抬起来<br>lift 在英国英语里还是「电梯」（美国说 elevator）<br>lift a box 搬起箱子，lift your hand 举手</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="remain" onclick="vocabClick(this.dataset.w)">remain</span>
+          <span class="vocab-meaning">仍然，保持（某种状态）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">remain sitting = 继续坐着，不动。remain + 形容词 / doing = 保持不变<br>同义：stay<br>高考常考：remain silent 保持沉默，remain calm 保持冷静</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bored" onclick="vocabClick(this.dataset.w)">bored</span>
+          <span class="vocab-meaning">厌烦的，腻了的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bored 是「人感到无聊」，boring 是「事让人觉得无聊」。bored with the view = 对风景看腻了<br>同一家：bore → bored → boring，高考常考这对词<br>be bored with / of 对……感到厌烦</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wisely" onclick="vocabClick(this.dataset.w)">wisely</span>
+          <span class="vocab-meaning">明智地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wise 是「聪明的、明智的」，加 -ly 变副词。which he wisely refuses to touch = 他明智地不肯去碰（那本书）<br>同一家：wise → wisely → wisdom 智慧</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="refuses" onclick="vocabClick(this.dataset.w)">refuses</span>
+          <span class="vocab-meaning">拒绝，不肯</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">refuse to do sth = 不肯做某事。refuses to touch = 不肯碰<br>同一家：refuse → refusal（名词，拒绝）<br>高考常考：refuse to do，不能写 refuse doing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="directly" onclick="vocabClick(this.dataset.w)">directly</span>
+          <span class="vocab-meaning">直接地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">direct 是「直接的」，directly 是副词。directly asks for something = 不绕弯子，直接要东西<br>反义：indirectly 间接地<br>同一家：direct → directly → direction 方向</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="raises" onclick="vocabClick(this.dataset.w)">raises</span>
+          <span class="vocab-meaning">举起，抬起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">raise 是「举高」，raises it to his lips = 把手心里的茶举到嘴边<br>raise your hand 举手，raise money 筹钱，raise a question 提出问题，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cries" onclick="vocabClick(this.dataset.w)">cries</span>
+          <span class="vocab-meaning">大声喊</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cry 平时是「哭」，这里是「大声叫」：「……！」he cries = 他喊道。看引号前后就能分清<br>shout 是喊，cry out 是喊出来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hand" onclick="vocabClick(this.dataset.w)">hand</span>
+          <span class="vocab-meaning">递给</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hand 平时是「手」，这里是动词：hand it to him = 把它递给他。hand sth to sb 把东西递给某人<br>hand in 上交（作业），hand out 分发，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hunger" onclick="vocabClick(this.dataset.w)">hunger</span>
+          <span class="vocab-meaning">饥饿，渴望</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hungry 是「饿的」，hunger 是名词「饿」。这里是比喻：对语言的「饥饿」，像饿了的人一样想要<br>同一家：hungry → hunger<br>作文好用：hunger for knowledge 渴求知识</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lead" onclick="vocabClick(this.dataset.w)">lead</span>
+          <span class="vocab-meaning">通向</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lead 平时是「带领」，这里是路「通到」哪里：Where does the path lead? = 这条小路通到哪儿？<br>lead to 通向；也可以是「导致」：lead to success，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="truly" onclick="vocabClick(this.dataset.w)">truly</span>
+          <span class="vocab-meaning">真正地，到底</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">true 是「真的」，truly 是副词（注意 e 去掉）。what is this place, truly = 这个地方到底是什么样的<br>书信结尾的 Yours truly（你真诚的）也是它，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="international" onclick="vocabClick(this.dataset.w)">international</span>
+          <span class="vocab-meaning">国际的，世界各国通用的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">inter-（在……之间）+ national（国家的）= 国与国之间的 = 国际的。an international assumption = 全世界人都会有的一种想法<br>同一家：nation → national → international<br>international school 国际学校</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tradition" onclick="vocabClick(this.dataset.w)">tradition</span>
+          <span class="vocab-meaning">传统</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a long tradition of travel writing = 游记这种写法有很长的传统，很早以前就有人写，一代一代传下来<br>traditional 传统的，你在课本里见过，tradition 是名词。同一家：tradition → traditional<br>作文常用：Chinese traditions 中国的传统</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="literature" onclick="vocabClick(this.dataset.w)">literature</span>
+          <span class="vocab-meaning">文学，文学作品</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">travel literature = 游记文学。这一页的栏目名 Literature Spot 就是「文学小栏目」<br>高考阅读常见：English literature 英国文学，a work of literature 一部文学作品</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="published" onclick="vocabClick(this.dataset.w)">published</span>
+          <span class="vocab-meaning">出版，发表</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">publish 是把书或文章印出来给大家看。She has published three books. 她出版了三本书<br>同一家：publish → publisher 出版社，publication 出版物<br>高考阅读常见：was published in 2020 于 2020 年出版</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="award-winning" onclick="vocabClick(this.dataset.w)">award-winning</span>
+          <span class="vocab-meaning">获奖的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">award 是「奖」，win 是「赢」，award-winning = 赢过奖的。an award-winning film 一部获奖电影<br>award 也能当动词「授予」：be awarded a prize 获奖<br>用连字符把两个词变成一个形容词，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unintelligible" onclick="vocabClick(this.dataset.w)">unintelligible</span>
+          <span class="vocab-meaning">听不懂的，没法理解的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">un-（不）+ intelligible（能被理解的）。老人说的是希腊语，作者一个字也听不懂<br>超纲词，靠上下文猜：后面作者马上去拿词典，就是因为听不懂<br>同一家：intelligent 聪明的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lap" onclick="vocabClick(this.dataset.w)">lap</span>
+          <span class="vocab-meaning">（坐着时的）大腿</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">还记得 laptop 吗？lap 就是你坐下来时，大腿并起来的那个平面，top 是上面 → 放在腿上的电脑<br>on my lap 在我的大腿上</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="aims" onclick="vocabClick(this.dataset.w)">aims</span>
+          <span class="vocab-meaning">把……对准</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">aim 作名词是「目标」（My aim is to ...），作动词是「瞄准」。aims the cane = 把拐杖对准那块石头<br>aim at 瞄准，aim to do 打算做</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="effectively" onclick="vocabClick(this.dataset.w)">effectively</span>
+          <span class="vocab-meaning">实际上，其实</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effect 是「效果」，effectively 在这里 = 从效果上看 = 实际上就是。what is, effectively, my front yard = 其实就相当于我的前院<br>这里不是「有效地」。前后有逗号、放在句子中间的 effectively，常常是「实际上」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="familiar" onclick="vocabClick(this.dataset.w)">familiar</span>
+          <span class="vocab-meaning">熟悉的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">family 是家，familiar = 像家里人一样熟。how familiar it must be to him = 这景色对他来说一定熟得不能再熟了（must be = 一定是）<br>be familiar to sb 对某人来说很熟悉；be familiar with sth 某人熟悉某物，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="re-acquire" onclick="vocabClick(this.dataset.w)">re-acquire</span>
+          <span class="vocab-meaning">重新获得</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ acquire（获得，学到）。re-acquire = 再一次拥有<br>acquire 是通过努力得到知识、技能：acquire knowledge 获得知识，高考常考<br>re- 表示「再」：rewrite 重写，rebuild 重建</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="desire" onclick="vocabClick(this.dataset.w)">desire</span>
+          <span class="vocab-meaning">欲望，渴望</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">desire = 非常想要某样东西的心情。Every desire begins and ends with a word. = 每个想要的东西，都从一个词开始，也靠一个词结束，意思是想要什么，都得先能「说出来」<br>同义：wish，want<br>作文：a strong desire to learn 强烈的求知欲</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="path" onclick="vocabClick(this.dataset.w)">path</span>
+          <span class="vocab-meaning">小路，小径</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">path 是人走出来的窄路，比 road 窄。mountain path 山间小路<br>follow the path 沿着小路走</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a mixture of" onclick="vocabClick(this.dataset.w)">mixture</span>
+          <span class="vocab-meaning">混合物；混合</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">mix 是「混合」，mixture 是混在一起的东西。a mixture of A and B = A 和 B 的混合。<br>同一家：mix → mixture，mixed 混合的 &nbsp;·&nbsp; 作文好用：a mixture of joy and worry 又高兴又担心</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="philosophy" onclick="vocabClick(this.dataset.w)">philosophy</span>
+          <span class="vocab-meaning">哲学</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">研究人生和世界「到底是怎么回事」的学问。philo 是「爱」，sophy 是「智慧」，合起来 = 爱智慧<br>超纲词，认识就好<br>philosopher 哲学家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fiction" onclick="vocabClick(this.dataset.w)">fiction</span>
+          <span class="vocab-meaning">小说，虚构的故事</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">fiction 是编出来的故事，和真人真事相对。science fiction 科幻小说<br>高考阅读常见：fiction 和 non-fiction 的区别就是「编的」和「真的」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="poet" onclick="vocabClick(this.dataset.w)">poet</span>
+          <span class="vocab-meaning">诗人</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">poem 你认识（一首诗），poet = 写诗的人。同一家：poem → poet → poetry（诗歌的总称）<br>teacher 老师，writer 作家，poet 诗人，都是表示「人」的词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="greeting" onclick="vocabClick(this.dataset.w)">greeting</span>
+          <span class="vocab-meaning">问候语，打招呼</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">greet 是「向……打招呼」，greeting 是打招呼时说的话，像 Hello、Good morning<br>同一家：greet → greeting。作文里写信的开头问候就是 greetings</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dimensions" onclick="vocabClick(this.dataset.w)">dimensions</span>
+          <span class="vocab-meaning">尺寸，大小</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">dimension 是量出来的长、宽、高。its dimensions = 它的大小<br>three-dimensional 三维的（3D）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cloth" onclick="vocabClick(this.dataset.w)">cloth</span>
+          <span class="vocab-meaning">布，布料</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">a piece of cloth 一块布。cloth 是布料本身，clothes 是衣服，别混<br>tablecloth 桌布</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shade" onclick="vocabClick(this.dataset.w)">shade</span>
+          <span class="vocab-meaning">阴凉处，背阴的地方</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">in the shade = 在太阳晒不到的地方。sit in the shade 坐在阴凉处<br>shade 和 shadow（影子）是一家人，shadow 在这一段的最后一句里就出现了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shifting" onclick="vocabClick(this.dataset.w)">shifting</span>
+          <span class="vocab-meaning">慢慢挪动，来回走动</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">shift 是「移动、转换」。shifting in my front yard = 在这块地上慢慢踱来踱去<br>shift 还有「轮班」的意思：night shift 夜班</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="motion" onclick="vocabClick(this.dataset.w)">motion</span>
+          <span class="vocab-meaning">动作</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">motion 是「动、运动」。a motion = 一个动作。pantomimes a motion = 比划出一个动作<br>in motion 在运动中，slow motion 慢动作</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="grabs" onclick="vocabClick(this.dataset.w)">grabs</span>
+          <span class="vocab-meaning">一把抓住</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">grab 是「快速地抓」。grabs the tea-pot = 一把抓起茶壶<br>grab a bite 随便吃点东西，grab a seat 找个座位坐<br>比 take 更快更用力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tea-pot" onclick="vocabClick(this.dataset.w)">tea-pot</span>
+          <span class="vocab-meaning">茶壶</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tea 是茶，pot 是壶（flower pot 花盆，pot 是装东西的器皿）<br>也可以写成一个词 teapot</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pours" onclick="vocabClick(this.dataset.w)">pours</span>
+          <span class="vocab-meaning">倒（液体）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">pour tea into a cup 往杯里倒茶。pours tea into the palm = 把茶倒进手心里<br>pour 还能形容大雨：It is pouring. 倾盆大雨</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="demanding" onclick="vocabClick(this.dataset.w)">demanding</span>
+          <span class="vocab-meaning">要求，索要</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">demand 是「强烈要求」，比 ask 语气强，不客气。demanding a cup = 要一杯茶，一副不容拒绝的样子<br>demand 也是名词：in demand 需求大，高考常考 demand that ... 要求……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Embarrassed" onclick="vocabClick(this.dataset.w)">Embarrassed</span>
+          <span class="vocab-meaning">尴尬的，难为情的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">embarrass 是「使人尴尬」，embarrassed = 觉得丢脸、不好意思。作者终于明白老人要的是茶，对自己半天没懂很不好意思<br>拼写：两个 r，两个 s<br>embarrassed 修饰人，embarrassing 修饰事<br>同一家：embarrass → embarrassed → embarrassing → embarrassment</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="greedy" onclick="vocabClick(this.dataset.w)">greedy</span>
+          <span class="vocab-meaning">贪心的，贪婪的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">greedy 是总觉得不够、还想要更多，像吃东西停不下来。the greedy hunger of a child = 小孩子那种什么都想要、怎么都吃不饱的劲儿<br>同一家：greed（贪心）→ greedy<br>be greedy for 贪图……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="assumption" onclick="vocabClick(this.dataset.w)">assumption</span>
+          <span class="vocab-meaning">想当然的看法，假设</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">assume 是「想当然地认为」，assumption 是名词。It is an assumption that ... = 人们总以为……，但不一定对<br>同一家：assume → assumption<br>高考阅读常见：make an assumption 做出假设</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出老人想要什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：读游记，抓「看到了什么」和「怎么沟通的」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这一页有两块：前面是介绍游记的小段，后面是一篇真正的游记选段。游记没有「标准答案式」的论点，读的时候可以自己问三个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 「我」在哪儿，看到、听到了什么？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">先按顺序数：作者坐在小屋外，听到 <em>hooves knock against the stones</em>，老人大喊一句，茶洒在腿上，然后看到驴和老人。游记里常常是现在时、一个镜头接一个镜头，像一部小电影。高考细节题爱问「先发生什么、后发生什么」，数一遍顺序就不会乱。</p>
+    <p style="margin-bottom:6px;"><strong>② 语言不通，两个人是怎么沟通的？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">作者听不懂，老人就比划：先用拐杖指桌子，指书；作者递书他不碰；再 <em>pokes his finger against his chest</em>；最后把茶倒进手心，举到嘴边，喊 <em>Ena poteeri</em>。读到这里你会发现，动作词（points, pantomimes, pokes, grabs, pours, raises, bangs）连起来，就是一个人急着要茶的全过程。</p>
+    <p style="margin-bottom:6px;"><strong>③ 结尾有没有一个「小转弯」？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">作者憋了一大堆问题，最后只问出一句：怎么去山里？老人学着她的话大声重复，笑了起来，答案只是 <em>With your feet</em>，用脚走。再对照倒数第二小段 <em>It is an international assumption ...</em>，你会看出作者在笑自己：我们总以为对方听不懂，就是听不见。这种「前面忙得团团转、结尾一句话点开」的写法，值得留意。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">... dates back to ...</div><div class="writing-phrase-cn">可追溯到……</div><div class="writing-phrase-src">原句：<em>It dates back to the 14th century with Sir John Mandeville’s Travels.</em></div><div class="writing-phrase-use">作文套用：The custom <em>dates back to</em> the Tang Dynasty. 介绍一种传统、一个节日的历史，用它比 It began ... 好看。</div></div><div class="writing-phrase"><div class="writing-phrase-en">a mixture of A, B and C</div><div class="writing-phrase-cn">A、B、C 的混合</div><div class="writing-phrase-src">原句：<em>travel books are a mixture of anthropology, philosophy and fiction</em></div><div class="writing-phrase-use">作文套用：My feelings were <em>a mixture of</em> joy and worry. 写心情复杂时好用，比 both ... and 更有画面。</div></div><div class="writing-phrase"><div class="writing-phrase-en">As though + 形容词，主语 + 动词</div><div class="writing-phrase-cn">好像……似的</div><div class="writing-phrase-src">原句：<em>As though bored with the view, he turns back to me and says ...</em></div><div class="writing-phrase-use">作文套用：<em>As though</em> tired, he leaned against the wall. 描写人物的神态，一个 as though 就能加一层「看起来像」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Embarrassed, I + 动作</div><div class="writing-phrase-cn">（心情）……，我……</div><div class="writing-phrase-src">原句：<em>Embarrassed, I jump up and go into the little house for another cup.</em></div><div class="writing-phrase-use">作文套用：<em>Excited</em>, I ran to the door. 句首先放一个表示心情的词，再写动作，读故事续写时很常用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Smiling but clearly frustrated, he ...</div><div class="writing-phrase-cn">虽然笑着，却明显很着急，他……</div><div class="writing-phrase-src">原句：<em>Finally, smiling but clearly frustrated, he grabs the tea-pot ...</em></div><div class="writing-phrase-use">作文套用：<em>Smiling but clearly nervous</em>, she opened the box. 用一个短语写出两种互相拉扯的表情，人物一下子立起来。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Sitting on ..., he/she ...</div><div class="writing-phrase-cn">坐在……上，他/她……</div><div class="writing-phrase-src">原句：<em>Sitting on a milk crate, he lifts his bad leg up to rest on a stone.</em></div><div class="writing-phrase-use">作文套用：<em>Sitting on the bench</em>, she watched the children play. 先交代人在哪里、什么姿势，再说他做的事，写场景时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">writes extensively about ...</div><div class="writing-phrase-cn">大量写到……</div><div class="writing-phrase-src">原句：<em>In her books, she writes extensively about her experiences in Canada, Greece and Thailand.</em></div><div class="writing-phrase-use">作文套用：He <em>writes extensively about</em> life in the countryside. 介绍作者或作品时，比 writes a lot about 正式得多。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Finally</span><span class="conn-item">Once more</span><span class="conn-item">Now</span><span class="conn-item">Because</span><span class="conn-item">As though</span><div class="conn-note">Finally 是「终于」，Once more 是「又一次」，Now 把读者带到眼前的这一刻，Because 解释原因。写故事时，用它们把动作一个接一个串起来</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "There is a long tradition of travel writing in English.",
+  "It dates back to the 14th century with Sir John Mandeville’s Travels.",
+  "In the 18th century, travel literature started to become popular.",
+  "Among great travel writers of the 20th century were: Robert Byron who journeyed across Central Asia; Freya Stark who travelled widely in Arab countries; Bruce Chatwin whose travel books are a mixture of anthropology, philosophy and fiction.",
+  "Karen Connelly was born in Alberta, Canada.",
+  "She is a travel writer and poet.",
+  "She has published award-winning travel books such as Touch the Dragon: A Thai Journal and One Room in a Castle.",
+  "In her books, she writes extensively about her experiences in Canada, Greece and Thailand.",
+  "The sleek black donkey is called Marcos, and the old man who rides him is called Andreas.",
+  "They appear early one morning while I am sitting outside, my back against the wall of the spitaki, a cup of tea cradled in my hands.",
+  "The gate is on the other side of the house, out of immediate view.",
+  "I hear hooves knock against the stones that mark the threshold of the gate.",
+  "To give me warning, the old man shouts some unintelligible greeting that scares me out of my wits.",
+  "I spill tea on my lap.",
+  "“Kaleemera,” he says gruffly, with a cautious smile.",
+  "“Kaleemera,” I return the greeting and reach for my dictionary.",
+  "He pulls his cane from its resting place in the ropes of the saddle, maneuvers Marcos to a stone, where he aims the cane, then slides off the donkey’s back.",
+  "His lower left leg and foot are deformed; the foot fits into a black boot cut open to accommodate its dimensions.",
+  "How to describe Barba Andreas, the old shepherd?",
+  "A yellow piece of cloth is wrapped around his head of white hair.",
+  "He has a big white moustache, blue eyes, a dandy’s flower stuck in the lapel of his green army jacket.",
+  "Hands.",
+  "What will I love most here, what will I dream about years later, to return me to this place?",
+  "The hands of the islanders.",
+  "Their thickness, their roughness, their ugliness.",
+  "Nails broken below the quick.",
+  "Scars.",
+  "Missing fingertips and lines of dirt.",
+  "Barba Andreas names the plants for me, pointing with his cane and leaning down to pluck off the chamomile blooms.",
+  "Sitting on a milk crate, he lifts his bad leg up to rest on a stone.",
+  "I remain sitting against the house in the shade.",
+  "We both take in the view before us: slender Marcos, eating my melon rinds and shifting in what is, effectively my front yard: poppies; olive trees; the curved and plummeting body of the land, its shapes of green, sage-green, yellow, almond; rose and purple and gray shadow.",
+  "The sky opens over everything like wide blue hands.",
+  "And all around us, lassoing the entire island, the sea.",
+  "A bearish sound comes from Barba Andreas’ throat.",
+  "As though bored with the view — how familiar it must be to him — he turns back to me and says something I don’t understand.",
+  "He points in my direction with his cane.",
+  "Is he pointing to the low table between us?",
+  "I look at the table.",
+  "Is he pointing to my books on the table?",
+  "I offer him a book, which he wisely refuses to touch.",
+  "He pantomimes a motion, but I don’t understand.",
+  "Once more, he directly asks for something and pokes his finger against his chest.",
+  "I don’t understand.",
+  "Finally, smiling but clearly frustrated, he grabs the tea-pot with one large hand, pours tea into the palm of the other, and raises it to his lips.",
+  "“Ena poteeri!” he cries, and bangs his cane on the ground, demanding a cup.",
+  "Embarrassed, I jump up and go into the little house for another cup.",
+  "I come out, pour tea, hand it to him.",
+  "He waves away my apologies.",
+  "He drinks the tea in one go.",
+  "How many Greek words do I know now?",
+  "How many?",
+  "Not enough, never enough.",
+  "To learn another language one must re-acquire the greedy hunger of a child.",
+  "I want, I want, I want.",
+  "Every desire begins and ends with a word.",
+  "I want to ask a thousand questions.",
+  "Where does the path behind the house lead and who lived here before and how do you make cheese and are the sheep in the neighbouring field yours and what is this place, truly, and how do I go to the mountains behind the house?",
+  "Because there is a gate closing off the field that leads to the mountains, and I am afraid to walk through it.",
+  "He understands my last, garbled question.",
+  "“How do you go to the mountains?” he parrots back to me, almost shouting.",
+  "It is an international assumption that when people don’t hear and understand our language, we think they can’t hear at all.",
+  "“How do you go up to the mountains?”",
+  "Now a slow laugh rumbles in his throat.",
+  "“Me ta podia!” he cries.",
+  "Every line of his face proclaims laughter.",
+  "He slaps his knees, guffawing.",
+  "How do you go to the mountains?",
+  "Me ta podia. With your feet.",
+  "Open the gate, go through it, close it behind you. And walk to the mountains."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U9LIT/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u9lit_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u9lit_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u9lit_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

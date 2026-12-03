@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必一 · Unit 3 · The Necklace</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必一 · Unit 3 · The Necklace</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第一册 · Unit 3 Conservation · 文学欣赏</div>
+  <div class="passage-subtitle">The Necklace</div>
+
+  <div class="restaurant-name">Guy de Maupassant</div>
+  <div class="paragraph" id="para-bio">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Guy de Maupassant|居伊·德·莫泊桑（1850—1893）｜法国作家，擅长写短篇小说，《项链》就是他写的" data-pn="1" data-level="超纲">Guy de Maupassant</span> (1850–1893) was a writer who was successful and popular <span class="tip" data-tip="in his own time|在他那个年代｜own time = 他自己生活的时代。successful and popular in his own time = 在他生活的年代又成功又受欢迎｜言外之意：现在的人不一定都知道他了，但那时他很红">in his own time</span>.</span>
+    <span class="sentence" data-idx="1">Maupassant grew up in <span class="tip" data-tip="Normandy|诺曼底｜法国西北部靠海的一个地区" data-pn="1" data-level="超纲">Normandy</span>, France within an <span class="tip" data-tip="aristocratic|贵族的｜aristocrat 是贵族，加 -ic 变形容词。an aristocratic family = 有爵位、有地位的名门家族｜超纲词，认识就好：后面他妈妈能把他介绍给大作家，说明家里有点身份" data-level="超纲">aristocratic</span> family.</span>
+    <span class="sentence" data-idx="2">His parents <span class="tip" data-tip="separated|分开了，分居了｜separate 是「分开」，把东西分成两份就是 separate。His parents separated = 他的父母不在一起生活了｜形容词读 /seprət/：separate rooms 分开的房间。作文好用：separate A from B 把 A 和 B 分开">separated</span> when he was eleven.</span>
+    <span class="sentence" data-idx="3">His mother <span class="tip" data-tip="introduced Maupassant to her friend|把莫泊桑介绍给她的朋友｜introduce A to B = 把 A 介绍给 B 认识。introduce yourself 自我介绍｜后面故事里还有 want to be introduced to her = 想被介绍给她认识，都是这个用法。名词 introduction 介绍。高考常考" data-level="超纲">introduced Maupassant to her friend</span>, <span class="tip" data-tip="Gustave Flaubert|古斯塔夫·福楼拜（1821—1880）｜法国著名小说家，代表作《包法利夫人》" data-pn="1" data-level="超纲">Gustave Flaubert</span>, one of the most famous <span class="tip" data-tip="19th century|19 世纪｜century 是「一百年」，19th century = 1801 到 1900 年。the 21st century 21 世纪，就是我们现在｜a century 一个世纪，centuries 好几个世纪">19th century</span> writers.</span>
+    <span class="sentence" data-idx="4">Flaubert <span class="tip" data-tip="tutored|（私下）辅导，指导｜tutor 是「家教」，也是动词「当家教教某人」。Flaubert tutored him = 福楼拜亲自教他怎么写作｜a private tutor 私人家教。高考阅读里常见" data-level="超纲">tutored</span> him and brought him into French <span class="tip" data-tip="literary circles|文学圈｜literature 是「文学」，literary = 文学的。circle 是「圈子」，circles = 一群志同道合的人。literary circles = 文学圈，作家们聚在一起的那个圈子｜同一家：literature 文学 → literary 文学的。后面还有 form of literature 和 literary career" data-level="拓展">literary circles</span> where he met other famous writers such as <span class="tip" data-tip="Turganev|屠格涅夫｜俄国著名作家（书里的拼写是 Turganev）" data-pn="1" data-level="超纲">Turganev</span> and <span class="tip" data-tip="Zola|左拉｜法国著名作家，和莫泊桑是同时代的人" data-pn="1" data-level="超纲">Zola</span>.</span>
+    <span class="sentence" data-idx="5">Although Maupassant’s <span class="tip" data-tip="literary circles|文学圈｜literature 是「文学」，literary = 文学的。circle 是「圈子」，circles = 一群志同道合的人。literary circles = 文学圈，作家们聚在一起的那个圈子｜同一家：literature 文学 → literary 文学的。后面还有 form of literature 和 literary career" data-level="拓展">literary</span> <span class="tip" data-tip="career|职业生涯｜career 是一个人做某一行的整段经历。literary career = 写作的生涯。his career was short = 他做作家的时间不长｜高考作文常见：a career in medicine 从医的职业生涯" data-level="拓展">career</span> was short, about 10 years, he was <span class="tip" data-tip="extremely|极其，非常｜extreme 是「极端的」，加 -ly 变副词 extremely = 到了极端地 = 非常。extremely successful = 极其成功｜比 very 更强，作文里把 very 换成 extremely，句子马上有力" data-level="选必">extremely</span> successful.</span>
+    <span class="sentence" data-idx="6">At that time the <span class="tip" data-tip="short story|短篇小说｜short 是短，story 是故事，short story = 篇幅短的小说。书里的《项链》就是一篇 short story｜novel 是长篇小说。高考阅读里常有故事类文章">short story</span> was a very popular <span class="tip" data-tip="form of literature|一种文学形式｜form 在这里是「形式、种类」。a popular form of literature = 一种很受欢迎的文学形式。form 还有「表格」：fill in the form 填表｜高考常考：form 的几个意思——形式、表格、形成" data-level="选必">form of literature</span> and Maupassant’s work was <span class="tip" data-tip="well received|受欢迎的，反响好的｜receive 是「收到」，be well received = 被很好地接受了。His work was well received = 他的作品大受欢迎｜反过来 badly received 反响差。高考阅读常见，评价一本书、一部电影时用">well received</span>, becoming a <span class="tip" data-tip="best seller|畅销书｜best 最好的 + seller 卖的东西 = 卖得最好的书。becoming a best seller = 成了畅销书｜也写作 bestseller。高考阅读话题：a best-selling novel 畅销小说">best seller</span> almost <span class="tip" data-tip="overnight|一夜之间｜over（越过）+ night（夜晚）= 过了一夜就……。almost overnight = 几乎是一夜之间｜The singer became famous overnight. 这位歌手一夜成名。形容词也能用：an overnight success 一夜成功">overnight</span>.</span>
+    <span class="sentence" data-idx="7">By the 1880s, <span class="tip" data-tip="however|然而，不过｜转折用的。放在句中，前后都有逗号：By the 1880s, however, he had become very ill = 但到了 19 世纪 80 年代，他病得很重了｜同义 but，但更书面，作文里转折时常用">however</span>, he had become very ill and died in hospital just before his 43rd birthday.</span>
+    <span class="sentence" data-idx="8">“The <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">Necklace</span>” became one of the most famous of his <span class="tip" data-tip="short story|短篇小说｜short 是短，story 是故事，short story = 篇幅短的小说。书里的《项链》就是一篇 short story｜novel 是长篇小说。高考阅读里常有故事类文章">short stories</span>.</span>
+    <div class="translation-inline">居伊·德·莫泊桑（1850—1893）是一位在他那个年代既成功又受欢迎的作家。莫泊桑在法国诺曼底长大，出身于一个贵族家庭。他十一岁时，父母分开了。母亲把莫泊桑介绍给她的朋友古斯塔夫·福楼拜，福楼拜是19世纪最著名的作家之一。福楼拜指导他，并把他带进法国文学圈，在那里他结识了屠格涅夫和左拉等其他著名作家。莫泊桑的文学生涯虽然很短，只有大约十年，但他极其成功。在那个时代，短篇小说是一种非常流行的文学形式，莫泊桑的作品大受欢迎，几乎一夜之间成了畅销书。然而到了19世纪80年代，他病得很重，在临近43岁生日之前于医院去世。《项链》成了他最著名的短篇小说之一。</div>
+  </div>
+  <div class="restaurant-name">The Necklace</div>
+  <div class="paragraph" id="para-s1">
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="Mathilde Loisel|玛蒂尔德·路瓦赛尔｜故事的女主人公，一位年轻漂亮的女子" data-pn="1" data-level="超纲">Mathilde Loisel</span>, a beautiful woman is <span class="tip" data-tip="miserable|痛苦的，悲惨的｜比 unhappy 更重，是「难过得不行」。be miserable with her life = 对自己的生活痛苦不堪｜misery 是名词「痛苦」，后面 black misery 就是它。天气也能 miserable：miserable weather 糟糕的天气" data-level="超纲">miserable</span> with her life.</span>
+    <span class="sentence complex" data-idx="10">Although from a family of <span class="tip" data-tip="clerks|职员，办事员｜在办公室做文件、账目这类小事的普通上班族。a bank clerk 银行职员｜故事里她嫁的丈夫也是 clerk，所以家境一般" data-level="拓展">clerks</span>, she always feels she has <span class="tip" data-tip="fallen from a higher station|从更高的地位掉了下来｜station 平时是「车站」，这里是老式用法：社会地位。a higher station = 更高的社会阶层。fall from = 从高处掉下来｜意思：她总觉得自己本该是上层人，被命运「降」到了现在的位置。这句话加了引号，是她自己心里的想法">“fallen from a higher station”</span> and <span class="tip" data-tip="longs to be part of|渴望成为……的一员｜long to do = 非常想做，比 want 强烈得多，带着「盼着、想着」的味道。long for sth 渴望某物｜后面 the world she longs to be part of 又出现一次｜高考常考：long to do / long for。part of = 一部分，be part of = 成为……里的一员">longs to be part of</span> the <span class="tip" data-tip="upper class|上层社会｜class 是「阶层」，upper 是「上面的」。upper class = 有钱有地位的一层。接着有 middle-class 中产阶层，还有 lower class 下层｜the upper class 要用 the" data-level="选必">upper class</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">背景 · 先跳过</span><span class="sb-rest">Although from a family of clerks,</span> <span class="sb-chip sb-core-chip">她觉得</span><span class="sb-core">she always feels she has “fallen from a higher station”</span> <span class="sb-chip sb-core-chip">还渴望</span><span class="sb-core">and longs to be part of the upper class.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>she always feels she has “fallen from a higher station”</em><span class="arrow">→</span>她总觉得自己是从更高的地位掉下来的</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and longs to be part of the upper class</em><span class="arrow">→</span>and 后面再加一件：还渴望成为上层社会的一员</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Although from a family of clerks</em><span class="arrow">→</span>虽然她出身普通职员家庭</div></div></div><div class="sb-tip">💡 feel / think / know 后面常直接跟一整句话（没有 that），那就是「感觉到的内容」。Although 开头的一块，先当背景放一边，读完主干再回来。</div></div>
+    <div class="analysis" id="analysis-10"><p>先找主干：she always feels she has fallen from a higher station and longs to be part of the upper class。她总觉得自己是从更高的地位掉下来的，还一心想回到上层社会。feels 后面没有 that，但后面整句话就是她心里的感觉。</p><p>开头 Although from a family of clerks，意思是「虽然出身职员家庭」，是在交代背景：她其实不是出身上层。这句读通了，你就明白了她为什么总是不满足。</p></div>
+    <span class="sentence" data-idx="11">With no <span class="tip" data-tip="prospect|前景，指望｜prospect = 往前看能看到的东西。no prospect of meeting these dreams = 看不到实现这些梦想的指望｜the prospect of 对……的预期（后面第七段还有 the prospect of all the physical sacrifices = 想到要吃的那些苦）。高考阅读常见：job prospects 就业前景" data-level="拓展">prospect</span> of meeting these dreams she marries a <span class="tip" data-tip="middle-class|中产阶级的｜middle 是中间，class 是阶层。中间那一层，不穷也不富｜写成 middle-class 连起来修饰后面的 clerk">middle-class</span> <span class="tip" data-tip="Parisian|巴黎的，巴黎人｜Paris 是法国首都巴黎，加 -ian 就是「巴黎的、巴黎人」。Parisian clerk = 巴黎的小职员｜类似：Italy → Italian，Asia → Asian" data-level="超纲">Parisian</span> <span class="tip" data-tip="clerks|职员，办事员｜在办公室做文件、账目这类小事的普通上班族。a bank clerk 银行职员｜故事里她嫁的丈夫也是 clerk，所以家境一般" data-level="拓展">clerk</span>.</span>
+    <span class="sentence" data-idx="12">This leaves her unhappy, <span class="tip" data-tip="suffering from|受……之苦｜suffer 是「受苦」，suffer from sth = 为某事所苦。suffering from what she thinks as a life of poverty = 为她认为的穷日子所苦｜suffer from a cold 感冒，suffer from headaches 头疼。高考常考" data-level="选必">suffering from</span> what she thinks as a life of <span class="tip" data-tip="poverty|贫穷｜poor 是穷，名词是 poverty。a life of poverty = 穷日子｜同一家：poor 穷 → poverty 贫穷。anti-poverty 反贫困。注意她觉得自己穷，其实丈夫的收入够用，下一句就告诉你" data-level="超纲">poverty</span>.</span>
+    <span class="sentence" data-idx="13">Although her husband’s <span class="tip" data-tip="income|收入｜in（进来）+ come（来）= 进来的钱 = 收入。a high income 高收入，low income 低收入｜monthly income 月收入。高考话题常见：income 是不可数名词" data-level="选必">income</span> is <span class="tip" data-tip="sufficient|足够的｜= enough，更书面。sufficient for their needs = 够他们用的｜be sufficient for 对……足够。反义 insufficient 不足的。高考阅读里 enough 常被 sufficient 替换" data-level="选必">sufficient</span> for their needs, Mathilde still dreams of being <span class="tip" data-tip="wealthy|富有的｜wealth 是「财富」，加 -y 变形容词。a wealthy man = 有钱的男人。dream of being wealthy = 梦想变得有钱｜同义 rich，wealthy 更书面。同一家：health 健康也是 -th 结尾，别搞混" data-level="超纲">wealthy</span>.</span>
+    <span class="sentence" data-idx="14">Mathilde <span class="tip" data-tip="focuses on|把注意力放在……上｜focus 像照相机对焦：把镜头对准一个地方。focus on sth = 专注于某事。focus on her lack of possessions = 眼睛只盯着自己没有的东西｜高考作文常用：focus on your study 专心学习" data-level="选必">focuses on</span> her <span class="tip" data-tip="lack of|缺少｜lack 名词 = 缺乏。her lack of possessions = 她没有的那些东西｜lack of sleep 睡眠不足，lack of money 缺钱。也能当动词：lack confidence 缺乏自信。高考高频" data-level="拓展">lack of</span> <span class="tip" data-tip="possessions|财产，所有物｜possess 是「拥有」，possession 是拥有的东西，常用复数 possessions。her lack of possessions = 她缺少的那些好东西｜同一家：possess 拥有 → possession 财物。作文里「私人物品」就是 personal possessions" data-level="拓展">possessions</span> such as <span class="tip" data-tip="gowns|（女式）长礼服｜参加舞会、晚宴时穿的漂亮长裙。a ball gown 舞会礼服（后文会出现）｜超纲词，和 jewellery 并列，一看就知道是贵重的衣服" data-level="超纲">gowns</span> and <span class="tip" data-tip="jewellery|珠宝首饰｜项链、戒指、耳环合起来叫 jewellery，不可数名词，不加 s｜英式拼写（美式 jewelry）。同一家：jeweller 珠宝商（后面第七段会出现）→ jewellery 首饰" data-level="超纲">jewellery</span> <span class="tip" data-tip="instead of|而不是……｜instead of + doing/名词 = 不做……反而做……。instead of enjoying the life she has = 不去享受她已有的生活，反而盯着没有的｜高考常考：Let us walk instead of taking a bus. 我们步行，不坐公交">instead of</span> enjoying the life she has.</span>
+    <span class="sentence" data-idx="15">She even becomes <span class="tip" data-tip="jealous|嫉妒的｜be jealous of sb = 嫉妒某人。She becomes jealous of her friend = 她开始嫉妒她的朋友｜envious 同义。注意：jealous of 后面是人或他人拥有的东西。高考常考搭配 be jealous of" data-level="超纲">jealous</span> of her school friend, <span class="tip" data-tip="Madame Forestier|福雷斯蒂埃夫人｜玛蒂尔德的同学，嫁了有钱人。Madame 是法语里对已婚女士的称呼，相当于 Mrs" data-pn="1" data-level="超纲">Madame Forestier</span>, who has married a <span class="tip" data-tip="wealthy|富有的｜wealth 是「财富」，加 -y 变形容词。a wealthy man = 有钱的男人。dream of being wealthy = 梦想变得有钱｜同义 rich，wealthy 更书面。同一家：health 健康也是 -th 结尾，别搞混" data-level="超纲">wealthy</span> man.</span>
+    <div class="translation-inline">玛蒂尔德·路瓦赛尔是个漂亮的女人，却对自己的生活痛苦不堪。虽然出身职员家庭，她总觉得自己是从“更高的地位”上掉下来的，一心渴望成为上层社会的一员。由于看不到实现这些梦想的指望，她嫁给了一个巴黎的中产阶级小职员。这让她很不快乐，为她所认为的穷日子所苦。尽管她丈夫的收入足够他们的需要，玛蒂尔德仍然梦想着变得富有。她把心思放在自己缺少的东西上，比如礼服和首饰，而不是享受已有的生活。她甚至开始嫉妒自己的同学福雷斯蒂埃夫人，因为对方嫁给了一个有钱人。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">背景 · 先跳过</span><span class="sb-rest">Although from a family of clerks,</span> <span class="sb-chip sb-core-chip">她觉得</span><span class="sb-core">she always feels she has “fallen from a higher station”</span> <span class="sb-chip sb-core-chip">还渴望</span><span class="sb-core">and longs to be part of the upper class.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>she always feels she has “fallen from a higher station”</em><span class="arrow">→</span>她总觉得自己是从更高的地位掉下来的</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and longs to be part of the upper class</em><span class="arrow">→</span>and 后面再加一件：还渴望成为上层社会的一员</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Although from a family of clerks</em><span class="arrow">→</span>虽然她出身普通职员家庭</div></div></div><div class="sb-tip">💡 feel / think / know 后面常直接跟一整句话（没有 that），那就是「感觉到的内容」。Although 开头的一块，先当背景放一边，读完主干再回来。</div></div>
+  </div>
+  <div class="paragraph" id="para-s2">
+    <span class="sentence" data-idx="16">One evening, the <span class="tip" data-tip="triumphant|扬扬得意的（书中注释）｜triumph 是「胜利」，triumphant = 像打了胜仗一样得意。the triumphant Monsieur Loisel = 一脸得意的路瓦赛尔先生，因为他觉得自己带回了一份好礼物｜你可以想象他举着请柬回家的样子" data-level="超纲">triumphant</span> <span class="tip" data-tip="Monsieur Loisel|路瓦赛尔先生｜玛蒂尔德的丈夫。Monsieur 是法语里的「先生」，相当于 Mr" data-pn="1" data-level="超纲">Monsieur Loisel</span> comes home and hands her an <span class="tip" data-tip="invitation|请柬，邀请｜invite 是「邀请」，名词 invitation。hand her an invitation = 递给她一张请柬｜accept an invitation 接受邀请，decline / turn down an invitation 谢绝邀请。同一家：invite → invitation。作文里写邀请信常用">invitation</span> to a <span class="tip" data-tip="ball|舞会｜ball 平时是球，这里是「正式的大型舞会」，大家穿礼服跳舞。故事里的舞会很重要｜注意看上下文：invitation to a ball 里不可能是球，是舞会">ball</span> at the <span class="tip" data-tip="Ministry of Public Instruction|公共教育部｜法国政府的一个部门，管学校和教育。丈夫就在这里上班｜ministry 是政府的「部」，minister 是它的部长，后面舞会上出现的 the minister 就是部长。同一家：ministry 部 → minister 部长" data-pn="1" data-level="拓展">Ministry of Public Instruction</span> where he works.</span>
+    <span class="sentence" data-idx="17">Mathilde <span class="tip" data-tip="surprises|使惊讶｜surprise 当动词是「让人吃惊」。Mathilde surprises him by refusing to go = 玛蒂尔德拒绝去，让他大吃一惊｜by + doing = 通过做……。be surprised at 对……感到惊讶，作文好用：To my surprise... 令我吃惊的是……">surprises</span> him by <span class="tip" data-tip="refusing|拒绝｜refuse to do sth = 拒绝做某事。refuse 的名词是 refusal｜别和 reject 混：refuse 更常接 to do，reject 接名词，如 reject an offer。高考常考 refuse to do">refusing</span> to go and <span class="tip" data-tip="throws the invitation onto the floor|把请柬扔到地上｜throw 是「扔」，throw sth onto the floor = 扔到地板上。这个动作说明她很生气，不在乎请柬｜throw 的变形：throw → threw → thrown。throw away 扔掉" data-level="选必">throws the invitation onto the floor</span>.</span>
+    <span class="sentence" data-idx="18">She gets <span class="tip" data-tip="upset|心烦意乱的，不高兴的｜She gets upset = 她心里不痛快、发火。upset 是「被弄得心烦」，不一定是大哭｜be upset about sth 对某事心烦。upset 也可当动词：Do not upset her. 别惹她心烦" data-level="拓展">upset</span> and tells her husband that without a new <span class="tip" data-tip="gowns|（女式）长礼服｜参加舞会、晚宴时穿的漂亮长裙。a ball gown 舞会礼服（后文会出现）｜超纲词，和 jewellery 并列，一看就知道是贵重的衣服" data-level="超纲">gown</span> and <span class="tip" data-tip="jewellery|珠宝首饰｜项链、戒指、耳环合起来叫 jewellery，不可数名词，不加 s｜英式拼写（美式 jewelry）。同一家：jeweller 珠宝商（后面第七段会出现）→ jewellery 首饰" data-level="超纲">jewellery</span> she <span class="tip" data-tip="cannot possibly attend|怎么也不可能去参加｜possibly 放在 cannot 后面，加强语气：I cannot possibly do it. = 我怎么都不可能做到。cannot possibly attend the ball = 她说无论如何不能去舞会｜attend 是「参加」，attend a meeting 参加会议，attend school 上学。高考常考 attend" data-level="超纲">cannot possibly attend</span> the <span class="tip" data-tip="ball|舞会｜ball 平时是球，这里是「正式的大型舞会」，大家穿礼服跳舞。故事里的舞会很重要｜注意看上下文：invitation to a ball 里不可能是球，是舞会">ball</span>.</span>
+    <span class="sentence complex" data-idx="19">Monsieur Loisel <span class="tip" data-tip="reluctantly|不情愿地｜reluctant 是「不情愿的」，加 -ly 变副词。agree reluctantly = 勉强同意，嘴上答应，心里不乐意｜be reluctant to do sth 不愿意做某事。同义 unwillingly。高考写作里常用来写心理描写" data-level="超纲">reluctantly</span> agrees to pay for a <span class="tip" data-tip="gowns|（女式）长礼服｜参加舞会、晚宴时穿的漂亮长裙。a ball gown 舞会礼服（后文会出现）｜超纲词，和 jewellery 并列，一看就知道是贵重的衣服" data-level="超纲">gown</span> costing four hundred <span class="tip" data-tip="francs|法郎｜当时法国的钱，就像我们的元。four hundred francs = 400 法郎｜书里的钱数是故事关键：400 法郎买礼服，36,000 法郎买项链。数字要记住，后面要用" data-level="超纲">francs</span>, knowing he will not be able to <span class="tip" data-tip="afford|买得起，负担得起｜can afford sth = 有钱买。will not be able to afford the hunting gun = 他以后就买不起那支猎枪了｜afford 常用在 can / cannot 后面：I cannot afford a new phone. 我买不起新手机。afford to do sth 经得起做某事。高考常考">afford</span> the <span class="tip" data-tip="hunting gun|猎枪｜hunt 是「打猎」，hunting 是「打猎的」，gun 是枪。hunting gun = 打猎用的枪｜一支他存了很久钱想买的东西，而这笔钱现在要拿去买裙子了" data-level="拓展">hunting gun</span> he had been <span class="tip" data-tip="saving up to buy|攒钱来买｜save up = 一点一点把钱存起来，save up to buy sth = 攒钱买某物。he had been saving up to buy = 他一直在攒钱想买｜save money 存钱，saving up 强调「攒」这个过程。had been saving = 之前一直在攒（现在不攒了）" data-level="拓展">saving up to buy</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">Monsieur Loisel reluctantly agrees to pay for a gown</span> <span class="sb-chip sb-rest-chip">价钱</span><span class="sb-rest">costing four hundred francs,</span> <span class="sb-chip sb-rest-chip">他明知道</span><span class="sb-rest">knowing he will not be able to afford the hunting gun</span> <span class="sb-chip sb-ins-chip">是哪支枪</span><span class="sb-ins">he had been saving up to buy.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Monsieur Loisel reluctantly agrees to pay for a gown</em><span class="arrow">→</span>路瓦赛尔先生不情愿地同意付钱买礼服</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>costing four hundred francs</em><span class="arrow">→</span>礼服的价格：400 法郎</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>knowing he will not be able to afford the hunting gun</em><span class="arrow">→</span>他心里明白：这样就买不起猎枪了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>he had been saving up to buy</em><span class="arrow">→</span>是哪支枪？他一直攒钱想买的那支</div></div></div><div class="sb-tip">💡 名词后面直接跟「he had + 动词」（没有 that），是在告诉你「是哪一个」：the gun he had been saving up to buy = 他一直攒钱想买的那支枪。逗号后面的 knowing ... 在补一句他的心里话。</div></div>
+    <div class="analysis" id="analysis-19"><p>主干：Monsieur Loisel reluctantly agrees to pay for a gown，路瓦赛尔先生不情愿地同意付钱买礼服。costing four hundred francs 说的是礼服的价格：要花 400 法郎。</p><p>后面 knowing he will not be able to afford the hunting gun 是在说他明知道这样做的代价：自己买不起那支猎枪了。he had been saving up to buy 是补充：那支猎枪是他一直攒钱想买的。这样读，你就能感觉到他的心疼。</p></div>
+    <span class="sentence" data-idx="20">Mathilde buys the dress but <span class="tip" data-tip="complains|抱怨｜complain about sth = 抱怨某事。She complains that she still has no jewellery = 她抱怨说自己还是没有首饰｜complain 后面可以接 that 句子。名词 complaint 抱怨。高考常考 complain about" data-level="拓展">complains</span> that she still has no <span class="tip" data-tip="jewellery|珠宝首饰｜项链、戒指、耳环合起来叫 jewellery，不可数名词，不加 s｜英式拼写（美式 jewelry）。同一家：jeweller 珠宝商（后面第七段会出现）→ jewellery 首饰" data-level="超纲">jewellery</span>.</span>
+    <span class="sentence" data-idx="21"><span class="tip" data-tip="For once though|不过这一次｜for once = 就这一回，难得一次。For once though, Mathilde is pleased = 不过这一次，玛蒂尔德难得高兴起来｜说明她平时总是不满意，很少高兴。though 放句中，意思是「不过」">For once though</span>, Mathilde is pleased when her husband <span class="tip" data-tip="comes up with the solution|想出了解决办法｜come up with = 想出（主意、办法）。come up with a good idea 想出一个好主意｜solution 是「解决办法」，solve 是「解决」。同一家：solve 解决 → solution 解决办法。高考常考 come up with" data-level="选必">comes up with the solution</span> to ask her friend to <span class="tip" data-tip="lend|借出，借给｜lend sth to sb = 把东西借给别人。lend me a pen 借我一支笔｜和 borrow 一对：lend 是借出去，borrow 是借进来（后面还有 borrowed）。lend → lent → lent。高考易错，借出去用 lend">lend</span> some <span class="tip" data-tip="jewellery|珠宝首饰｜项链、戒指、耳环合起来叫 jewellery，不可数名词，不加 s｜英式拼写（美式 jewelry）。同一家：jeweller 珠宝商（后面第七段会出现）→ jewellery 首饰" data-level="超纲">jewellery</span>.</span>
+    <div class="translation-inline">一天晚上，扬扬得意的路瓦赛尔先生回到家，递给她一张请柬，邀请她去他工作的公共教育部参加舞会。玛蒂尔德却让他大吃一惊：她拒绝去，还把请柬扔到了地上。她心烦意乱，对丈夫说，没有新礼服和首饰，她怎么也不可能去参加舞会。路瓦赛尔先生不情愿地同意付钱买一件400法郎的礼服，他明白这样一来，自己就买不起那支攒钱想买的猎枪了。玛蒂尔德买了裙子，却又抱怨自己还是没有首饰。不过这一次，当丈夫想出办法，让她向朋友借些首饰时，玛蒂尔德难得高兴起来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">Monsieur Loisel reluctantly agrees to pay for a gown</span> <span class="sb-chip sb-rest-chip">价钱</span><span class="sb-rest">costing four hundred francs,</span> <span class="sb-chip sb-rest-chip">他明知道</span><span class="sb-rest">knowing he will not be able to afford the hunting gun</span> <span class="sb-chip sb-ins-chip">是哪支枪</span><span class="sb-ins">he had been saving up to buy.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Monsieur Loisel reluctantly agrees to pay for a gown</em><span class="arrow">→</span>路瓦赛尔先生不情愿地同意付钱买礼服</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>costing four hundred francs</em><span class="arrow">→</span>礼服的价格：400 法郎</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>knowing he will not be able to afford the hunting gun</em><span class="arrow">→</span>他心里明白：这样就买不起猎枪了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>he had been saving up to buy</em><span class="arrow">→</span>是哪支枪？他一直攒钱想买的那支</div></div></div><div class="sb-tip">💡 名词后面直接跟「he had + 动词」（没有 that），是在告诉你「是哪一个」：the gun he had been saving up to buy = 他一直攒钱想买的那支枪。逗号后面的 knowing ... 在补一句他的心里话。</div></div>
+  </div>
+  <div class="paragraph" id="para-s3">
+    <span class="sentence" data-idx="22">Madame Forestier <span class="tip" data-tip="offers Mathilde to choose|让玛蒂尔德自己挑｜offer 是「提出给」。offer sb sth 给某人某物。这里是说：福雷斯蒂埃夫人大方地说「你自己选」｜offer to do sth 主动提出做某事：offer to help 主动提出帮忙" data-level="超纲">offers Mathilde to choose</span> what she wants and Mathilde <span class="tip" data-tip="selects|挑选｜select = choose，更书面。Mathilde selects a beautiful necklace = 玛蒂尔德选了一条漂亮的项链｜selection 是名词「选择」。同义 pick，choose。高考阅读里 choose 常被 select 替换" data-level="选必">selects</span> a beautiful <span class="tip" data-tip="diamond|钻石｜最贵的宝石，结婚戒指常常镶 diamond。a diamond necklace = 钻石项链｜diamond ring 钻戒。注意读音：/daimənd/，不要读成 di-a-mond" data-level="拓展">diamond</span> <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> from a black <span class="tip" data-tip="satin box|绸缎的盒子｜satin 是一种光滑的丝织品，摸起来滑滑的。a black satin box = 一个黑色缎面的盒子，装珠宝的高档盒子｜超纲词，知道是一种材料就行" data-level="超纲">satin box</span>.</span>
+    <span class="sentence" data-idx="23">When Madame Forestier sees how happy the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> makes her friend feel she agrees to <span class="tip" data-tip="lend|借出，借给｜lend sth to sb = 把东西借给别人。lend me a pen 借我一支笔｜和 borrow 一对：lend 是借出去，borrow 是借进来（后面还有 borrowed）。lend → lent → lent。高考易错，借出去用 lend">lend</span> it to her for the <span class="tip" data-tip="ball|舞会｜ball 平时是球，这里是「正式的大型舞会」，大家穿礼服跳舞。故事里的舞会很重要｜注意看上下文：invitation to a ball 里不可能是球，是舞会">ball</span>.</span>
+    <div class="translation-inline">福雷斯蒂埃夫人让玛蒂尔德自己挑想要的，玛蒂尔德从一个黑色缎面的盒子里选了一条漂亮的钻石项链。福雷斯蒂埃夫人看到这条项链让朋友多么开心，就同意把它借给她去参加舞会。</div>
+  </div>
+  <div class="paragraph" id="para-s4">
+    <span class="sentence" data-idx="24">At the <span class="tip" data-tip="ball|舞会｜ball 平时是球，这里是「正式的大型舞会」，大家穿礼服跳舞。故事里的舞会很重要｜注意看上下文：invitation to a ball 里不可能是球，是舞会">ball</span>, Mathilde is the most <span class="tip" data-tip="elegant|优雅的，气质好的｜形容穿着、举止漂亮有品位。the most elegant woman = 最优雅的女人｜elegance 是名词优雅。高考作文描写人物外表时常用，比 beautiful 更有层次" data-level="拓展">elegant</span> and <span class="tip" data-tip="graceful|优美的，姿态好的｜grace 是「优美的姿态」，加 -ful 变形容词 graceful = 满是优美的。动作轻盈好看，像跳舞那样｜同一家：grace 优雅 → graceful 优雅的；-ful 表示「充满……的」：careful、helpful、beautiful" data-level="超纲">graceful</span> woman there, smiling and happy.</span>
+    <span class="sentence" data-idx="25">All the men ask her name and want to be <span class="tip" data-tip="introduced to her|被介绍给她｜want to be introduced to her = 想让别人介绍自己认识她。上面传记里你见过 introduce A to B，这里是被动：be introduced to sb 被介绍给某人｜说明她在舞会上多受欢迎">introduced to her</span>.</span>
+    <span class="sentence" data-idx="26">She dances with all of the <span class="tip" data-tip="attachés|（使馆的）随员，专员｜超纲词，不用记。attaché from the cabinet = 内阁（政府）里的工作人员。她和政府里的年轻官员们都跳了舞，说明她当天有多风光" data-level="选必">attachés</span> from the <span class="tip" data-tip="cabinet|内阁，政府部门｜cabinet 平时是「柜子」（kitchen cabinet 厨房橱柜）。这里指政府高官们组成的内阁｜这里别想柜子，想想上下文：舞会上的 attachés 来自政府，所以是内阁" data-level="超纲">cabinet</span> and is even <span class="tip" data-tip="noticed|注意到｜notice 是「注意到、发现」，是眼睛看到：notice a change 注意到变化。is even noticed by the minister = 甚至连部长都注意到了她｜后面还有 anyone notices her，是同一个词。名词 notice 通知（a notice board 布告栏）">noticed</span> by the <span class="tip" data-tip="minister|部长｜法国政府里一个部的最高长官。noticed by the minister = 连部长都注意到她了｜前面 Ministry of Public Instruction 是「公共教育部」，minister 就是它的部长。同一家：ministry 部 → minister 部长" data-level="拓展">minister</span>.</span>
+    <span class="sentence" data-idx="27">Dancing with happiness and <span class="tip" data-tip="passion|激情，热情｜passion = 对某件事特别投入的强烈感情。happiness and passion = 又开心又激动｜a passion for music 对音乐的热爱，passionate 是形容词。高考作文常用：have a passion for" data-level="拓展">passion</span>, <span class="tip" data-tip="intoxicated|陶醉的（书中注释）｜本来是「喝醉了」，这里是比喻：被快乐灌醉了。intoxicated with pleasure = 沉醉在快乐里，晕乎乎的｜想象她转着圈跳舞，满脑子只有高兴" data-level="超纲">intoxicated</span> with pleasure, Mathilde <span class="tip" data-tip="exists|生存，存在｜exist 是「存在」。Mathilde exists for a time in the world she longs to be part of = 有那么一阵子，她真的活在了自己梦寐以求的世界里｜exist 的名词是 existence。高考常考：Dinosaurs no longer exist. 恐龙已经不存在了" data-level="选必">exists</span> for a time in the world she <span class="tip" data-tip="longs to be part of|渴望成为……的一员｜long to do = 非常想做，比 want 强烈得多，带着「盼着、想着」的味道。long for sth 渴望某物｜后面 the world she longs to be part of 又出现一次｜高考常考：long to do / long for。part of = 一部分，be part of = 成为……里的一员">longs to be part of</span>.</span>
+    <div class="translation-inline">在舞会上，玛蒂尔德是全场最优雅、最有风姿的女人，笑容满面，快乐无比。所有的男士都问她的名字，想让人把自己介绍给她。她和内阁里所有的随员都跳了舞，甚至连部长都注意到了她。她怀着幸福和激情跳舞，沉醉在快乐之中，有那么一阵子，玛蒂尔德生活在了自己梦寐以求的世界里。</div>
+  </div>
+  <div class="paragraph" id="para-s5">
+    <span class="sentence" data-idx="28">At 4 am, she is ready to leave.</span>
+    <span class="sentence complex" data-idx="29">As Monsieur Loisel places the <span class="tip" data-tip="wrap|披肩｜女士披在肩上的布。Monsieur Loisel places the wrap over his wife's shoulders = 丈夫把披肩披到妻子肩上｜wrap 还可以是动词「包起来」：wrap a gift 包礼物。这里是名词，一块披在身上的布" data-level="拓展">wrap</span> over his wife’s shoulders, the <span class="tip" data-tip="contrast|对比，反差｜把两样东西放在一起，差别特别明显就是 contrast。the contrast of the poverty of her wrap with the elegant ball gown = 她那件寒酸的披肩和华丽的舞会礼服形成强烈对比｜in contrast to 与……形成对比，高考阅读常考" data-level="拓展">contrast</span> of the <span class="tip" data-tip="poverty|贫穷｜poor 是穷，名词是 poverty。a life of poverty = 穷日子｜同一家：poor 穷 → poverty 贫穷。anti-poverty 反贫困。注意她觉得自己穷，其实丈夫的收入够用，下一句就告诉你" data-level="超纲">poverty</span> of her <span class="tip" data-tip="wrap|披肩｜女士披在肩上的布。Monsieur Loisel places the wrap over his wife's shoulders = 丈夫把披肩披到妻子肩上｜wrap 还可以是动词「包起来」：wrap a gift 包礼物。这里是名词，一块披在身上的布" data-level="拓展">wrap</span> with the <span class="tip" data-tip="elegant|优雅的，气质好的｜形容穿着、举止漂亮有品位。the most elegant woman = 最优雅的女人｜elegance 是名词优雅。高考作文描写人物外表时常用，比 beautiful 更有层次" data-level="拓展">elegant</span> ball <span class="tip" data-tip="gowns|（女式）长礼服｜参加舞会、晚宴时穿的漂亮长裙。a ball gown 舞会礼服（后文会出现）｜超纲词，和 jewellery 并列，一看就知道是贵重的衣服" data-level="超纲">gown</span> is <span class="tip" data-tip="too much to bear|难以忍受｜bear 是「忍受」，too much to bear = 多得忍受不了。她看见自己寒酸的披肩，心里难过得受不了｜cannot bear to do sth 受不了做某事，bear 变形：bear → bore → borne">too much to bear</span> and to save any <span class="tip" data-tip="embarrassment|尴尬，难堪｜embarrass 是「使难堪」，名词 embarrassment。to save any embarrassment = 免得被人看见尴尬｜be embarrassed 感到难为情：I felt embarrassed. 我觉得很尴尬。高考常考" data-level="拓展">embarrassment</span> she <span class="tip" data-tip="hurries|匆匆赶去｜hurry 是「赶紧」。she hurries to leave = 她急忙走开｜hurry up 快点，in a hurry 匆忙地。hurry → hurried → hurrying，y 变 ied">hurries</span> to leave before anyone <span class="tip" data-tip="noticed|注意到｜notice 是「注意到、发现」，是眼睛看到：notice a change 注意到变化。is even noticed by the minister = 甚至连部长都注意到了她｜后面还有 anyone notices her，是同一个词。名词 notice 通知（a notice board 布告栏）">notices</span> her.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">As Monsieur Loisel places the wrap over his wife’s shoulders,</span> <span class="sb-chip sb-core-chip">什么对比</span><span class="sb-core">the contrast of the poverty of her wrap with the elegant ball gown</span> <span class="sb-chip sb-core-chip">受不了</span><span class="sb-core">is too much to bear</span> <span class="sb-chip sb-rest-chip">她怎么做</span><span class="sb-rest">and to save any embarrassment she hurries to leave before anyone notices her.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the contrast ... is too much to bear</em><span class="arrow">→</span>那种对比让她受不了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>of the poverty of her wrap with the elegant ball gown</em><span class="arrow">→</span>什么对比：寒酸的披肩和华丽礼服</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and to save any embarrassment she hurries to leave</em><span class="arrow">→</span>and 后面是她的反应：为免尴尬，她赶紧离开</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>As Monsieur Loisel places the wrap over his wife’s shoulders</em><span class="arrow">→</span>背景是丈夫正给她披披肩</div></div></div><div class="sb-tip">💡 句子很长时，先找 is / are 前后的那一块：the contrast ... is too much to bear 就是主干。开头 As ... 是时间背景，and to ... 是后续反应，都先放一边。</div></div>
+    <div class="analysis" id="analysis-29"><p>这句话真长，但主干在中间：the contrast ... is too much to bear，那种对比让她受不了。是什么对比？of the poverty of her wrap with the elegant ball gown，就是她寒酸的披肩和华丽礼服之间的差别。</p><p>开头 As Monsieur Loisel places the wrap over his wife’s shoulders 交代背景：丈夫正把披肩给她披上。最后 and to save any embarrassment she hurries to leave before anyone notices her 是说她的反应：为了不尴尬，赶紧在别人发现之前溜走。</p></div>
+    <span class="sentence" data-idx="30">When they reach the street they cannot find a <span class="tip" data-tip="cab|出租马车，出租车｜cab = taxi。那时候巴黎的 cab 是马车｜take a cab 打车，cab driver 出租车司机。书里最后一句引用的是老作家的原话，描写那种旧得像不想白天出来见人的马车" data-level="超纲">cab</span> and start to walk home.</span>
+    <span class="sentence" data-idx="31">They walk towards the <span class="tip" data-tip="Seine|塞纳河｜流过法国首都巴黎的一条大河，河边有很多景点" data-pn="1" data-level="超纲">Seine</span> in <span class="tip" data-tip="despair|绝望｜de- 有「失去」的意思，despair 就是把 hope（希望）全丢光了。in despair = 处在绝望里，一点希望也没有｜和 hope 正好相反。高考常见：in despair 绝望地，to my despair 令我绝望的是" data-level="超纲">despair</span>, <span class="tip" data-tip="shivering|（冷得）发抖｜shiver = 冷得打战。shivering with cold = 冷得直哆嗦｜shiver with fear 吓得发抖。想象她穿着薄薄的舞会礼服，凌晨四点在河边走路的样子" data-level="超纲">shivering</span> with cold.</span>
+    <span class="sentence" data-idx="32">At last on the <span class="tip" data-tip="quay side|码头边，河岸边｜quay 读 /kiː/，是河边或海边停船的地方。on the quay side = 在河岸边｜超纲词，读音很怪，认识就好" data-level="超纲">quay side</span> they find “one of those <span class="tip" data-tip="ancient|古老的，很旧的｜ancient 本来指几千年的古老（ancient China 古代中国）。这里是夸张地说：这些马车破旧得像古董｜ancient history 古代史。注意别和 old 搞混：ancient 比 old 更久远">ancient</span> night <span class="tip" data-tip="cab|出租马车，出租车｜cab = taxi。那时候巴黎的 cab 是马车｜take a cab 打车，cab driver 出租车司机。书里最后一句引用的是老作家的原话，描写那种旧得像不想白天出来见人的马车" data-level="超纲">cabs</span> which, as though they were <span class="tip" data-tip="ashamed|羞愧的，难为情的｜shame 是「羞耻」，加 -ed 变 ashamed。as though they were ashamed to show their shabbiness = 好像它们自己也觉得破旧得拿不出手｜be ashamed of 为……感到羞耻。这是作者在拿马车开玩笑：这些破车白天不好意思出门" data-level="拓展">ashamed</span> to show their <span class="tip" data-tip="shabbiness|破旧｜shabby 是「破旧的」，名词是 shabbiness。shabby clothes 破旧的衣服｜和上面 poverty of her wrap（披肩的寒酸）是同一类感觉：东西又旧又寒碜" data-level="超纲">shabbiness</span> during the day, are never seen round Paris until <span class="tip" data-tip="after dark|天黑以后｜dark 在这里是名词「黑暗」，after dark = 天黑之后。never seen round Paris until after dark = 天黑之前绝对看不到｜before dark 天黑前。这句是作者的幽默笔调，别当严肃的话读">after dark</span>”.</span>
+    <div class="translation-inline">凌晨四点，她准备离开。路瓦赛尔先生把披肩披到妻子肩上时，她那件寒酸的披肩和优雅的舞会礼服形成的反差，让她实在无法忍受。为了免得难堪，她赶在别人注意到之前匆匆离开。他们走到街上，却叫不到车，只好开始步行回家。他们绝望地朝塞纳河走去，冷得直发抖。终于，在河岸边，他们找到了“那种古老的夜行马车，仿佛是为自己破旧的样子羞愧，白天从来不在巴黎街头露面，非得等天黑之后才出来”。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">As Monsieur Loisel places the wrap over his wife’s shoulders,</span> <span class="sb-chip sb-core-chip">什么对比</span><span class="sb-core">the contrast of the poverty of her wrap with the elegant ball gown</span> <span class="sb-chip sb-core-chip">受不了</span><span class="sb-core">is too much to bear</span> <span class="sb-chip sb-rest-chip">她怎么做</span><span class="sb-rest">and to save any embarrassment she hurries to leave before anyone notices her.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the contrast ... is too much to bear</em><span class="arrow">→</span>那种对比让她受不了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>of the poverty of her wrap with the elegant ball gown</em><span class="arrow">→</span>什么对比：寒酸的披肩和华丽礼服</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and to save any embarrassment she hurries to leave</em><span class="arrow">→</span>and 后面是她的反应：为免尴尬，她赶紧离开</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>As Monsieur Loisel places the wrap over his wife’s shoulders</em><span class="arrow">→</span>背景是丈夫正给她披披肩</div></div></div><div class="sb-tip">💡 句子很长时，先找 is / are 前后的那一块：the contrast ... is too much to bear 就是主干。开头 As ... 是时间背景，and to ... 是后续反应，都先放一边。</div></div>
+  </div>
+  <div class="paragraph" id="para-s6">
+    <span class="sentence" data-idx="33">The Loisels arrive home at the <span class="tip" data-tip="Rue des Martyrs|殉道者街｜巴黎的一条街，路瓦赛尔夫妇住在这里。Rue 是法语里的「街」" data-pn="1" data-level="超纲">Rue des Martyrs</span>, and Mathilde’s happiness turns to <span class="tip" data-tip="horror|恐惧，惊恐｜看到可怕的东西时那种吓坏了的感觉。turns to horror = 变成了惊恐｜horror film 恐怖片，horrible 是形容词「可怕的」，后面第九段 The next years are horrible 就是它的变形。同一家：horror → horrible" data-level="超纲">horror</span> as she sees that the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> is <span class="tip" data-tip="missing|不见了，丢失的｜missing = 本来该在的地方没有。the necklace is missing = 项链不见了｜a missing child 走失的孩子，missing person 失踪的人。高考阅读常见">missing</span> when she looks in the mirror to <span class="tip" data-tip="admire|欣赏，赞赏｜admire 是「看着觉得好」。她回家后又照镜子欣赏自己｜admire sb for sth 因某事佩服某人：I admire her for her courage. 我佩服她的勇气。名词 admiration。高考常考" data-level="选必">admire</span> herself one more time.</span>
+    <span class="sentence" data-idx="34">She and Monsieur Loisel search <span class="tip" data-tip="frantically|发疯似地（书中注释）｜frantic 是「疯狂的」，加 -ly 变副词。search frantically = 慌乱地到处找，翻箱倒柜，一刻不停｜想象她一边哭一边找的样子" data-level="超纲">frantically</span>, but they cannot find the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span>.</span>
+    <span class="sentence" data-idx="35">Monsieur Loisel even <span class="tip" data-tip="retraces their steps|沿着原路重走一遍｜re- 是「再」，trace 是「追踪」。retrace their steps = 把他们走过的路再走一遍，一路找回去｜re- 表示再：rewrite 重写，review 复习。step 是脚步，retrace their steps 是固定说法" data-level="超纲">retraces their steps</span> back along the whole route and then spends the next day <span class="tip" data-tip="enquiring|打听，询问｜enquire = 问，英式拼写，美式 inquire。spends the next day enquiring = 花了第二天一整天到处打听｜enquire about sth 打听某事，名词 enquiry 询问。高考阅读里读到就知道是「问」" data-level="拓展">enquiring</span> and trying to find the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span>.</span>
+    <span class="sentence complex" data-idx="36">Finally, <span class="tip" data-tip="in defeat|认输，无计可施｜defeat 是「失败」。in defeat = 失败之后、没办法了。Finally, in defeat, he suggests = 最后他实在没办法了，才提议……｜defeat 也是动词：defeat the enemy 打败敌人" data-level="拓展">in defeat</span>, he <span class="tip" data-tip="suggests Mathilde writes|建议玛蒂尔德写｜suggest 是「建议」，后面跟一整句话：he suggests Mathilde writes a letter = 他建议玛蒂尔德写封信｜高考常考：suggest + that 句子，或 suggest doing。别说 suggest sb to do" data-level="超纲">suggests Mathilde writes</span> a letter to Madame Forestier, explaining she will return the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> after <span class="tip" data-tip="repair|修理｜repair a bike 修自行车。after repair = 修好之后｜Mathilde 要跟朋友撒谎说项链送去修了，用这个借口拖时间。repair shop 修理店。高考常考 repair">repair</span>, <span class="tip" data-tip="lying|撒谎｜lie 作动词是「说谎」，lying = 正在说谎。lying that the clasp had broken = 谎称（项链的）扣子断了｜lie → lied → lied；注意别和「躺 lie → lay」混。a lie 一个谎言，tell a lie 说谎">lying</span> that the <span class="tip" data-tip="clasp|扣环，搭扣｜项链后面用来扣上的那个小环。the clasp had broken = 搭扣坏了｜超纲词，知道是项链上的小零件就行。这是他们编的借口：说项链搭扣坏了，要送去修" data-level="超纲">clasp</span> had broken.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">最后 · 无计可施</span><span class="sb-rest">Finally, in defeat,</span> <span class="sb-chip sb-core-chip">他建议</span><span class="sb-core">he suggests Mathilde writes a letter to Madame Forestier,</span> <span class="sb-chip sb-rest-chip">信里说什么</span><span class="sb-rest">explaining she will return the necklace after repair,</span> <span class="sb-chip sb-rest-chip">撒的谎</span><span class="sb-rest">lying that the clasp had broken.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>he suggests Mathilde writes a letter to Madame Forestier</em><span class="arrow">→</span>他建议玛蒂尔德给朋友写封信</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>explaining she will return the necklace after repair</em><span class="arrow">→</span>信里说：项链修好后再还</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>lying that the clasp had broken</em><span class="arrow">→</span>其实是撒谎：说扣子坏了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Finally, in defeat</em><span class="arrow">→</span>他实在没办法了</div></div></div><div class="sb-tip">💡 suggest 后面直接跟一整句话，那就是建议的内容。逗号后面的 explaining... / lying... 是在补充：信里怎么说、撒什么谎。</div></div>
+    <div class="analysis" id="analysis-36"><p>主干：Finally, in defeat, he suggests Mathilde writes a letter to Madame Forestier——最后他无计可施，就建议玛蒂尔德给福雷斯蒂埃夫人写封信。suggests 后面没有 that，后面整句就是他的建议。</p><p>写什么呢？explaining she will return the necklace after repair 是信的内容：说项链修好后会还回去。lying that the clasp had broken 是说谎的内容：谎称项链的扣子坏了。最后一句 This story allows them time 告诉你目的：争取时间继续找。</p></div>
+    <span class="sentence" data-idx="37">This story <span class="tip" data-tip="allows them time|给了他们时间｜allow sb sth = 允许某人得到某物。This story allows them time = 这个谎话让他们争取到了时间｜allow sb to do sth 允许某人做某事，高考常考。story 在这里是「说法、谎话」">allows them time</span> to continue the search.</span>
+    <div class="translation-inline">路瓦赛尔夫妇回到殉道者街的家里，玛蒂尔德再次对着镜子欣赏自己时，发现项链不见了，她的快乐变成了惊恐。她和路瓦赛尔先生发疯似地到处找，却找不到项链。路瓦赛尔先生甚至沿着整条路线原路走了一遍，然后又花了第二天一整天到处打听、设法找项链。最后，他无计可施，建议玛蒂尔德给福雷斯蒂埃夫人写封信，说项链修好后就还回去，谎称是搭扣坏了。这个说法给他们争取到了继续寻找的时间。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">最后 · 无计可施</span><span class="sb-rest">Finally, in defeat,</span> <span class="sb-chip sb-core-chip">他建议</span><span class="sb-core">he suggests Mathilde writes a letter to Madame Forestier,</span> <span class="sb-chip sb-rest-chip">信里说什么</span><span class="sb-rest">explaining she will return the necklace after repair,</span> <span class="sb-chip sb-rest-chip">撒的谎</span><span class="sb-rest">lying that the clasp had broken.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>he suggests Mathilde writes a letter to Madame Forestier</em><span class="arrow">→</span>他建议玛蒂尔德给朋友写封信</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>explaining she will return the necklace after repair</em><span class="arrow">→</span>信里说：项链修好后再还</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>lying that the clasp had broken</em><span class="arrow">→</span>其实是撒谎：说扣子坏了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Finally, in defeat</em><span class="arrow">→</span>他实在没办法了</div></div></div><div class="sb-tip">💡 suggest 后面直接跟一整句话，那就是建议的内容。逗号后面的 explaining... / lying... 是在补充：信里怎么说、撒什么谎。</div></div>
+  </div>
+  <div class="paragraph" id="para-s7">
+    <span class="sentence" data-idx="38">When the Loisels are unable to find the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span>, they use its <span class="tip" data-tip="jewellery|珠宝首饰｜项链、戒指、耳环合起来叫 jewellery，不可数名词，不加 s｜英式拼写（美式 jewelry）。同一家：jeweller 珠宝商（后面第七段会出现）→ jewellery 首饰" data-level="超纲">jewellery</span> box to search for the <span class="tip" data-tip="jeweller|珠宝商｜jewel 是「宝石」，-er 表示「做……的人」，jeweller = 卖珠宝的人。同一家：jewel 宝石 → jewellery 首饰 → jeweller 珠宝商｜英式拼写（美式 jeweler）" data-level="超纲">jeweller</span> where it was <span class="tip" data-tip="purchased|购买（= bought）｜purchase 是 buy 的书面说法，名词也是 purchase。where it was purchased = 它是在哪里买的｜后面 newly purchased necklace = 新买的项链。同义 buy，作文里偶尔换用" data-level="拓展">purchased</span>.</span>
+    <span class="sentence" data-idx="39">The <span class="tip" data-tip="jeweller|珠宝商｜jewel 是「宝石」，-er 表示「做……的人」，jeweller = 卖珠宝的人。同一家：jewel 宝石 → jewellery 首饰 → jeweller 珠宝商｜英式拼写（美式 jeweler）" data-level="超纲">jeweller</span> offers the <span class="tip" data-tip="couple|夫妻，一对｜a couple 指两个在一起的人，常指夫妻。the couple = 这对夫妻｜a couple of 两三个（a couple of days 两三天）。高考常考 couple 的两种用法">couple</span> a <span class="tip" data-tip="similar|相似的｜similar to sth 和某物相似。a similar necklace = 一条差不多的项链，看上去一样，但不是原来那条｜反义 different。同一家：similar → similarity 相似之处。高考常考 be similar to">similar</span> <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> for thirty-six-thousand <span class="tip" data-tip="francs|法郎｜当时法国的钱，就像我们的元。four hundred francs = 400 法郎｜书里的钱数是故事关键：400 法郎买礼服，36,000 法郎买项链。数字要记住，后面要用" data-level="超纲">francs</span> <span class="tip" data-tip="with the understanding that|约定好……，条件是……｜understanding 在这里是「谅解、约定」。with the understanding that... = 在……的前提下（双方说好）。珠宝商答应：他们若找到项链，就把项链买回去｜that 后面是约定的内容">with the understanding that</span> he will <span class="tip" data-tip="buy it back|买回来，回购｜buy back = 买回。he will buy it back = 他（珠宝商）会把它买回去｜类似：take back 拿回去，pay back 还钱。后面 pay back / repay 都是还债">buy it back</span> if they find the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> before the end of February.</span>
+    <span class="sentence" data-idx="40">However, they do not find the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span>, and they <span class="tip" data-tip="take on|承担，接受（责任、工作）｜take on 平时是「接受（任务）」：take on a new job 接下新工作。take on huge debt = 背上了巨额债务｜后面第九段 takes on this role = 接下这个角色，也是同一个用法。高考常考">take on</span> huge <span class="tip" data-tip="debt|债务，欠的钱｜b 不发音，读 /det/。take on debt = 背上债，huge debt = 一大笔债｜in debt 欠着钱，pay off the debt 还清债务。后面 their debt is paid in full 就是「债还清了」。高考话题常见" data-level="拓展">debt</span> that <span class="tip" data-tip="forever|永远，一直｜for ever 连起来写 forever。a debt that forever changes their lives = 这笔债永远改变了他们的生活｜forever 在这里有点夸张，意思是「这辈子再也回不到从前」" data-level="拓展">forever</span> changes their lives.</span>
+    <span class="sentence complex" data-idx="41">Monsieur Loisel, <span class="tip" data-tip="frightened|害怕的，受惊的｜fright 是「惊吓」，frightened = 被吓到了。be frightened of / by = 被……吓坏了。frightened by the trouble yet to come = 对将来的麻烦感到害怕｜frightening 是「令人害怕的」，高考常考 -ed / -ing 这一对" data-level="选必">frightened</span> by the trouble <span class="tip" data-tip="yet to come|还没到来的，将要来的｜yet 在这里是「到目前还没」，yet to come = 还没来的。the trouble yet to come = 将来还要面对的麻烦｜类似：The worst is yet to come. 最糟的还在后头。是书面写法">yet to come</span>, by the “<span class="tip" data-tip="black misery|黑暗的苦难｜misery 是「痛苦」（前面 miserable 的名词），black 说明很黑暗。black misery = 暗无天日的苦日子｜这是原文里的引用，说的是 Monsieur Loisel 担心的那种苦" data-level="超纲">black misery</span>” that is about to fall upon him, by the <span class="tip" data-tip="prospect|前景，指望｜prospect = 往前看能看到的东西。no prospect of meeting these dreams = 看不到实现这些梦想的指望｜the prospect of 对……的预期（后面第七段还有 the prospect of all the physical sacrifices = 想到要吃的那些苦）。高考阅读常见：job prospects 就业前景" data-level="拓展">prospect</span> of all the <span class="tip" data-tip="physical|身体的｜body 的形容词。physical sacrifices = 身体上的辛苦，比如干重活｜physical exercise 体育锻炼，physical health 身体健康。和 mental（精神的）一对，后面的 moral tortures 就是精神上的折磨" data-level="超纲">physical</span> <span class="tip" data-tip="sacrifices|牺牲，付出的代价｜sacrifice 是「为了更重要的事，放弃自己想要的」。physical sacrifices = 身体上要吃的苦。make a sacrifice 做出牺牲｜高考话题常见：make sacrifices for the family 为家人做出牺牲" data-level="超纲">sacrifices</span> and the “<span class="tip" data-tip="moral tortures|精神上的折磨｜torture 是「折磨」，moral 在这里是「精神上的、道义上的」。moral tortures = 内心的煎熬，比如欠债之后的愧疚、担心｜这是原文里的引用，对应前面的 physical sacrifices。torture 作动词：tortured by guilt 受内疚折磨" data-level="超纲">moral tortures</span>” he is about to suffer, goes to pay the <span class="tip" data-tip="jeweller|珠宝商｜jewel 是「宝石」，-er 表示「做……的人」，jeweller = 卖珠宝的人。同一家：jewel 宝石 → jewellery 首饰 → jeweller 珠宝商｜英式拼写（美式 jeweler）" data-level="超纲">jeweller</span> thirty-six-thousand <span class="tip" data-tip="francs|法郎｜当时法国的钱，就像我们的元。four hundred francs = 400 法郎｜书里的钱数是故事关键：400 法郎买礼服，36,000 法郎买项链。数字要记住，后面要用" data-level="超纲">francs</span> and <span class="tip" data-tip="collects|取，领取｜collect 平时是「收集」，这里是「去把东西取回来」。collects the diamond necklace = 把那条钻石项链取了回来｜collect the kids from school 去学校接孩子。高考常考 collect 的两个意思">collects</span> the <span class="tip" data-tip="diamond|钻石｜最贵的宝石，结婚戒指常常镶 diamond。a diamond necklace = 钻石项链｜diamond ring 钻戒。注意读音：/daimənd/，不要读成 di-a-mond" data-level="拓展">diamond</span> <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁</span><span class="sb-core">Monsieur Loisel,</span> <span class="sb-chip sb-rest-chip">他害怕什么</span><span class="sb-rest">frightened by the trouble yet to come, by the “black misery” that is about to fall upon him, by the prospect of all the physical sacrifices and the “moral tortures” he is about to suffer,</span> <span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">goes to pay the jeweller thirty-six-thousand francs and collects the diamond necklace.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Monsieur Loisel ... goes to pay the jeweller thirty-six-thousand francs</em><span class="arrow">→</span>他去付 36,000 法郎</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and collects the diamond necklace</em><span class="arrow">→</span>and 后面：把钻石项链取了回来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>frightened by the trouble yet to come</em><span class="arrow">→</span>插进来的一块：他害怕将要面对的麻烦</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>by the “black misery” ... by the prospect of all the physical sacrifices and the “moral tortures”</em><span class="arrow">→</span>后面用 by 一连串列举：怕苦日子、怕身体受罪、怕精神折磨</div></div></div><div class="sb-tip">💡 两个逗号中间一长串的东西，都是在插话。先把头尾连起来读（Monsieur Loisel ... goes to pay ...），主干就出来了。by ... by ... by ... 是一项一项并列的原因。</div></div>
+    <div class="analysis" id="analysis-41"><p>这句话很长，看起来吓人，但主干只有一条：Monsieur Loisel goes to pay the jeweller thirty-six-thousand francs and collects the diamond necklace——路瓦赛尔先生去给珠宝商付 36,000 法郎，把钻石项链取了回来。</p><p>中间一大串 by ... by ... by ... 是在写他害怕什么：怕将来的麻烦，怕那「黑暗的苦难」，怕要吃的苦和精神上的折磨。把这一大段当成括号，先读主干，再回来看他在怕什么。</p></div>
+    <div class="translation-inline">路瓦赛尔夫妇找不到项链，就拿着项链的首饰盒，去找当初卖项链的珠宝商。珠宝商提出，卖给这对夫妇一条类似的项链，价钱是36,000法郎，并约定：如果他们在二月底之前找到了原来那条项链，他就把这条买回去。然而，他们没有找到项链，还背上了巨额债务，这笔债永远改变了他们的生活。路瓦赛尔先生害怕将要到来的麻烦，害怕那即将降临到他头上的“黑暗的苦难”，害怕想到要吃的一切身体上的苦，以及他将要承受的“精神折磨”，最后还是去付给珠宝商36,000法郎，把那条钻石项链取了回来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁</span><span class="sb-core">Monsieur Loisel,</span> <span class="sb-chip sb-rest-chip">他害怕什么</span><span class="sb-rest">frightened by the trouble yet to come, by the “black misery” that is about to fall upon him, by the prospect of all the physical sacrifices and the “moral tortures” he is about to suffer,</span> <span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">goes to pay the jeweller thirty-six-thousand francs and collects the diamond necklace.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Monsieur Loisel ... goes to pay the jeweller thirty-six-thousand francs</em><span class="arrow">→</span>他去付 36,000 法郎</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and collects the diamond necklace</em><span class="arrow">→</span>and 后面：把钻石项链取了回来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>frightened by the trouble yet to come</em><span class="arrow">→</span>插进来的一块：他害怕将要面对的麻烦</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>by the “black misery” ... by the prospect of all the physical sacrifices and the “moral tortures”</em><span class="arrow">→</span>后面用 by 一连串列举：怕苦日子、怕身体受罪、怕精神折磨</div></div></div><div class="sb-tip">💡 两个逗号中间一长串的东西，都是在插话。先把头尾连起来读（Monsieur Loisel ... goes to pay ...），主干就出来了。by ... by ... by ... 是一项一项并列的原因。</div></div>
+  </div>
+  <div class="paragraph" id="para-s8">
+    <span class="sentence" data-idx="42">When Mathilde takes the newly <span class="tip" data-tip="purchased|购买（= bought）｜purchase 是 buy 的书面说法，名词也是 purchase。where it was purchased = 它是在哪里买的｜后面 newly purchased necklace = 新买的项链。同义 buy，作文里偶尔换用" data-level="拓展">purchased</span> <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> to Madame Forestier, she <span class="tip" data-tip="fears|担心，害怕｜fear 当动词 = 害怕。she fears her friend will discover... = 她怕朋友发现｜fear 后面跟一整句话，就是怕的内容。名词 fear：in fear 害怕地。同义 be afraid that">fears</span> her friend will <span class="tip" data-tip="discover|发现｜discover 是「发现原来本来就有的东西」：discover America 发现美洲。fears her friend will discover that the necklace is a replacement = 怕朋友发现这条项链是顶替的｜discovery 是名词「发现」。高考常考 discover vs invent">discover</span> that the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> is a <span class="tip" data-tip="replacement|替代品，补上的东西｜replace 是「代替」，replacement = 代替原来那样东西的东西。the necklace is a replacement = 这条项链是另买的，不是原来那条｜同一家：place 位置 → replace 换到原位 → replacement 替代品。后面第三段有 replacement of the necklace">replacement</span> and consider her a <span class="tip" data-tip="thief|小偷｜steal 是「偷」，偷东西的人叫 thief，复数 thieves。consider her a thief = 把她当成小偷｜consider sb sth 认为某人是……。这里她怕朋友以为是她偷换了项链" data-level="超纲">thief</span>.</span>
+    <span class="sentence" data-idx="43">Although Madame Forestier <span class="tip" data-tip="criticises|批评，责备｜critic 是「评论家」，criticise = 指出缺点。criticise Mathilde for bringing the necklace back late = 因为她还晚了而责备她｜criticise sb for sth 因某事批评某人。英式拼写（美式 criticize）。高考常考" data-level="拓展">criticises</span> Mathilde for bringing the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> back late, she never opens the <span class="tip" data-tip="case|盒子，匣子｜case 在这里是装东西的盒子：pencil case 铅笔盒，jewellery case 首饰盒。she never opens the case = 她根本没打开盒子看｜注意：case 还有「案例」「情况」的意思，这里看上下文" data-level="选必">case</span> to look at it.</span>
+    <div class="translation-inline">玛蒂尔德把新买的项链送到福雷斯蒂埃夫人那里时，担心朋友会发现这条项链是顶替的，会把自己当成小偷。福雷斯蒂埃夫人虽然责备玛蒂尔德还项链还得太晚，却始终没有打开盒子看一眼。</div>
+  </div>
+  <div class="paragraph" id="para-s9">
+    <span class="sentence" data-idx="44">The next years are <span class="tip" data-tip="horrible|可怕的，糟糕的｜horror 的形容词。The next years are horrible = 接下来的几年过得糟透了｜同一家：horror 惊恐 → horrible 可怕的。比 bad 更强烈。高考作文描写天气、经历、心情时都能用" data-level="选必">horrible</span> for Mathilde, who works like a <span class="tip" data-tip="servant|仆人，佣人｜serve 是「服务」，servant = 为别人干活的人。works like a servant = 像个佣人那样干活｜her own servant having been dismissed = 她自己的佣人已经被解雇了。同一家：serve → servant" data-level="拓展">servant</span>, her own <span class="tip" data-tip="servant|仆人，佣人｜serve 是「服务」，servant = 为别人干活的人。works like a servant = 像个佣人那样干活｜her own servant having been dismissed = 她自己的佣人已经被解雇了。同一家：serve → servant" data-level="拓展">servant</span> having been <span class="tip" data-tip="dismissed|解雇，打发走｜dismiss 是「让……离开」。her own servant having been dismissed = 她自己的佣人被辞退了。他们还不起债，请不起佣人｜老师说 Class is dismissed. 就是「下课」。高考常考：dismiss = fire 解雇" data-level="拓展">dismissed</span>.</span>
+    <span class="sentence" data-idx="45">The Loisels move to cheaper <span class="tip" data-tip="housing|住所，住房｜house 是房子，housing 是「住的地方」这一整类，不可数。cheaper housing = 更便宜的住处｜housing problem 住房问题。高考话题常见" data-level="拓展">housing</span>.</span>
+    <span class="sentence" data-idx="46">Mathilde dresses in work clothing and becomes <span class="tip" data-tip="responsible for|负责……的｜response 是「回应」，responsible = 要对此负责的、能回应的。be responsible for sth = 对某事负责。responsible for doing all the housework = 全部家务都归她干｜同一家：respond 回应 → response → responsible。高考作文常用" data-level="选必">responsible for</span> doing all the family’s “<span class="tip" data-tip="odious|令人厌恶的（书中注释）｜讨厌到让人恶心的程度。all the family odious housework duties = 全家人所有让她厌恶的家务活，比如洗衣、刷锅｜写在引号里，是作者借她的口气说的" data-level="超纲">odious</span>” housework <span class="tip" data-tip="duties|职责，工作｜duty 是「该做的事」。housework duties = 家务工作｜on duty 在值班，do your duty 尽职责。高考话题常见：It is our duty to... 我们有责任……" data-level="选必">duties</span>.</span>
+    <span class="sentence" data-idx="47">She <span class="tip" data-tip="take on|承担，接受（责任、工作）｜take on 平时是「接受（任务）」：take on a new job 接下新工作。take on huge debt = 背上了巨额债务｜后面第九段 takes on this role = 接下这个角色，也是同一个用法。高考常考">takes on</span> this role with “<span class="tip" data-tip="sudden heroism|突然爆发的英雄气概｜hero 是英雄，heroism = 英雄般的精神，不怕苦、肯承担。sudden heroism = 她忽然变得很能扛｜这是引号里的话：她面对生活的重担，没有哭，而是咬牙干下去。同一家：hero 英雄 → heroism 英雄气概">sudden heroism</span>”.</span>
+    <span class="sentence" data-idx="48">Monsieur Loisel works <span class="tip" data-tip="a second job|第二份工作｜second 是「第二」。works a second job at night = 晚上再打一份工｜他白天在部里上班，晚上还要再挣钱。a part-time job 兼职工作，find a job 找工作">a second job</span> at night.</span>
+    <span class="sentence" data-idx="49">They work for ten years to <span class="tip" data-tip="repay|偿还｜re-（回）+ pay（付）= 付回去 = 还钱。repay their debts = 还他们欠的债｜repay a loan 还贷款。名词 repayment 偿还。同一家：pay → repay；re- 表示「回」：return 返回，replace 放回">repay</span> their <span class="tip" data-tip="debt|债务，欠的钱｜b 不发音，读 /det/。take on debt = 背上债，huge debt = 一大笔债｜in debt 欠着钱，pay off the debt 还清债务。后面 their debt is paid in full 就是「债还清了」。高考话题常见" data-level="拓展">debts</span>.</span>
+    <span class="sentence" data-idx="50">The <span class="tip" data-tip="strain|压力，劳累｜strain 本来是把绳子拉紧，拉到快断的感觉。the strain of deprivation = 缺吃少穿的苦日子带来的压力｜under strain 在重压之下。高考阅读常见，指精神上或身体上的压力" data-level="超纲">strain</span> of <span class="tip" data-tip="deprivation|贫困，匮乏｜deprive 是「夺走」，deprivation 是被夺走了需要的东西，什么都缺。the strain of deprivation = 缺衣少食的苦｜超纲词，认识就好：上下文里是「过苦日子」的意思" data-level="超纲">deprivation</span> <span class="tip" data-tip="takes its toll|造成损失，带来恶果｜take its toll = 付出代价，造成伤害。The strain of deprivation takes its toll = 长期的辛苦让她付出了代价，她老得很快｜Stress takes its toll on health. 压力会损害健康。高考阅读常见" data-level="超纲">takes its toll</span>, and Mathilde <span class="tip" data-tip="ages rapidly|老得很快｜age 平时是「年龄」，这里是动词「变老」。Mathilde ages rapidly = 玛蒂尔德老得特别快｜rapidly = 快速地，rapid 是「快速的」。前面是美女，十年后已经认不出来了">ages rapidly</span>.</span>
+    <span class="sentence" data-idx="51"><span class="tip" data-tip="Occasionally|偶尔，有时｜occasion 是「场合、时机」，occasionally = 在某些场合 = 偶尔。比 sometimes 更少一点。Occasionally, she thinks back = 偶尔她会回想起舞会｜同义 now and then，from time to time" data-level="选必">Occasionally</span>, she thinks back and remembers the <span class="tip" data-tip="wonders|奇妙的事，美好的东西｜wonder 当名词是「奇迹」，wonders 是美妙的事物。the wonders of the ball = 舞会上那些梦幻般的美好｜the Seven Wonders 七大奇迹，wonderful 美妙的，同一家：wonder → wonders → wonderful">wonders</span> of the <span class="tip" data-tip="ball|舞会｜ball 平时是球，这里是「正式的大型舞会」，大家穿礼服跳舞。故事里的舞会很重要｜注意看上下文：invitation to a ball 里不可能是球，是舞会">ball</span>, but finally, their <span class="tip" data-tip="debt|债务，欠的钱｜b 不发音，读 /det/。take on debt = 背上债，huge debt = 一大笔债｜in debt 欠着钱，pay off the debt 还清债务。后面 their debt is paid in full 就是「债还清了」。高考话题常见" data-level="拓展">debt</span> is <span class="tip" data-tip="paid in full|全部还清｜in full = 全部，一分不少。their debt is paid in full = 他们的债务全部还清了｜pay in full 全额付清，pay by instalments 分期付款。终于还完了，十年过去">paid in full</span>.</span>
+    <div class="translation-inline">接下来的几年，对玛蒂尔德来说糟糕透了：她像个佣人那样干活，因为自己的佣人已经被辞退了。路瓦赛尔夫妇搬到了更便宜的住处。玛蒂尔德穿着干活的衣服，承担起全家所有她深恶痛绝的家务。她带着“突然爆发的英雄气概”担起了这个角色。路瓦赛尔先生晚上还要再打一份工。他们干了十年，来偿还欠下的债。缺吃少穿的苦日子让她付出了代价，玛蒂尔德老得很快。偶尔，她会回想起舞会上那些美妙的时刻，但终于，他们的债全部还清了。</div>
+  </div>
+  <div class="paragraph" id="para-s10">
+    <span class="sentence" data-idx="52">One day on the street, Mathilde meets Madame Forestier, still looking <span class="tip" data-tip="lovely|可爱的，漂亮的｜love 加 -ly，却是形容词（别以为 -ly 都是副词）。still looking lovely = 看上去仍然很美｜lovely weather 好天气，What a lovely day! 多好的一天。注意她十年后依然光鲜，和 Mathilde 对比强烈">lovely</span>.</span>
+    <span class="sentence" data-idx="53">At first not <span class="tip" data-tip="not recognising|认不出来｜recognise 是「认出」，re- 再 + cognise 知道 = 再次知道 = 认出来。At first not recognising Mathilde = 起初没认出玛蒂尔德｜英式拼写（美式 recognize）。高考常考：I did not recognise her at first." data-level="选必">recognising</span> Mathilde, Madam Forestier is <span class="tip" data-tip="shocked|震惊的｜shock 是「震惊」，shocked = 被震到了。is shocked by her friend's haggard appearance = 看到朋友憔悴的样子大吃一惊｜be shocked at / by sth 对某事感到震惊。-ed 说人，-ing 说事物：shocking news 令人震惊的消息" data-level="选必">shocked</span> by her friend’s <span class="tip" data-tip="haggard|憔悴的（书中注释）｜又瘦又累、脸色很差的样子。haggard appearance = 憔悴的外表｜想象一个人十年没睡好觉，脸上全是疲惫：以前是美人，现在老了好多" data-level="超纲">haggard</span> <span class="tip" data-tip="appearance|外表，样子｜appear 是「出现、看上去」，appearance 名词 = 看起来的样子。her haggard appearance = 她憔悴的外表｜注意：appearance 还有「出现」：the appearance of a star 明星的露面。高考作文常用：judge by appearance 以貌取人">appearance</span>.</span>
+    <span class="sentence" data-idx="54">Mathilde explains that her life has been hard <span class="tip" data-tip="because of|因为｜because of + 名词，不接句子。her life has been hard because of Madame Forestier = 她的日子过得苦，全是因为福雷斯蒂埃夫人｜注意：because 后面接句子，because of 后面接名词。高考常考">because of</span> Madame Forestier.</span>
+    <span class="sentence" data-idx="55">Mathilde shares the truth regarding her <span class="tip" data-tip="loss|丢失，损失｜lose 是「丢」，名词是 loss。her loss and replacement of the necklace = 她丢了项链、又赔了一条的事｜loss 的例子：loss of money 钱的损失，weight loss 减肥。同一家：lose 丢 → loss 丢失" data-level="选必">loss</span> and <span class="tip" data-tip="replacement|替代品，补上的东西｜replace 是「代替」，replacement = 代替原来那样东西的东西。the necklace is a replacement = 这条项链是另买的，不是原来那条｜同一家：place 位置 → replace 换到原位 → replacement 替代品。后面第三段有 replacement of the necklace">replacement</span> of the <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> that she had <span class="tip" data-tip="borrowed|借来的｜borrow 是借进来，lend 是借出去，一对。the necklace that she had borrowed = 她借来的那条项链｜borrow sth from sb 向某人借，高考常考：borrow 和 lend 别用反了">borrowed</span>.</span>
+    <span class="sentence" data-idx="56">She explains that it was <span class="tip" data-tip="purchased|购买（= bought）｜purchase 是 buy 的书面说法，名词也是 purchase。where it was purchased = 它是在哪里买的｜后面 newly purchased necklace = 新买的项链。同义 buy，作文里偶尔换用" data-level="拓展">purchased</span> with ten years of <span class="tip" data-tip="hard labour|辛苦的劳动｜labour 是「劳动」，英式拼写（美式 labor）。ten years of hard labour = 十年的苦工｜hard 在这里是「辛苦的」。labour 还有「劳动力」：cheap labour 廉价劳动力。同一家：labour → labourer 劳动者" data-level="拓展">hard labour</span>.</span>
+    <span class="sentence" data-idx="57">She <span class="tip" data-tip="proudly|自豪地｜proud 是「自豪的」，加 -ly 变副词。She proudly describes = 她自豪地说起来｜be proud of 以……为荣。她以自己十年的辛苦为荣：虽然苦，但是还清了债、没有被人说闲话">proudly</span> describes how she met her <span class="tip" data-tip="obligation|义务，责任｜被要求必须做的事。met her obligation both to Madame Forestier and to society = 对朋友和对社会，她都尽到了义务｜oblige 是「强迫」，obligation 名词。be obliged to do 不得不做。高考常见：moral obligation 道义上的责任" data-level="超纲">obligation</span> both to Madame Forestier and to <span class="tip" data-tip="society|社会｜society = 所有人组成的整体。obligation to society = 对社会的责任。她认为自己守信用，还清了债，对得起社会｜高考话题常见：the development of society 社会发展，in modern society 在现代社会">society</span>.</span>
+    <div class="translation-inline">一天，玛蒂尔德在街上遇到福雷斯蒂埃夫人，对方看上去依然很美。福雷斯蒂埃夫人起初没认出玛蒂尔德，被朋友憔悴的样子吓了一跳。玛蒂尔德解释说，她的日子过得这么苦，都是因为福雷斯蒂埃夫人。玛蒂尔德讲出了真相：她把借来的项链弄丢了，又赔了一条。她说，那条项链是用十年的苦工换来的。她自豪地讲述自己是如何对福雷斯蒂埃夫人、对社会尽到了义务。</div>
+  </div>
+  <div class="paragraph" id="para-s11">
+    <span class="sentence" data-idx="58">Madame Forestier, <span class="tip" data-tip="deeply moved|深受感动的｜move 平时是「移动」，这里是「触动」。be moved = 被打动了。deeply moved = 深深地被感动了｜be moved by sth 为某事感动。高考常考：moving 是「感人的」，moved 是「被感动的」，-ing 说事物，-ed 说人">deeply moved</span>, takes Mathilde’s hands in her own and tells her the truth.</span>
+    <span class="sentence" data-idx="59">The <span class="tip" data-tip="necklace|项链｜neck 是脖子，lace 像「带子」，necklace = 挂在脖子上的饰品，就是项链。整个故事就围着它转，标题也是它｜类似：bracelet 手镯，earring 耳环，ring 戒指" data-level="超纲">necklace</span> that she had <span class="tip" data-tip="loaned|借出，借给（= lent）｜loan 是动词「借出」，也是名词「贷款」。The necklace that she had loaned Mathilde = 她借给玛蒂尔德的那条项链｜a bank loan 银行贷款。同 lend，美式常用 loan。that 后面说的是「她借出去的」" data-level="拓展">loaned</span> Mathilde was <span class="tip" data-tip="mere|仅仅的，只不过的｜mere 强调「才这么一点」。mere costume jewellery = 只不过是假首饰｜a mere child 只是个孩子，mere 放在名词前面。这句话是故事的转折：她拼了十年命去还的，竟然是一条假项链" data-level="超纲">mere</span> <span class="tip" data-tip="costume jewellery|仿制首饰，假首饰｜costume 是「戏服、服装」，costume jewellery = 配衣服戴的、不值钱的仿制首饰。worth only five hundred francs = 只值 500 法郎｜对比前面 36,000 法郎：差了几十倍。读到这里，故事的反转就出来了" data-level="超纲">costume jewellery</span> <span class="tip" data-tip="worth only|只值……｜worth + 钱数 = 值多少钱。worth only five hundred francs = 只值 500 法郎｜worth doing 值得做，be worth it 值得。高考常考：be worth doing 的用法（不加 to）">worth only</span> five hundred <span class="tip" data-tip="francs|法郎｜当时法国的钱，就像我们的元。four hundred francs = 400 法郎｜书里的钱数是故事关键：400 法郎买礼服，36,000 法郎买项链。数字要记住，后面要用" data-level="超纲">francs</span>.</span>
+    <div class="translation-inline">福雷斯蒂埃夫人深受感动，握住玛蒂尔德的双手，告诉了她真相：她借给玛蒂尔德的那条项链，只不过是一件仿制首饰，只值五百法郎。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（67个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="separated" onclick="vocabClick(this.dataset.w)">separated</span>
+          <span class="vocab-meaning">分开了，分居了</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">separate 是「分开」，把东西分成两份就是 separate。His parents separated = 他的父母不在一起生活了<br>形容词读 /seprət/：separate rooms 分开的房间。作文好用：separate A from B 把 A 和 B 分开</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="overnight" onclick="vocabClick(this.dataset.w)">overnight</span>
+          <span class="vocab-meaning">一夜之间</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">over（越过）+ night（夜晚）= 过了一夜就……。almost overnight = 几乎是一夜之间<br>The singer became famous overnight. 这位歌手一夜成名。形容词也能用：an overnight success 一夜成功</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="however" onclick="vocabClick(this.dataset.w)">however</span>
+          <span class="vocab-meaning">然而，不过</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">转折用的。放在句中，前后都有逗号：By the 1880s, however, he had become very ill = 但到了 19 世纪 80 年代，他病得很重了<br>同义 but，但更书面，作文里转折时常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="middle-class" onclick="vocabClick(this.dataset.w)">middle-class</span>
+          <span class="vocab-meaning">中产阶级的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">middle 是中间，class 是阶层。中间那一层，不穷也不富<br>写成 middle-class 连起来修饰后面的 clerk</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="invitation" onclick="vocabClick(this.dataset.w)">invitation</span>
+          <span class="vocab-meaning">请柬，邀请</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">invite 是「邀请」，名词 invitation。hand her an invitation = 递给她一张请柬<br>accept an invitation 接受邀请，decline / turn down an invitation 谢绝邀请。同一家：invite → invitation。作文里写邀请信常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ball" onclick="vocabClick(this.dataset.w)">ball</span>
+          <span class="vocab-meaning">舞会</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ball 平时是球，这里是「正式的大型舞会」，大家穿礼服跳舞。故事里的舞会很重要<br>注意看上下文：invitation to a ball 里不可能是球，是舞会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surprises" onclick="vocabClick(this.dataset.w)">surprises</span>
+          <span class="vocab-meaning">使惊讶</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">surprise 当动词是「让人吃惊」。Mathilde surprises him by refusing to go = 玛蒂尔德拒绝去，让他大吃一惊<br>by + doing = 通过做……。be surprised at 对……感到惊讶，作文好用：To my surprise... 令我吃惊的是……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="refusing" onclick="vocabClick(this.dataset.w)">refusing</span>
+          <span class="vocab-meaning">拒绝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">refuse to do sth = 拒绝做某事。refuse 的名词是 refusal<br>别和 reject 混：refuse 更常接 to do，reject 接名词，如 reject an offer。高考常考 refuse to do</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="afford" onclick="vocabClick(this.dataset.w)">afford</span>
+          <span class="vocab-meaning">买得起，负担得起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">can afford sth = 有钱买。will not be able to afford the hunting gun = 他以后就买不起那支猎枪了<br>afford 常用在 can / cannot 后面：I cannot afford a new phone. 我买不起新手机。afford to do sth 经得起做某事。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lend" onclick="vocabClick(this.dataset.w)">lend</span>
+          <span class="vocab-meaning">借出，借给</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lend sth to sb = 把东西借给别人。lend me a pen 借我一支笔<br>和 borrow 一对：lend 是借出去，borrow 是借进来（后面还有 borrowed）。lend → lent → lent。高考易错，借出去用 lend</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="noticed" onclick="vocabClick(this.dataset.w)">noticed</span>
+          <span class="vocab-meaning">注意到</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">notice 是「注意到、发现」，是眼睛看到：notice a change 注意到变化。is even noticed by the minister = 甚至连部长都注意到了她<br>后面还有 anyone notices her，是同一个词。名词 notice 通知（a notice board 布告栏）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hurries" onclick="vocabClick(this.dataset.w)">hurries</span>
+          <span class="vocab-meaning">匆匆赶去</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hurry 是「赶紧」。she hurries to leave = 她急忙走开<br>hurry up 快点，in a hurry 匆忙地。hurry → hurried → hurrying，y 变 ied</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ancient" onclick="vocabClick(this.dataset.w)">ancient</span>
+          <span class="vocab-meaning">古老的，很旧的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ancient 本来指几千年的古老（ancient China 古代中国）。这里是夸张地说：这些马车破旧得像古董<br>ancient history 古代史。注意别和 old 搞混：ancient 比 old 更久远</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="missing" onclick="vocabClick(this.dataset.w)">missing</span>
+          <span class="vocab-meaning">不见了，丢失的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">missing = 本来该在的地方没有。the necklace is missing = 项链不见了<br>a missing child 走失的孩子，missing person 失踪的人。高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="repair" onclick="vocabClick(this.dataset.w)">repair</span>
+          <span class="vocab-meaning">修理</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">repair a bike 修自行车。after repair = 修好之后<br>Mathilde 要跟朋友撒谎说项链送去修了，用这个借口拖时间。repair shop 修理店。高考常考 repair</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lying" onclick="vocabClick(this.dataset.w)">lying</span>
+          <span class="vocab-meaning">撒谎</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lie 作动词是「说谎」，lying = 正在说谎。lying that the clasp had broken = 谎称（项链的）扣子断了<br>lie → lied → lied；注意别和「躺 lie → lay」混。a lie 一个谎言，tell a lie 说谎</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="couple" onclick="vocabClick(this.dataset.w)">couple</span>
+          <span class="vocab-meaning">夫妻，一对</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a couple 指两个在一起的人，常指夫妻。the couple = 这对夫妻<br>a couple of 两三个（a couple of days 两三天）。高考常考 couple 的两种用法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="similar" onclick="vocabClick(this.dataset.w)">similar</span>
+          <span class="vocab-meaning">相似的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">similar to sth 和某物相似。a similar necklace = 一条差不多的项链，看上去一样，但不是原来那条<br>反义 different。同一家：similar → similarity 相似之处。高考常考 be similar to</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="collects" onclick="vocabClick(this.dataset.w)">collects</span>
+          <span class="vocab-meaning">取，领取</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">collect 平时是「收集」，这里是「去把东西取回来」。collects the diamond necklace = 把那条钻石项链取了回来<br>collect the kids from school 去学校接孩子。高考常考 collect 的两个意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fears" onclick="vocabClick(this.dataset.w)">fears</span>
+          <span class="vocab-meaning">担心，害怕</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fear 当动词 = 害怕。she fears her friend will discover... = 她怕朋友发现<br>fear 后面跟一整句话，就是怕的内容。名词 fear：in fear 害怕地。同义 be afraid that</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="discover" onclick="vocabClick(this.dataset.w)">discover</span>
+          <span class="vocab-meaning">发现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">discover 是「发现原来本来就有的东西」：discover America 发现美洲。fears her friend will discover that the necklace is a replacement = 怕朋友发现这条项链是顶替的<br>discovery 是名词「发现」。高考常考 discover vs invent</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="replacement" onclick="vocabClick(this.dataset.w)">replacement</span>
+          <span class="vocab-meaning">替代品，补上的东西</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">replace 是「代替」，replacement = 代替原来那样东西的东西。the necklace is a replacement = 这条项链是另买的，不是原来那条<br>同一家：place 位置 → replace 换到原位 → replacement 替代品。后面第三段有 replacement of the necklace</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="repay" onclick="vocabClick(this.dataset.w)">repay</span>
+          <span class="vocab-meaning">偿还</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re-（回）+ pay（付）= 付回去 = 还钱。repay their debts = 还他们欠的债<br>repay a loan 还贷款。名词 repayment 偿还。同一家：pay → repay；re- 表示「回」：return 返回，replace 放回</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wonders" onclick="vocabClick(this.dataset.w)">wonders</span>
+          <span class="vocab-meaning">奇妙的事，美好的东西</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wonder 当名词是「奇迹」，wonders 是美妙的事物。the wonders of the ball = 舞会上那些梦幻般的美好<br>the Seven Wonders 七大奇迹，wonderful 美妙的，同一家：wonder → wonders → wonderful</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lovely" onclick="vocabClick(this.dataset.w)">lovely</span>
+          <span class="vocab-meaning">可爱的，漂亮的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">love 加 -ly，却是形容词（别以为 -ly 都是副词）。still looking lovely = 看上去仍然很美<br>lovely weather 好天气，What a lovely day! 多好的一天。注意她十年后依然光鲜，和 Mathilde 对比强烈</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appearance" onclick="vocabClick(this.dataset.w)">appearance</span>
+          <span class="vocab-meaning">外表，样子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是「出现、看上去」，appearance 名词 = 看起来的样子。her haggard appearance = 她憔悴的外表<br>注意：appearance 还有「出现」：the appearance of a star 明星的露面。高考作文常用：judge by appearance 以貌取人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="borrowed" onclick="vocabClick(this.dataset.w)">borrowed</span>
+          <span class="vocab-meaning">借来的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">borrow 是借进来，lend 是借出去，一对。the necklace that she had borrowed = 她借来的那条项链<br>borrow sth from sb 向某人借，高考常考：borrow 和 lend 别用反了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="proudly" onclick="vocabClick(this.dataset.w)">proudly</span>
+          <span class="vocab-meaning">自豪地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">proud 是「自豪的」，加 -ly 变副词。She proudly describes = 她自豪地说起来<br>be proud of 以……为荣。她以自己十年的辛苦为荣：虽然苦，但是还清了债、没有被人说闲话</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="society" onclick="vocabClick(this.dataset.w)">society</span>
+          <span class="vocab-meaning">社会</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">society = 所有人组成的整体。obligation to society = 对社会的责任。她认为自己守信用，还清了债，对得起社会<br>高考话题常见：the development of society 社会发展，in modern society 在现代社会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extremely" onclick="vocabClick(this.dataset.w)">extremely</span>
+          <span class="vocab-meaning">极其，非常</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extreme 是「极端的」，加 -ly 变副词 extremely = 到了极端地 = 非常。extremely successful = 极其成功<br>比 very 更强，作文里把 very 换成 extremely，句子马上有力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="income" onclick="vocabClick(this.dataset.w)">income</span>
+          <span class="vocab-meaning">收入</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">in（进来）+ come（来）= 进来的钱 = 收入。a high income 高收入，low income 低收入<br>monthly income 月收入。高考话题常见：income 是不可数名词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sufficient" onclick="vocabClick(this.dataset.w)">sufficient</span>
+          <span class="vocab-meaning">足够的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">= enough，更书面。sufficient for their needs = 够他们用的<br>be sufficient for 对……足够。反义 insufficient 不足的。高考阅读里 enough 常被 sufficient 替换</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="selects" onclick="vocabClick(this.dataset.w)">selects</span>
+          <span class="vocab-meaning">挑选</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">select = choose，更书面。Mathilde selects a beautiful necklace = 玛蒂尔德选了一条漂亮的项链<br>selection 是名词「选择」。同义 pick，choose。高考阅读里 choose 常被 select 替换</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attachés" onclick="vocabClick(this.dataset.w)">attachés</span>
+          <span class="vocab-meaning">（使馆的）随员，专员</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">超纲词，不用记。attaché from the cabinet = 内阁（政府）里的工作人员。她和政府里的年轻官员们都跳了舞，说明她当天有多风光</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="exists" onclick="vocabClick(this.dataset.w)">exists</span>
+          <span class="vocab-meaning">生存，存在</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">exist 是「存在」。Mathilde exists for a time in the world she longs to be part of = 有那么一阵子，她真的活在了自己梦寐以求的世界里<br>exist 的名词是 existence。高考常考：Dinosaurs no longer exist. 恐龙已经不存在了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="admire" onclick="vocabClick(this.dataset.w)">admire</span>
+          <span class="vocab-meaning">欣赏，赞赏</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">admire 是「看着觉得好」。她回家后又照镜子欣赏自己<br>admire sb for sth 因某事佩服某人：I admire her for her courage. 我佩服她的勇气。名词 admiration。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="frightened" onclick="vocabClick(this.dataset.w)">frightened</span>
+          <span class="vocab-meaning">害怕的，受惊的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">fright 是「惊吓」，frightened = 被吓到了。be frightened of / by = 被……吓坏了。frightened by the trouble yet to come = 对将来的麻烦感到害怕<br>frightening 是「令人害怕的」，高考常考 -ed / -ing 这一对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="case" onclick="vocabClick(this.dataset.w)">case</span>
+          <span class="vocab-meaning">盒子，匣子</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">case 在这里是装东西的盒子：pencil case 铅笔盒，jewellery case 首饰盒。she never opens the case = 她根本没打开盒子看<br>注意：case 还有「案例」「情况」的意思，这里看上下文</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="horrible" onclick="vocabClick(this.dataset.w)">horrible</span>
+          <span class="vocab-meaning">可怕的，糟糕的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">horror 的形容词。The next years are horrible = 接下来的几年过得糟透了<br>同一家：horror 惊恐 → horrible 可怕的。比 bad 更强烈。高考作文描写天气、经历、心情时都能用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="duties" onclick="vocabClick(this.dataset.w)">duties</span>
+          <span class="vocab-meaning">职责，工作</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">duty 是「该做的事」。housework duties = 家务工作<br>on duty 在值班，do your duty 尽职责。高考话题常见：It is our duty to... 我们有责任……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Occasionally" onclick="vocabClick(this.dataset.w)">Occasionally</span>
+          <span class="vocab-meaning">偶尔，有时</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">occasion 是「场合、时机」，occasionally = 在某些场合 = 偶尔。比 sometimes 更少一点。Occasionally, she thinks back = 偶尔她会回想起舞会<br>同义 now and then，from time to time</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shocked" onclick="vocabClick(this.dataset.w)">shocked</span>
+          <span class="vocab-meaning">震惊的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">shock 是「震惊」，shocked = 被震到了。is shocked by her friend's haggard appearance = 看到朋友憔悴的样子大吃一惊<br>be shocked at / by sth 对某事感到震惊。-ed 说人，-ing 说事物：shocking news 令人震惊的消息</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="loss" onclick="vocabClick(this.dataset.w)">loss</span>
+          <span class="vocab-meaning">丢失，损失</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">lose 是「丢」，名词是 loss。her loss and replacement of the necklace = 她丢了项链、又赔了一条的事<br>loss 的例子：loss of money 钱的损失，weight loss 减肥。同一家：lose 丢 → loss 丢失</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="career" onclick="vocabClick(this.dataset.w)">career</span>
+          <span class="vocab-meaning">职业生涯</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">career 是一个人做某一行的整段经历。literary career = 写作的生涯。his career was short = 他做作家的时间不长<br>高考作文常见：a career in medicine 从医的职业生涯</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="clerks" onclick="vocabClick(this.dataset.w)">clerks</span>
+          <span class="vocab-meaning">职员，办事员</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">在办公室做文件、账目这类小事的普通上班族。a bank clerk 银行职员<br>故事里她嫁的丈夫也是 clerk，所以家境一般</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prospect" onclick="vocabClick(this.dataset.w)">prospect</span>
+          <span class="vocab-meaning">前景，指望</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">prospect = 往前看能看到的东西。no prospect of meeting these dreams = 看不到实现这些梦想的指望<br>the prospect of 对……的预期（后面第七段还有 the prospect of all the physical sacrifices = 想到要吃的那些苦）。高考阅读常见：job prospects 就业前景</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="possessions" onclick="vocabClick(this.dataset.w)">possessions</span>
+          <span class="vocab-meaning">财产，所有物</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">possess 是「拥有」，possession 是拥有的东西，常用复数 possessions。her lack of possessions = 她缺少的那些好东西<br>同一家：possess 拥有 → possession 财物。作文里「私人物品」就是 personal possessions</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="upset" onclick="vocabClick(this.dataset.w)">upset</span>
+          <span class="vocab-meaning">心烦意乱的，不高兴的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">She gets upset = 她心里不痛快、发火。upset 是「被弄得心烦」，不一定是大哭<br>be upset about sth 对某事心烦。upset 也可当动词：Do not upset her. 别惹她心烦</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="complains" onclick="vocabClick(this.dataset.w)">complains</span>
+          <span class="vocab-meaning">抱怨</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">complain about sth = 抱怨某事。She complains that she still has no jewellery = 她抱怨说自己还是没有首饰<br>complain 后面可以接 that 句子。名词 complaint 抱怨。高考常考 complain about</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="diamond" onclick="vocabClick(this.dataset.w)">diamond</span>
+          <span class="vocab-meaning">钻石</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">最贵的宝石，结婚戒指常常镶 diamond。a diamond necklace = 钻石项链<br>diamond ring 钻戒。注意读音：/daimənd/，不要读成 di-a-mond</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="elegant" onclick="vocabClick(this.dataset.w)">elegant</span>
+          <span class="vocab-meaning">优雅的，气质好的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">形容穿着、举止漂亮有品位。the most elegant woman = 最优雅的女人<br>elegance 是名词优雅。高考作文描写人物外表时常用，比 beautiful 更有层次</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="minister" onclick="vocabClick(this.dataset.w)">minister</span>
+          <span class="vocab-meaning">部长</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">法国政府里一个部的最高长官。noticed by the minister = 连部长都注意到她了<br>前面 Ministry of Public Instruction 是「公共教育部」，minister 就是它的部长。同一家：ministry 部 → minister 部长</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="passion" onclick="vocabClick(this.dataset.w)">passion</span>
+          <span class="vocab-meaning">激情，热情</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">passion = 对某件事特别投入的强烈感情。happiness and passion = 又开心又激动<br>a passion for music 对音乐的热爱，passionate 是形容词。高考作文常用：have a passion for</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wrap" onclick="vocabClick(this.dataset.w)">wrap</span>
+          <span class="vocab-meaning">披肩</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">女士披在肩上的布。Monsieur Loisel places the wrap over his wife's shoulders = 丈夫把披肩披到妻子肩上<br>wrap 还可以是动词「包起来」：wrap a gift 包礼物。这里是名词，一块披在身上的布</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="contrast" onclick="vocabClick(this.dataset.w)">contrast</span>
+          <span class="vocab-meaning">对比，反差</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">把两样东西放在一起，差别特别明显就是 contrast。the contrast of the poverty of her wrap with the elegant ball gown = 她那件寒酸的披肩和华丽的舞会礼服形成强烈对比<br>in contrast to 与……形成对比，高考阅读常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="embarrassment" onclick="vocabClick(this.dataset.w)">embarrassment</span>
+          <span class="vocab-meaning">尴尬，难堪</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">embarrass 是「使难堪」，名词 embarrassment。to save any embarrassment = 免得被人看见尴尬<br>be embarrassed 感到难为情：I felt embarrassed. 我觉得很尴尬。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ashamed" onclick="vocabClick(this.dataset.w)">ashamed</span>
+          <span class="vocab-meaning">羞愧的，难为情的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">shame 是「羞耻」，加 -ed 变 ashamed。as though they were ashamed to show their shabbiness = 好像它们自己也觉得破旧得拿不出手<br>be ashamed of 为……感到羞耻。这是作者在拿马车开玩笑：这些破车白天不好意思出门</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="enquiring" onclick="vocabClick(this.dataset.w)">enquiring</span>
+          <span class="vocab-meaning">打听，询问</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">enquire = 问，英式拼写，美式 inquire。spends the next day enquiring = 花了第二天一整天到处打听<br>enquire about sth 打听某事，名词 enquiry 询问。高考阅读里读到就知道是「问」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="in defeat" onclick="vocabClick(this.dataset.w)">defeat</span>
+          <span class="vocab-meaning">失败；击败</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">defeat 名词是「失败」，in defeat = 在失败的心情里、认输。<br>defeat the enemy 打败敌人 &nbsp;·&nbsp; accept defeat 接受失败</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="purchased" onclick="vocabClick(this.dataset.w)">purchased</span>
+          <span class="vocab-meaning">购买（= bought）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">purchase 是 buy 的书面说法，名词也是 purchase。where it was purchased = 它是在哪里买的<br>后面 newly purchased necklace = 新买的项链。同义 buy，作文里偶尔换用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="debt" onclick="vocabClick(this.dataset.w)">debt</span>
+          <span class="vocab-meaning">债务，欠的钱</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">b 不发音，读 /det/。take on debt = 背上债，huge debt = 一大笔债<br>in debt 欠着钱，pay off the debt 还清债务。后面 their debt is paid in full 就是「债还清了」。高考话题常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="forever" onclick="vocabClick(this.dataset.w)">forever</span>
+          <span class="vocab-meaning">永远，一直</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">for ever 连起来写 forever。a debt that forever changes their lives = 这笔债永远改变了他们的生活<br>forever 在这里有点夸张，意思是「这辈子再也回不到从前」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="criticises" onclick="vocabClick(this.dataset.w)">criticises</span>
+          <span class="vocab-meaning">批评，责备</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">critic 是「评论家」，criticise = 指出缺点。criticise Mathilde for bringing the necklace back late = 因为她还晚了而责备她<br>criticise sb for sth 因某事批评某人。英式拼写（美式 criticize）。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="servant" onclick="vocabClick(this.dataset.w)">servant</span>
+          <span class="vocab-meaning">仆人，佣人</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">serve 是「服务」，servant = 为别人干活的人。works like a servant = 像个佣人那样干活<br>her own servant having been dismissed = 她自己的佣人已经被解雇了。同一家：serve → servant</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dismissed" onclick="vocabClick(this.dataset.w)">dismissed</span>
+          <span class="vocab-meaning">解雇，打发走</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">dismiss 是「让……离开」。her own servant having been dismissed = 她自己的佣人被辞退了。他们还不起债，请不起佣人<br>老师说 Class is dismissed. 就是「下课」。高考常考：dismiss = fire 解雇</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="housing" onclick="vocabClick(this.dataset.w)">housing</span>
+          <span class="vocab-meaning">住所，住房</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">house 是房子，housing 是「住的地方」这一整类，不可数。cheaper housing = 更便宜的住处<br>housing problem 住房问题。高考话题常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="loaned" onclick="vocabClick(this.dataset.w)">loaned</span>
+          <span class="vocab-meaning">借出，借给（= lent）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">loan 是动词「借出」，也是名词「贷款」。The necklace that she had loaned Mathilde = 她借给玛蒂尔德的那条项链<br>a bank loan 银行贷款。同 lend，美式常用 loan。that 后面说的是「她借出去的」</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出故事前后的变化</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：读故事类文章，抓「想要什么、付出什么」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一篇故事梗概，高考阅读和读后续写里常有这类文章。别急着盯生词，先抓住故事的骨架：</p>
+    <p style="margin-bottom:6px;"><strong>① 人物最想要什么？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一段全在说 Mathilde 的欲望：<em>longs to be part of the upper class</em>、<em>dreams of being wealthy</em>。故事里一切事情，都是从这个「想要」引出来的。</p>
+    <p style="margin-bottom:6px;"><strong>② 事情在哪里转弯？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">舞会上最开心，转折就在下一段：<em>happiness turns to horror</em>，项链不见了。故事的转折常常藏在这种「turn to / but / however / suddenly」的地方，读到就停一下。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一句，往往是点睛的。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">全文最后一句 <em>mere costume jewellery worth only five hundred francs</em>：她拼了十年去还的，竟然是条假项链。读后续写、判断「作者想表达什么」，就看最后这种反转。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Although ..., ... still ...</div><div class="writing-phrase-cn">尽管……，仍然……</div><div class="writing-phrase-src">原句：<em>Although her husband’s income is sufficient for their needs, Mathilde still dreams of being wealthy.</em></div><div class="writing-phrase-use">作文套用：<em>Although</em> it was raining, we <em>still</em> went out. Although 和 but 不能同时用，但可以和 still 搭配，高考写作里很常见。</div></div><div class="writing-phrase"><div class="writing-phrase-en">instead of doing</div><div class="writing-phrase-cn">而不是做……</div><div class="writing-phrase-src">原句：<em>Mathilde focuses on her lack of possessions ... instead of enjoying the life she has.</em></div><div class="writing-phrase-use">作文套用：Read books <em>instead of playing</em> games all day. 写建议、对比时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be unable to do / cannot afford</div><div class="writing-phrase-cn">不能做 / 买不起</div><div class="writing-phrase-src">原句：<em>When the Loisels are unable to find the necklace ... / he will not be able to afford the hunting gun</em></div><div class="writing-phrase-use">作文套用：I <em>cannot afford</em> a new bike. 作文里写「没条件、做不到」，不要只会说 can not。</div></div><div class="writing-phrase"><div class="writing-phrase-en">come up with ...</div><div class="writing-phrase-cn">想出（办法）</div><div class="writing-phrase-src">原句：<em>her husband comes up with the solution to ask her friend to lend some jewellery</em></div><div class="writing-phrase-use">作文套用：I <em>came up with</em> a good idea. 写解决问题时常用，比 think of 更好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">turn to ...</div><div class="writing-phrase-cn">变成……</div><div class="writing-phrase-src">原句：<em>Mathilde’s happiness turns to horror</em></div><div class="writing-phrase-use">作文套用：Her smile <em>turned to</em> tears. 写心情变化、故事转折的句型，读后续写超好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">take on ... / be responsible for ...</div><div class="writing-phrase-cn">承担…… / 对……负责</div><div class="writing-phrase-src">原句：<em>they take on huge debt / becomes responsible for doing all the family’s housework duties</em></div><div class="writing-phrase-use">作文套用：Students should <em>take on</em> some housework and <em>be responsible for</em> their own things. 建议信里谈责任，常用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., knowing (that) ...</div><div class="writing-phrase-cn">……，明知……</div><div class="writing-phrase-src">原句：<em>agrees to pay for a gown costing four hundred francs, knowing he will not be able to afford the hunting gun</em></div><div class="writing-phrase-use">作文套用：He kept silent, <em>knowing</em> that he was wrong. 逗号后面补一句心理活动，句子立刻有层次，读后续写最爱用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Although</span><span class="conn-item">instead of</span><span class="conn-item">However</span><span class="conn-item">Finally</span><span class="conn-item">At last</span><span class="conn-item">Occasionally</span><span class="conn-item">At first</span><span class="conn-item">even</span><span class="conn-item">For once</span><div class="conn-note">Although 让步，However 转折，Finally / At last 说最后，Occasionally 说偶尔。作文里把 but / and then 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Guy de Maupassant (1850–1893) was a writer who was successful and popular in his own time.",
+  "Maupassant grew up in Normandy, France within an aristocratic family.",
+  "His parents separated when he was eleven.",
+  "His mother introduced Maupassant to her friend, Gustave Flaubert, one of the most famous 19th century writers.",
+  "Flaubert tutored him and brought him into French literary circles where he met other famous writers such as Turganev and Zola.",
+  "Although Maupassant’s literary career was short, about 10 years, he was extremely successful.",
+  "At that time the short story was a very popular form of literature and Maupassant’s work was well received, becoming a best seller almost overnight.",
+  "By the 1880s, however, he had become very ill and died in hospital just before his 43rd birthday.",
+  "“The Necklace” became one of the most famous of his short stories.",
+  "Mathilde Loisel, a beautiful woman is miserable with her life.",
+  "Although from a family of clerks, she always feels she has “fallen from a higher station” and longs to be part of the upper class.",
+  "With no prospect of meeting these dreams she marries a middle-class Parisian clerk.",
+  "This leaves her unhappy, suffering from what she thinks as a life of poverty.",
+  "Although her husband’s income is sufficient for their needs, Mathilde still dreams of being wealthy.",
+  "Mathilde focuses on her lack of possessions such as gowns and jewellery instead of enjoying the life she has.",
+  "She even becomes jealous of her school friend, Madame Forestier, who has married a wealthy man.",
+  "One evening, the triumphant Monsieur Loisel comes home and hands her an invitation to a ball at the Ministry of Public Instruction where he works.",
+  "Mathilde surprises him by refusing to go and throws the invitation onto the floor.",
+  "She gets upset and tells her husband that without a new gown and jewellery she cannot possibly attend the ball.",
+  "Monsieur Loisel reluctantly agrees to pay for a gown costing four hundred francs, knowing he will not be able to afford the hunting gun he had been saving up to buy.",
+  "Mathilde buys the dress but complains that she still has no jewellery.",
+  "For once though, Mathilde is pleased when her husband comes up with the solution to ask her friend to lend some jewellery.",
+  "Madame Forestier offers Mathilde to choose what she wants and Mathilde selects a beautiful diamond necklace from a black satin box.",
+  "When Madame Forestier sees how happy the necklace makes her friend feel she agrees to lend it to her for the ball.",
+  "At the ball, Mathilde is the most elegant and graceful woman there, smiling and happy.",
+  "All the men ask her name and want to be introduced to her.",
+  "She dances with all of the attachés from the cabinet and is even noticed by the minister.",
+  "Dancing with happiness and passion, intoxicated with pleasure, Mathilde exists for a time in the world she longs to be part of.",
+  "At 4 am, she is ready to leave.",
+  "As Monsieur Loisel places the wrap over his wife’s shoulders, the contrast of the poverty of her wrap with the elegant ball gown is too much to bear and to save any embarrassment she hurries to leave before anyone notices her.",
+  "When they reach the street they cannot find a cab and start to walk home.",
+  "They walk towards the Seine in despair, shivering with cold.",
+  "At last on the quay side they find “one of those ancient night cabs which, as though they were ashamed to show their shabbiness during the day, are never seen round Paris until after dark”.",
+  "The Loisels arrive home at the Rue des Martyrs, and Mathilde’s happiness turns to horror as she sees that the necklace is missing when she looks in the mirror to admire herself one more time.",
+  "She and Monsieur Loisel search frantically, but they cannot find the necklace.",
+  "Monsieur Loisel even retraces their steps back along the whole route and then spends the next day enquiring and trying to find the necklace.",
+  "Finally, in defeat, he suggests Mathilde writes a letter to Madame Forestier, explaining she will return the necklace after repair, lying that the clasp had broken.",
+  "This story allows them time to continue the search.",
+  "When the Loisels are unable to find the necklace, they use its jewellery box to search for the jeweller where it was purchased.",
+  "The jeweller offers the couple a similar necklace for thirty-six-thousand francs with the understanding that he will buy it back if they find the necklace before the end of February.",
+  "However, they do not find the necklace, and they take on huge debt that forever changes their lives.",
+  "Monsieur Loisel, frightened by the trouble yet to come, by the “black misery” that is about to fall upon him, by the prospect of all the physical sacrifices and the “moral tortures” he is about to suffer, goes to pay the jeweller thirty-six-thousand francs and collects the diamond necklace.",
+  "When Mathilde takes the newly purchased necklace to Madame Forestier, she fears her friend will discover that the necklace is a replacement and consider her a thief.",
+  "Although Madame Forestier criticises Mathilde for bringing the necklace back late, she never opens the case to look at it.",
+  "The next years are horrible for Mathilde, who works like a servant, her own servant having been dismissed.",
+  "The Loisels move to cheaper housing.",
+  "Mathilde dresses in work clothing and becomes responsible for doing all the family’s “odious” housework duties.",
+  "She takes on this role with “sudden heroism”.",
+  "Monsieur Loisel works a second job at night.",
+  "They work for ten years to repay their debts.",
+  "The strain of deprivation takes its toll, and Mathilde ages rapidly.",
+  "Occasionally, she thinks back and remembers the wonders of the ball, but finally, their debt is paid in full.",
+  "One day on the street, Mathilde meets Madame Forestier, still looking lovely.",
+  "At first not recognising Mathilde, Madam Forestier is shocked by her friend’s haggard appearance.",
+  "Mathilde explains that her life has been hard because of Madame Forestier.",
+  "Mathilde shares the truth regarding her loss and replacement of the necklace that she had borrowed.",
+  "She explains that it was purchased with ten years of hard labour.",
+  "She proudly describes how she met her obligation both to Madame Forestier and to society.",
+  "Madame Forestier, deeply moved, takes Mathilde’s hands in her own and tells her the truth.",
+  "The necklace that she had loaned Mathilde was mere costume jewellery worth only five hundred francs."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X1U3LIT/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi1_x1u3lit_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi1_x1u3lit_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi1_x1u3lit_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

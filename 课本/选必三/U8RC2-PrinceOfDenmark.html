@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 8 · The Prince of Denmark's Death</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 8 · The Prince of Denmark's Death</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 8 Literature · 拓展阅读 2</div>
+  <div class="passage-subtitle">The Prince of Denmark's Death</div>
+
+  <div class="restaurant-name">Story so far</div>
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="0">King <span class="tip" data-tip="Claudius|克劳狄斯｜剧中的丹麦国王" data-pn="1" data-level="超纲">Claudius</span> is <span class="tip" data-tip="Hamlet|哈姆雷特｜莎士比亚的著名悲剧《哈姆雷特》的主人公，丹麦王子" data-pn="1" data-level="超纲">Hamlet</span>'s uncle.</span>
+    <span class="sentence" data-idx="1">He killed Hamlet's father and married Hamlet's mother <span class="tip" data-tip="Gertrude|葛特露｜剧中的王后，哈姆雷特的母亲" data-pn="1" data-level="超纲">Gertrude</span>.</span>
+    <span class="sentence" data-idx="2">Claudius decides to <span class="tip" data-tip="organise|组织，安排｜organise 是英式拼写（美式 organize）。organise a match = 安排一场比赛｜名词 organisation 组织，organiser 组织者。高考常考：organise a party，organise a trip" data-level="超纲">organise</span> a <span class="tip" data-tip="fencing|击剑｜fence 平时是「篱笆」，但这里是一项体育运动：两个人拿细长的剑互相比划，先击中对方的人得分。a fencing match = 一场击剑比赛｜同一家：fence（击剑）→ fencing（击剑运动）→ fencer（击剑手）" data-level="拓展">fencing</span> match between Hamlet and <span class="tip" data-tip="Laertes|雷欧提斯｜剧中的一位贵族青年" data-pn="1" data-level="超纲">Laertes</span>.</span>
+    <span class="sentence complex" data-idx="3">Laertes is the son of <span class="tip" data-tip="Polonius|波洛涅斯｜剧中宫廷里的大臣" data-pn="1" data-level="超纲">Polonius</span> who Hamlet <span class="tip" data-tip="accidentally|意外地，不是故意地｜accident 是「事故」，accidentally = 出了事故般地，不是故意的。killed accidentally = 失手杀了｜反义：on purpose / deliberately 故意地。同一家：accident → accidentally → accidental" data-level="选必">accidentally</span> killed and the brother of <span class="tip" data-tip="Ophelia|奥菲莉亚｜剧中的一位年轻女子" data-pn="1" data-level="超纲">Ophelia</span>, Hamlet's <span class="tip" data-tip="ex-girlfriend|前女友｜ex- 加在名词前表示「前任的」：ex-husband 前夫，ex-wife 前妻，ex-girlfriend 前女友，ex-president 前总统" data-level="超纲">ex-girlfriend</span> who killed herself because Hamlet was <span class="tip" data-tip="cruel|残忍的，冷酷的｜cruel to sb = 对某人残忍。说的是故意让别人难受的人或行为｜同一家：cruel → cruelty 残忍。反义词 kind 善良。高考阅读里表示人物态度，常见" data-level="拓展">cruel</span> to her.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">雷欧提斯是谁</span><span class="sb-core">Laertes is the son of Polonius</span> <span class="sb-chip sb-ins-chip">哪个波洛涅斯 · 先跳过</span><span class="sb-ins">who Hamlet accidentally killed</span> <span class="sb-chip sb-core-chip">还是谁的哥哥</span><span class="sb-core">and the brother of Ophelia,</span> <span class="sb-chip sb-rest-chip">奥菲莉亚是谁</span><span class="sb-rest">Hamlet's ex-girlfriend who killed herself because Hamlet was cruel to her.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Laertes is the son of Polonius ... and the brother of Ophelia</em><span class="arrow">→</span>雷欧提斯是波洛涅斯的儿子，也是奥菲莉亚的哥哥</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who Hamlet accidentally killed</em><span class="arrow">→</span>who 后面介绍波洛涅斯：被哈姆雷特意外杀死的那个人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>Hamlet's ex-girlfriend who killed herself</em><span class="arrow">→</span>逗号后面介绍奥菲莉亚：哈姆雷特的前女友，自杀了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>because Hamlet was cruel to her</em><span class="arrow">→</span>回头看原因：因为哈姆雷特对她很残忍</div></div></div><div class="sb-tip">💡 人名后面跟 who ... 就是「谁，也就是那个……的人」。一句话里连续介绍两个人，先找 is the son of ... and the brother of ...，把人物关系理清，再看补充。</div></div>
+    <div class="analysis" id="analysis-3"><p>这句话信息很多，别慌。主干是 Laertes is the son of Polonius ... and the brother of Ophelia，雷欧提斯是波洛涅斯的儿子，也是奥菲莉亚的哥哥。</p><p>who Hamlet accidentally killed 是插进来说明波洛涅斯的：就是被哈姆雷特意外杀了的那个人。逗号后面 Hamlet's ex-girlfriend who killed herself ... 又是在介绍奥菲莉亚：哈姆雷特的前女友，因为哈姆雷特对她很残忍而自杀。</p></div>
+    <span class="sentence" data-idx="4">Claudius wants Hamlet to be killed <span class="tip" data-tip="in order to|为了｜in order to do sth = 为了做某事，说的是目的。in order to protect = 为了保护｜作文好用：I get up early in order to catch the bus. 否定：in order not to be late">in order to</span> protect his <span class="tip" data-tip="position|地位，职位｜position 是你「站」的位置，可以是实际位置，也可以是在社会里的位置。his position as King = 他作为国王的地位｜高考常考多义：位置、职位、立场（my position on this = 我在这件事上的立场）" data-level="选必">position</span> as King of <span class="tip" data-tip="Denmark|丹麦｜欧洲北部国家。这出戏发生在丹麦的王宫" data-pn="1">Denmark</span>.</span>
+    <span class="sentence complex" data-idx="5">He <span class="tip" data-tip="convinces|说服｜convince sb to do sth = 劝服某人去做某事，最后说动了。He convinces Laertes to use a poisoned sword = 他说服雷欧提斯用毒剑｜和 persuade 意思很近。形容词 convinced：be convinced that 确信……" data-level="拓展">convinces</span> Laertes, who wants <span class="tip" data-tip="revenge|报复，复仇｜别人害了你，你也要让对方付出代价，就是 revenge。want revenge for his father = 想为父亲报仇｜take revenge on sb 向某人复仇。课本注释：n. 报复" data-level="超纲">revenge</span> for his father's death to use a <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span> <span class="tip" data-tip="sword|剑｜注意读音：w 不发音，读 sord。课本注释：n. 剑｜a sharp sword 锋利的剑。听到 sword 就想到骑士和比武" data-level="超纲">sword</span> <span class="tip" data-tip="in order to|为了｜in order to do sth = 为了做某事，说的是目的。in order to protect = 为了保护｜作文好用：I get up early in order to catch the bus. 否定：in order not to be late">in order to</span> kill Hamlet during their match.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他说服谁</span><span class="sb-core">He convinces Laertes,</span> <span class="sb-chip sb-ins-chip">雷欧提斯想干嘛 · 先跳过</span><span class="sb-ins">who wants revenge for his father's death</span> <span class="sb-chip sb-core-chip">说服他做什么</span><span class="sb-core">to use a poisoned sword</span> <span class="sb-chip sb-rest-chip">目的</span><span class="sb-rest">in order to kill Hamlet during their match.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He convinces Laertes to use a poisoned sword</em><span class="arrow">→</span>他说服雷欧提斯用毒剑</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in order to kill Hamlet during their match</em><span class="arrow">→</span>目的：在比赛中杀死哈姆雷特</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who wants revenge for his father's death</em><span class="arrow">→</span>回头看中间插进来的：雷欧提斯本来就想为父亲报仇</div></div></div><div class="sb-tip">💡 名字后面接 who ...，句子被撑得很长时，把 who 开头的那段先盖住，主干就出来了。in order to 后面永远是「目的」。</div></div>
+    <div class="analysis" id="analysis-5"><p>这句话读到一半容易迷路：He convinces Laertes ... to use a poisoned sword in order to kill Hamlet during their match。主干是：他说服雷欧提斯，用毒剑去杀哈姆雷特。</p><p>中间 who wants revenge for his father's death 是插进来介绍雷欧提斯的：他想为父亲之死报仇。所以克劳狄斯才说服得了他。把这一段盖住，句子就通顺了。</p></div>
+    <span class="sentence" data-idx="6">Before the fight, Hamlet talks with his good friend <span class="tip" data-tip="Horatio|霍拉旭｜哈姆雷特最要好的朋友" data-pn="1" data-level="超纲">Horatio</span> and then Claudius enters with Gertrude, Laertes and others from the <span class="tip" data-tip="royal court|王宫，朝廷｜royal 是「国王的」（royal family 王室），court 在这里是国王身边的一圈人和他办事的地方。the royal court = 王宫里的人们、朝臣｜court 另有「法院」「球场」的意思，这里是「朝廷」" data-level="拓展">royal court</span>.</span>
+    <div class="translation-inline">克劳狄斯国王是哈姆雷特的叔叔。他杀了哈姆雷特的父亲，并娶了哈姆雷特的母亲葛特露。克劳狄斯决定安排哈姆雷特和雷欧提斯之间的一场击剑比赛。雷欧提斯是波洛涅斯的儿子，波洛涅斯被哈姆雷特意外杀死；他也是奥菲莉亚的哥哥，奥菲莉亚是哈姆雷特的前女友，因为哈姆雷特对她很残忍而自杀。克劳狄斯想让哈姆雷特死，以保住自己丹麦国王的地位。他说服想为父亲之死报仇的雷欧提斯，在比赛中用毒剑杀死哈姆雷特。比赛前，哈姆雷特和他的好朋友霍拉旭谈话，然后克劳狄斯带着葛特露、雷欧提斯和宫廷里的其他人进来了。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">雷欧提斯是谁</span><span class="sb-core">Laertes is the son of Polonius</span> <span class="sb-chip sb-ins-chip">哪个波洛涅斯 · 先跳过</span><span class="sb-ins">who Hamlet accidentally killed</span> <span class="sb-chip sb-core-chip">还是谁的哥哥</span><span class="sb-core">and the brother of Ophelia,</span> <span class="sb-chip sb-rest-chip">奥菲莉亚是谁</span><span class="sb-rest">Hamlet's ex-girlfriend who killed herself because Hamlet was cruel to her.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Laertes is the son of Polonius ... and the brother of Ophelia</em><span class="arrow">→</span>雷欧提斯是波洛涅斯的儿子，也是奥菲莉亚的哥哥</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who Hamlet accidentally killed</em><span class="arrow">→</span>who 后面介绍波洛涅斯：被哈姆雷特意外杀死的那个人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>Hamlet's ex-girlfriend who killed herself</em><span class="arrow">→</span>逗号后面介绍奥菲莉亚：哈姆雷特的前女友，自杀了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>because Hamlet was cruel to her</em><span class="arrow">→</span>回头看原因：因为哈姆雷特对她很残忍</div></div></div><div class="sb-tip">💡 人名后面跟 who ... 就是「谁，也就是那个……的人」。一句话里连续介绍两个人，先找 is the son of ... and the brother of ...，把人物关系理清，再看补充。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他说服谁</span><span class="sb-core">He convinces Laertes,</span> <span class="sb-chip sb-ins-chip">雷欧提斯想干嘛 · 先跳过</span><span class="sb-ins">who wants revenge for his father's death</span> <span class="sb-chip sb-core-chip">说服他做什么</span><span class="sb-core">to use a poisoned sword</span> <span class="sb-chip sb-rest-chip">目的</span><span class="sb-rest">in order to kill Hamlet during their match.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>He convinces Laertes to use a poisoned sword</em><span class="arrow">→</span>他说服雷欧提斯用毒剑</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in order to kill Hamlet during their match</em><span class="arrow">→</span>目的：在比赛中杀死哈姆雷特</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who wants revenge for his father's death</em><span class="arrow">→</span>回头看中间插进来的：雷欧提斯本来就想为父亲报仇</div></div></div><div class="sb-tip">💡 名字后面接 who ...，句子被撑得很长时，把 who 开头的那段先盖住，主干就出来了。in order to 后面永远是「目的」。</div></div>
+  </div>
+  <div class="restaurant-name">握手言和</div>
+  <div class="paragraph" id="para-sc1">
+    <span class="sentence" data-idx="7">Claudius: Come Hamlet and <span class="tip" data-tip="shake hands|握手｜shake 是摇，shake hands with sb = 和某人握手，用来表示和好、问候。这里是国王要两人握手言和">shake hands</span> with Laertes.</span>
+    <span class="sentence" data-idx="8">Hamlet: (to Laertes) I'm sorry for the pain I have <span class="tip" data-tip="caused|造成，引起｜cause 是「原因」，也是动词「造成」。the pain I have caused you = 我给你造成的痛苦｜cause sb pain 让某人痛苦。高考常考：cause trouble 惹麻烦">caused</span> you and for my <span class="tip" data-tip="terrible|糟糕的，可怕的｜terrible actions = 很糟的行为｜你可能见过 terrible weather（糟糕的天气）。同一家：terror 恐惧 → terrible 可怕的">terrible</span> actions.</span>
+    <span class="sentence" data-idx="9">There is a reason for it; one which I am sure you have heard.</span>
+    <span class="sentence" data-idx="10">I am <span class="tip" data-tip="mad|疯的｜注意：这里 mad 不是「生气」，是「精神失常」，I am mad = 我疯了。Hamlet 在剧中常假装疯｜平时 be mad at sb 才是生气，go mad 发疯。看上下文，下一句说 insanity 就是这个意思">mad</span>.</span>
+    <span class="sentence complex" data-idx="11">It is my <span class="tip" data-tip="insanity|精神错乱，疯狂｜sane 是「神志清醒的」，in- = 不，insane = 不清醒，名词 insanity = 精神错乱。是它让他做了坏事｜课本注释：n. 精神错乱｜超纲词，从前一句的 mad 就能猜出来" data-level="超纲">insanity</span> that has made me act so badly.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">是……害的</span><span class="sb-core">It is my insanity</span> <span class="sb-chip sb-rest-chip">让我怎么样</span><span class="sb-rest">that has made me act so badly.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>It is my insanity</em><span class="arrow">→</span>先读被强调的部分：是我的疯病</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that has made me act so badly</em><span class="arrow">→</span>that 后面说结果：让我做出那么糟糕的行为</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>It is ... that ...</em><span class="arrow">→</span>回头看句型：中间这块就是重点，在强调是它造成的</div></div></div><div class="sb-tip">💡 看到 It is ... that ...，中间那块是被强调的重点：It is my insanity that ... = 正是我的疯病让……。这是高考常考的强调句。</div></div>
+    <div class="analysis" id="analysis-11"><p>这是 It is ... that ... 这种句型。It is my insanity that has made me act so badly，把它还原一下就是：My insanity has made me act so badly，我的疯病让我做了那么糟的事。</p><p>把 my insanity 放在 It is 和 that 中间，是为了强调：不是我，是我的疯病害的。所以 It is ... that ... 读的时候，中间那一块就是被强调的重点。</p></div>
+    <span class="sentence" data-idx="12">Laertes: I <span class="tip" data-tip="appreciate|感激，赞赏｜appreciate you saying that = 感谢你这么说。比 thank 正式，表示心里很领情｜高考常考：I appreciate your help. 感谢你的帮助。名词 appreciation 感激" data-level="拓展">appreciate</span> you saying that — <span class="tip" data-tip="even though|即使，尽管｜even though = 尽管，后面说的是事实，但主句要说的话和它「反着来」。even though I should want revenge = 尽管我本该想报仇｜和 although 差不多，语气更强。高考常考">even though</span> I should want <span class="tip" data-tip="revenge|报复，复仇｜别人害了你，你也要让对方付出代价，就是 revenge。should want revenge = 本来应该想报仇｜take revenge on sb 向某人复仇。课本注释：n. 报复" data-level="超纲">revenge</span> for what you have done to my father and sister.</span>
+    <span class="sentence complex" data-idx="13"><span class="tip" data-tip="even though|即使，尽管｜even though = 尽管，后面说的是事实，但主句要说的话和它「反着来」。even though I should want revenge = 尽管我本该想报仇｜和 although 差不多，语气更强。高考常考">Even though</span> I <span class="tip" data-tip="forgive|原谅｜forgive sb = 原谅某人。forgive you personally = 我个人原谅你｜过去式 forgave。高考作文好用：forgive and forget 既往不咎。Please forgive me for ... = 请原谅我……" data-level="拓展">forgive</span> you <span class="tip" data-tip="personally|就个人而言｜person 是人，personal 是个人的，personally = 我个人。后面那句话是说「但作为家族一员，我做不到」，所以这里强调私人和家族的区别｜personally, I think ... = 我个人认为（作文好用）">personally</span>, <span class="tip" data-tip="for the sake of|为了……（的缘故）｜for the sake of the honour of my family = 为了家族的荣誉。sake 单独很少用，就记整个搭配｜for the sake of your health 为了你的健康。作文好用，比 for 更有分量" data-level="超纲">for the sake of</span> the <span class="tip" data-tip="honour|荣誉，名誉｜honour 是别人尊敬你的东西。the honour of my family = 家族的荣誉。英式拼写 honour，美式 honor｜it is an honour to do sth 能做某事是一种荣幸。同一家：honour → honourable 光荣的。高考作文好用" data-level="选必">honour</span> of my family I cannot accept your <span class="tip" data-tip="apology|道歉｜apologise 是「道歉」，apology 是名词。accept your apology = 接受你的道歉｜make an apology 道歉，同一家：apologise → apology。高考常考：apologise to sb for sth" data-level="超纲">apology</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">让步 · 先跳过</span><span class="sb-ins">Even though I forgive you personally,</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">for the sake of the honour of my family</span> <span class="sb-chip sb-core-chip">真正想说的</span><span class="sb-core">I cannot accept your apology.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I cannot accept your apology</em><span class="arrow">→</span>我不能接受你的道歉</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for the sake of the honour of my family</em><span class="arrow">→</span>为什么：为了家族的荣誉</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Even though I forgive you personally</em><span class="arrow">→</span>即使我个人原谅你，但是……</div></div></div><div class="sb-tip">💡 Even though ... 先说一句软话，后面才是真话，重点在逗号后面。阅读时遇到让步，答案常常在转折之后。</div></div>
+    <div class="analysis" id="analysis-13"><p>Even though I forgive you personally，开头这一段是在让步：就算我个人原谅你。听到 even though，就知道后面要转弯了。</p><p>转弯后才是真正想说的：for the sake of the honour of my family I cannot accept your apology，为了家族的荣誉，我不能接受你的道歉。前面是软话，后面是硬话，重点在后面。</p></div>
+    <span class="sentence" data-idx="14">Hamlet: I'm sorry for that.</span>
+    <span class="sentence" data-idx="15">Well then, let's <span class="tip" data-tip="play this fencing match|来打这场击剑比赛｜play 在这里是「比赛」，play a match = 打一场比赛，play football 踢足球，和 play 游戏的 play 是一个词｜这里 Hamlet 的意思是：好，那我们就比吧" data-level="拓展">play this fencing match</span>.</span>
+    <div class="translation-inline">克劳狄斯：来，哈姆雷特，和雷欧提斯握握手。哈姆雷特（对雷欧提斯）：我很抱歉给你造成的痛苦，也为我那些糟糕的行为道歉。这是有原因的，我相信你已经听说过。我疯了。是我的精神错乱让我做出了那么糟糕的事。雷欧提斯：我感谢你这么说——尽管我本该为你对我父亲和妹妹做的事而报仇。即使我个人原谅你，为了家族的荣誉，我也不能接受你的道歉。哈姆雷特：我为此感到遗憾。那好吧，我们来打这场击剑比赛。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">是……害的</span><span class="sb-core">It is my insanity</span> <span class="sb-chip sb-rest-chip">让我怎么样</span><span class="sb-rest">that has made me act so badly.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>It is my insanity</em><span class="arrow">→</span>先读被强调的部分：是我的疯病</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that has made me act so badly</em><span class="arrow">→</span>that 后面说结果：让我做出那么糟糕的行为</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>It is ... that ...</em><span class="arrow">→</span>回头看句型：中间这块就是重点，在强调是它造成的</div></div></div><div class="sb-tip">💡 看到 It is ... that ...，中间那块是被强调的重点：It is my insanity that ... = 正是我的疯病让……。这是高考常考的强调句。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">让步 · 先跳过</span><span class="sb-ins">Even though I forgive you personally,</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">for the sake of the honour of my family</span> <span class="sb-chip sb-core-chip">真正想说的</span><span class="sb-core">I cannot accept your apology.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I cannot accept your apology</em><span class="arrow">→</span>我不能接受你的道歉</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for the sake of the honour of my family</em><span class="arrow">→</span>为什么：为了家族的荣誉</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Even though I forgive you personally</em><span class="arrow">→</span>即使我个人原谅你，但是……</div></div></div><div class="sb-tip">💡 Even though ... 先说一句软话，后面才是真话，重点在逗号后面。阅读时遇到让步，答案常常在转折之后。</div></div>
+  </div>
+  <div class="restaurant-name">开始比剑</div>
+  <div class="paragraph" id="para-sc2">
+    <span class="sentence" data-idx="16">Claudius: <span class="tip" data-tip="Osric|奥斯里克｜剧中宫廷里的一位年轻侍臣，这里负责裁判击剑" data-pn="1" data-level="超纲">Osric</span>, pass them their <span class="tip" data-tip="sword|剑｜注意读音：w 不发音，读 sord。课本注释：n. 剑｜a sharp sword 锋利的剑。听到 sword 就想到骑士和比武" data-level="超纲">swords</span>.</span>
+    <span class="sentence complex" data-idx="17">Since Hamlet is the <span class="tip" data-tip="weaker fencer|较弱的击剑手｜weak 弱，weaker 更弱，fencer = 击剑手。Hamlet is the weaker fencer = 哈姆雷特是比较弱的那个选手｜weak → weaker → weakest。反义 strong" data-level="拓展">weaker fencer</span>, Laertes will need three more <span class="tip" data-tip="hit|击中；一剑（得分）｜hit 平时是「打」，在击剑里 a hit = 一次击中对方，得一分。three more hits = 再多三次得分｜hit 过去式、过去分词都是 hit。a hit 在音乐里还指「热门歌曲」，这里不是">hits</span> than him to win the match.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">Since Hamlet is the weaker fencer,</span> <span class="sb-chip sb-core-chip">雷欧提斯需要</span><span class="sb-core">Laertes will need three more hits than him</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to win the match.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Laertes will need three more hits than him</em><span class="arrow">→</span>雷欧提斯需要比他多三次得分</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to win the match</em><span class="arrow">→</span>为了赢下比赛</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Since Hamlet is the weaker fencer</em><span class="arrow">→</span>因为哈姆雷特是比较弱的击剑手</div></div></div><div class="sb-tip">💡 Since 放在句首时，通常是「因为、既然」，先交代原因。more ... than ... 是比较，读出「多多少」。</div></div>
+    <div class="analysis" id="analysis-17"><p>开头 Since Hamlet is the weaker fencer，since 在这里是「既然、因为」，交代原因：因为哈姆雷特是比较弱的击剑手。</p><p>主干在后面：Laertes will need three more hits than him to win the match。雷欧提斯需要比他多三次得分才能赢。意思是：给哈姆雷特让三分，这样比赛看起来才公平。</p></div>
+    <span class="sentence" data-idx="18">(to Osric) Let's <span class="tip" data-tip="put out|拿出来，摆出来｜put out = 把东西拿出来摆好。put out some wine glasses = 摆几个酒杯｜put out 还有「扑灭」的意思：put out a fire。这里是前一种">put out</span> some wine glasses.</span>
+    <span class="sentence" data-idx="19">If Laertes wins then Hamlet will die and all will be well.</span>
+    <span class="sentence" data-idx="20">But if Hamlet <span class="tip" data-tip="appears to be|看起来是｜appear to be = 好像是，看起来。if Hamlet appears to be winning = 如果哈姆雷特看起来要赢了｜appear 本意是「出现」，appear to do 表示「看起来要……」。高考常见">appears to be</span> winning, I'll <span class="tip" data-tip="pretend|假装｜pretend to do sth = 假装做某事。I will pretend to drink to his health = 我会假装为他的健康干杯｜小孩玩过家家，就是 pretend。同一家：pretend → pretence 假装。高考常考：pretend to be asleep 假装睡着" data-level="拓展">pretend</span> to <span class="tip" data-tip="drink to|为……干杯｜drink to sb = 举杯祝某人身体好、成功。drink to his health = 为他的健康干杯｜举杯时说 Cheers，动作就是 drink to。这里另有一层意思：他假装祝福，其实是要下毒">drink to</span> his health and I'll <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span> his wine.</span>
+    <span class="sentence" data-idx="21">Come everyone, let's start!</span>
+    <span class="sentence" data-idx="22">Hamlet and Laertes start to <span class="tip" data-tip="fencing|击剑｜fence 平时是「篱笆」，但这里是一项体育运动：两个人拿细长的剑互相比划，先击中对方的人得分。a fencing match = 一场击剑比赛｜同一家：fence（击剑）→ fencing（击剑运动）→ fencer（击剑手）" data-level="拓展">fence</span>.</span>
+    <span class="sentence" data-idx="23">Hamlet: I believe that was a <span class="tip" data-tip="hit|击中；一剑（得分）｜hit 在击剑里是「击中对方得一分」。I believe that was a hit = 我觉得刚才那一下算击中了｜hit 的过去式也是 hit">hit</span>.</span>
+    <span class="sentence" data-idx="24">Osric: One <span class="tip" data-tip="hit|击中；一剑（得分）｜hit 在击剑里是「击中对方得一分」。I believe that was a hit = 我觉得刚才那一下算击中了｜hit 的过去式也是 hit">hit</span> to Hamlet.</span>
+    <div class="translation-inline">克劳狄斯：奥斯里克，把剑递给他们。既然哈姆雷特是比较弱的击剑手，雷欧提斯得比他多赢三剑才算赢下比赛。（对奥斯里克）把酒杯摆出来。如果雷欧提斯赢了，那哈姆雷特就会死，一切都会好起来。但如果哈姆雷特看起来要赢了，我就假装为他的健康干杯，把他的酒下上毒。来吧，大家，开始吧！哈姆雷特和雷欧提斯开始比剑。哈姆雷特：我觉得那一下算击中了。奥斯里克：哈姆雷特得一剑。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">Since Hamlet is the weaker fencer,</span> <span class="sb-chip sb-core-chip">雷欧提斯需要</span><span class="sb-core">Laertes will need three more hits than him</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to win the match.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Laertes will need three more hits than him</em><span class="arrow">→</span>雷欧提斯需要比他多三次得分</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to win the match</em><span class="arrow">→</span>为了赢下比赛</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Since Hamlet is the weaker fencer</em><span class="arrow">→</span>因为哈姆雷特是比较弱的击剑手</div></div></div><div class="sb-tip">💡 Since 放在句首时，通常是「因为、既然」，先交代原因。more ... than ... 是比较，读出「多多少」。</div></div>
+  </div>
+  <div class="restaurant-name">毒酒</div>
+  <div class="paragraph" id="para-sc3">
+    <span class="sentence" data-idx="25">Claudius: Let's all <span class="tip" data-tip="drink to|为……干杯｜drink to sb = 举杯祝某人身体好、成功。drink to his health = 为他的健康干杯｜举杯时说 Cheers，动作就是 drink to。这里另有一层意思：他假装祝福，其实是要下毒">drink to</span> Hamlet.</span>
+    <span class="sentence" data-idx="26">(He puts <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span> in the wine.) Here Hamlet, take this glass of wine and drink with me.</span>
+    <span class="sentence" data-idx="27">Hamlet: <span class="tip" data-tip="In a moment|稍等一下｜in a moment = 过一会儿，马上。In a moment, Claudius = 等一会儿，克劳狄斯｜类似：in a minute，in a while。表示「我现在不想马上做」" data-level="选必">In a moment</span>, Claudius.</span>
+    <span class="sentence" data-idx="28">I <span class="tip" data-tip="would prefer|更愿意｜prefer 是「更喜欢」，would prefer to do = 更想做某事。I would prefer to keep playing = 我更想接着比｜礼貌地说「我不想……」，常用 I would prefer to ...。高考常考：prefer A to B" data-level="选必">would prefer</span> to keep playing.</span>
+    <span class="sentence" data-idx="29">Another <span class="tip" data-tip="hit|击中；一剑（得分）｜hit 在击剑里是「击中对方得一分」。I believe that was a hit = 我觉得刚才那一下算击中了｜hit 的过去式也是 hit">hit</span> for me!</span>
+    <span class="sentence" data-idx="30">Do you agree, Laertes?</span>
+    <span class="sentence" data-idx="31">Laertes: Yes, <span class="tip" data-tip="you got me there|你击中我了｜这里 got me = 刺中我了。you got me there = 这一下你赢了，我认了｜口语里常用 you got me 表示「被你说中了」">you got me there</span>.</span>
+    <span class="sentence" data-idx="32">Claudius: I think Hamlet is going to win this.</span>
+    <span class="sentence" data-idx="33">Gertrude: No, look at him now.</span>
+    <span class="sentence" data-idx="34">He's <span class="tip" data-tip="getting tired|越来越累｜get + 形容词 = 变得……。getting tired = 越来越累。He is getting tired = 他累了｜类似：get cold 变冷，get angry 生气">getting tired</span>.</span>
+    <span class="sentence" data-idx="35">Hamlet my dear son, rest for a minute and take my <span class="tip" data-tip="handkerchief|手帕｜hand（手）+ kerchief（头巾/巾）= 擦手的小布。读音：han-ker-chif。take my handkerchief = 拿我的手帕｜现在更常用纸巾 tissue" data-level="拓展">handkerchief</span> to <span class="tip" data-tip="wipe|擦｜wipe your face = 擦脸，wipe the table 擦桌子。wipe your brow = 擦额头上的汗｜wipe away tears 擦掉眼泪" data-level="超纲">wipe</span> your <span class="tip" data-tip="brow|额头｜brow 就是额头，眉毛上方的那块地方。wipe your brow = 擦擦额头的汗，因为他打累了出汗了｜注意：eyebrow 才是眉毛，brow 在文学里指额头" data-level="超纲">brow</span>.</span>
+    <span class="sentence" data-idx="36">The queen drinks to your health, happiness and good luck.</span>
+    <span class="sentence" data-idx="37">Gertrude <span class="tip" data-tip="lifts|举起，抬起｜lift 是向上抬。Gertrude lifts the glass = 葛特露举起杯子｜你坐过 lift（英国人说电梯）就记住了：lift 把人举上楼。lift sth up 把……举起来">lifts</span> the glass with the <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span>.</span>
+    <div class="translation-inline">克劳狄斯：让我们大家为哈姆雷特干杯。（他把毒药放进酒里。）来，哈姆雷特，拿着这杯酒，和我一起喝。哈姆雷特：等一会儿，克劳狄斯。我想继续比。我又得一剑！你同意吗，雷欧提斯？雷欧提斯：是的，你击中我了。克劳狄斯：我看哈姆雷特要赢了。葛特露：不，看看他现在。他累了。哈姆雷特，我亲爱的儿子，歇一会儿，拿我的手帕擦擦额头。王后为你的健康、幸福和好运干杯。葛特露举起了那杯毒酒。</div>
+  </div>
+  <div class="restaurant-name">王后倒下</div>
+  <div class="paragraph" id="para-sc4">
+    <span class="sentence" data-idx="38">Claudius: Gertrude, put the glass down!</span>
+    <span class="sentence" data-idx="39">Gertrude: <span class="tip" data-tip="How dare you|你怎么敢｜dare 是「敢」，How dare you! = 你怎么敢这样！表示非常生气的责备｜How dare you speak to me like that? 你怎么敢这样跟我说话？语气很重，生气时才用" data-level="拓展">How dare you</span>!</span>
+    <span class="sentence" data-idx="40">You cannot tell me <span class="tip" data-tip="whether or not|是否｜whether or not = 是……还是不是。You cannot tell me whether or not I can drink = 你没权利告诉我能不能喝｜whether 引出「是不是」的选择，高考常考 whether 和 if 的区别">whether or not</span> I can drink!</span>
+    <span class="sentence" data-idx="41">(She drinks.)</span>
+    <span class="sentence" data-idx="42">Claudius: (to himself) That was the <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span> wine but there is <span class="tip" data-tip="nothing I can do about it|我对此无能为力｜nothing I can do = 我能做的没有。do sth about it = 对这件事采取行动，about it 指前面发生的事｜There is nothing I can do about it. 这事我没办法。口语常用" data-level="超纲">nothing I can do about it</span> now.</span>
+    <span class="sentence" data-idx="43">Hamlet: Laertes, are you going to <span class="tip" data-tip="fencing|击剑｜fence 平时是「篱笆」，但这里是一项体育运动：两个人拿细长的剑互相比划，先击中对方的人得分。a fencing match = 一场击剑比赛｜同一家：fence（击剑）→ fencing（击剑运动）→ fencer（击剑手）" data-level="拓展">fence</span> or are you just <span class="tip" data-tip="playing around|闹着玩，不认真｜play around = 随便玩玩，不是认真的。are you going to fence or are you just playing around? = 你到底是认真比，还是在闹着玩？｜play around 和 play 的区别：around 带着「东摸西摸」的意思">playing around</span>?</span>
+    <span class="sentence" data-idx="44"><span class="tip" data-tip="Come on|快点，来吧｜Come on! = 快！加油！催对方行动或鼓励别人｜足球场上喊的 Come on! 就是这个">Come on</span>!</span>
+    <span class="sentence" data-idx="45">Get ready for the third <span class="tip" data-tip="hit|击中；一剑（得分）｜hit 平时是「打」，在击剑里 a hit = 一次击中对方，得一分。three more hits = 再多三次得分｜hit 过去式、过去分词都是 hit。a hit 在音乐里还指「热门歌曲」，这里不是">hit</span>!</span>
+    <span class="sentence" data-idx="46">Laertes: You think I'm only playing?</span>
+    <span class="sentence" data-idx="47">Well then and let's really fight!</span>
+    <span class="sentence" data-idx="48">In the next moments, Laertes <span class="tip" data-tip="wound|使受伤；伤口｜wound 读 woond（不是 wownd）。wound 作动词 = 用刀剑等弄伤人，wound Hamlet = 刺伤哈姆雷特，wounds 是第三人称单数｜名词 a wound = 伤口。和 hurt 近，但 wound 多指武器造成的伤｜课本注释：v. 伤害">wounds</span> Hamlet.</span>
+    <span class="sentence" data-idx="49">Then in the fight they both lose their <span class="tip" data-tip="sword|剑｜注意读音：w 不发音，读 sord。课本注释：n. 剑｜a sharp sword 锋利的剑。听到 sword 就想到骑士和比武" data-level="超纲">swords</span> and pick up each other's.</span>
+    <span class="sentence" data-idx="50">Hamlet <span class="tip" data-tip="wound|使受伤；伤口｜wound 读 woond（不是 wownd）。wound 作动词 = 用刀剑等弄伤人，wound Hamlet = 刺伤哈姆雷特，wounds 是第三人称单数｜名词 a wound = 伤口。和 hurt 近，但 wound 多指武器造成的伤｜课本注释：v. 伤害">wounds</span> Laertes and while this is happening, Gertrude <span class="tip" data-tip="collapses|倒下，晕倒｜collapse 是突然倒下去，可以是房子倒塌（The building collapsed），也可以是人突然倒下。Gertrude collapses = 葛特露一下子倒在地上｜高考常见" data-level="拓展">collapses</span>.</span>
+    <div class="translation-inline">克劳狄斯：葛特露，把杯子放下！葛特露：你怎么敢！你没资格告诉我能不能喝！（她喝了。）克劳狄斯：（对自己）那是毒酒，可现在我已经无能为力了。哈姆雷特：雷欧提斯，你到底是要比剑，还是只在闹着玩？来吧！准备好刺第三剑！雷欧提斯：你以为我只是在闹着玩？那好，我们真刀真枪地打！接下来的片刻，雷欧提斯刺伤了哈姆雷特。然后在打斗中，两人都丢了剑，又捡起了对方的剑。哈姆雷特刺伤了雷欧提斯，就在这时，葛特露倒下了。</div>
+  </div>
+  <div class="restaurant-name">真相</div>
+  <div class="paragraph" id="para-sc5">
+    <span class="sentence" data-idx="51">Hamlet: What is the matter with Queen Gertrude?</span>
+    <span class="sentence" data-idx="52">Is she <span class="tip" data-tip="unwell|不舒服的｜un- = 不，well = 健康的，unwell = 身体不舒服、不太好。Is she unwell? = 她是不是身体不适？｜un- 加形容词表否定：unhappy，unfair。比 ill 更委婉" data-level="超纲">unwell</span>?</span>
+    <span class="sentence" data-idx="53">Claudius: She simply <span class="tip" data-tip="cannot stand|受不了｜can not stand sth = 受不了某事。She cannot stand the sight of blood = 她一看到血就受不了｜I cannot stand noise. 我受不了吵。the sight of ... = 看到……的情景" data-level="超纲">cannot stand</span> the sight of blood.</span>
+    <span class="sentence" data-idx="54">She has just <span class="tip" data-tip="fainted|晕倒｜faint 是「昏过去」。She has just fainted = 她刚才晕过去了｜faint 作形容词还有「微弱的」，这里是动词。高考阅读里写人突然昏倒常用" data-level="超纲">fainted</span>.</span>
+    <span class="sentence" data-idx="55">Gertrude: No, that is a lie!</span>
+    <span class="sentence" data-idx="56">The drink was <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span>.</span>
+    <span class="sentence" data-idx="57">Hamlet, I'm <span class="tip" data-tip="dying|快要死了｜die 是死，dying 是「正在死」，也就是快死了。I am dying = 我快不行了｜die → dying。注意：die 变 ing 时 ie 变 y。be dying to do sth 还有口语意思「特别想做」，这里不是">dying</span>!</span>
+    <span class="sentence" data-idx="58">(Gertrude dies.)</span>
+    <span class="sentence" data-idx="59">Hamlet: Who did this to her?</span>
+    <span class="sentence" data-idx="60">Laertes: I am <span class="tip" data-tip="partly at fault|部分是我的错｜part 是「部分」，partly = 部分地。at fault = 有错的。I am partly at fault = 这事我也有一部分责任｜be at fault 是承认自己错了。作文里写承担责任可用" data-level="拓展">partly at fault</span>, Hamlet.</span>
+    <span class="sentence" data-idx="61">I <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span> my <span class="tip" data-tip="sword|剑｜注意读音：w 不发音，读 sord。课本注释：n. 剑｜a sharp sword 锋利的剑。听到 sword 就想到骑士和比武" data-level="超纲">sword</span> before our match and you are going to die soon.</span>
+    <span class="sentence" data-idx="62">Now that the <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span> is in your blood, there is no <span class="tip" data-tip="cure|治愈；解药｜cure 作名词是「治好的办法」，there is no cure = 没有解药，治不好了。作动词：cure a disease 治愈疾病｜the cure for the cold 感冒的治疗办法" data-level="选必">cure</span>.</span>
+    <span class="sentence" data-idx="63">I did not <span class="tip" data-tip="harm|伤害｜harm 是「害」，did not harm your mother = 没有伤害你母亲。harmful 有害的，harmless 无害的（-less = 没有）｜do harm to sb 对某人有害。高考常考" data-level="拓展">harm</span> your mother, <span class="tip" data-tip="however|然而，不过｜however 放在句末，表示转折：我没害你母亲，不过……。Laertes 是在承认自己下了毒，但同时说明另一个人才是害死王后的人｜however 作文里常用来转折，比 but 正式">however</span>.</span>
+    <span class="sentence" data-idx="64">It was the King who <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span> the wine your mother drank.</span>
+    <div class="translation-inline">哈姆雷特：王后葛特露怎么了？她不舒服吗？克劳狄斯：她只是见不得血。她刚晕过去了。葛特露：不，那是谎话！酒里有毒。哈姆雷特，我要死了！（葛特露死去。）哈姆雷特：是谁对她下的手？雷欧提斯：我也有一部分过错，哈姆雷特。我在比赛前把我的剑下了毒，你很快就要死了。既然毒已经进了你的血里，就没有解药了。不过，我没有伤害你的母亲。是国王把你母亲喝的酒下了毒。</div>
+  </div>
+  <div class="restaurant-name">复仇</div>
+  <div class="paragraph" id="para-sc6">
+    <span class="sentence" data-idx="65">Hamlet: You <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span> the <span class="tip" data-tip="sword|剑｜注意读音：w 不发音，读 sord。课本注释：n. 剑｜a sharp sword 锋利的剑。听到 sword 就想到骑士和比武" data-level="超纲">sword</span>?</span>
+    <span class="sentence" data-idx="66">Well then hurry up <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span> and kill me!</span>
+    <span class="sentence" data-idx="67">Hamlet attacks Claudius and <span class="tip" data-tip="wound|使受伤；伤口｜wound 读 woond（不是 wownd）。wound 作动词 = 用刀剑等弄伤人，wound Hamlet = 刺伤哈姆雷特，wounds 是第三人称单数｜名词 a wound = 伤口。和 hurt 近，但 wound 多指武器造成的伤｜课本注释：v. 伤害">wounds</span> him with the sword.</span>
+    <span class="sentence" data-idx="68">Hamlet: Here, you <span class="tip" data-tip="murderer|凶手，杀人犯｜murder 是谋杀，murderer 就是犯下谋杀的人，-er 表示「做……的人」。you murderer = 你这个杀人凶手｜同一家：murder → murderer。写警察小说必备词" data-level="拓展">murderer</span>, now you can follow my mother!</span>
+    <span class="sentence" data-idx="69">Drink this wine.</span>
+    <span class="sentence" data-idx="70">(Hamlet forces Claudius to drink the <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poisoned</span> wine and he dies.)</span>
+    <span class="sentence" data-idx="71">Laertes: You did the right thing, Hamlet.</span>
+    <span class="sentence" data-idx="72">The King got what he <span class="tip" data-tip="deserved|应得的，活该｜deserve 是「应得」：你做了什么，就应该得到什么。the King got what he deserved = 国王得到了他应得的报应｜deserve a rest 应该休息一下，you deserve it 这是你应得的。高考常考" data-level="拓展">deserved</span>.</span>
+    <span class="sentence" data-idx="73">Please <span class="tip" data-tip="forgive|原谅｜forgive sb = 原谅某人。forgive you personally = 我个人原谅你｜过去式 forgave。高考作文好用：forgive and forget 既往不咎。Please forgive me for ... = 请原谅我……" data-level="拓展">forgive</span> me for everything that has happened.</span>
+    <span class="sentence" data-idx="74">(Laertes dies from the <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span>.)</span>
+    <div class="translation-inline">哈姆雷特：你在剑上下了毒？那好，毒快发作吧，杀了我！哈姆雷特攻击克劳狄斯，用剑刺伤了他。哈姆雷特：来，你这个杀人凶手，现在你可以去追随我的母亲了！把这杯酒喝下去！（哈姆雷特逼克劳狄斯喝下毒酒，他死了。）雷欧提斯：你做得对，哈姆雷特。国王罪有应得。请为所发生的一切原谅我。（雷欧提斯死于毒药。）</div>
+  </div>
+  <div class="restaurant-name">临终嘱托</div>
+  <div class="paragraph" id="para-sc7">
+    <span class="sentence" data-idx="75">Hamlet: (to Horatio) God will <span class="tip" data-tip="free him from blame|免除他的罪责｜free sb from sth = 让某人摆脱某事。free him from blame = 让他不再背负罪责｜free from fear 无忧无虑，free 是「自由」，也能是「不受……约束」" data-level="拓展">free him from blame</span>.</span>
+    <span class="sentence" data-idx="76">Horatio, I'm <span class="tip" data-tip="dying|快要死了｜die 是死，dying 是「正在死」，也就是快死了。I am dying = 我快不行了｜die → dying。注意：die 变 ing 时 ie 变 y。be dying to do sth 还有口语意思「特别想做」，这里不是">dying</span>.</span>
+    <span class="sentence" data-idx="77">I'll be joining him in Heaven soon.</span>
+    <span class="sentence" data-idx="78">Please tell everyone the <span class="tip" data-tip="truth|真相，真话｜true 是真的，truth 是真相。tell everyone the truth = 告诉大家真相｜同一家：true → truth → truly。反义：lie 谎言。tell the truth 说实话。高考常考">truth</span> about what has happened here.</span>
+    <span class="sentence" data-idx="79">(They hear the sound of an <span class="tip" data-tip="army|军队｜army 是一整支军队，soldier 是士兵。the sound of an army approaching = 听到军队走近的声音｜注意不是 arm（手臂）。高考常考：join the army 参军">army</span> <span class="tip" data-tip="approaching|靠近，逼近｜approach 是「走近」。an army approaching = 一支军队正在走近｜approach 也有「方法」的意思，这里是「靠近」。同一家：approach → approaching。高考常考" data-level="选必">approaching</span>.)</span>
+    <span class="sentence" data-idx="80">Osric: Hamlet, young <span class="tip" data-tip="Fortinbras|福丁布拉斯｜剧中邻国挪威的年轻王子" data-pn="1" data-level="超纲">Fortinbras</span> has won the war in <span class="tip" data-tip="Poland|波兰｜欧洲国家，在德国东边" data-pn="1">Poland</span> and is returning in <span class="tip" data-tip="triumph|胜利，凯旋｜triumph 比 victory 更有「大获全胜、很荣耀」的感觉。in triumph = 得意洋洋地，胜利归来｜课本注释：n. 胜利。小学见到的 victory 也是胜利，triumph 更书面" data-level="超纲">triumph</span>.</span>
+    <span class="sentence" data-idx="81">Hamlet: Horatio, <span class="tip" data-tip="long to live|我活不了多久了｜I haven't long to live = 没有多长时间可以活了，说的是时间不多。比较正式的说法｜现在更常说：I haven't got long. 我没多少时间了">I haven't long to live</span>.</span>
+    <span class="sentence" data-idx="82">The <span class="tip" data-tip="poison|毒药；下毒；有毒的｜poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒｜同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见" data-level="选必">poison</span> is killing me.</span>
+    <span class="sentence" data-idx="83">Please tell Fortinbras that I want him to be the next King of Denmark.</span>
+    <span class="sentence" data-idx="84">Make sure he knows this.</span>
+    <span class="sentence" data-idx="85">Horatio: Now a <span class="tip" data-tip="noble|高贵的，高尚的｜noble 说的是品格高尚，值得尊敬的人。a noble heart = 一颗高贵的心｜名词 nobleman 贵族。和 honour（荣誉）同属一类气质：高尚、有尊严。高考常见" data-level="拓展">noble</span> heart is <span class="tip" data-tip="breaking|心碎｜heart is breaking = 心都碎了。break 是「断、碎」，这里说的是悲伤到极点｜break one heart 使某人伤心">breaking</span>.</span>
+    <span class="sentence" data-idx="86">Good night, <span class="tip" data-tip="sweet prince|亲爱的王子｜sweet 这里不是「甜」，是亲爱的、可爱的。Good night, sweet prince = 晚安，亲爱的王子，是一句很深的告别｜sweet 称呼别人，带着温柔和疼爱的感觉" data-level="超纲">sweet prince</span>.</span>
+    <div class="translation-inline">哈姆雷特：（对霍拉旭）愿上帝免除他的罪责。霍拉旭，我要死了。我很快就要和他一起去天堂了。请把这里发生的真相告诉所有人。（他们听到了军队走近的声音。）奥斯里克：哈姆雷特，年轻的福丁布拉斯在波兰赢了战争，正凯旋而归。哈姆雷特：霍拉旭，我活不了多久了。毒药在要我的命。请告诉福丁布拉斯，我希望他成为丹麦的下一任国王。一定要让他知道这件事。霍拉旭：一颗高贵的心现在碎了。晚安，亲爱的王子。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（30个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="caused" onclick="vocabClick(this.dataset.w)">caused</span>
+          <span class="vocab-meaning">造成，引起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cause 是「原因」，也是动词「造成」。the pain I have caused you = 我给你造成的痛苦<br>cause sb pain 让某人痛苦。高考常考：cause trouble 惹麻烦</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="terrible" onclick="vocabClick(this.dataset.w)">terrible</span>
+          <span class="vocab-meaning">糟糕的，可怕的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">terrible actions = 很糟的行为<br>你可能见过 terrible weather（糟糕的天气）。同一家：terror 恐惧 → terrible 可怕的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mad" onclick="vocabClick(this.dataset.w)">mad</span>
+          <span class="vocab-meaning">疯的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">注意：这里 mad 不是「生气」，是「精神失常」，I am mad = 我疯了。Hamlet 在剧中常假装疯<br>平时 be mad at sb 才是生气，go mad 发疯。看上下文，下一句说 insanity 就是这个意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="personally" onclick="vocabClick(this.dataset.w)">personally</span>
+          <span class="vocab-meaning">就个人而言</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">person 是人，personal 是个人的，personally = 我个人。后面那句话是说「但作为家族一员，我做不到」，所以这里强调私人和家族的区别<br>personally, I think ... = 我个人认为（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hit" onclick="vocabClick(this.dataset.w)">hit</span>
+          <span class="vocab-meaning">击中；一剑（得分）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hit 平时是「打」，在击剑里 a hit = 一次击中对方，得一分。three more hits = 再多三次得分<br>hit 过去式、过去分词都是 hit。a hit 在音乐里还指「热门歌曲」，这里不是</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lifts" onclick="vocabClick(this.dataset.w)">lifts</span>
+          <span class="vocab-meaning">举起，抬起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lift 是向上抬。Gertrude lifts the glass = 葛特露举起杯子<br>你坐过 lift（英国人说电梯）就记住了：lift 把人举上楼。lift sth up 把……举起来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wound" onclick="vocabClick(this.dataset.w)">wound</span>
+          <span class="vocab-meaning">使受伤；伤口</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wound 读 woond（不是 wownd）。wound 作动词 = 用刀剑等弄伤人，wound Hamlet = 刺伤哈姆雷特，wounds 是第三人称单数<br>名词 a wound = 伤口。和 hurt 近，但 wound 多指武器造成的伤<br>课本注释：v. 伤害</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dying" onclick="vocabClick(this.dataset.w)">dying</span>
+          <span class="vocab-meaning">快要死了</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">die 是死，dying 是「正在死」，也就是快死了。I am dying = 我快不行了<br>die → dying。注意：die 变 ing 时 ie 变 y。be dying to do sth 还有口语意思「特别想做」，这里不是</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="however" onclick="vocabClick(this.dataset.w)">however</span>
+          <span class="vocab-meaning">然而，不过</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">however 放在句末，表示转折：我没害你母亲，不过……。Laertes 是在承认自己下了毒，但同时说明另一个人才是害死王后的人<br>however 作文里常用来转折，比 but 正式</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="truth" onclick="vocabClick(this.dataset.w)">truth</span>
+          <span class="vocab-meaning">真相，真话</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">true 是真的，truth 是真相。tell everyone the truth = 告诉大家真相<br>同一家：true → truth → truly。反义：lie 谎言。tell the truth 说实话。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="army" onclick="vocabClick(this.dataset.w)">army</span>
+          <span class="vocab-meaning">军队</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">army 是一整支军队，soldier 是士兵。the sound of an army approaching = 听到军队走近的声音<br>注意不是 arm（手臂）。高考常考：join the army 参军</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="breaking" onclick="vocabClick(this.dataset.w)">breaking</span>
+          <span class="vocab-meaning">心碎</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">heart is breaking = 心都碎了。break 是「断、碎」，这里说的是悲伤到极点<br>break one heart 使某人伤心</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accidentally" onclick="vocabClick(this.dataset.w)">accidentally</span>
+          <span class="vocab-meaning">意外地，不是故意地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">accident 是「事故」，accidentally = 出了事故般地，不是故意的。killed accidentally = 失手杀了<br>反义：on purpose / deliberately 故意地。同一家：accident → accidentally → accidental</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="position" onclick="vocabClick(this.dataset.w)">position</span>
+          <span class="vocab-meaning">地位，职位</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">position 是你「站」的位置，可以是实际位置，也可以是在社会里的位置。his position as King = 他作为国王的地位<br>高考常考多义：位置、职位、立场（my position on this = 我在这件事上的立场）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="poison" onclick="vocabClick(this.dataset.w)">poison</span>
+          <span class="vocab-meaning">毒药；下毒；有毒的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">poison 作名词是「毒」，作动词是「下毒」，poisoned 是「被下了毒的」：a poisoned sword = 毒剑，poisoned wine = 毒酒<br>同一家：poison → poisoned → poisonous（有毒的，poisonous snake 毒蛇）。高考话题里 poison 常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="honour" onclick="vocabClick(this.dataset.w)">honour</span>
+          <span class="vocab-meaning">荣誉，名誉</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">honour 是别人尊敬你的东西。the honour of my family = 家族的荣誉。英式拼写 honour，美式 honor<br>it is an honour to do sth 能做某事是一种荣幸。同一家：honour → honourable 光荣的。高考作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cure" onclick="vocabClick(this.dataset.w)">cure</span>
+          <span class="vocab-meaning">治愈；解药</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">cure 作名词是「治好的办法」，there is no cure = 没有解药，治不好了。作动词：cure a disease 治愈疾病<br>the cure for the cold 感冒的治疗办法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="approaching" onclick="vocabClick(this.dataset.w)">approaching</span>
+          <span class="vocab-meaning">靠近，逼近</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">approach 是「走近」。an army approaching = 一支军队正在走近<br>approach 也有「方法」的意思，这里是「靠近」。同一家：approach → approaching。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fencing" onclick="vocabClick(this.dataset.w)">fencing</span>
+          <span class="vocab-meaning">击剑</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">fence 平时是「篱笆」，但这里是一项体育运动：两个人拿细长的剑互相比划，先击中对方的人得分。a fencing match = 一场击剑比赛<br>同一家：fence（击剑）→ fencing（击剑运动）→ fencer（击剑手）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cruel" onclick="vocabClick(this.dataset.w)">cruel</span>
+          <span class="vocab-meaning">残忍的，冷酷的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">cruel to sb = 对某人残忍。说的是故意让别人难受的人或行为<br>同一家：cruel → cruelty 残忍。反义词 kind 善良。高考阅读里表示人物态度，常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="convinces" onclick="vocabClick(this.dataset.w)">convinces</span>
+          <span class="vocab-meaning">说服</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">convince sb to do sth = 劝服某人去做某事，最后说动了。He convinces Laertes to use a poisoned sword = 他说服雷欧提斯用毒剑<br>和 persuade 意思很近。形容词 convinced：be convinced that 确信……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appreciate" onclick="vocabClick(this.dataset.w)">appreciate</span>
+          <span class="vocab-meaning">感激，赞赏</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">appreciate you saying that = 感谢你这么说。比 thank 正式，表示心里很领情<br>高考常考：I appreciate your help. 感谢你的帮助。名词 appreciation 感激</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="forgive" onclick="vocabClick(this.dataset.w)">forgive</span>
+          <span class="vocab-meaning">原谅</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">forgive sb = 原谅某人。forgive you personally = 我个人原谅你<br>过去式 forgave。高考作文好用：forgive and forget 既往不咎。Please forgive me for ... = 请原谅我……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pretend" onclick="vocabClick(this.dataset.w)">pretend</span>
+          <span class="vocab-meaning">假装</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">pretend to do sth = 假装做某事。I will pretend to drink to his health = 我会假装为他的健康干杯<br>小孩玩过家家，就是 pretend。同一家：pretend → pretence 假装。高考常考：pretend to be asleep 假装睡着</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="handkerchief" onclick="vocabClick(this.dataset.w)">handkerchief</span>
+          <span class="vocab-meaning">手帕</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">hand（手）+ kerchief（头巾/巾）= 擦手的小布。读音：han-ker-chif。take my handkerchief = 拿我的手帕<br>现在更常用纸巾 tissue</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="collapses" onclick="vocabClick(this.dataset.w)">collapses</span>
+          <span class="vocab-meaning">倒下，晕倒</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">collapse 是突然倒下去，可以是房子倒塌（The building collapsed），也可以是人突然倒下。Gertrude collapses = 葛特露一下子倒在地上<br>高考常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="harm" onclick="vocabClick(this.dataset.w)">harm</span>
+          <span class="vocab-meaning">伤害</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">harm 是「害」，did not harm your mother = 没有伤害你母亲。harmful 有害的，harmless 无害的（-less = 没有）<br>do harm to sb 对某人有害。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="murderer" onclick="vocabClick(this.dataset.w)">murderer</span>
+          <span class="vocab-meaning">凶手，杀人犯</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">murder 是谋杀，murderer 就是犯下谋杀的人，-er 表示「做……的人」。you murderer = 你这个杀人凶手<br>同一家：murder → murderer。写警察小说必备词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="deserved" onclick="vocabClick(this.dataset.w)">deserved</span>
+          <span class="vocab-meaning">应得的，活该</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">deserve 是「应得」：你做了什么，就应该得到什么。the King got what he deserved = 国王得到了他应得的报应<br>deserve a rest 应该休息一下，you deserve it 这是你应得的。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="noble" onclick="vocabClick(this.dataset.w)">noble</span>
+          <span class="vocab-meaning">高贵的，高尚的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">noble 说的是品格高尚，值得尊敬的人。a noble heart = 一颗高贵的心<br>名词 nobleman 贵族。和 honour（荣誉）同属一类气质：高尚、有尊严。高考常见</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 分不清谁知道什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：读剧本和对话，先分清谁在说话<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是莎士比亚的剧本，没有叙述，全靠人物对话和括号里的舞台说明推进。高考读故事类文章也一样，可以自己问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 括号里的话先读。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">像 <em>(He puts poison in the wine.)</em>、<em>(She drinks.)</em>，括号里写的是动作，不是台词，却交代了真正发生的事。光看对话会漏掉：酒里被下了毒。</p>
+    <p style="margin-bottom:6px;"><strong>② 谁知道什么，要分开。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">克劳狄斯知道酒有毒，雷欧提斯知道剑有毒，哈姆雷特和葛特露什么都不知道。<em>(to himself)</em> 就是「说给自己听」，只有观众知道。读剧本时，把「谁知道什么」在脑子里理一遍，剧情就不乱。</p>
+    <p style="margin-bottom:6px;"><strong>③ 每个人的结局，数一数。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">葛特露喝毒酒死，雷欧提斯死于毒剑，克劳狄斯被刺并被灌毒酒，哈姆雷特中毒将死。细节题爱问「谁因为什么而死」，把顺序记住，看原文就快。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">in order to do</div><div class="writing-phrase-cn">为了做……</div><div class="writing-phrase-src">原句：<em>to protect his position as King of Denmark</em></div><div class="writing-phrase-use">作文套用：I get up early <em>in order to</em> have time for breakfast. 说「为什么这么做」，比单用 to 更清楚、更正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">for the sake of ...</div><div class="writing-phrase-cn">为了……（的缘故）</div><div class="writing-phrase-src">原句：<em>for the sake of the honour of my family</em></div><div class="writing-phrase-use">作文套用：For the sake of our health, we should sleep enough. 建议信里讲理由好用，比 for 更有分量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Even though ..., ...</div><div class="writing-phrase-cn">尽管……，……</div><div class="writing-phrase-src">原句：<em>Even though I forgive you personally, ... I cannot accept your apology.</em></div><div class="writing-phrase-use">作文套用：<em>Even though</em> it was raining, we went out. 先让步再转折，句子更丰满。高考作文好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I appreciate ...</div><div class="writing-phrase-cn">我很感激……</div><div class="writing-phrase-src">原句：<em>I appreciate you saying that</em></div><div class="writing-phrase-use">作文套用：I <em>appreciate</em> your help. 比 thank 更诚恳，写感谢信常用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is ... that ...</div><div class="writing-phrase-cn">正是……</div><div class="writing-phrase-src">原句：<em>It is my insanity that has made me act so badly.</em></div><div class="writing-phrase-use">作文套用：It is hard work that leads to success. 强调中间那一块，写议论文强调观点好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">pretend to do</div><div class="writing-phrase-cn">假装做……</div><div class="writing-phrase-src">原句：<em>I will pretend to drink to his health</em></div><div class="writing-phrase-use">作文套用：He <em>pretended to</em> be asleep. 写故事里人物的小动作很有画面感。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Please forgive me for ...</div><div class="writing-phrase-cn">请原谅我……</div><div class="writing-phrase-src">原句：<em>Please forgive me for everything that has happened.</em></div><div class="writing-phrase-use">作文套用：Please <em>forgive me for</em> being late. 道歉信里的标准句型。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Since</span><span class="conn-item">Even though</span><span class="conn-item">however</span><div class="conn-note">Since 说原因，Even though 说让步，however 说转折。作文里把 because / but 换成它们，句子更高级</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "King Claudius is Hamlet's uncle.",
+  "He killed Hamlet's father and married Hamlet's mother Gertrude.",
+  "Claudius decides to organise a fencing match between Hamlet and Laertes.",
+  "Laertes is the son of Polonius who Hamlet accidentally killed and the brother of Ophelia, Hamlet's ex-girlfriend who killed herself because Hamlet was cruel to her.",
+  "Claudius wants Hamlet to be killed in order to protect his position as King of Denmark.",
+  "He convinces Laertes, who wants revenge for his father's death to use a poisoned sword in order to kill Hamlet during their match.",
+  "Before the fight, Hamlet talks with his good friend Horatio and then Claudius enters with Gertrude, Laertes and others from the royal court.",
+  "Claudius: Come Hamlet and shake hands with Laertes.",
+  "Hamlet: (to Laertes) I'm sorry for the pain I have caused you and for my terrible actions.",
+  "There is a reason for it; one which I am sure you have heard.",
+  "I am mad.",
+  "It is my insanity that has made me act so badly.",
+  "Laertes: I appreciate you saying that — even though I should want revenge for what you have done to my father and sister.",
+  "Even though I forgive you personally, for the sake of the honour of my family I cannot accept your apology.",
+  "Hamlet: I'm sorry for that.",
+  "Well then, let's play this fencing match.",
+  "Claudius: Osric, pass them their swords.",
+  "Since Hamlet is the weaker fencer, Laertes will need three more hits than him to win the match.",
+  "(to Osric) Let's put out some wine glasses.",
+  "If Laertes wins then Hamlet will die and all will be well.",
+  "But if Hamlet appears to be winning, I'll pretend to drink to his health and I'll poison his wine.",
+  "Come everyone, let's start!",
+  "Hamlet and Laertes start to fence.",
+  "Hamlet: I believe that was a hit.",
+  "Osric: One hit to Hamlet.",
+  "Claudius: Let's all drink to Hamlet.",
+  "(He puts poison in the wine.) Here Hamlet, take this glass of wine and drink with me.",
+  "Hamlet: In a moment, Claudius.",
+  "I would prefer to keep playing.",
+  "Another hit for me!",
+  "Do you agree, Laertes?",
+  "Laertes: Yes, you got me there.",
+  "Claudius: I think Hamlet is going to win this.",
+  "Gertrude: No, look at him now.",
+  "He's getting tired.",
+  "Hamlet my dear son, rest for a minute and take my handkerchief to wipe your brow.",
+  "The queen drinks to your health, happiness and good luck.",
+  "Gertrude lifts the glass with the poison.",
+  "Claudius: Gertrude, put the glass down!",
+  "Gertrude: How dare you!",
+  "You cannot tell me whether or not I can drink!",
+  "(She drinks.)",
+  "Claudius: (to himself) That was the poisoned wine but there is nothing I can do about it now.",
+  "Hamlet: Laertes, are you going to fence or are you just playing around?",
+  "Come on!",
+  "Get ready for the third hit!",
+  "Laertes: You think I'm only playing?",
+  "Well then and let's really fight!",
+  "In the next moments, Laertes wounds Hamlet.",
+  "Then in the fight they both lose their swords and pick up each other's.",
+  "Hamlet wounds Laertes and while this is happening, Gertrude collapses.",
+  "Hamlet: What is the matter with Queen Gertrude?",
+  "Is she unwell?",
+  "Claudius: She simply cannot stand the sight of blood.",
+  "She has just fainted.",
+  "Gertrude: No, that is a lie!",
+  "The drink was poisoned.",
+  "Hamlet, I'm dying!",
+  "(Gertrude dies.)",
+  "Hamlet: Who did this to her?",
+  "Laertes: I am partly at fault, Hamlet.",
+  "I poisoned my sword before our match and you are going to die soon.",
+  "Now that the poison is in your blood, there is no cure.",
+  "I did not harm your mother, however.",
+  "It was the King who poisoned the wine your mother drank.",
+  "Hamlet: You poisoned the sword?",
+  "Well then hurry up poison and kill me!",
+  "Hamlet attacks Claudius and wounds him with the sword.",
+  "Hamlet: Here, you murderer, now you can follow my mother!",
+  "Drink this wine.",
+  "(Hamlet forces Claudius to drink the poisoned wine and he dies.)",
+  "Laertes: You did the right thing, Hamlet.",
+  "The King got what he deserved.",
+  "Please forgive me for everything that has happened.",
+  "(Laertes dies from the poison.)",
+  "Hamlet: (to Horatio) God will free him from blame.",
+  "Horatio, I'm dying.",
+  "I'll be joining him in Heaven soon.",
+  "Please tell everyone the truth about what has happened here.",
+  "(They hear the sound of an army approaching.)",
+  "Osric: Hamlet, young Fortinbras has won the war in Poland and is returning in triumph.",
+  "Hamlet: Horatio, I haven't long to live.",
+  "The poison is killing me.",
+  "Please tell Fortinbras that I want him to be the next King of Denmark.",
+  "Make sure he knows this.",
+  "Horatio: Now a noble heart is breaking.",
+  "Good night, sweet prince."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U8RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u8rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u8rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u8rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

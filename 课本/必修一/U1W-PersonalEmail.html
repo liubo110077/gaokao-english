@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修一 · Unit 1 · A Personal Email</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修一 · Unit 1 · A Personal Email</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第一册 · Unit 1 Life Choices · 写作范文</div>
+  <div class="passage-subtitle">A Personal Email</div>
+
+  <div class="paragraph" id="para-subj">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Subject|邮件主题｜发邮件时填的那一行标题，收件人最先看到它。subject 在学校里是「科目」，在邮件里是「主题」｜写好主题，对方一眼就知道你想说什么。Hello from an old friend = 来自老朋友的问候，读起来亲切">Subject</span>: Hello from <span class="tip" data-tip="an old friend|老朋友｜old 不是「年纪大」，是「认识很久的」：an old friend = 认识很久的朋友，不管年龄。放在邮件主题里，有「好久不见」的亲切感">an old friend</span></span>
+    <div class="translation-inline">主题：来自老朋友的问候</div>
+  </div>
+  <div class="paragraph" id="para-greet">
+    <span class="sentence" data-idx="1"><span class="tip" data-tip="Hi|嗨｜Hi + 名字 = 给熟人的称呼，比 Dear 随意。写给亲近的朋友用 Hi，正式信用 Dear｜后面的逗号也是格式：Hi Fang Lan,">Hi</span> <span class="tip" data-tip="Fang Lan|方兰，邮件的收信人｜写信人的朋友，现在在国外" data-pn="1" data-level="超纲">Fang Lan</span>,</span>
+    <div class="translation-inline">嗨，方兰：</div>
+  </div>
+  <div class="paragraph" id="para-ask">
+    <span class="sentence" data-idx="2">How's your life in <span class="tip" data-tip="Canada|加拿大｜北美洲的一个国家，和美国相邻" data-pn="1">Canada</span>?</span>
+    <span class="sentence complex" data-idx="3">I hope you have <span class="tip" data-tip="adapted well to|适应得很好｜adapt to + 新环境 = 适应某个新环境。adapt 是「调整自己去合上它」。adapt to the new school 适应新学校｜adapt to 里的 to 是介词，后面接名词或 doing。名词 adaptation 适应。作文好用：adapt to senior high school life" data-level="选必">adapted well to</span> the new <span class="tip" data-tip="situation|情况，处境｜the new situation = 新的情况，这里指她到加拿大后的新环境。in this situation 在这种情况下｜高考阅读和作文都高频：a difficult situation 艰难的处境">situation</span> and are enjoying your new school.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我希望</span><span class="sb-core">I hope</span> <span class="sb-chip sb-core-chip">希望什么 · 一</span><span class="sb-core">you have adapted well to the new situation</span> <span class="sb-chip sb-rest-chip">希望什么 · 二</span><span class="sb-rest">and are enjoying your new school.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I hope</em><span class="arrow">→</span>我希望</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>you have adapted well to the new situation</em><span class="arrow">→</span>希望的内容一：你已经适应了新环境</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and are enjoying your new school</em><span class="arrow">→</span>and 后面是内容二：也正享受新学校</div></div></div><div class="sb-tip">💡 hope / think / know 后面常常省略 that，直接跟一整句话，那就是「希望/认为/知道」的内容。书信开头 I hope you ... 是万能开场。</div></div>
+    <div class="analysis" id="analysis-3"><p>先抓主干：I hope you have adapted well to the new situation and are enjoying your new school，我希望你已经适应了新环境，也很享受新学校。hope 后面省略了 that，后面整句话就是「希望的内容」。</p><p>中间有个 and，把两件事连起来：一是 have adapted well to the new situation，已经适应得很好；二是 are enjoying your new school，正享受新学校。都是对方的情况。</p></div>
+    <div class="translation-inline">你在加拿大的生活怎么样？我希望你已经适应了新环境，也很享受你的新学校。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我希望</span><span class="sb-core">I hope</span> <span class="sb-chip sb-core-chip">希望什么 · 一</span><span class="sb-core">you have adapted well to the new situation</span> <span class="sb-chip sb-rest-chip">希望什么 · 二</span><span class="sb-rest">and are enjoying your new school.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I hope</em><span class="arrow">→</span>我希望</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>you have adapted well to the new situation</em><span class="arrow">→</span>希望的内容一：你已经适应了新环境</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and are enjoying your new school</em><span class="arrow">→</span>and 后面是内容二：也正享受新学校</div></div></div><div class="sb-tip">💡 hope / think / know 后面常常省略 that，直接跟一整句话，那就是「希望/认为/知道」的内容。书信开头 I hope you ... 是万能开场。</div></div>
+  </div>
+  <div class="paragraph" id="para-me">
+    <span class="sentence" data-idx="4">I love my new senior secondary school.</span>
+    <span class="sentence" data-idx="5">It's much bigger than my <span class="tip" data-tip="junior secondary school|初中｜junior 是「低年级的」，secondary school 是「中学」，junior secondary school = 初中。和 senior secondary school（高中）一对｜Lesson 1 里你见过 senior secondary school。美国人说 middle school" data-level="拓展">junior secondary school</span> and there's a <span class="tip" data-tip="huge|巨大的｜比 big 更大。a huge gym = 一个超大的体育馆。huge 带着「真大啊」的惊讶｜同义：very big，enormous。作文里把 very big 换成 huge，很简单也加分">huge</span> <span class="tip" data-tip="gym|体育馆，健身房｜gymnasium 的简称，gym 你在学校里见过：school gym 学校体育馆。go to the gym 去健身房｜作文介绍学校时好用：There is a big gym in our school." data-level="选必">gym</span>!</span>
+    <span class="sentence" data-idx="6">Do you remember <span class="tip" data-tip="Xie Zijun|谢子君，一位同学的名字｜写信人在信里提到的人" data-pn="1" data-level="超纲">Xie Zijun</span>?</span>
+    <span class="sentence" data-idx="7"><span class="tip" data-tip="Guess what|你猜怎么着｜朋友之间说一件好消息前先吊一下胃口：Guess what? 然后说出惊喜。Guess what — we are in the same school! = 你猜怎么着，我们在同一所学校！｜这是口语，写给朋友的信里可以用，正式文章别用">Guess what</span> — we are in the same school!</span>
+    <span class="sentence" data-idx="8">It's always good to have a friend, <span class="tip" data-tip="right?|对吧？｜放在句尾，是在找对方认同：It's always good to have a friend, right? = 有朋友总是好的，对吧？｜口语习惯，和 isn't it? 一样，只是更随意。朋友间写信时能让语气更亲近">right</span>?</span>
+    <span class="sentence complex" data-idx="9">Life in senior secondary school is <span class="tip" data-tip="very different from|和……很不同｜be different from sth = 与某物不同。注意是 different from，不是 different with。这里 from 后面接的是 that in junior secondary school｜that 就代替前面的 Life（避免重复），所以 Life in A is different from that in B = A 里的生活不同于 B 里的生活。高考写作比较句">very different from</span> that in junior secondary school!</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁</span><span class="sb-core">Life in senior secondary school</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">is very different</span> <span class="sb-chip sb-rest-chip">和什么比</span><span class="sb-rest">from that in junior secondary school!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Life in senior secondary school</em><span class="arrow">→</span>高中里的生活</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>is very different</em><span class="arrow">→</span>怎么样：非常不一样</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from that in junior secondary school</em><span class="arrow">→</span>和谁不一样：和初中里的（生活）。that 就是 Life</div></div></div><div class="sb-tip">💡 做比较时，后面如果再说一遍前面的名词，会很啰嗦，就用 that（单数）或 those（复数）代替：the weather here is warmer than that in Beijing。</div></div>
+    <div class="analysis" id="analysis-9"><p>这句有个小陷阱：from 后面的 that 不是「那个」，它代替前面的 Life，避免重复。完整的意思是：高中里的生活，和初中里的生活，非常不一样。</p><p>所以主干是 Life ... is very different from that ...。Life in senior secondary school 是「高中里的生活」，that in junior secondary school 是「初中里的（生活）」。</p></div>
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="You know|你知道吗，是这样的｜口语里的「话头」，用来引出一件事：You know, we don't have a fixed classroom! 是在说「是这样的，我们没有固定教室」。写信里模仿说话的语气｜写正式文章时不要用">You know</span>, we don't have a <span class="tip" data-tip="fixed classroom|固定的教室｜fix 是「固定住」，fixed = 固定不变的。a fixed classroom = 不会换的、专属自己班的教室。fixed 还可用在：fixed time 固定的时间，fixed seat 固定座位｜注意：fix 也有「修理」的意思，这里是「固定」">fixed classroom</span>!</span>
+    <span class="sentence" data-idx="11">We go to different classes for different subjects and also for different <span class="tip" data-tip="levels|水平，层次｜level 是「水平、等级」，复数 levels。different levels = 不同水平的班，比如英语分基础班、提高班｜高考常见：English level 英语水平，at the same level 水平相同。作文好用：improve my level">levels</span>.</span>
+    <span class="sentence complex" data-idx="12">I'm in the same class with Zijun for English and <span class="tip" data-tip="physics|物理｜physical 你可能在 PE（体育）里见过，physics 是「物理学」，研究物体怎么运动的学科。注意 physics 以 s 结尾，但是是一门学科，不是复数｜chemistry 化学，biology 生物">physics</span> but in different classes for Chinese and maths.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">在一起</span><span class="sb-core">I'm in the same class with Zijun for English and physics</span> <span class="sb-chip sb-core-chip">转折</span><span class="sb-core">but in different classes</span> <span class="sb-chip sb-rest-chip">哪几科</span><span class="sb-rest">for Chinese and maths.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>I'm in the same class with Zijun</em><span class="arrow">→</span>先读前半：我和子君在同一个班</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for English and physics</em><span class="arrow">→</span>哪几科：英语和物理</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but in different classes for Chinese and maths</em><span class="arrow">→</span>but 后面：语文和数学不在同一个班</div></div></div><div class="sb-tip">💡 for + 科目，说明「这几科」的情况。but 前后是一对对比，读到 but 就知道转弯了。</div></div>
+    <div class="analysis" id="analysis-12"><p>这句是「我在哪个班」的两个对比。前半：I'm in the same class with Zijun for English and physics，英语和物理我和子君在同一个班。</p><p>后半用 but 转折：but in different classes for Chinese and maths，语文和数学就不在一个班了。for 后面是科目，说明「哪几科」。</p></div>
+    <span class="sentence" data-idx="13">We also have many different <span class="tip" data-tip="clubs|社团，俱乐部｜club 是大家有共同爱好聚在一起的团体。school clubs 学校社团。join a club 加入社团，be in the Dancing Club 在舞蹈社团｜高考作文常见：join a club 是校园活动话题的高频词">clubs</span> after class.</span>
+    <span class="sentence" data-idx="14"><span class="tip" data-tip="You know|你知道吗，是这样的｜口语里的「话头」，用来引出一件事：You know, we don't have a fixed classroom! 是在说「是这样的，我们没有固定教室」。写信里模仿说话的语气｜写正式文章时不要用">You know</span>, I like dancing, so I'm in the Dancing Club.</span>
+    <span class="sentence" data-idx="15"><span class="tip" data-tip="At the moment|目前，此刻｜moment 是「片刻」，at the moment = 在此刻 = 现在、目前。At the moment, we meet twice a week = 目前我们一周见两次｜同义：now，at present。作文好用的时间短语" data-level="选必">At the moment</span>, we meet <span class="tip" data-tip="twice a week|一周两次｜twice = 两次，a week = 每周。once a week 一周一次，three times a week 一周三次。次数 + a + 时间｜北京卷常考：描述频率：I practise twice a week.">twice a week</span> and we're preparing to <span class="tip" data-tip="attend|参加，出席｜attend a competition = 参加比赛，attend a meeting 开会，attend school 上学。attend 后面直接接名词，不加 to｜注意：attend 是「到场参加」。名词 attendance 出勤。作文好用：attend a class，attend a lecture 参加讲座">attend</span> a <span class="tip" data-tip="competition|比赛，竞赛｜compete 是「竞争」，competition 是它的名词，指比赛。take part in a competition 参加比赛，win a competition 赢得比赛｜同一家：compete → competition → competitor（选手）。作文常用：a singing competition">competition</span>.</span>
+    <span class="sentence complex" data-idx="16">I think my new school gives me <span class="tip" data-tip="a chance|机会｜a chance to do sth = 做某事的机会。give me a chance to ... = 给我一个机会去……｜同义：opportunity。作文好用：It is a great chance to improve my English. 还有 by chance 偶然">a chance</span> to become a different person and I like the “<span class="tip" data-tip="new me|全新的我｜me 在这里当作名词用，the new me = 新的自己。引号表示是一种说法，不是真的有两个人｜作文里写成长变化很好用：I like the new me. 我喜欢全新的自己">new me</span>”.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我觉得</span><span class="sb-core">I think</span> <span class="sb-chip sb-core-chip">觉得什么</span><span class="sb-core">my new school gives me a chance to become a different person</span> <span class="sb-chip sb-rest-chip">还有</span><span class="sb-rest">and I like the “new me”.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I think</em><span class="arrow">→</span>我觉得</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>my new school gives me a chance to become a different person</em><span class="arrow">→</span>觉得的内容：新学校给了我机会变成不一样的人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and I like the “new me”</em><span class="arrow">→</span>and 后面是另一件事：我喜欢全新的自己</div></div></div><div class="sb-tip">💡 gives me a chance to ... = 给我一个机会去……，是 give + 人 + 东西 的套路，课本旁边的 Sentence Builder 也讲过：my new school gives me a chance。</div></div>
+    <div class="analysis" id="analysis-16"><p>I think 后面省略了 that，所以 I think 后面整句话都是「我觉得」的内容：my new school gives me a chance to become a different person，新学校给了我一个变成不一样的人的机会。</p><p>中间 and 连着第二件事：I like the “new me”，我喜欢这个全新的自己。读的时候把它拆成两半，每半都是「谁 + 做什么」。</p></div>
+    <div class="translation-inline">我很喜欢我的新高中。它比我的初中大多了，还有一个超大的体育馆！你还记得谢子君吗？你猜怎么着——我们在同一所学校！有朋友在身边总是好的，对吧？高中的生活和初中的生活非常不一样！你知道吗，我们没有固定的教室！我们根据不同的科目，也根据不同的水平去上不同的课。英语和物理我和子君在同一个班，但语文和数学我们在不同的班。下课后我们还有很多不同的社团。你知道，我喜欢跳舞，所以我加入了舞蹈社。目前我们一周见两次面，正在准备参加一场比赛。我觉得我的新学校给了我一个机会，让我成为一个不一样的人，我喜欢这个“全新的我”。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁</span><span class="sb-core">Life in senior secondary school</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">is very different</span> <span class="sb-chip sb-rest-chip">和什么比</span><span class="sb-rest">from that in junior secondary school!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Life in senior secondary school</em><span class="arrow">→</span>高中里的生活</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>is very different</em><span class="arrow">→</span>怎么样：非常不一样</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from that in junior secondary school</em><span class="arrow">→</span>和谁不一样：和初中里的（生活）。that 就是 Life</div></div></div><div class="sb-tip">💡 做比较时，后面如果再说一遍前面的名词，会很啰嗦，就用 that（单数）或 those（复数）代替：the weather here is warmer than that in Beijing。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">在一起</span><span class="sb-core">I'm in the same class with Zijun for English and physics</span> <span class="sb-chip sb-core-chip">转折</span><span class="sb-core">but in different classes</span> <span class="sb-chip sb-rest-chip">哪几科</span><span class="sb-rest">for Chinese and maths.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>I'm in the same class with Zijun</em><span class="arrow">→</span>先读前半：我和子君在同一个班</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for English and physics</em><span class="arrow">→</span>哪几科：英语和物理</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but in different classes for Chinese and maths</em><span class="arrow">→</span>but 后面：语文和数学不在同一个班</div></div></div><div class="sb-tip">💡 for + 科目，说明「这几科」的情况。but 前后是一对对比，读到 but 就知道转弯了。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我觉得</span><span class="sb-core">I think</span> <span class="sb-chip sb-core-chip">觉得什么</span><span class="sb-core">my new school gives me a chance to become a different person</span> <span class="sb-chip sb-rest-chip">还有</span><span class="sb-rest">and I like the “new me”.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I think</em><span class="arrow">→</span>我觉得</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>my new school gives me a chance to become a different person</em><span class="arrow">→</span>觉得的内容：新学校给了我机会变成不一样的人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and I like the “new me”</em><span class="arrow">→</span>and 后面是另一件事：我喜欢全新的自己</div></div></div><div class="sb-tip">💡 gives me a chance to ... = 给我一个机会去……，是 give + 人 + 东西 的套路，课本旁边的 Sentence Builder 也讲过：my new school gives me a chance。</div></div>
+  </div>
+  <div class="paragraph" id="para-end">
+    <span class="sentence" data-idx="17"><span class="tip" data-tip="Well|嗯，好了｜句首的 Well 不是「好」，是口语里的过渡词，意思是「好了，我要说结束的话了」。Well, I must go now. = 好了，我得走了｜写给朋友的信可以用 Well 引出结束，正式文章别用">Well</span>, I must go now.</span>
+    <span class="sentence" data-idx="18">I've got a <span class="tip" data-tip="presentation|展示，演讲，报告｜present 是「展示」，presentation 是名词。give a presentation 做展示/报告。学校里常见：在班上做 PPT 汇报｜注意：present 还有「礼物」「现在」的意思，这里是展示" data-level="拓展">presentation</span> tomorrow and I need to finish my <span class="tip" data-tip="slides|幻灯片｜slide 本来是「滑动」，做展示时一页页「滑」过去的就是 slides = 幻灯片（PPT 的每一页）。finish my slides = 把我的 PPT 做完｜写邮件解释为什么要结束：有事要忙" data-level="选必">slides</span>.</span>
+    <span class="sentence complex" data-idx="19">I <span class="tip" data-tip="look forward to|期待｜look forward to + 名词或 doing = 期待做某事。注意 to 是介词，后面跟 doing，不是动词原形：look forward to hearing from you ✔，look forward to hear ✘｜书信结尾的万能句：I look forward to your reply. 高考书信几乎必用" data-level="选必">look forward to</span> hearing all about what's new with you soon.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">I look forward to hearing</span> <span class="sb-chip sb-rest-chip">听什么</span><span class="sb-rest">all about what's new with you</span> <span class="sb-chip sb-rest-chip">时间</span><span class="sb-rest">soon.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I look forward to hearing</em><span class="arrow">→</span>我期待听到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>all about what's new with you</em><span class="arrow">→</span>听什么：你那边所有的新鲜事</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>soon</em><span class="arrow">→</span>最后补上时间：希望尽快</div></div></div><div class="sb-tip">💡 look forward to 后面一定接 doing 或名词，不接动词原形。写信结尾 I look forward to hearing from you soon. 是万能收尾句。</div></div>
+    <div class="analysis" id="analysis-19"><p>主干很短：I look forward to hearing，我期待听到。to 后面接 hearing，因为这里的 to 是个介词，后面要接 doing。</p><p>听到什么呢？all about what's new with you，关于你的所有新鲜事。what's new with you 是「你那边有什么新鲜事」，soon 说明希望尽快。</p></div>
+    <div class="translation-inline">好了，我得走了。我明天有一个展示，还要把幻灯片做完。我期待着很快听到你那边所有的新鲜事。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">I look forward to hearing</span> <span class="sb-chip sb-rest-chip">听什么</span><span class="sb-rest">all about what's new with you</span> <span class="sb-chip sb-rest-chip">时间</span><span class="sb-rest">soon.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I look forward to hearing</em><span class="arrow">→</span>我期待听到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>all about what's new with you</em><span class="arrow">→</span>听什么：你那边所有的新鲜事</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>soon</em><span class="arrow">→</span>最后补上时间：希望尽快</div></div></div><div class="sb-tip">💡 look forward to 后面一定接 doing 或名词，不接动词原形。写信结尾 I look forward to hearing from you soon. 是万能收尾句。</div></div>
+  </div>
+  <div class="paragraph" id="para-wish">
+    <span class="sentence" data-idx="20"><span class="tip" data-tip="All the best|祝你一切顺利，万事如意｜写信结尾的祝福语，相当于「保重，祝好」。放在署名上面，感叹号表示真诚｜同类：Best wishes，Yours，Take care。给朋友写信常用，比 Goodbye 温暖">All the best</span>!</span>
+    <div class="translation-inline">祝你一切顺利！</div>
+  </div>
+  <div class="paragraph" id="para-sign">
+    <span class="sentence" data-idx="21"><span class="tip" data-tip="Wang Ying|王颖，邮件的写信人｜署名写在信的最后一行" data-pn="1" data-level="超纲">Wang Ying</span></span>
+    <div class="translation-inline">王颖</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（16个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Subject" onclick="vocabClick(this.dataset.w)">Subject</span>
+          <span class="vocab-meaning">邮件主题</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">发邮件时填的那一行标题，收件人最先看到它。subject 在学校里是「科目」，在邮件里是「主题」<br>写好主题，对方一眼就知道你想说什么。Hello from an old friend = 来自老朋友的问候，读起来亲切</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Hi" onclick="vocabClick(this.dataset.w)">Hi</span>
+          <span class="vocab-meaning">嗨</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Hi + 名字 = 给熟人的称呼，比 Dear 随意。写给亲近的朋友用 Hi，正式信用 Dear<br>后面的逗号也是格式：Hi Fang Lan,</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="situation" onclick="vocabClick(this.dataset.w)">situation</span>
+          <span class="vocab-meaning">情况，处境</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the new situation = 新的情况，这里指她到加拿大后的新环境。in this situation 在这种情况下<br>高考阅读和作文都高频：a difficult situation 艰难的处境</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="huge" onclick="vocabClick(this.dataset.w)">huge</span>
+          <span class="vocab-meaning">巨大的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">比 big 更大。a huge gym = 一个超大的体育馆。huge 带着「真大啊」的惊讶<br>同义：very big，enormous。作文里把 very big 换成 huge，很简单也加分</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="right?" onclick="vocabClick(this.dataset.w)">right?</span>
+          <span class="vocab-meaning">对吧？</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">放在句尾，是在找对方认同：It's always good to have a friend, right? = 有朋友总是好的，对吧？<br>口语习惯，和 isn't it? 一样，只是更随意。朋友间写信时能让语气更亲近</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="levels" onclick="vocabClick(this.dataset.w)">levels</span>
+          <span class="vocab-meaning">水平，层次</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">level 是「水平、等级」，复数 levels。different levels = 不同水平的班，比如英语分基础班、提高班<br>高考常见：English level 英语水平，at the same level 水平相同。作文好用：improve my level</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="physics" onclick="vocabClick(this.dataset.w)">physics</span>
+          <span class="vocab-meaning">物理</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">physical 你可能在 PE（体育）里见过，physics 是「物理学」，研究物体怎么运动的学科。注意 physics 以 s 结尾，但是是一门学科，不是复数<br>chemistry 化学，biology 生物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="clubs" onclick="vocabClick(this.dataset.w)">clubs</span>
+          <span class="vocab-meaning">社团，俱乐部</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">club 是大家有共同爱好聚在一起的团体。school clubs 学校社团。join a club 加入社团，be in the Dancing Club 在舞蹈社团<br>高考作文常见：join a club 是校园活动话题的高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attend" onclick="vocabClick(this.dataset.w)">attend</span>
+          <span class="vocab-meaning">参加，出席</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">attend a competition = 参加比赛，attend a meeting 开会，attend school 上学。attend 后面直接接名词，不加 to<br>注意：attend 是「到场参加」。名词 attendance 出勤。作文好用：attend a class，attend a lecture 参加讲座</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="competition" onclick="vocabClick(this.dataset.w)">competition</span>
+          <span class="vocab-meaning">比赛，竞赛</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">compete 是「竞争」，competition 是它的名词，指比赛。take part in a competition 参加比赛，win a competition 赢得比赛<br>同一家：compete → competition → competitor（选手）。作文常用：a singing competition</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a chance" onclick="vocabClick(this.dataset.w)">chance</span>
+          <span class="vocab-meaning">机会；可能性</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a chance to do sth = 做某事的机会。<br>give me a chance 给我一个机会 &nbsp;·&nbsp; by chance 偶然 &nbsp;·&nbsp; 同义：opportunity</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Well" onclick="vocabClick(this.dataset.w)">Well</span>
+          <span class="vocab-meaning">嗯，好了</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">句首的 Well 不是「好」，是口语里的过渡词，意思是「好了，我要说结束的话了」。Well, I must go now. = 好了，我得走了<br>写给朋友的信可以用 Well 引出结束，正式文章别用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adapted well to" onclick="vocabClick(this.dataset.w)">adapt</span>
+          <span class="vocab-meaning">适应；改编</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">adapt to + 新环境 = 适应。adapt 是「调整自己去合上它」。<br>adapt to the new school 适应新学校 &nbsp;·&nbsp; adaptation 适应（名词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="gym" onclick="vocabClick(this.dataset.w)">gym</span>
+          <span class="vocab-meaning">体育馆，健身房</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">gymnasium 的简称，gym 你在学校里见过：school gym 学校体育馆。go to the gym 去健身房<br>作文介绍学校时好用：There is a big gym in our school.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="slides" onclick="vocabClick(this.dataset.w)">slides</span>
+          <span class="vocab-meaning">幻灯片</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">slide 本来是「滑动」，做展示时一页页「滑」过去的就是 slides = 幻灯片（PPT 的每一页）。finish my slides = 把我的 PPT 做完<br>写邮件解释为什么要结束：有事要忙</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="presentation" onclick="vocabClick(this.dataset.w)">presentation</span>
+          <span class="vocab-meaning">展示，演讲，报告</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">present 是「展示」，presentation 是名词。give a presentation 做展示/报告。学校里常见：在班上做 PPT 汇报<br>注意：present 还有「礼物」「现在」的意思，这里是展示</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出邮件分几块</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：书信怎么拆<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这封邮件是北京卷作文最常见的体裁「书信」的样子。读的时候不用逐句抠，先看它分成几块，每块干什么：</p>
+    <p style="margin-bottom:6px;"><strong>① 从上到下是哪几块？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">主题 <em>Subject</em> → 称呼 <em>Hi Fang Lan,</em> → 问对方 <em>How's your life in Canada?</em> → 说自己（新学校、社团） → 找理由结束 <em>Well, I must go now.</em> → 期待回信 <em>I look forward to ...</em> → 祝福 <em>All the best!</em> → 署名。你写信时按这个顺序搭就行。</p>
+    <p style="margin-bottom:6px;"><strong>② 哪些是「聊天腔」？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">缩写（<em>It's, we don't</em>）、破折号和感叹号、<em>You know, Well, Guess what</em>。这是写给好朋友的口气。书上说：只给亲近的人写这种邮件。</p>
+    <p style="margin-bottom:6px;"><strong>③ 高考作文能直接拿来用什么？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">开头的 <em>I hope you ...</em>、介绍近况的 <em>At the moment, ...</em>、结尾的 <em>I look forward to hearing from you</em> 都能原样用。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">I hope you have ... and are ...</div><div class="writing-phrase-cn">我希望你已经……并且正在……</div><div class="writing-phrase-src">原句：<em>I hope you have adapted well to the new situation and are enjoying your new school.</em></div><div class="writing-phrase-use">作文套用：I hope you <em>are well</em> and <em>enjoying your holiday</em>. 书信开头问候对方，比直接说事情自然得多，也是现成的第一句。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Life in A is very different from that in B</div><div class="writing-phrase-cn">A 里的生活和 B 里的很不同</div><div class="writing-phrase-src">原句：<em>Life in senior secondary school is very different from that in junior secondary school!</em></div><div class="writing-phrase-use">作文套用：Life in <em>the city</em> is very different from that in <em>the countryside</em>. 比较类作文的好句型，that 代替 life，避免重复。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., so I ...</div><div class="writing-phrase-cn">……，所以我……</div><div class="writing-phrase-src">原句：<em>I like dancing, so I'm in the Dancing Club.</em></div><div class="writing-phrase-use">作文套用：I like reading, so <em>I joined the reading club</em>. 先说爱好，再说做了什么，是介绍自己时最简单又清楚的因果句。</div></div><div class="writing-phrase"><div class="writing-phrase-en">At the moment, we ... and we are preparing to ...</div><div class="writing-phrase-cn">目前我们……并且正准备……</div><div class="writing-phrase-src">原句：<em>At the moment, we meet twice a week and we're preparing to attend a competition.</em></div><div class="writing-phrase-use">作文套用：At the moment, we <em>practise twice a week</em> and are preparing to <em>take part in the school show</em>. 写「现在在做什么」的万能句，频率 + 计划一次说清。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... gives me a chance to ...</div><div class="writing-phrase-cn">……给了我一个机会去……</div><div class="writing-phrase-src">原句：<em>my new school gives me a chance to become a different person</em></div><div class="writing-phrase-use">作文套用：The activity gave me a chance to <em>talk with foreign students</em>. 写活动的收获、意义时好用，比 I learned a lot 具体。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Well, I must go now. I need to ...</div><div class="writing-phrase-cn">好了，我得走了，我还要……</div><div class="writing-phrase-src">原句：<em>Well, I must go now. I've got a presentation tomorrow and I need to finish my slides.</em></div><div class="writing-phrase-use">作文套用：I must stop here. I have <em>an exam tomorrow</em>. 写信收尾时给一个理由，不会显得突然结束。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I look forward to hearing from you soon.</div><div class="writing-phrase-cn">我期待很快收到你的回信。</div><div class="writing-phrase-src">原句：<em>I look forward to hearing all about what's new with you soon.</em></div><div class="writing-phrase-use">作文套用：I look forward to <em>your reply</em>. 注意 to 后面接 doing 或名词。书信结尾的万能句，北京卷作文几乎必用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Guess what</span><span class="conn-item">You know</span><span class="conn-item">Well</span><span class="conn-item">At the moment</span><span class="conn-item">also</span><span class="conn-item">so</span><div class="conn-note">Guess what 和 You know 是聊天腔，Well 引出结束，At the moment 说「目前」，so 说结果。写给朋友的信里用它们，语气亲近</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Subject: Hello from an old friend",
+  "Hi Fang Lan,",
+  "How's your life in Canada?",
+  "I hope you have adapted well to the new situation and are enjoying your new school.",
+  "I love my new senior secondary school.",
+  "It's much bigger than my junior secondary school and there's a huge gym!",
+  "Do you remember Xie Zijun?",
+  "Guess what — we are in the same school!",
+  "It's always good to have a friend, right?",
+  "Life in senior secondary school is very different from that in junior secondary school!",
+  "You know, we don't have a fixed classroom!",
+  "We go to different classes for different subjects and also for different levels.",
+  "I'm in the same class with Zijun for English and physics but in different classes for Chinese and maths.",
+  "We also have many different clubs after class.",
+  "You know, I like dancing, so I'm in the Dancing Club.",
+  "At the moment, we meet twice a week and we're preparing to attend a competition.",
+  "I think my new school gives me a chance to become a different person and I like the “new me”.",
+  "Well, I must go now.",
+  "I've got a presentation tomorrow and I need to finish my slides.",
+  "I look forward to hearing all about what's new with you soon.",
+  "All the best!",
+  "Wang Ying"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/U1W/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu1_u1w_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu1_u1w_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu1_u1w_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

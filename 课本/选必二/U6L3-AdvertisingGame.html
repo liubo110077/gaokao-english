@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必二 · Unit 6 · The Advertising Game</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必二 · Unit 6 · The Advertising Game</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第二册 · Unit 6 The Media · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">The Advertising Game</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">The <span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">advertising</span> <span class="tip" data-tip="industry|行业，产业｜the advertising industry = 广告业。industry 指一整个行业｜同一家：industry → industrial 工业的。the film industry 电影业，tourist industry 旅游业">industry</span> started with the <span class="tip" data-tip="fundamental|基本的，根本的｜fund- 你可以联想 foundation（地基）：最底下、最根本的东西。the fundamental purpose = 最根本的目的｜同义：basic。高考阅读里常见：fundamental changes 根本性的变化" data-level="拓展">fundamental</span> <span class="tip" data-tip="purpose|目的，意图｜the purpose of... = ……的目的。the main purpose = 主要目的｜on purpose 故意地，for the purpose of 为了……。作文里写目的很好用：The purpose of this letter is to...">purpose</span> of <span class="tip" data-tip="promoting|推广，促销｜promote 本来是「提升」，这里是把商品往前推，让更多人知道、购买。promote a product 推销产品｜promote 还有「促进」：promote friendship 增进友谊，「提升职位」：be promoted 被提拔。名词 promotion 促销，晋升" data-level="拓展">promoting</span> and selling <span class="tip" data-tip="goods|商品，货物｜goods 总是复数，指拿来卖的东西。selling goods = 卖商品｜高考常考：goods 是复数名词，动词用复数：The goods are... 注意不是 good（好的）" data-level="选必">goods</span> to people who might need them.</span>
+    <span class="sentence" data-idx="1"><span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">Advertising</span> <span class="tip" data-tip="agencies|机构，代理公司｜agency 是替别人办事的公司，advertising agency 就是替商家做广告的公司。travel agency 旅行社，a news agency 通讯社｜agency 复数是 agencies（y 变 ies）" data-level="拓展">agencies</span> <span class="tip" data-tip="would create|过去常常创造｜would 在这里不是「将会」，而是「过去常常」：Advertising agencies would create... = 广告公司过去常常做……｜would 和 used to 都表示过去的习惯。只能用来说动作，不能用来说状态，这是高考常考点">would create</span> a basic type of <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisement</span> <span class="tip" data-tip="known as|被称为，叫做｜know 的过去分词 known + as。a type of advertisement known as a commercial advertisement = 一种被叫做商业广告的广告｜高考常考：be known as 作为……而出名，be known for 因……而出名，别混">known as</span> a <span class="tip" data-tip="commercial|商业的｜commerce 是「商业」，commercial 是形容词，和买卖、赚钱有关。a commercial advertisement = 为了卖东西而做的广告｜commercial 作名词也常用：TV commercial 电视广告" data-level="拓展">commercial</span> <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisement</span>.</span>
+    <span class="sentence" data-idx="2">Such <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> have <span class="tip" data-tip="gone through|经历｜go through 本来是「穿过」，这里是「经历（一个过程）」。have gone through a process of change = 经历了一个变化的过程｜go through 还可以是「仔细检查」，看上下文。作文里常用：go through hard times 经历艰难时期">gone through</span> a <span class="tip" data-tip="process|过程，进程｜a process of change = 一个变化的过程。in the process of 在……的过程中｜同一家：process 过程，procedure 步骤。作文写变化、发展时常用：the process of development" data-level="选必">process</span> of change over the years <span class="tip" data-tip="along with|与……一起，随着｜along 是「沿着」，along with = 和……一道、跟着……一起。changes along with developments = 随着发展而变化｜类似：together with。高考常考：along with 连接的两个名词，动词跟前面的名词保持一致">along with</span> social, <span class="tip" data-tip="economic|经济的｜economy 是「经济」，economic 是形容词，和钱、生意有关。economic development 经济发展｜别混：economical 节约的（不浪费钱）。同一家：economy → economic → economics 经济学" data-level="拓展">economic</span> and <span class="tip" data-tip="technological|技术的，科技的｜technology 是「科技」，technological 是它的形容词。technological developments = 技术进步｜同一家：technology 科技 → technological 科技的 → technical 技术上的。作文常用：technological progress">technological</span> developments.</span>
+    <div class="translation-inline">广告业起初的根本目的，是向可能需要商品的人推广和销售商品。广告公司过去常常制作一种基本的广告，叫做商业广告。这类广告多年来随着社会、经济和技术的发展，经历了一个变化的过程。</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="3"><span class="tip" data-tip="Classic|经典的，老式的｜classic 是「流传很久、典型的」。这里 classic advertisements = 最早的、典型的老式广告｜classic 还是名词：a classic 经典作品。同一家：class 班级，classical 古典的" data-level="拓展">Classic</span> <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> <span class="tip" data-tip="used to|过去常常（现在不了）｜used to do sth = 过去常常做某事，暗示现在已经不这样了。Classic advertisements used to give information = 老式广告过去是用来提供信息的｜高考常考：used to do，否定 did not use to do。不要和 be used to doing（习惯于）混">used to</span> give information about finding <span class="tip" data-tip="certain|某些，某种｜这里的 certain 不是「确定的」，是「说不上来具体是哪个的」。certain products = 某些产品｜certain 还有「确信」：be certain of 确信。看上下文判断，修饰名词、前面没有 be 时多半是「某些」">certain</span> products.</span>
+    <span class="sentence complex" data-idx="4">It was <span class="tip" data-tip="likely to be|很可能是｜likely 是「有可能的」，be likely to do = 很可能做。It was likely to be the name of a company = 它很可能是一家公司的名字｜高考常考：be likely to do，It is likely that... 很可能……" data-level="选必">likely to be</span> the name of a company, part of which might include the name of the place from which the product <span class="tip" data-tip="originated|起源于，来自｜origin 是「起源」，originate 是动词。the place from which the product originated = 产品最早出自的那个地方｜同一家：origin 起源 → original 最初的 → originate 起源。originate from / in = 起源于" data-level="选必">originated</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">很可能是什么</span><span class="sb-core">It was likely to be the name of a company,</span> <span class="sb-chip sb-ins-chip">其中一部分</span><span class="sb-ins">part of which might include the name of the place</span> <span class="sb-chip sb-rest-chip">是哪个地方</span><span class="sb-rest">from which the product originated.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It was likely to be the name of a company</em><span class="arrow">→</span>它很可能是一家公司的名字</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>part of which might include the name of the place</em><span class="arrow">→</span>which 指公司名：名字里可能有一个地点的名字</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from which the product originated</em><span class="arrow">→</span>什么地点：产品最早出自的那个地方</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>Shanghai Sewing Machines</em><span class="arrow">→</span>看下一句的例子就明白了：上海缝纫机公司，名字里有地名</div></div></div><div class="sb-tip">💡 逗号后面跟 part of which / some of which，是在补充说明前面那个东西，把 which 换成前面的名词就好理解。from which 里的 from 是这个地方的「出处」。</div></div>
+    <div class="analysis" id="analysis-4"><p>先读主干：It was likely to be the name of a company，它很可能是一家公司的名字。读到这里就够了，句子已经说完了意思。</p><p>后面 part of which might include the name of the place，是插进来补充的：这个名字的一部分，可能会包含一个地点的名字。再往后 from which the product originated，是说明这个地方是什么：产品最早出自的那个地方。一层一层往后补充，别被它们拉走了。</p></div>
+    <span class="sentence" data-idx="5">For example, it could be “Shanghai <span class="tip" data-tip="Sewing Machines|缝纫机｜sew 是「缝」，sewing 是「缝纫」，machine 是「机器」，sewing machine = 缝衣服的机器｜Shanghai Sewing Machines 是一家公司名，听名字就知道在哪、卖什么" data-level="拓展">Sewing Machines</span>”, or “<span class="tip" data-tip="Tsing Tao Beer|青岛啤酒｜Tsing Tao 是青岛的旧拼法，beer 是啤酒。一个中国的啤酒品牌，名字里就带着地名" data-pn="1" data-level="超纲">Tsing Tao Beer</span> <span class="tip" data-tip="Corporation|公司，大企业｜corporation 一般指规模较大的公司，常放在公司名末尾，缩写 Corp.｜类似：company 公司。Tsing Tao Beer Corporation = 青岛啤酒公司" data-level="拓展">Corporation</span>”.</span>
+    <span class="sentence" data-idx="6">From the name you would know what the company sells, where they are <span class="tip" data-tip="located|位于，坐落在｜be located in / at = 位于某处。where they are located = 它们在什么地方｜名词 location = 位置，同一家：locate → located → location。高考常考：be located in 位于">located</span>, and the name of the product.</span>
+    <div class="translation-inline">老式广告过去是用来提供关于寻找某些产品的信息的。它很可能是一家公司的名字，名字的一部分可能包含产品产地的名称。例如，它可能是“上海缝纫机”，或者“青岛啤酒公司”。从这个名字你就会知道这家公司卖什么，它们在哪里，以及产品的名称。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">很可能是什么</span><span class="sb-core">It was likely to be the name of a company,</span> <span class="sb-chip sb-ins-chip">其中一部分</span><span class="sb-ins">part of which might include the name of the place</span> <span class="sb-chip sb-rest-chip">是哪个地方</span><span class="sb-rest">from which the product originated.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It was likely to be the name of a company</em><span class="arrow">→</span>它很可能是一家公司的名字</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>part of which might include the name of the place</em><span class="arrow">→</span>which 指公司名：名字里可能有一个地点的名字</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from which the product originated</em><span class="arrow">→</span>什么地点：产品最早出自的那个地方</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>Shanghai Sewing Machines</em><span class="arrow">→</span>看下一句的例子就明白了：上海缝纫机公司，名字里有地名</div></div></div><div class="sb-tip">💡 逗号后面跟 part of which / some of which，是在补充说明前面那个东西，把 which 换成前面的名词就好理解。from which 里的 from 是这个地方的「出处」。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="7"><span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">Advertising</span> <span class="tip" data-tip="agencies|机构，代理公司｜agency 是替别人办事的公司，advertising agency 就是替商家做广告的公司。travel agency 旅行社，a news agency 通讯社｜agency 复数是 agencies（y 变 ies）" data-level="拓展">agencies</span> <span class="tip" data-tip="used to|过去常常（现在不了）｜used to do sth = 过去常常做某事，暗示现在已经不这样了。Classic advertisements used to give information = 老式广告过去是用来提供信息的｜高考常考：used to do，否定 did not use to do。不要和 be used to doing（习惯于）混">used to</span> create this kind of <span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">advertising</span> and it could be very <span class="tip" data-tip="effective|有效的，有成效的｜effect 是「效果」，加 -ive 变形容词，effective = 有效果的。very effective = 很有效｜同一家：effect 效果 → effective 有效的 → effectively 有效地。作文常用：an effective way to learn English" data-level="选必">effective</span>.</span>
+    <span class="sentence complex" data-idx="8">But then they <span class="tip" data-tip="realised|意识到，认识到｜realise 是「意识到」，realised 是过去式。they realised that... = 他们发现……｜英式拼写 realise，美式 realize。名词 realisation。高考常考：realise 是「想明白了」，不同于 know">realised</span> that it might not be <span class="tip" data-tip="suitable|合适的，适合的｜suit 是「适合」（这件衣服很适合你），suitable = 适合的。be suitable for... = 适合……｜反义词：unsuitable 不合适的。同一家：suit → suitable。作文好用：a suitable place 合适的地方" data-level="拓展">suitable</span> for a <span class="tip" data-tip="marketplace|市场，商品买卖的场所｜market 是「市场」，place 是「地方」，marketplace = 做买卖的地方。这里不指具体的菜场，而指整个商品竞争的环境｜in the marketplace 在市场上" data-level="超纲">marketplace</span> where products and <span class="tip" data-tip="services|服务，服务业｜service 是「服务」，products and services = 产品和服务，前者是东西，后者是帮你做事（比如理发、修车）｜public services 公共服务。注意 service 还有「发球」等义项，这里只记「服务」">services</span> are in <span class="tip" data-tip="direct competition with|与……直接竞争｜direct 是「直接的」，competition 是「竞争」。compete 是动词，competition 是名词｜同一家：compete 竞争 → competition 竞争 → competitive 有竞争的 → competitor 对手。be in competition with 与……竞争">direct competition with</span> each other.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">转折 · 先跳过</span><span class="sb-ins">But then</span> <span class="sb-chip sb-core-chip">他们意识到</span><span class="sb-core">they realised</span> <span class="sb-chip sb-core-chip">不太合适</span><span class="sb-core">that it might not be suitable for a marketplace</span> <span class="sb-chip sb-rest-chip">什么市场</span><span class="sb-rest">where products and services are in direct competition with each other.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>they realised that it might not be suitable</em><span class="arrow">→</span>他们意识到它可能不太合适（it 指老式广告）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for a marketplace</em><span class="arrow">→</span>对什么不合适：对一个市场</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>where products and services are in direct competition with each other</em><span class="arrow">→</span>什么样的市场：产品和服务都在直接竞争</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>But then</em><span class="arrow">→</span>可是后来，是转折</div></div></div><div class="sb-tip">💡 名词后面跟 where，是在补充说明那是个什么地方：a marketplace where... = 一个……的市场。看到 where 就问：它在说哪个地方？</div></div>
+    <div class="analysis" id="analysis-8"><p>主干是：they realised that it might not be suitable，他们意识到它可能不太合适。it 指的就是上一句说的那种老式广告。开头的 But then 是转折：可是后来。</p><p>合适什么？for a marketplace，对这样一个市场不太合适。什么样的市场呢？后面 where products and services are in direct competition with each other，是说这个市场里的产品和服务都在直接互相竞争。</p></div>
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="Particularly|特别是，尤其｜particular 是「特别的」，加 -ly 变副词。Particularly now = 尤其是现在｜同义：especially。后面常接时间、原因：particularly because... 尤其因为……" data-level="选必">Particularly</span> now, in modern times, <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> need to <span class="tip" data-tip="attract|吸引｜attract attention = 吸引注意。attract 是把人的目光「拉」过来｜同一家：attract → attractive 有吸引力的 → attraction 吸引力，景点。高考作文常用：attract tourists 吸引游客" data-level="选必">attract</span> and <span class="tip" data-tip="hold the attention|抓住注意力，让人持续关注｜hold 本来是「拿着」，hold the attention = 把注意力一直抓在手里，让人不走神。attract 是先吸引，hold 是留住｜hold one's breath 屏住呼吸，hold a meeting 开会">hold the attention</span> of <span class="tip" data-tip="the public|公众，大众｜public 是「公共的」，the public 作名词，指所有普通人。the attention of the public = 公众的注意力｜反义：private 私人的。a public advertisement 公益广告">the public</span>.</span>
+    <span class="sentence" data-idx="10">For this reason, it's now normal to see <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> that <span class="tip" data-tip="consist of|由……组成｜be made of 的近义。advertisements consist of pictures or words = 广告由图片或文字构成｜consist of 不能用被动，高考常考：consist of = be made up of。The team consists of ten people. 这个队由十个人组成" data-level="拓展">consist of</span> pictures or words from <span class="tip" data-tip="experts|专家｜expert 是「某方面很懂的人」。words from experts = 专家说的话（让人更相信）｜in 后面接领域：an expert in English。同一家：expert 专家，experience 经验" data-level="选必">experts</span> to show people how good the product is.</span>
+    <span class="sentence" data-idx="11">Others try to create <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> that people <span class="tip" data-tip="simply|单纯地，就是｜simple 是「简单的」，simply 在这里加强语气：就是、纯粹。advertisements that people simply enjoy looking at = 人们就是喜欢看的广告｜也有「仅仅」的意思：simply because 仅仅因为">simply</span> enjoy looking at.</span>
+    <span class="sentence complex" data-idx="12">As <span class="tip" data-tip="present-day|当今的，现代的｜present 是「现在的」，day 是「日子」，present-day = 现在这个时代的。present-day advertisers = 现在的广告商｜同义：modern，today. 带连字符的词作形容词放在名词前">present-day</span> <span class="tip" data-tip="advertisers|广告商，做广告的人｜advertise + -er = 做广告的人或公司。present-day advertisers = 现在的广告商｜同一家：advertise → advertisement → advertising → advertiser。-er 表示「做这事的人」：teacher 老师，writer 作家" data-level="拓展">advertisers</span> often have large <span class="tip" data-tip="budgets|预算，经费｜budget 是「预算」，一笔打算用的钱。have a large budget = 预算很多｜on a tight budget 预算很紧。作文里写花钱：make a budget 做预算，stay within the budget 控制在预算内" data-level="拓展">budgets</span>, <span class="tip" data-tip="huge amounts of|大量的，大笔的｜amount 是「数量」，amounts of 后面接不可数名词，比如钱 money、水 water。huge amounts of money = 大笔大笔的钱｜a large amount of + 不可数，a large number of + 可数。高考常考" data-level="选必">huge amounts of</span> money are spent on <span class="tip" data-tip="applying|应用，运用｜apply 本来是「申请」，这里是「把……用上去」。apply techniques to... = 把技术用在……上。spent on applying modern techniques = 花在运用现代技术上｜apply for 申请，apply to 适用于，高考三个义项都要会" data-level="选必">applying</span> modern <span class="tip" data-tip="design|设计｜design 是「设计」，visual design 就是视觉设计，包括颜色、图片、排版。modern design techniques = 现代设计手法｜名词、动词同形：design a poster 设计海报。designer 设计师" data-level="选必">design</span> <span class="tip" data-tip="techniques|技巧，技术手法｜technique 是做事的方法、手法。design techniques = 设计手法｜同一家：technique 技巧 → technical 技术的 → technology 科技。writing techniques 写作技巧" data-level="选必">techniques</span> to make these <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> as <span class="tip" data-tip="visually|在视觉上，从外观看｜visual 是「视觉的」，visually 变副词。visually attractive = 看起来吸引人｜同一家：visual 视觉的 → visually 视觉上。as visually attractive as possible = 尽可能好看" data-level="拓展">visually</span> attractive as possible.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">As present-day advertisers often have large budgets,</span> <span class="sb-chip sb-core-chip">大笔的钱花掉</span><span class="sb-core">huge amounts of money are spent</span> <span class="sb-chip sb-rest-chip">花在哪里</span><span class="sb-rest">on applying modern design techniques</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to make these advertisements as visually attractive as possible.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>huge amounts of money are spent</em><span class="arrow">→</span>大笔的钱被花掉了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>on applying modern design techniques</em><span class="arrow">→</span>花在哪：运用现代设计手法</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to make these advertisements as visually attractive as possible</em><span class="arrow">→</span>为什么：让广告尽可能好看</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>As present-day advertisers often have large budgets</em><span class="arrow">→</span>原因是现在的广告商预算很多</div></div></div><div class="sb-tip">💡 As 放在句首，多半是「因为」，先当背景放一边。be spent on doing 是「花在做某事上」，on 后面接 doing。</div></div>
+    <div class="analysis" id="analysis-12"><p>开头 As present-day advertisers often have large budgets，是在交代原因：因为现在的广告商常常有很多预算。先放一放。</p><p>主干在逗号后面：huge amounts of money are spent，大笔的钱被花掉了。花在哪？on applying modern design techniques，花在运用现代设计手法上。为了什么？to make these advertisements as visually attractive as possible，为了让广告尽可能好看。</p></div>
+    <span class="sentence" data-idx="13">However, even this is often not enough to be noticed in a modern city.</span>
+    <div class="translation-inline">广告公司过去制作这种广告，它也可能非常有效。但后来他们意识到，它也许不适合商品和服务彼此直接竞争的市场。尤其是在现代，广告需要吸引并抓住公众的注意力。因此，现在常见的广告由图片或专家的话组成，来向人们展示产品有多好。另一些广告则努力做成人们单纯喜欢看的样子。由于如今的广告商常常有庞大的预算，大笔的钱被花在运用现代设计手法上，让这些广告在视觉上尽可能吸引人。然而，即使这样，在一座现代城市里也往往不足以被人注意到。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">转折 · 先跳过</span><span class="sb-ins">But then</span> <span class="sb-chip sb-core-chip">他们意识到</span><span class="sb-core">they realised</span> <span class="sb-chip sb-core-chip">不太合适</span><span class="sb-core">that it might not be suitable for a marketplace</span> <span class="sb-chip sb-rest-chip">什么市场</span><span class="sb-rest">where products and services are in direct competition with each other.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>they realised that it might not be suitable</em><span class="arrow">→</span>他们意识到它可能不太合适（it 指老式广告）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>for a marketplace</em><span class="arrow">→</span>对什么不合适：对一个市场</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>where products and services are in direct competition with each other</em><span class="arrow">→</span>什么样的市场：产品和服务都在直接竞争</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>But then</em><span class="arrow">→</span>可是后来，是转折</div></div></div><div class="sb-tip">💡 名词后面跟 where，是在补充说明那是个什么地方：a marketplace where... = 一个……的市场。看到 where 就问：它在说哪个地方？</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">As present-day advertisers often have large budgets,</span> <span class="sb-chip sb-core-chip">大笔的钱花掉</span><span class="sb-core">huge amounts of money are spent</span> <span class="sb-chip sb-rest-chip">花在哪里</span><span class="sb-rest">on applying modern design techniques</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to make these advertisements as visually attractive as possible.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>huge amounts of money are spent</em><span class="arrow">→</span>大笔的钱被花掉了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>on applying modern design techniques</em><span class="arrow">→</span>花在哪：运用现代设计手法</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to make these advertisements as visually attractive as possible</em><span class="arrow">→</span>为什么：让广告尽可能好看</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>As present-day advertisers often have large budgets</em><span class="arrow">→</span>原因是现在的广告商预算很多</div></div></div><div class="sb-tip">💡 As 放在句首，多半是「因为」，先当背景放一边。be spent on doing 是「花在做某事上」，on 后面接 doing。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="14">Because of the <span class="tip" data-tip="boost|增长，推动｜boost 是「向上推一把」，a boost in advertising = 广告量的大增长。boost sales 促进销售，boost confidence 增强信心｜作动词也常用：Exercise can boost your mood. 运动能提升心情" data-level="拓展">boost</span> in <span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">advertising</span>, people <span class="tip" data-tip="are used to|习惯于……｜be used to doing = 习惯做某事，说的是现在的状态。people are used to seeing... = 人们已经习惯看到……｜别和 used to do（过去常常做）混！区别：be used to 后面接 doing，used to 后面接动词原形，高考常考">are used to</span> seeing a high <span class="tip" data-tip="standard|标准，水准｜a high standard of design = 很高的设计水准。standard 就是「达到怎样的程度」｜living standards 生活水平，meet the standard 达到标准。作文常用：improve the standard of living">standard</span> of <span class="tip" data-tip="visual|视觉的，看得见的｜vis = 看（visit 去看），visual = 通过眼睛看的。visual design = 视觉设计｜同一家：visual → visually，visualise 想象出画面。visual aids 视觉辅助工具（图片、视频）" data-level="拓展">visual</span> <span class="tip" data-tip="design|设计｜design 是「设计」，visual design 就是视觉设计，包括颜色、图片、排版。modern design techniques = 现代设计手法｜名词、动词同形：design a poster 设计海报。designer 设计师" data-level="选必">design</span>.</span>
+    <span class="sentence" data-idx="15">Modern <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> need something else to <span class="tip" data-tip="separate|分开，使区别开｜separate A from B = 把 A 和 B 分开。something else to separate them from their competitors = 用别的东西让它们和对手区分开来｜separate 作形容词读音不同：separate rooms 分开的房间。高考常考：separate from">separate</span> them from their <span class="tip" data-tip="competitors|竞争对手｜compete 是「竞争」，加 -or 变成「竞争的人或公司」。from their competitors = 与对手区别开｜同一家：compete → competition → competitive → competitor。-or 表示做这事的人：actor 演员，visitor 访客">competitors</span>.</span>
+    <span class="sentence" data-idx="16">To <span class="tip" data-tip="stand out|脱颖而出，显眼｜stand 是「站」，out 是「出来」，stand out = 站在人群外面，和别人不一样、特别显眼。To stand out in a world of competitive advertising = 要在竞争激烈的广告中抢眼｜作文好用：stand out from the crowd 脱颖而出">stand out</span> in a world of <span class="tip" data-tip="competitive|竞争激烈的，有竞争力的｜compete 是「竞争」，competitive = 带着竞争的。competitive advertising = 竞争激烈的广告业｜同一家：compete → competition → competitive → competitor。a competitive price 有竞争力的价格">competitive</span> <span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">advertising</span>, they must <span class="tip" data-tip="combine|把……结合起来｜com- 是「一起」，combine A with B = 把 A 和 B 合在一起。combine the highest standard of design with creative ways = 把最高的设计水平和创意结合起来｜名词 combination 结合。作文好用：combine study with play" data-level="拓展">combine</span> the highest <span class="tip" data-tip="standard|标准，水准｜a high standard of design = 很高的设计水准。standard 就是「达到怎样的程度」｜living standards 生活水平，meet the standard 达到标准。作文常用：improve the standard of living">standard</span> of <span class="tip" data-tip="design|设计｜design 是「设计」，visual design 就是视觉设计，包括颜色、图片、排版。modern design techniques = 现代设计手法｜名词、动词同形：design a poster 设计海报。designer 设计师" data-level="选必">design</span> with creative ways to make people believe that they “must have the product”.</span>
+    <span class="sentence" data-idx="17">For example, some <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> may <span class="tip" data-tip="suggest|暗示，表明｜suggest 有两个意思：「建议」和「暗示」。这里是暗示：some advertisements may suggest that buying a car can make you free = 有些广告暗示买辆车就能让你自由｜高考常考：suggest 作「建议」时，that 后用 should + 动词原形">suggest</span> that buying a car can make you free.</span>
+    <span class="sentence" data-idx="18"><span class="tip" data-tip="That is|也就是说｜用来把前面一句话讲得更清楚。That is, they use the concept of freedom to sell the car. = 也就是说，他们用「自由」这个概念来卖车｜同义：in other words。作文里解释自己的观点时好用">That is</span>, they use the <span class="tip" data-tip="concept|观念，概念｜concept 是脑子里的一个想法、一种观念。the concept of freedom = 自由这一观念｜作文里表达抽象想法时好用：the concept of teamwork 团队合作的理念" data-level="拓展">concept</span> of <span class="tip" data-tip="freedom|自由｜free 是「自由的」，加 -dom 变名词 freedom。freedom of speech 言论自由｜同一家：free → freedom；同样的 -dom：kingdom 王国，wisdom 智慧。注意 free 还有「免费」的意思" data-level="拓展">freedom</span> to sell the car.</span>
+    <span class="sentence" data-idx="19">Other common ideas include <span class="tip" data-tip="happiness|幸福，快乐｜happy 是「快乐的」，加 -ness 变名词。happy → happiness｜-ness 常见：kind → kindness 善良，sad → sadness 悲伤。高考作文话题常见：the secret of happiness 幸福的秘诀">happiness</span>, <span class="tip" data-tip="wealth|财富｜wealth 是很多钱和财产。health 健康你认识，wealth 和它长得像：health 是身体的财富，wealth 是钱财的财富｜形容词 wealthy 富有的。happiness, wealth and success 是广告里常见的三个「卖点」">wealth</span> and success.</span>
+    <span class="sentence" data-idx="20">In fact, in the world of <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span>, such <span class="tip" data-tip="content|内容｜这里 such content = 这类内容，指前面说的幸福、财富、成功这类广告主题。the content of the book 书的内容｜content 还可作形容词「满足的」，读音不同，这里只记「内容」" data-level="选必">content</span> is as old as <span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">advertising</span> itself.</span>
+    <div class="translation-inline">由于广告业的大发展，人们已经习惯了看到很高水准的视觉设计。现代广告需要别的东西来让自己和竞争对手区分开。要在竞争激烈的广告世界里脱颖而出，它们必须把最高水准的设计，和让人相信“必须拥有这个产品”的创意方式结合起来。例如，有些广告可能暗示，买辆车能让你自由。也就是说，它们用“自由”这个观念来卖车。其他常见的主题还有幸福、财富和成功。事实上，在广告的世界里，这类内容和广告本身一样古老。</div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="21">For many of today's <span class="tip" data-tip="advertisers|广告商，做广告的人｜advertise + -er = 做广告的人或公司。present-day advertisers = 现在的广告商｜同一家：advertise → advertisement → advertising → advertiser。-er 表示「做这事的人」：teacher 老师，writer 作家" data-level="拓展">advertisers</span>, repeating old ideas is not a successful <span class="tip" data-tip="approach|方法，做法｜这里的 approach 不是「接近」，而是「处理事情的方法」。a successful approach = 一种成功的办法｜approach to doing sth / approach to + 名词：an approach to learning 学习的方法。同义：method，way" data-level="选必">approach</span>.</span>
+    <span class="sentence complex" data-idx="22">Ideas that would work in the past <span class="tip" data-tip="genuinely|真正地，确实地｜genuine 是「真的、不是假的」，genuinely 变副词。would genuinely work = 真的有效｜同一家：genuine 真的 → genuinely。a genuine smile 发自内心的微笑" data-level="拓展">genuinely</span> are not as <span class="tip" data-tip="effective|有效的，有成效的｜effect 是「效果」，加 -ive 变形容词，effective = 有效果的。very effective = 很有效｜同一家：effect 效果 → effective 有效的 → effectively 有效地。作文常用：an effective way to learn English" data-level="选必">effective</span> now.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主语</span><span class="sb-core">Ideas</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">that would work in the past genuinely</span> <span class="sb-chip sb-core-chip">现在没那么有效</span><span class="sb-core">are not as effective now.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Ideas ... are not as effective now</em><span class="arrow">→</span>这些想法现在没那么有效了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that would work in the past genuinely</em><span class="arrow">→</span>中间插进来说是哪些想法：过去真正有效的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>not as effective now</em><span class="arrow">→</span>合起来：过去有效，现在不灵了</div></div></div><div class="sb-tip">💡 主语后面直接跟 that，是在介绍主语是「哪种」。先跳过 that 引导的那段，找到后面的 are / is / have，才是真正的动词。</div></div>
+    <div class="analysis" id="analysis-22"><p>主干是：Ideas are not as effective now，这些想法现在没那么有效了。主语 Ideas 后面隔了一大段才出现动词 are。</p><p>中间 that would work in the past genuinely，是插进来介绍是哪些想法：那些过去真正有效的想法。把它先划掉，读 Ideas are not as effective now，就清楚了。</p></div>
+    <span class="sentence complex" data-idx="23">They <span class="tip" data-tip="realised|意识到，认识到｜realise 是「意识到」，realised 是过去式。they realised that... = 他们发现……｜英式拼写 realise，美式 realize。名词 realisation。高考常考：realise 是「想明白了」，不同于 know">realise</span> that it does not matter how <span class="tip" data-tip="attractive|有吸引力的｜attract 是「吸引」，加 -ive 变形容词。attractive = 能把人吸过来的。how attractive the idea is = 这个创意多吸引人｜同一家：attract → attractive → attraction。attractive 也可指「好看的」" data-level="选必">attractive</span> the idea <span class="tip" data-tip="linked with|与……相关联｜link 是「连接」，linked with = 和……连在一起。the idea linked with the product = 和产品联系在一起的那个创意（比如买车 = 自由）｜link A to / with B 把 A 和 B 联系起来。a link between A and B 两者的联系" data-level="拓展">linked with</span> the product is — most people know and <span class="tip" data-tip="anticipate|预料到，预期｜anticipate that... = 预先想到……。most people know and anticipate that... = 大多数人都清楚，也早就料到……｜超纲词，靠上下文猜：和 know 并列，意思相近。同义：expect" data-level="拓展">anticipate</span> that the main <span class="tip" data-tip="purpose|目的，意图｜the purpose of... = ……的目的。the main purpose = 主要目的｜on purpose 故意地，for the purpose of 为了……。作文里写目的很好用：The purpose of this letter is to...">purpose</span> of the <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisement</span> is to make <span class="tip" data-tip="customers|顾客，客户｜customer 是买东西的人。make customers buy the product = 让顾客买产品｜同一家：custom 习惯、风俗 → customer 老顾客（习惯来买的人）→ customs 海关。作文常用：attract customers 吸引顾客">customers</span> buy the product.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他们意识到</span><span class="sb-core">They realise that</span> <span class="sb-chip sb-core-chip">没关系</span><span class="sb-core">it does not matter</span> <span class="sb-chip sb-rest-chip">不管多吸引人</span><span class="sb-rest">how attractive the idea linked with the product is</span> <span class="sb-chip sb-rest-chip">因为大家都知道</span><span class="sb-rest">— most people know and anticipate that the main purpose of the advertisement is to make customers buy the product.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They realise that it does not matter</em><span class="arrow">→</span>他们意识到，没关系</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how attractive the idea linked with the product is</em><span class="arrow">→</span>什么没关系：创意再吸引人也没关系</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>most people know and anticipate that ...</em><span class="arrow">→</span>破折号后面说理由：大家都知道</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the main purpose of the advertisement is to make customers buy the product</em><span class="arrow">→</span>知道什么：广告的目的就是让人买产品</div></div></div><div class="sb-tip">💡 it does not matter how / whether ... 里 it 先占位，真正说的事在 how / whether 后面：不管……。破折号 — 后面常常在补充理由或解释。</div></div>
+    <div class="analysis" id="analysis-23"><p>先读主干：They realise that it does not matter，他们意识到没关系。什么没关系？后面 how attractive the idea linked with the product is，不管跟产品联系在一起的那个创意有多吸引人。</p><p>破折号后面是理由：most people know and anticipate that the main purpose of the advertisement is to make customers buy the product，大多数人都知道，也料到广告的主要目的就是让顾客买产品。所以再吸引人，大家也看穿了。</p></div>
+    <span class="sentence" data-idx="24"><span class="tip" data-tip="Instead|取而代之，而是｜这里 instead 说的是：前面的做法不行了，换一种做法。Instead, these advertisers look for other ways = 他们转而寻找别的办法｜instead of + 名词 / doing 而不是……（高考常考）">Instead</span>, these <span class="tip" data-tip="advertisers|广告商，做广告的人｜advertise + -er = 做广告的人或公司。present-day advertisers = 现在的广告商｜同一家：advertise → advertisement → advertising → advertiser。-er 表示「做这事的人」：teacher 老师，writer 作家" data-level="拓展">advertisers</span> look for other ways to make people <span class="tip" data-tip="notice|注意到，发现｜notice 作动词是「看到并注意到」。make people notice their products = 让人们注意到他们的产品｜作名词：put up a notice 贴通知。同一家：notice → noticeable 明显的。高考常考：notice sb do/doing sth">notice</span> their products.</span>
+    <span class="sentence" data-idx="25">The top <span class="tip" data-tip="advertisers|广告商，做广告的人｜advertise + -er = 做广告的人或公司。present-day advertisers = 现在的广告商｜同一家：advertise → advertisement → advertising → advertiser。-er 表示「做这事的人」：teacher 老师，writer 作家" data-level="拓展">advertisers</span> of today believe that using <span class="tip" data-tip="humour|幽默｜humour 是让人发笑的东西。using humour = 用幽默的方式｜英式拼写 humour，美式 humor。同一家：humour → humorous 幽默的。作文好用：a sense of humour 幽默感">humour</span> as well as new and <span class="tip" data-tip="unusual|不寻常的，独特的｜usual 是「平常的」，un- 是「不」，unusual = 不平常的。new and unusual ideas = 新奇独特的创意｜同一家：usual 平常 → unusual 不平常，usually 通常。反义词：common 普通的" data-level="拓展">unusual</span> ideas to <span class="tip" data-tip="surprise|使惊讶｜surprise 作动词：使人吃惊。to surprise people = 让人吃惊，出乎意料｜surprised 感到惊讶的（人），surprising 令人惊讶的（事）。高考常考这对词，to my surprise 令我吃惊的是">surprise</span> people is important.</span>
+    <span class="sentence" data-idx="26">Their <span class="tip" data-tip="aim|目标，目的｜Their aim is to create... = 他们的目标是创造……｜aim 还可作动词：aim to do sth 打算做某事，aim at 瞄准。同义：goal，purpose。作文里表达目标很好用：My aim is to..." data-level="选必">aim</span> is to create something that has never been seen before and that people find interesting.</span>
+    <span class="sentence" data-idx="27">By doing this, they hope to make people forget that someone is trying to sell them something!</span>
+    <div class="translation-inline">对如今的许多广告商来说，重复老套的创意不是成功的做法。过去真正有效的创意，现在已经没那么有效了。他们意识到，和产品联系在一起的创意有多吸引人并不重要，因为大多数人都知道，也料到广告的主要目的就是让顾客买产品。因此，这些广告商另辟蹊径，让人们注意到他们的产品。当今顶尖的广告商认为，用幽默以及新奇独特的创意来让人吃惊是很重要的。他们的目标是创造出前所未见、又让人觉得有趣的东西。这样做，他们希望让人们忘记，有人正在试图向他们推销东西！</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主语</span><span class="sb-core">Ideas</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">that would work in the past genuinely</span> <span class="sb-chip sb-core-chip">现在没那么有效</span><span class="sb-core">are not as effective now.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Ideas ... are not as effective now</em><span class="arrow">→</span>这些想法现在没那么有效了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that would work in the past genuinely</em><span class="arrow">→</span>中间插进来说是哪些想法：过去真正有效的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>not as effective now</em><span class="arrow">→</span>合起来：过去有效，现在不灵了</div></div></div><div class="sb-tip">💡 主语后面直接跟 that，是在介绍主语是「哪种」。先跳过 that 引导的那段，找到后面的 are / is / have，才是真正的动词。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他们意识到</span><span class="sb-core">They realise that</span> <span class="sb-chip sb-core-chip">没关系</span><span class="sb-core">it does not matter</span> <span class="sb-chip sb-rest-chip">不管多吸引人</span><span class="sb-rest">how attractive the idea linked with the product is</span> <span class="sb-chip sb-rest-chip">因为大家都知道</span><span class="sb-rest">— most people know and anticipate that the main purpose of the advertisement is to make customers buy the product.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They realise that it does not matter</em><span class="arrow">→</span>他们意识到，没关系</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how attractive the idea linked with the product is</em><span class="arrow">→</span>什么没关系：创意再吸引人也没关系</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>most people know and anticipate that ...</em><span class="arrow">→</span>破折号后面说理由：大家都知道</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>the main purpose of the advertisement is to make customers buy the product</em><span class="arrow">→</span>知道什么：广告的目的就是让人买产品</div></div></div><div class="sb-tip">💡 it does not matter how / whether ... 里 it 先占位，真正说的事在 how / whether 后面：不管……。破折号 — 后面常常在补充理由或解释。</div></div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="28">However, <span class="tip" data-tip="not all|并非所有｜not all 是部分否定：不是全都，而是有一部分。not all advertising is about selling = 并不是所有广告都是为了卖东西｜注意：not all = 有的是，有的不是；none / no 才是全部都不。高考常考部分否定">not all</span> <span class="tip" data-tip="advertising|广告业，做广告这件事｜advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司｜同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s" data-level="拓展">advertising</span> is about selling products and <span class="tip" data-tip="services|服务，服务业｜service 是「服务」，products and services = 产品和服务，前者是东西，后者是帮你做事（比如理发、修车）｜public services 公共服务。注意 service 还有「发球」等义项，这里只记「服务」">services</span> for a <span class="tip" data-tip="profit|利润，盈利｜selling products for a profit = 为了赚钱而卖产品。make a profit 赚钱，profit 就是赚到的差价｜non-profit 非营利的，这里作者要引出下面「不为赚钱」的公益广告" data-level="选必">profit</span>.</span>
+    <span class="sentence" data-idx="29">Some <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> <span class="tip" data-tip="nowadays|现在，如今｜now + a + days，如今这些日子。Some advertisements nowadays = 如今有些广告｜和 these days 意思差不多，常和一般现在时连用，作文里写今昔对比很好用：Nowadays, more and more people..." data-level="选必">nowadays</span> <span class="tip" data-tip="aim|目标，目的｜Their aim is to create... = 他们的目标是创造……｜aim 还可作动词：aim to do sth 打算做某事，aim at 瞄准。同义：goal，purpose。作文里表达目标很好用：My aim is to..." data-level="选必">aim to</span> make a <span class="tip" data-tip="contribution|贡献｜contribute 是「贡献、捐助」，contribution 是名词。make a contribution to... = 对……做出贡献｜同一家：contribute → contribution → contributor 贡献者。作文好用：make a contribution to society 为社会作贡献，to 后面接名词或 doing" data-level="选必">contribution</span> to <span class="tip" data-tip="society|社会｜society 是大家一起生活的整体。make our society a better place = 让我们的社会变得更好｜作文高频词：contribute to society 为社会作贡献。同一家：social 社会的，sociology 社会学">society</span> and <span class="tip" data-tip="welfare|福利，幸福｜wel 像 well（好），fare 是「过日子」，welfare = 日子过得好。society and welfare = 社会和人们的福祉｜public welfare 公益，social welfare 社会福利。作文谈公益时常用" data-level="拓展">welfare</span>.</span>
+    <span class="sentence" data-idx="30">For example, there are <span class="tip" data-tip="public advertisements|公益广告｜public 是「公共的、大众的」，public advertisements = 为公众利益做的广告，不是为了卖东西。比如提醒大家保护环境、拒绝烟草｜英语里也叫 public service advertisements 或 PSA" data-level="拓展">public advertisements</span>, which encourage <span class="tip" data-tip="citizens|公民，市民｜citizen 是一个国家或城市的居民，住在那里、有权利和义务的人。encourage citizens to do sth = 鼓励市民去做某事｜同一家：city 城市 → citizen 市民 → citizenship 公民身份" data-level="拓展">citizens</span> to <span class="tip" data-tip="participate in|参加，参与｜participate in = 参加（活动）。participate in improving their neighbourhood = 参与改善他们的社区｜同义：take part in，更正式。名词 participation 参与，participant 参加者。作文好用：participate in activities 参加活动" data-level="拓展">participate in</span> improving their <span class="tip" data-tip="neighbourhood|社区，街坊，邻里｜neighbour 是邻居，加 -hood 表示「一起生活的范围」。neighbourhood = 邻居们住的这一片｜英式拼写 neighbourhood，美式 neighborhood。同一家：neighbour → neighbourhood。the neighbourhood 就是你家周围这一片" data-level="拓展">neighbourhood</span>, protecting the <span class="tip" data-tip="environment|环境｜protect the environment = 保护环境。environment 指自然环境，也指周围的环境（learning environment 学习环境）｜同一家：environment → environmental 环境的。作文高频词：environmental protection 环保">environment</span>, and helping other people.</span>
+    <span class="sentence" data-idx="31">Over the last <span class="tip" data-tip="decade|十年｜dec- 是「十」（decimal 小数、December 本来是第十个月），decade = 十年。over the last decade = 在过去十年里｜类似：century 一百年。for decades 几十年来，in the 1990s 在九十年代" data-level="拓展">decade</span>, the <span class="tip" data-tip="government|政府｜govern 是「统治、管理」，加 -ment 变名词。the government = 管理国家的政府｜同一家：govern 管理 → government 政府 → governor 州长。作文里常见：government policy 政府政策">government</span> has <span class="tip" data-tip="sponsored|赞助，出钱支持｜sponsor 是「出钱资助某事的人或机构」，也是动词。the government has sponsored advertisements = 政府出钱做了这些广告｜名词 sponsor 赞助商，sponsorship 赞助。体育比赛、活动常有赞助商" data-level="拓展">sponsored</span> <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> to <span class="tip" data-tip="educate|教育，使受教育｜education 是「教育」，educate 是它的动词。educate the public on... = 就……对公众进行教育，让大家知道｜同一家：educate → education → educated 受过教育的。educate sb on / about sth 就某事教育某人">educate</span> the <span class="tip" data-tip="the public|公众，大众｜public 是「公共的」，the public 作名词，指所有普通人。the attention of the public = 公众的注意力｜反义：private 私人的。a public advertisement 公益广告">public</span> on fighting <span class="tip" data-tip="AIDS|艾滋病｜一种严重的传染病，全称是后天免疫缺陷综合征，AIDS 是缩写。这里作者列举的是政府做公益广告的主题之一｜fighting AIDS 防治艾滋病" data-pn="1" data-level="选必">AIDS</span>, <span class="tip" data-tip="saving|节约，节省｜save 在这里是「节约」，不是「拯救」。saving water = 节约用水｜save 常见义：save money 省钱，save time 省时间，save a life 救命。作文倡议节约时常用：save water and electricity" data-level="拓展">saving</span> water, helping <span class="tip" data-tip="the poor|穷人｜the poor = 穷困的人们，the + 形容词可以指一类人。helping the poor = 帮助穷人｜类似：the rich 富人，the old 老年人，the young 年轻人。poor 还可表示「差的」：poor health">the poor</span>, <span class="tip" data-tip="giving up|放弃，戒掉｜give up = 放弃。giving up smoking = 戒烟｜高考常考：give up doing sth 放弃做某事，give up 后面接 doing，不接 to do。give up 也能说「放弃努力」：Do not give up! 别放弃">giving up</span> smoking, etc.</span>
+    <span class="sentence" data-idx="32">These <span class="tip" data-tip="advertisement|广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告" data-level="拓展">advertisements</span> have helped to <span class="tip" data-tip="increase|增加，提高｜increase 作动词是「变多、变大」，increase public knowledge = 增加公众的知识｜反义：decrease 减少。increase 作名词时重音不同：an increase in 增长。作文好用：increase awareness 提高意识">increase</span> <span class="tip" data-tip="the public|公众，大众｜public 是「公共的」，the public 作名词，指所有普通人。the attention of the public = 公众的注意力｜反义：private 私人的。a public advertisement 公益广告">public</span> <span class="tip" data-tip="knowledge|知识，了解｜know 加 -ledge 变名词。public knowledge about topics = 公众对这些话题的了解｜knowledge 是不可数名词，不能加 s，也不能说 a knowledge。高考常考：a piece of knowledge, knowledge of 对……的了解">knowledge</span> about topics that <span class="tip" data-tip="used to|过去常常（现在不了）｜used to do sth = 过去常常做某事，暗示现在已经不这样了。Classic advertisements used to give information = 老式广告过去是用来提供信息的｜高考常考：used to do，否定 did not use to do。不要和 be used to doing（习惯于）混">used to</span> be <span class="tip" data-tip="ignored|被忽视，不被理会｜ignore 是「忽视」，故意不理。topics that used to be ignored = 过去总被人忽视的话题｜ignore 和 ignorant（无知的）是一家，但意思不同：ignore 动词，ignorant 形容词。高考常考：ignore the advice 无视建议" data-level="选必">ignored</span> by most people, and this has made our <span class="tip" data-tip="society|社会｜society 是大家一起生活的整体。make our society a better place = 让我们的社会变得更好｜作文高频词：contribute to society 为社会作贡献。同一家：social 社会的，sociology 社会学">society</span> a better place for everyone.</span>
+    <div class="translation-inline">然而，并非所有广告都是为了赢利而推销产品和服务。如今有些广告旨在为社会和福祉作贡献。例如，有公益广告，鼓励市民参与改善自己的社区、保护环境以及帮助他人。在过去十年里，政府出资赞助了一些广告，就防治艾滋病、节约用水、帮助穷人、戒烟等对公众进行教育。这些广告帮助提高了公众对一些话题的了解，这些话题过去大多数人都忽视，这也让我们的社会对每个人来说都变成了一个更好的地方。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（76个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="industry" onclick="vocabClick(this.dataset.w)">industry</span>
+          <span class="vocab-meaning">行业，产业</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the advertising industry = 广告业。industry 指一整个行业<br>同一家：industry → industrial 工业的。the film industry 电影业，tourist industry 旅游业</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="purpose" onclick="vocabClick(this.dataset.w)">purpose</span>
+          <span class="vocab-meaning">目的，意图</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the purpose of... = ……的目的。the main purpose = 主要目的<br>on purpose 故意地，for the purpose of 为了……。作文里写目的很好用：The purpose of this letter is to...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="technological" onclick="vocabClick(this.dataset.w)">technological</span>
+          <span class="vocab-meaning">技术的，科技的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">technology 是「科技」，technological 是它的形容词。technological developments = 技术进步<br>同一家：technology 科技 → technological 科技的 → technical 技术上的。作文常用：technological progress</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="certain" onclick="vocabClick(this.dataset.w)">certain</span>
+          <span class="vocab-meaning">某些，某种</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里的 certain 不是「确定的」，是「说不上来具体是哪个的」。certain products = 某些产品<br>certain 还有「确信」：be certain of 确信。看上下文判断，修饰名词、前面没有 be 时多半是「某些」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="located" onclick="vocabClick(this.dataset.w)">located</span>
+          <span class="vocab-meaning">位于，坐落在</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">be located in / at = 位于某处。where they are located = 它们在什么地方<br>名词 location = 位置，同一家：locate → located → location。高考常考：be located in 位于</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="realised" onclick="vocabClick(this.dataset.w)">realised</span>
+          <span class="vocab-meaning">意识到，认识到</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">realise 是「意识到」，realised 是过去式。they realised that... = 他们发现……<br>英式拼写 realise，美式 realize。名词 realisation。高考常考：realise 是「想明白了」，不同于 know</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="services" onclick="vocabClick(this.dataset.w)">services</span>
+          <span class="vocab-meaning">服务，服务业</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">service 是「服务」，products and services = 产品和服务，前者是东西，后者是帮你做事（比如理发、修车）<br>public services 公共服务。注意 service 还有「发球」等义项，这里只记「服务」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="direct competition with" onclick="vocabClick(this.dataset.w)">competition</span>
+          <span class="vocab-meaning">竞争；比赛</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">compete 是动词「竞争」，competition 是名词。<br>compete with 与……竞争 &nbsp;·&nbsp; competitive 有竞争力的 &nbsp;·&nbsp; competitor 对手</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="the public" onclick="vocabClick(this.dataset.w)">public</span>
+          <span class="vocab-meaning">公众的；公共的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the public = 公众、大众。public 作形容词 = 公共的、公开的。<br>public transport 公共交通 &nbsp;·&nbsp; public advertisement 公益广告 &nbsp;·&nbsp; 反义 private 私人的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="simply" onclick="vocabClick(this.dataset.w)">simply</span>
+          <span class="vocab-meaning">单纯地，就是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">simple 是「简单的」，simply 在这里加强语气：就是、纯粹。advertisements that people simply enjoy looking at = 人们就是喜欢看的广告<br>也有「仅仅」的意思：simply because 仅仅因为</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="present-day" onclick="vocabClick(this.dataset.w)">present-day</span>
+          <span class="vocab-meaning">当今的，现代的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">present 是「现在的」，day 是「日子」，present-day = 现在这个时代的。present-day advertisers = 现在的广告商<br>同义：modern，today. 带连字符的词作形容词放在名词前</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="standard" onclick="vocabClick(this.dataset.w)">standard</span>
+          <span class="vocab-meaning">标准，水准</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a high standard of design = 很高的设计水准。standard 就是「达到怎样的程度」<br>living standards 生活水平，meet the standard 达到标准。作文常用：improve the standard of living</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="separate" onclick="vocabClick(this.dataset.w)">separate</span>
+          <span class="vocab-meaning">分开，使区别开</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">separate A from B = 把 A 和 B 分开。something else to separate them from their competitors = 用别的东西让它们和对手区分开来<br>separate 作形容词读音不同：separate rooms 分开的房间。高考常考：separate from</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="competitors" onclick="vocabClick(this.dataset.w)">competitors</span>
+          <span class="vocab-meaning">竞争对手</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">compete 是「竞争」，加 -or 变成「竞争的人或公司」。from their competitors = 与对手区别开<br>同一家：compete → competition → competitive → competitor。-or 表示做这事的人：actor 演员，visitor 访客</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="competitive" onclick="vocabClick(this.dataset.w)">competitive</span>
+          <span class="vocab-meaning">竞争激烈的，有竞争力的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">compete 是「竞争」，competitive = 带着竞争的。competitive advertising = 竞争激烈的广告业<br>同一家：compete → competition → competitive → competitor。a competitive price 有竞争力的价格</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suggest" onclick="vocabClick(this.dataset.w)">suggest</span>
+          <span class="vocab-meaning">暗示，表明</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">suggest 有两个意思：「建议」和「暗示」。这里是暗示：some advertisements may suggest that buying a car can make you free = 有些广告暗示买辆车就能让你自由<br>高考常考：suggest 作「建议」时，that 后用 should + 动词原形</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="happiness" onclick="vocabClick(this.dataset.w)">happiness</span>
+          <span class="vocab-meaning">幸福，快乐</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">happy 是「快乐的」，加 -ness 变名词。happy → happiness<br>-ness 常见：kind → kindness 善良，sad → sadness 悲伤。高考作文话题常见：the secret of happiness 幸福的秘诀</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wealth" onclick="vocabClick(this.dataset.w)">wealth</span>
+          <span class="vocab-meaning">财富</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wealth 是很多钱和财产。health 健康你认识，wealth 和它长得像：health 是身体的财富，wealth 是钱财的财富<br>形容词 wealthy 富有的。happiness, wealth and success 是广告里常见的三个「卖点」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="customers" onclick="vocabClick(this.dataset.w)">customers</span>
+          <span class="vocab-meaning">顾客，客户</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">customer 是买东西的人。make customers buy the product = 让顾客买产品<br>同一家：custom 习惯、风俗 → customer 老顾客（习惯来买的人）→ customs 海关。作文常用：attract customers 吸引顾客</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Instead" onclick="vocabClick(this.dataset.w)">Instead</span>
+          <span class="vocab-meaning">取而代之，而是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 instead 说的是：前面的做法不行了，换一种做法。Instead, these advertisers look for other ways = 他们转而寻找别的办法<br>instead of + 名词 / doing 而不是……（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="notice" onclick="vocabClick(this.dataset.w)">notice</span>
+          <span class="vocab-meaning">注意到，发现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">notice 作动词是「看到并注意到」。make people notice their products = 让人们注意到他们的产品<br>作名词：put up a notice 贴通知。同一家：notice → noticeable 明显的。高考常考：notice sb do/doing sth</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="humour" onclick="vocabClick(this.dataset.w)">humour</span>
+          <span class="vocab-meaning">幽默</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">humour 是让人发笑的东西。using humour = 用幽默的方式<br>英式拼写 humour，美式 humor。同一家：humour → humorous 幽默的。作文好用：a sense of humour 幽默感</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surprise" onclick="vocabClick(this.dataset.w)">surprise</span>
+          <span class="vocab-meaning">使惊讶</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">surprise 作动词：使人吃惊。to surprise people = 让人吃惊，出乎意料<br>surprised 感到惊讶的（人），surprising 令人惊讶的（事）。高考常考这对词，to my surprise 令我吃惊的是</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="society" onclick="vocabClick(this.dataset.w)">society</span>
+          <span class="vocab-meaning">社会</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">society 是大家一起生活的整体。make our society a better place = 让我们的社会变得更好<br>作文高频词：contribute to society 为社会作贡献。同一家：social 社会的，sociology 社会学</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="environment" onclick="vocabClick(this.dataset.w)">environment</span>
+          <span class="vocab-meaning">环境</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect the environment = 保护环境。environment 指自然环境，也指周围的环境（learning environment 学习环境）<br>同一家：environment → environmental 环境的。作文高频词：environmental protection 环保</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="government" onclick="vocabClick(this.dataset.w)">government</span>
+          <span class="vocab-meaning">政府</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">govern 是「统治、管理」，加 -ment 变名词。the government = 管理国家的政府<br>同一家：govern 管理 → government 政府 → governor 州长。作文里常见：government policy 政府政策</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="educate" onclick="vocabClick(this.dataset.w)">educate</span>
+          <span class="vocab-meaning">教育，使受教育</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">education 是「教育」，educate 是它的动词。educate the public on... = 就……对公众进行教育，让大家知道<br>同一家：educate → education → educated 受过教育的。educate sb on / about sth 就某事教育某人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="increase" onclick="vocabClick(this.dataset.w)">increase</span>
+          <span class="vocab-meaning">增加，提高</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">increase 作动词是「变多、变大」，increase public knowledge = 增加公众的知识<br>反义：decrease 减少。increase 作名词时重音不同：an increase in 增长。作文好用：increase awareness 提高意识</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="knowledge" onclick="vocabClick(this.dataset.w)">knowledge</span>
+          <span class="vocab-meaning">知识，了解</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">know 加 -ledge 变名词。public knowledge about topics = 公众对这些话题的了解<br>knowledge 是不可数名词，不能加 s，也不能说 a knowledge。高考常考：a piece of knowledge, knowledge of 对……的了解</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="goods" onclick="vocabClick(this.dataset.w)">goods</span>
+          <span class="vocab-meaning">商品，货物</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">goods 总是复数，指拿来卖的东西。selling goods = 卖商品<br>高考常考：goods 是复数名词，动词用复数：The goods are... 注意不是 good（好的）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="process" onclick="vocabClick(this.dataset.w)">process</span>
+          <span class="vocab-meaning">过程，进程</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a process of change = 一个变化的过程。in the process of 在……的过程中<br>同一家：process 过程，procedure 步骤。作文写变化、发展时常用：the process of development</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="originated" onclick="vocabClick(this.dataset.w)">originated</span>
+          <span class="vocab-meaning">起源于，来自</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">origin 是「起源」，originate 是动词。the place from which the product originated = 产品最早出自的那个地方<br>同一家：origin 起源 → original 最初的 → originate 起源。originate from / in = 起源于</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="effective" onclick="vocabClick(this.dataset.w)">effective</span>
+          <span class="vocab-meaning">有效的，有成效的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effect 是「效果」，加 -ive 变形容词，effective = 有效果的。very effective = 很有效<br>同一家：effect 效果 → effective 有效的 → effectively 有效地。作文常用：an effective way to learn English</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Particularly" onclick="vocabClick(this.dataset.w)">Particularly</span>
+          <span class="vocab-meaning">特别是，尤其</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">particular 是「特别的」，加 -ly 变副词。Particularly now = 尤其是现在<br>同义：especially。后面常接时间、原因：particularly because... 尤其因为……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attract" onclick="vocabClick(this.dataset.w)">attract</span>
+          <span class="vocab-meaning">吸引</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">attract attention = 吸引注意。attract 是把人的目光「拉」过来<br>同一家：attract → attractive 有吸引力的 → attraction 吸引力，景点。高考作文常用：attract tourists 吸引游客</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="experts" onclick="vocabClick(this.dataset.w)">experts</span>
+          <span class="vocab-meaning">专家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">expert 是「某方面很懂的人」。words from experts = 专家说的话（让人更相信）<br>in 后面接领域：an expert in English。同一家：expert 专家，experience 经验</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="applying" onclick="vocabClick(this.dataset.w)">applying</span>
+          <span class="vocab-meaning">应用，运用</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">apply 本来是「申请」，这里是「把……用上去」。apply techniques to... = 把技术用在……上。spent on applying modern techniques = 花在运用现代技术上<br>apply for 申请，apply to 适用于，高考三个义项都要会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="design" onclick="vocabClick(this.dataset.w)">design</span>
+          <span class="vocab-meaning">设计</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">design 是「设计」，visual design 就是视觉设计，包括颜色、图片、排版。modern design techniques = 现代设计手法<br>名词、动词同形：design a poster 设计海报。designer 设计师</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="techniques" onclick="vocabClick(this.dataset.w)">techniques</span>
+          <span class="vocab-meaning">技巧，技术手法</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">technique 是做事的方法、手法。design techniques = 设计手法<br>同一家：technique 技巧 → technical 技术的 → technology 科技。writing techniques 写作技巧</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="content" onclick="vocabClick(this.dataset.w)">content</span>
+          <span class="vocab-meaning">内容</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里 such content = 这类内容，指前面说的幸福、财富、成功这类广告主题。the content of the book 书的内容<br>content 还可作形容词「满足的」，读音不同，这里只记「内容」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="approach" onclick="vocabClick(this.dataset.w)">approach</span>
+          <span class="vocab-meaning">方法，做法</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里的 approach 不是「接近」，而是「处理事情的方法」。a successful approach = 一种成功的办法<br>approach to doing sth / approach to + 名词：an approach to learning 学习的方法。同义：method，way</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attractive" onclick="vocabClick(this.dataset.w)">attractive</span>
+          <span class="vocab-meaning">有吸引力的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">attract 是「吸引」，加 -ive 变形容词。attractive = 能把人吸过来的。how attractive the idea is = 这个创意多吸引人<br>同一家：attract → attractive → attraction。attractive 也可指「好看的」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="aim" onclick="vocabClick(this.dataset.w)">aim</span>
+          <span class="vocab-meaning">目标，目的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">Their aim is to create... = 他们的目标是创造……<br>aim 还可作动词：aim to do sth 打算做某事，aim at 瞄准。同义：goal，purpose。作文里表达目标很好用：My aim is to...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="profit" onclick="vocabClick(this.dataset.w)">profit</span>
+          <span class="vocab-meaning">利润，盈利</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">selling products for a profit = 为了赚钱而卖产品。make a profit 赚钱，profit 就是赚到的差价<br>non-profit 非营利的，这里作者要引出下面「不为赚钱」的公益广告</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nowadays" onclick="vocabClick(this.dataset.w)">nowadays</span>
+          <span class="vocab-meaning">现在，如今</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">now + a + days，如今这些日子。Some advertisements nowadays = 如今有些广告<br>和 these days 意思差不多，常和一般现在时连用，作文里写今昔对比很好用：Nowadays, more and more people...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="contribution" onclick="vocabClick(this.dataset.w)">contribution</span>
+          <span class="vocab-meaning">贡献</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">contribute 是「贡献、捐助」，contribution 是名词。make a contribution to... = 对……做出贡献<br>同一家：contribute → contribution → contributor 贡献者。作文好用：make a contribution to society 为社会作贡献，to 后面接名词或 doing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ignored" onclick="vocabClick(this.dataset.w)">ignored</span>
+          <span class="vocab-meaning">被忽视，不被理会</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">ignore 是「忽视」，故意不理。topics that used to be ignored = 过去总被人忽视的话题<br>ignore 和 ignorant（无知的）是一家，但意思不同：ignore 动词，ignorant 形容词。高考常考：ignore the advice 无视建议</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="advertising" onclick="vocabClick(this.dataset.w)">advertising</span>
+          <span class="vocab-meaning">广告业，做广告这件事</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">advertise 加 -ing，指做广告这个行业或这种活动。advertising agency 广告公司<br>同一家：advertise → advertisement 一条广告 → advertising 广告业 → advertiser 广告商。advertising 不能加复数 s</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fundamental" onclick="vocabClick(this.dataset.w)">fundamental</span>
+          <span class="vocab-meaning">基本的，根本的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">fund- 你可以联想 foundation（地基）：最底下、最根本的东西。the fundamental purpose = 最根本的目的<br>同义：basic。高考阅读里常见：fundamental changes 根本性的变化</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="promoting" onclick="vocabClick(this.dataset.w)">promoting</span>
+          <span class="vocab-meaning">推广，促销</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">promote 本来是「提升」，这里是把商品往前推，让更多人知道、购买。promote a product 推销产品<br>promote 还有「促进」：promote friendship 增进友谊，「提升职位」：be promoted 被提拔。名词 promotion 促销，晋升</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="agencies" onclick="vocabClick(this.dataset.w)">agencies</span>
+          <span class="vocab-meaning">机构，代理公司</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">agency 是替别人办事的公司，advertising agency 就是替商家做广告的公司。travel agency 旅行社，a news agency 通讯社<br>agency 复数是 agencies（y 变 ies）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="advertisement" onclick="vocabClick(this.dataset.w)">advertisement</span>
+          <span class="vocab-meaning">广告</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）<br>同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="commercial" onclick="vocabClick(this.dataset.w)">commercial</span>
+          <span class="vocab-meaning">商业的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">commerce 是「商业」，commercial 是形容词，和买卖、赚钱有关。a commercial advertisement = 为了卖东西而做的广告<br>commercial 作名词也常用：TV commercial 电视广告</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="economic" onclick="vocabClick(this.dataset.w)">economic</span>
+          <span class="vocab-meaning">经济的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">economy 是「经济」，economic 是形容词，和钱、生意有关。economic development 经济发展<br>别混：economical 节约的（不浪费钱）。同一家：economy → economic → economics 经济学</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Classic" onclick="vocabClick(this.dataset.w)">Classic</span>
+          <span class="vocab-meaning">经典的，老式的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">classic 是「流传很久、典型的」。这里 classic advertisements = 最早的、典型的老式广告<br>classic 还是名词：a classic 经典作品。同一家：class 班级，classical 古典的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Corporation" onclick="vocabClick(this.dataset.w)">Corporation</span>
+          <span class="vocab-meaning">公司，大企业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">corporation 一般指规模较大的公司，常放在公司名末尾，缩写 Corp.<br>类似：company 公司。Tsing Tao Beer Corporation = 青岛啤酒公司</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suitable" onclick="vocabClick(this.dataset.w)">suitable</span>
+          <span class="vocab-meaning">合适的，适合的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">suit 是「适合」（这件衣服很适合你），suitable = 适合的。be suitable for... = 适合……<br>反义词：unsuitable 不合适的。同一家：suit → suitable。作文好用：a suitable place 合适的地方</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="consist of" onclick="vocabClick(this.dataset.w)">consist</span>
+          <span class="vocab-meaning">由……组成</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">consist of = 由……组成，不能用被动。<br>The team consists of ten people. 这个队由十个人组成 &nbsp;·&nbsp; 近义 be made up of</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="advertisers" onclick="vocabClick(this.dataset.w)">advertisers</span>
+          <span class="vocab-meaning">广告商，做广告的人</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">advertise + -er = 做广告的人或公司。present-day advertisers = 现在的广告商<br>同一家：advertise → advertisement → advertising → advertiser。-er 表示「做这事的人」：teacher 老师，writer 作家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="budgets" onclick="vocabClick(this.dataset.w)">budgets</span>
+          <span class="vocab-meaning">预算，经费</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">budget 是「预算」，一笔打算用的钱。have a large budget = 预算很多<br>on a tight budget 预算很紧。作文里写花钱：make a budget 做预算，stay within the budget 控制在预算内</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="visually" onclick="vocabClick(this.dataset.w)">visually</span>
+          <span class="vocab-meaning">在视觉上，从外观看</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">visual 是「视觉的」，visually 变副词。visually attractive = 看起来吸引人<br>同一家：visual 视觉的 → visually 视觉上。as visually attractive as possible = 尽可能好看</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="boost" onclick="vocabClick(this.dataset.w)">boost</span>
+          <span class="vocab-meaning">增长，推动</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">boost 是「向上推一把」，a boost in advertising = 广告量的大增长。boost sales 促进销售，boost confidence 增强信心<br>作动词也常用：Exercise can boost your mood. 运动能提升心情</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="visual" onclick="vocabClick(this.dataset.w)">visual</span>
+          <span class="vocab-meaning">视觉的，看得见的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">vis = 看（visit 去看），visual = 通过眼睛看的。visual design = 视觉设计<br>同一家：visual → visually，visualise 想象出画面。visual aids 视觉辅助工具（图片、视频）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="combine" onclick="vocabClick(this.dataset.w)">combine</span>
+          <span class="vocab-meaning">把……结合起来</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">com- 是「一起」，combine A with B = 把 A 和 B 合在一起。combine the highest standard of design with creative ways = 把最高的设计水平和创意结合起来<br>名词 combination 结合。作文好用：combine study with play</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="concept" onclick="vocabClick(this.dataset.w)">concept</span>
+          <span class="vocab-meaning">观念，概念</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">concept 是脑子里的一个想法、一种观念。the concept of freedom = 自由这一观念<br>作文里表达抽象想法时好用：the concept of teamwork 团队合作的理念</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="freedom" onclick="vocabClick(this.dataset.w)">freedom</span>
+          <span class="vocab-meaning">自由</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">free 是「自由的」，加 -dom 变名词 freedom。freedom of speech 言论自由<br>同一家：free → freedom；同样的 -dom：kingdom 王国，wisdom 智慧。注意 free 还有「免费」的意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="genuinely" onclick="vocabClick(this.dataset.w)">genuinely</span>
+          <span class="vocab-meaning">真正地，确实地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">genuine 是「真的、不是假的」，genuinely 变副词。would genuinely work = 真的有效<br>同一家：genuine 真的 → genuinely。a genuine smile 发自内心的微笑</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="anticipate" onclick="vocabClick(this.dataset.w)">anticipate</span>
+          <span class="vocab-meaning">预料到，预期</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">anticipate that... = 预先想到……。most people know and anticipate that... = 大多数人都清楚，也早就料到……<br>超纲词，靠上下文猜：和 know 并列，意思相近。同义：expect</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unusual" onclick="vocabClick(this.dataset.w)">unusual</span>
+          <span class="vocab-meaning">不寻常的，独特的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">usual 是「平常的」，un- 是「不」，unusual = 不平常的。new and unusual ideas = 新奇独特的创意<br>同一家：usual 平常 → unusual 不平常，usually 通常。反义词：common 普通的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="welfare" onclick="vocabClick(this.dataset.w)">welfare</span>
+          <span class="vocab-meaning">福利，幸福</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">wel 像 well（好），fare 是「过日子」，welfare = 日子过得好。society and welfare = 社会和人们的福祉<br>public welfare 公益，social welfare 社会福利。作文谈公益时常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="citizens" onclick="vocabClick(this.dataset.w)">citizens</span>
+          <span class="vocab-meaning">公民，市民</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">citizen 是一个国家或城市的居民，住在那里、有权利和义务的人。encourage citizens to do sth = 鼓励市民去做某事<br>同一家：city 城市 → citizen 市民 → citizenship 公民身份</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="participate in" onclick="vocabClick(this.dataset.w)">participate</span>
+          <span class="vocab-meaning">参加，参与</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">participate in = 参加（活动），比 join 更正式。<br>participation 参与 &nbsp;·&nbsp; participant 参加者 &nbsp;·&nbsp; participate in activities 参加活动</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="neighbourhood" onclick="vocabClick(this.dataset.w)">neighbourhood</span>
+          <span class="vocab-meaning">社区，街坊，邻里</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">neighbour 是邻居，加 -hood 表示「一起生活的范围」。neighbourhood = 邻居们住的这一片<br>英式拼写 neighbourhood，美式 neighborhood。同一家：neighbour → neighbourhood。the neighbourhood 就是你家周围这一片</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="decade" onclick="vocabClick(this.dataset.w)">decade</span>
+          <span class="vocab-meaning">十年</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">dec- 是「十」（decimal 小数、December 本来是第十个月），decade = 十年。over the last decade = 在过去十年里<br>类似：century 一百年。for decades 几十年来，in the 1990s 在九十年代</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sponsored" onclick="vocabClick(this.dataset.w)">sponsored</span>
+          <span class="vocab-meaning">赞助，出钱支持</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">sponsor 是「出钱资助某事的人或机构」，也是动词。the government has sponsored advertisements = 政府出钱做了这些广告<br>名词 sponsor 赞助商，sponsorship 赞助。体育比赛、活动常有赞助商</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="saving" onclick="vocabClick(this.dataset.w)">saving</span>
+          <span class="vocab-meaning">节约，节省</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">save 在这里是「节约」，不是「拯救」。saving water = 节约用水<br>save 常见义：save money 省钱，save time 省时间，save a life 救命。作文倡议节约时常用：save water and electricity</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出广告的几个阶段</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：「发展史」类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇讲的是广告怎么一步步变化，是典型的「发展线索」文章。高考阅读里常有「某种东西的发展」，题目爱问「第几段讲了什么」「按什么顺序写的」。抓 3 件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 找时间词，它们就是路标。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这篇的路标是 <em>used to</em>（过去）、<em>now</em>、<em>in modern times</em>、<em>nowadays</em>、<em>Over the last decade</em>。看到 used to 就想：过去是这样，现在不一样了。把时间词圈出来，文章的顺序就清楚了。</p>
+    <p style="margin-bottom:6px;"><strong>② 每段第一句，往往就是这一段的主题。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 2 段 <em>Classic advertisements used to give information</em> = 老广告报信息；第 4 段 <em>Because of the boost in advertising</em> = 设计水平高了；第 5 段 <em>For many of today's advertisers, repeating old ideas is not a successful approach</em> = 老点子没用了。先读首句，再读细节，做题快很多。</p>
+    <p style="margin-bottom:6px;"><strong>③ 盯住 However、Instead 这类转弯词。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">第 3 段的 <em>However, even this is often not enough</em>：设计好看还不够；最后一段的 <em>However, not all advertising is about selling</em>：广告不全是为了卖东西，从赚钱转向公益。转弯的地方，就是文章下一个新内容的起点，也是出题人最爱问的地方。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">used to do ... / be used to doing ...</div><div class="writing-phrase-cn">过去常常做…… / 习惯于做……</div><div class="writing-phrase-src">原句：<em>Classic advertisements used to give information about ... / people are used to seeing a high standard of visual design</em></div><div class="writing-phrase-use">作文套用：I <em>used to</em> walk to school. / I <em>am used to</em> getting up early. 写今昔对比、习惯变化时很常用，两种用法千万别混。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It does not matter how ... / whether ...</div><div class="writing-phrase-cn">……并不重要</div><div class="writing-phrase-src">原句：<em>it does not matter how attractive the idea linked with the product is</em></div><div class="writing-phrase-use">作文套用：It does not matter <em>whether we win or lose</em>. 作文里表达「过程比结果重要」时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">make a contribution to ...</div><div class="writing-phrase-cn">对……作出贡献</div><div class="writing-phrase-src">原句：<em>Some advertisements nowadays aim to make a contribution to society and welfare.</em></div><div class="writing-phrase-use">作文套用：We should make a contribution to <em>our community</em>. 写志愿者、公益话题必备，to 后面接名词或 doing。</div></div><div class="writing-phrase"><div class="writing-phrase-en">participate in ...</div><div class="writing-phrase-cn">参加……</div><div class="writing-phrase-src">原句：<em>encourage citizens to participate in improving their neighbourhood</em></div><div class="writing-phrase-use">作文套用：I will <em>participate in</em> the English speech contest. 邀请信、报名信里常用，比 join 正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Not all ... is/are ...</div><div class="writing-phrase-cn">并非所有……都……</div><div class="writing-phrase-src">原句：<em>not all advertising is about selling products and services for a profit</em></div><div class="writing-phrase-use">作文套用：<em>Not all</em> students like homework. 部分否定，说出「有的是，有的不是」，观点更严谨。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... be spent on ...</div><div class="writing-phrase-cn">……花在……上</div><div class="writing-phrase-src">原句：<em>huge amounts of money are spent on applying modern design techniques</em></div><div class="writing-phrase-use">作文套用：A lot of time is spent <em>on homework</em>. 写花时间、花钱的情况，on 后面接名词或 doing。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Their aim is to ...</div><div class="writing-phrase-cn">他们的目标是……</div><div class="writing-phrase-src">原句：<em>Their aim is to create something that has never been seen before</em></div><div class="writing-phrase-use">作文套用：My aim is to <em>improve my spoken English</em>. 说明目的、目标时，比 want to 正式。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">For example</span><span class="conn-item">However</span><span class="conn-item">Instead</span><span class="conn-item">In fact</span><span class="conn-item">That is</span><span class="conn-item">Particularly</span><span class="conn-item">For this reason</span><span class="conn-item">Because of</span><div class="conn-note">For example 举例，However 转折，Instead 换一种做法，In fact 说事实，That is 换种说法讲清楚，For this reason 说因此。作文里用它们代替 but / so / and</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "The advertising industry started with the fundamental purpose of promoting and selling goods to people who might need them.",
+  "Advertising agencies would create a basic type of advertisement known as a commercial advertisement.",
+  "Such advertisements have gone through a process of change over the years along with social, economic and technological developments.",
+  "Classic advertisements used to give information about finding certain products.",
+  "It was likely to be the name of a company, part of which might include the name of the place from which the product originated.",
+  "For example, it could be “Shanghai Sewing Machines”, or “Tsing Tao Beer Corporation”.",
+  "From the name you would know what the company sells, where they are located, and the name of the product.",
+  "Advertising agencies used to create this kind of advertising and it could be very effective.",
+  "But then they realised that it might not be suitable for a marketplace where products and services are in direct competition with each other.",
+  "Particularly now, in modern times, advertisements need to attract and hold the attention of the public.",
+  "For this reason, it's now normal to see advertisements that consist of pictures or words from experts to show people how good the product is.",
+  "Others try to create advertisements that people simply enjoy looking at.",
+  "As present-day advertisers often have large budgets, huge amounts of money are spent on applying modern design techniques to make these advertisements as visually attractive as possible.",
+  "However, even this is often not enough to be noticed in a modern city.",
+  "Because of the boost in advertising, people are used to seeing a high standard of visual design.",
+  "Modern advertisements need something else to separate them from their competitors.",
+  "To stand out in a world of competitive advertising, they must combine the highest standard of design with creative ways to make people believe that they “must have the product”.",
+  "For example, some advertisements may suggest that buying a car can make you free.",
+  "That is, they use the concept of freedom to sell the car.",
+  "Other common ideas include happiness, wealth and success.",
+  "In fact, in the world of advertisements, such content is as old as advertising itself.",
+  "For many of today's advertisers, repeating old ideas is not a successful approach.",
+  "Ideas that would work in the past genuinely are not as effective now.",
+  "They realise that it does not matter how attractive the idea linked with the product is — most people know and anticipate that the main purpose of the advertisement is to make customers buy the product.",
+  "Instead, these advertisers look for other ways to make people notice their products.",
+  "The top advertisers of today believe that using humour as well as new and unusual ideas to surprise people is important.",
+  "Their aim is to create something that has never been seen before and that people find interesting.",
+  "By doing this, they hope to make people forget that someone is trying to sell them something!",
+  "However, not all advertising is about selling products and services for a profit.",
+  "Some advertisements nowadays aim to make a contribution to society and welfare.",
+  "For example, there are public advertisements, which encourage citizens to participate in improving their neighbourhood, protecting the environment, and helping other people.",
+  "Over the last decade, the government has sponsored advertisements to educate the public on fighting AIDS, saving water, helping the poor, giving up smoking, etc.",
+  "These advertisements have helped to increase public knowledge about topics that used to be ignored by most people, and this has made our society a better place for everyone."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X2U6L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi2_x2u6l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi2_x2u6l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi2_x2u6l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

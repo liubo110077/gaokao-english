@@ -1,0 +1,172 @@
+# -*- coding: utf-8 -*-
+# 必修三 Unit 7 拓展阅读 1 "East Meets West" —— 张大千与毕加索：两位画家的出身、风格与友谊
+META = dict(desc='张大千和毕加索：两位画家怎样学画、风格怎样，1956 年那次见面之后又成了什么关系')
+
+T = {
+ 'zhangdaqian': ("Zhang Daqian", "张大千（1899—1983）｜中国近现代著名画家，擅长山水、人物、花鸟，生于四川"),
+ 'sichuan': ("Sichuan Province", "四川省｜中国西南部的一个省，省会是成都"),
+ 'brilliant': ("brilliant", "杰出的，才华横溢的｜bright 是「亮的」，brilliant 是「亮得耀眼」，用在人身上 = 才华耀眼的。a brilliant idea 绝妙的主意，a brilliant student 出色的学生｜口语里还能当「太棒了」用：Brilliant!"),
+ 'notonly': ("Not only was he", "他不仅……｜not only 放在句子开头时，后面的 be 要提到主语前面：Not only was he productive = 他不仅多产。这是 not only ... but also ... 的「倒过来」说法，语气更强｜高考语法填空和作文里都会考，倒装只出现在 not only 开头时"),
+ 'productive': ("productive", "多产的，高产的｜product 产品，produce 生产，productive = 能生产出很多东西的。这里指画了很多画。a productive day 效率很高的一天｜同一家：produce 生产 → product 产品 → productive 高产的 → production 生产"),
+ 'itissaid': ("it is said that", "据说｜It is said that ... = 人们说……，不确定是不是真的，所以说得留有余地。It is said that he created 500 paintings a year = 据说他一年画了 500 幅｜类似：It is reported that ... 据报道。作文里引出一种说法很好用"),
+ 'average': ("an average of", "平均｜average 是「平均数」。an average of 500 paintings a year = 平均每年 500 幅画｜on average 平均来说，above average 高于平均水平。高考数据类阅读常见"),
+ 'master': ("master", "掌握，精通｜master 做名词是「大师」，做动词是「把某样本事学到家」：master English 把英语学到位。这里 master a variety of styles = 样样风格都能拿下｜注意：这里不是「主人」，是动词「精通」。作文好用：master a skill 掌握一项技能"),
+ 'variety': ("a variety of", "各种各样的｜variety 是「种类多」，a variety of = 各种各样的，比 many 高级。a variety of styles 各种风格｜同一家：vary 变化 → various 各种各样的 → variety 种类。同义：a wide range of，all kinds of"),
+ 'styles': ("styles", "风格，样式｜style 你认识（hair style 发型）。painting style = 绘画风格，也就是一个画家画画的「路数」｜different styles 不同风格，in his own style 以他自己的风格"),
+ 'ranging': ("ranging from", "（范围）从……到……｜range from A to B = 范围从 A 到 B，用来把一头一尾摆出来，中间的都包括了。后面 to 前后各摆一头：细致的人像画一直到写意的风景画，全都会｜a wide range of 各种各样的（作文好用）"),
+ 'detailed': ("detailed", "细致的，详细的｜detail 是「细节」，加 -ed 变形容词 detailed = 带着很多细节的。a detailed plan 详细的计划｜detailed portraits = 一笔一笔画得很细的人像"),
+ 'portraits': ("portraits", "肖像画，人像（复数）｜把一个人的样子画下来或拍下来，就是 portrait。self-portrait 自画像（self = 自己）｜和 landscape（风景画）是一对，一个画人，一个画景"),
+ 'expressive': ("expressive", "富有表现力的，写意的｜express 是「表达」，加 -ive 变形容词 = 很会表达的。expressive landscapes = 不只是照着画，而是把画家的感受表现出来的风景画｜同一家：express 表达 → expression 表情/表达 → expressive 富有表现力的"),
+ 'landscapes': ("landscapes", "风景画（复数）｜land 是陆地，scape 是景色，landscape = 大地的景色，也可以指画风景的画。和 portrait（人像）相对｜也是一个常见词：landscape 风景、景观"),
+ 'born': ("Born into", "生在……的家庭里｜be born into a family = 生在某种家庭。Born into an artistic family = 生在一个搞艺术的家庭，说明他从小耳濡目染｜类似：She was born into a poor family. 她出生在穷人家。写人物介绍时很常见"),
+ 'artistic': ("artistic", "有艺术气质的，艺术的｜art 艺术，artist 艺术家，artistic 是 art 加 -ic，形容人或家庭「和艺术沾边的」。an artistic family 搞艺术的家庭｜同一家：art → artist → artistic → artwork 艺术品"),
+ 'siblings': ("siblings", "兄弟姐妹｜sibling 专门指兄弟姐妹的统称，不分男女，书上的注释是「兄弟姐妹」。brother 和 sister 合起来就是 siblings｜英语里很常用，比一个个说 brothers and sisters 省事"),
+ 'extensively': ("extensively", "广泛地，大范围地｜extend 是「伸展」，extensive 是「伸得很广的」，加 -ly 变副词。travel extensively = 到处游历，去了很多地方｜同一家：extend 延伸 → extensive 广泛的 → extensively 广泛地"),
+ 'honing': ("honing his craft", "磨炼他的手艺｜hone 本来是把刀磨快，书上注释是「磨炼」。hone his craft = 把画画这门手艺磨得更精｜craft 是「手艺」，这里指画画的本事。作文里 hone my skills 磨炼我的技能 很好用"),
+ 'techniques': ("colouring techniques", "上色技法｜colouring 是 colour（颜色）+ -ing，上色。technique 是「技巧、方法」，和 technology（技术）是一家：技术是大的，技巧是做某件事的手法｜画画、体育、写作都有 technique：writing techniques 写作技巧"),
+ 'buddhist': ("Buddhist", "佛教的｜Buddha 是佛，Buddhist 是「和佛教有关的」，Buddhist mural paintings = 画的是佛教内容的壁画｜Buddhism 佛教（名词）。敦煌莫高窟的壁画大多是佛教题材"),
+ 'mural': ("mural", "壁画｜直接画在墙上的画。书上注释：mural 作形容词是「墙壁的」，作名词是「壁画」｜mural paintings = 壁画。mural 和 wall 同一个来头，都是跟「墙」有关"),
+ 'dunhuang': ("Dunhuang", "敦煌｜甘肃省西部的城市，以莫高窟的壁画和雕塑闻名"),
+ 'however': ("However", "然而｜前面说了他到处学习、学外国的技法，However 转了个弯：但是，中国传统绘画仍然是他最爱的东西｜作文里写转折常用，比 but 正式，后面接逗号。注意不能像 but 那样连接一个句子，前面要断开"),
+ 'traditional': ("traditional", "传统的｜tradition 是「传统」，加 -al 变形容词。traditional Chinese painting 中国传统绘画，traditional food 传统食物｜同一家：tradition → traditional。高考作文谈传统文化时常用"),
+ 'remained': ("remained", "仍然是，保持｜remain 是「留在原来的状态」。remained one of the great passions = 一直都还是他最大的热爱之一｜remain + 形容词：remain calm 保持冷静，remain silent 保持沉默。作文好用，比 stay 正式"),
+ 'passions': ("passions", "热爱，激情（复数）｜passion 是心里火热的喜欢。one of the great passions of his life = 他一生最大的热爱之一｜have a passion for music 热爱音乐。作文里写爱好、志向时好用，比 love 有力"),
+ 'considered': ("considered himself", "把自己看作……｜consider A (as) B = 把 A 看成 B。he considered himself part of that tradition = 他一直觉得自己是那个传统的一部分｜consider 还有「认真考虑」的意思：consider doing sth 考虑做某事，高考常考"),
+ 'tradition': ("tradition", "传统｜前面 traditional 的名词。part of that tradition = 那个传统（中国传统绘画）的一员｜同一家：tradition → traditional。keep up the tradition 保持传统"),
+ 'picasso': ("Pablo Picasso", "巴勃罗·毕加索（1881—1973）｜西班牙画家，二十世纪最有影响的艺术家之一，在法国度过大半生"),
+ 'influenced': ("influenced", "影响了｜influence 做动词是「对……产生影响」。he influenced Symbolism and Surrealism = 他影响了象征主义和超现实主义这些流派｜同一家：influence 影响 → influential 有影响力的。作文好用：be influenced by ... 受……的影响"),
+ 'influential': ("influential", "有影响力的｜influence 是「影响」，influential = 能影响很多人的。the most influential artists = 最有影响力的艺术家们｜同一家：influence 影响 → influential 有影响力的。作文好用：have a great influence on ..."),
+ 'european': ("European", "欧洲的｜Europe 欧洲，European = 欧洲的、欧洲人。European artists 欧洲艺术家｜Asia → Asian，America → American，加 -an 变成「……的、……人」"),
+ 'century': ("20th century", "20 世纪｜century 是一百年。the 20th century = 1901 到 2000 年。the first half of the 20th century = 20 世纪上半叶｜21st century 21 世纪，也就是现在"),
+ 'pioneered': ("pioneered", "开创，首创｜pioneer 做名词是「先锋、开拓者」，做动词是「第一个去做」：走在最前面开出一条路。he pioneered Cubism = 他是立体主义的开创者｜书上标题 A Spanish Pioneer = 一位西班牙的开创者"),
+ 'cubism': ("Cubism", "立体主义｜一种画法：把物体拆成方块、几何形状，从好几个角度同时画出来。cube 是立方体，所以叫立体主义｜书上注释：Cubism n. 立体主义"),
+ 'symbolism': ("Symbolism", "象征主义｜一种艺术风格：用画面里的东西来「象征」别的意思，不直接说出来。symbol 是符号、象征｜和 Cubism、Surrealism 一样，都是 20 世纪前后兴起的艺术流派，认识名字就行"),
+ 'surrealism': ("Surrealism", "超现实主义｜一种艺术风格：画梦里的、不合常理的东西。real 是真实的，sur- 有「超过」的意思，surreal = 超过现实的｜书上注释：Surrealism n. 超现实主义"),
+ 'sculptor': ("sculptor", "雕塑家｜sculpture 是雕塑，sculptor 是做雕塑的人。a painter and a sculptor = 既会画画，也会做雕塑｜-or 表示「做……的人」：actor 演员，visitor 访客，inventor 发明家"),
+ 'diverse': ("diverse", "多样的，不同的｜diverse 就是「很不一样的好几种」。many diverse styles = 许多不同的风格｜同一家：diverse 多样的 → diversity 多样性。高考阅读里常见：a diverse culture 多元文化"),
+ 'malaga': ("Malaga", "马拉加｜西班牙南部的一座海滨城市"),
+ 'creative': ("creative", "有创造力的｜create 是「创造」，creative 是「爱创造的」。a creative family = 家里人都爱搞创作的家庭｜同一家：create 创造 → creative 有创造力的 → creation 创造 → creativity 创造力。作文好用"),
+ 'encouraged': ("encouraged and taught", "鼓励并教导｜encourage 是「给人勇气」：en-（使）+ courage（勇气）。他父亲既鼓励他，又教他画画｜encourage sb to do sth 鼓励某人做某事，高考常考。反义：discourage 使泄气"),
+ 'famously': ("famously", "出了名地，众所周知地｜famous 出名的，加 -ly 变副词。Picasso's mother famously claimed ... = 毕加索的妈妈说过一句很有名的话：……｜famous 一家：fame 名声 → famous 有名的 → famously"),
+ 'claimed': ("claimed", "声称，宣称｜claim 是「说自己的看法是对的」：宣布这件事是真的。claimed that his first word was pencil = 说他学会说的第一个词是「铅笔」｜口气里带一点「是她说的，不一定能查证」的意思"),
+ 'masters': ("masters", "大师（复数）｜master 在这里是「大师」，指有名的老画家。the old Spanish masters = 西班牙的古代大画家们｜注意这里和前面 master a variety of styles（精通）不是一个意思，同一个词，名词是大师，动词是精通"),
+ 'madrid': ("Madrid", "马德里｜西班牙的首都，城里有很有名的大型美术馆"),
+ 'nice': ("Nice, France", "尼斯，法国｜法国南部的一座海滨城市，这里 Nice 是地名，不是「好」的意思，首字母大写"),
+ 'admired': ("admired each other", "互相钦佩｜admire 是「欣赏、佩服」。each other = 彼此。the two artists admired each other = 两位画家互相佩服｜名词 admiration；be admired 被人敬佩。作文好用：I admire his courage."),
+ 'artworks': ("artworks", "艺术作品（复数）｜art 艺术 + work 作品，一看就懂：画、雕塑这些都是 artworks｜同一家：art → artist → artistic → artwork"),
+ 'intotal': ("in total", "总共｜total 是「总数」，in total = 加起来一共。Picasso gave Zhang 600 works in total = 毕加索一共送了张大千 600 件作品｜同义：altogether。作文里写数字很好用"),
+ 'allofwhich': ("all of which", "其中的全部｜which 指前面说的 600 件作品，all of which = 这些作品里的每一件。后面说它们都是什么：全是他模仿中国画的作品｜就像一个括号，补充说明前面那个东西"),
+ 'imitations': ("imitations", "模仿之作（复数）｜imitate 是「模仿」，imitation 是它的名词，指模仿别人画出来的东西。imitations of Chinese paintings = 模仿中国画画出来的作品｜imitate 一家：imitate 模仿 → imitation 模仿品。同义：copy"),
+ 'bamboo': ("bamboo", "竹子｜熊猫爱吃的那种植物。draw bamboo 画竹子，中国画里的传统题材之一，画法很讲究笔法"),
+ 'following': ("Following this meeting", "在这次会面之后｜following 在这里当介词，意思是「紧接在……之后」。Following this meeting = 这次见面之后｜同义：After this meeting。读到句子开头的 Following，先别当成动词，是在交代时间"),
+ 'exchanged': ("exchanged letters", "互相通信｜exchange 是「交换」，exchange letters = 你寄给我，我寄给你，也就是互相通信｜exchange gifts 互换礼物，exchange ideas 交流想法。作文好用：exchange ideas with others"),
+ 'incommon': ("more in common than", "共同点比……更多｜have something in common = 有共同之处。had more in common than mutual admiration = 两人的共同点不止互相欣赏｜高考作文常用：have a lot in common 有很多共同点，have nothing in common 没有共同点"),
+ 'mutual': ("mutual admiration", "互相的欣赏｜mutual 是「彼此的」，两个人对对方都一样。mutual admiration = 你佩服我，我也佩服你｜mutual understanding 相互理解，mutual help 互相帮助。作文谈友谊时好用"),
+ 'incredibly': ("incredibly", "极其，难以置信地｜credible 是「可信的」，in- 表示不，incredible = 难以置信的，加 -ly 变副词，表示「程度高得让人吃惊」。incredibly diverse = 多样得惊人｜比 very 有力的副词，作文里换着用"),
+ 'prolific': ("prolific", "多产的｜书上注释：prolific adj. 多产的。和前面的 productive 意思差不多，都是说作品特别多｜最后一段说两人都 very prolific = 都留下了数量惊人的作品"),
+ 'pushed': ("pushed his friend Picasso off the top of", "把他的朋友毕加索从……的榜首挤下来｜push 是推，push ... off the top = 把某人从最高位置推下来。这里是说张大千的作品卖得比毕加索还好，抢了第一名｜这是一种形象的说法，不是真的在推人"),
+ 'bestselling': ("best-selling", "最畅销的，卖得最好的｜best + selling = 卖得最好。best-selling artists = 作品卖得最好的艺术家们｜best-selling book 畅销书。作文里写书、产品很好用"),
+}
+PROPER = {'Zhang Daqian', 'Sichuan Province', 'Dunhuang', 'Pablo Picasso', 'Malaga', 'Madrid', 'Nice, France', 'Cubism', 'Symbolism', 'Surrealism'}
+
+A = {
+ 'first': dict(
+  panel=["这句的主干很短：Zhang Daqian was one of China's most brilliant and popular artists，张大千是中国最杰出、最受欢迎的艺术家之一。born in 1899 in Sichuan Province 是两个逗号夹着的小插曲，只是在告诉你他哪年生、生在哪。",
+         "读的时候，先把逗号之间的那一段当成括号跳过，直接从 Zhang Daqian 连到 was one of ...，主干就出来了。"],
+  chunks=[('core','谁','Zhang Daqian,'),
+          ('ins','插进来介绍 · 先跳过','born in 1899 in Sichuan Province,'),
+          ('core','是什么人',"was one of China's most brilliant and popular artists.")],
+  steps=[("Zhang Daqian ... was one of China's most brilliant and popular artists","先读主干：张大千是中国最杰出、最受欢迎的艺术家之一"),
+         ("born in 1899 in Sichuan Province","插进来的话：1899 年生在四川"),
+         ("one of China's most brilliant and popular artists","one of + 最高级 = 最……的之一")],
+  tip="主语后面被两个逗号夹住的一段，多半是在补充介绍这个人，先跳过，直接找后面的动词。one of the most + 形容词 + 复数名词 = 最……之一，是高考写人物介绍的常用句。"),
+ 'notonly': dict(
+  panel=["这句有点绕，因为 Not only 放在了最前面，所以 was he 倒过来了。把它调回来就是 he was not only extremely productive，but he was also able to master ...：他不仅非常多产，而且还能精通各种风格。",
+         "中间两个破折号夹着的 it is said that he created an average of 500 paintings a year 是插进来的一句：据说他平均一年画 500 幅，用来证明 productive。最后 ranging from ... to ... 是在举例，说明 a variety of styles 具体是哪些。"],
+  chunks=[('core','不仅多产','Not only was he extremely productive'),
+          ('ins','插进来 · 先跳过','— it is said that he created an average of 500 paintings a year —'),
+          ('core','而且还能','but he was also able to master a variety of painting styles,'),
+          ('rest','都有哪些','ranging from detailed portraits to expressive landscapes.')],
+  steps=[("Not only was he extremely productive","先读前半：他不仅非常多产（was he 是倒过来说的）"),
+         ("but he was also able to master a variety of painting styles","再读后半：而且还能精通各种绘画风格"),
+         ("ranging from detailed portraits to expressive landscapes","风格有哪些：从细致的人像画到写意的风景画"),
+         ("— it is said that he created an average of 500 paintings a year —","回头看破折号里：据说一年平均画 500 幅，是在证明他多产")],
+  tip="Not only 放句首，后面 was he 要倒装；找 but also，就能看到另一半。破折号之间的内容像括号，先跳过，不影响主干。"),
+ 'honing': dict(
+  panel=["主干是两句：Zhang Daqian was first taught how to paint by his mother and siblings，他最开始是妈妈和兄弟姐妹教他画画。He also travelled extensively，他也到处游历。",
+         "honing his craft 是在说他旅行的目的：磨炼手艺。冒号后面 from learning ... to studying ... 举了两个例子：从在日本学上色技法，到在敦煌研究佛教壁画。"],
+  chunks=[('core','他也四处游历','He also travelled extensively,'),
+          ('rest','为了什么','honing his craft:'),
+          ('rest','举例 · 一','from learning colouring techniques in Japan'),
+          ('rest','举例 · 二','to studying Buddhist mural paintings in Dunhuang.')],
+  steps=[("He also travelled extensively","先读主干：他也到处游历"),
+         ("honing his craft","游历为了什么：磨炼自己的手艺"),
+         ("from learning colouring techniques in Japan","冒号后举例一：在日本学上色技法"),
+         ("to studying Buddhist mural paintings in Dunhuang","例子二：在敦煌研究佛教壁画")],
+  tip="逗号后面跟一个 -ing 开头的短语（honing ...），多半是在补充「这样做是为了什么 / 同时在做什么」。冒号 : 后面往往是在举例，from A to B 把一头一尾摆出来。"),
+ 'allofwhich': dict(
+  panel=["先读主干：Picasso gave Zhang 600 works in total，毕加索一共送给张大千 600 件作品。in total 是「总共」。",
+         "逗号后面 all of which were his imitations of Chinese paintings 是在回头补充说明这 600 件作品：which 就指这些作品，all of which = 其中每一件，都是他模仿中国画画出来的东西。"],
+  chunks=[('core','毕加索送了','Picasso gave Zhang 600 works in total,'),
+          ('rest','补充说明这 600 件','all of which were his imitations of Chinese paintings.')],
+  steps=[("Picasso gave Zhang 600 works in total","先读主干：毕加索一共送了张大千 600 件作品"),
+         ("all of which","which 指的就是那 600 件作品，all of which = 其中每一件"),
+         ("were his imitations of Chinese paintings","它们是什么：他模仿中国画的作品")],
+  tip="逗号 + all of which / some of which / many of which，是在对前面那一堆东西补充：「其中全部 / 一些 / 很多是……」。找到 which 指谁，句子就通了。"),
+}
+
+PARAS = [
+ dict(id='c1', head='A Chinese Master', zh="张大千，1899 年生于四川，是中国最杰出、最受欢迎的艺术家之一。他不仅极其多产——据说他平均每年创作 500 幅画——而且还能精通各种绘画风格，从细致的人像画到写意的风景画，样样都行。",
+  sents=[("{zhangdaqian:Zhang Daqian}, born in 1899 in {sichuan:Sichuan Province}, was one of China's most {brilliant:brilliant} and popular artists.", 'first'),
+         ("{notonly:Not only was he} extremely {productive:productive} — {itissaid:it is said that} he created {average:an average of} 500 paintings a year — but he was also able to {master:master} {variety:a variety of} painting {styles:styles}, {ranging:ranging from} {detailed:detailed} {portraits:portraits} to {expressive:expressive} {landscapes:landscapes}.", 'notonly')]),
+ dict(id='c2', head=None, zh="张大千出生在一个艺术之家，最开始是母亲和兄弟姐妹教他画画。他也到处游历，磨炼自己的手艺：从在日本学习上色技法，到在敦煌研究佛教壁画。然而，中国传统绘画始终是他一生最大的热爱之一，他一直把自己看作那个传统的一部分。",
+  sents=[("{born:Born into} an {artistic:artistic} family, Zhang Daqian was first taught how to paint by his mother and {siblings:siblings}.", None),
+         ("He also travelled {extensively:extensively}, {honing:honing his craft}: from learning {techniques:colouring techniques} in Japan to studying {buddhist:Buddhist} {mural:mural} paintings in {dunhuang:Dunhuang}.", 'honing'),
+         ("{however:However}, {traditional:traditional} Chinese painting {remained:remained} one of the great {passions:passions} of his life, and he always {considered:considered himself} part of that {tradition:tradition}.", None)]),
+ dict(id='s1', head='A Spanish Pioneer', zh="巴勃罗·毕加索是 20 世纪上半叶最有影响力的欧洲艺术家之一。他开创了立体主义，还影响了象征主义和超现实主义。他既是画家，也是雕塑家，在许多不同风格之间游走。",
+  sents=[("{picasso:Pablo Picasso} was one of the most {influential:influential} {european:European} artists of the first half of the {century:20th century}.", None),
+         ("He {pioneered:pioneered} {cubism:Cubism} and also {influenced:influenced} {symbolism:Symbolism} and {surrealism:Surrealism}.", None),
+         ("He was a painter and a {sculptor:sculptor} who moved between many {diverse:diverse} {styles:styles}.", None)]),
+ dict(id='s2', head=None, zh="毕加索 1881 年出生在西班牙城市马拉加的一个富有创造力的家庭。他的父亲是画家，鼓励并教导小巴勃罗。毕加索的母亲曾说过一句出了名的话，说他学会的第一个词是“铅笔”。他小时候，家人会去马德里看西班牙古代大师们的作品。",
+  sents=[("Picasso was born in 1881, into a {creative:creative} family in the Spanish city of {malaga:Malaga}.", None),
+         ("His father was a painter and he {encouraged:encouraged and taught} young Pablo.", None),
+         ("Picasso's mother {famously:famously} {claimed:claimed} that his first word was “pencil”.", None),
+         ("When he was young, his family would visit {madrid:Madrid} to see works by the old Spanish {masters:masters}.", None)]),
+ dict(id='e1', head='East Meets West', zh="1956 年，张大千到法国尼斯毕加索的家中拜访他。据说，两位艺术家彼此钦佩。那次会面中，他们互赠了一些作品。毕加索一共送给张大千 600 件作品，全都是他模仿中国画创作的。他还请张大千教他怎样画竹子。这次会面之后，两位艺术家成了朋友，在张大千回到中国后还互相通信。",
+  sents=[("In 1956, Zhang Daqian visited Picasso at his home in {nice:Nice, France}.", None),
+         ("{itissaid:It is said that} the two artists {admired:admired each other}.", None),
+         ("At that meeting, they gave each other some {artworks:artworks}.", None),
+         ("Picasso gave Zhang 600 works {intotal:in total}, {allofwhich:all of which} were his {imitations:imitations} of Chinese paintings.", 'allofwhich'),
+         ("He asked Zhang to teach him how to draw {bamboo:bamboo}.", None),
+         ("{following:Following this meeting}, the two artists became friends and {exchanged:exchanged letters} after Zhang's return to China.", None)]),
+ dict(id='e2', head=None, zh="两位艺术家的共同点不止互相钦佩。两人的风格都极其多样，都备受推崇、影响深远，而且都非常多产。2011 年，张大千把他的朋友毕加索从全球最畅销艺术家榜单的榜首挤了下来。",
+  sents=[("The two artists had {incommon:more in common than} {mutual:mutual admiration}.", None),
+         ("Both were {incredibly:incredibly} {diverse:diverse} in their {styles:styles}, much {admired:admired}, {influential:influential} and very {prolific:prolific}.", None),
+         ("In 2011, Zhang Daqian {pushed:pushed his friend Picasso off the top of} the list of {bestselling:best-selling} artists in the world.", None)]),
+]
+
+TIP_TITLE = '阅读技巧：两个人对比的文章怎么读'
+TIP_PANEL = '''<p style="margin-bottom:14px;">这篇是「介绍两个人」的文章，高考阅读里也常见。题目爱问「两个人有什么相同点」「后来发生了什么」。读的时候在心里画一张两栏的表：</p>
+    <p style="margin-bottom:6px;"><strong>① 小标题就是路标。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;"><em>A Chinese Master</em> 讲张大千，<em>A Spanish Pioneer</em> 讲毕加索，<em>East Meets West</em> 讲两人见面。先扫一遍小标题，就知道文章分三块：甲是谁、乙是谁、两人的关系。</p>
+    <p style="margin-bottom:6px;"><strong>② 两个人是「平行」写的，对着找。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">两位都是「出身艺术家庭（<em>artistic family / creative family</em>）、跟家人学画、风格多样」。第一段和第三段的句子长得很像，找到一个的信息，另一个的对应信息就在同样位置。这样答细节题很快。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一段在总结共同点。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;"><em>had more in common than mutual admiration</em> 之后，就是共同点：风格多样、受人推崇、影响大、多产。看到 <em>in common</em> 这种词，就要把后面的一条一条圈出来，题目基本是在问它。</p>'''
+REVIEW_CHECKS = ['长难句看不懂', '生词太多', '说不出两位画家的相同点']
+PHRASES = [
+ ('Born into ..., sb did ...', '生在……的家庭里，某人……', 'Born into an artistic family, Zhang Daqian was first taught how to paint by his mother and siblings.', 'Born into a family of teachers, I have loved books since I was a child. 开头先交代出身，再说后来做了什么，写人物或自我介绍很自然。'),
+ ('Not only was/did ... but also ...', '不仅……而且还……', 'Not only was he extremely productive — ... — but he was also able to master a variety of painting styles', 'Not only did he help me with my English, but he also taught me how to learn. not only 放句首要倒装，一用就显得句式丰富。'),
+ ('a variety of / ranging from A to B', '各种各样的；范围从 A 到 B', 'a variety of painting styles, ranging from detailed portraits to expressive landscapes', 'We offer a variety of activities, ranging from sports to music. 先概括，再用 ranging from ... to ... 举头尾，比 many 高级得多。'),
+ ('It is said that ...', '据说……', 'it is said that he created an average of 500 paintings a year', 'It is said that reading ten minutes a day can change your life. 引出一种说法，不用保证它一定对。'),
+ ('..., all of which ...', '……，其中全部……', 'Picasso gave Zhang 600 works in total, all of which were his imitations of Chinese paintings.', 'I read ten books last month, all of which were about history. 补充一句说明前面那一批东西。'),
+ ('A had more in common than ...', 'A 的共同点不止……', 'The two artists had more in common than mutual admiration.', 'Friends should have more in common than the same hobbies. 比较两个人或两件事时的好句型；have a lot in common 也很常用。'),
+ ('Following ..., sb ...', '……之后，某人……', 'Following this meeting, the two artists became friends and exchanged letters', 'Following the speech contest, I became more confident. 比 After 稍微书面一点，交代时间顺序。'),
+]
+CONN_FIRST = (['However', 'also', 'Following this meeting', 'in total', 'Both'],
+              'However 转折，Following ... 说「在……之后」，Both 把两个人合起来说。写人物经历时，用它们把先后顺序和对比说清楚')
+
+SPLIT = {
+ 'a variety of': ('variety', '种类；多样化', 'variety 是「种类多」。a variety of = 各种各样的。<br>vary 变化 &nbsp;·&nbsp; various 各种各样的 &nbsp;·&nbsp; variety 多样性'),
+ 'in total': ('total', '总数；总共的', 'total 是「总数」。in total = 总共。<br>a total of 200 students 总共 200 名学生 &nbsp;·&nbsp; totally 完全地'),
+}

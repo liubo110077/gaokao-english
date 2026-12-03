@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修一 · Unit 3 · Festival Menu</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修一 · Unit 3 · Festival Menu</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第一册 · Unit 3 Celebrations · 拓展阅读 1</div>
+  <div class="passage-subtitle">Festival Menu</div>
+
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="0">Food plays a <span class="tip" data-tip="major role|重要的作用｜major 是「主要的、重大的」，role 是「角色」（电影里的角色就是 role）。play a major role = 扮演重要角色 = 起重要作用｜高考作文好用：Sports play a major role in our life. 同义：play an important part in" data-level="选必">major role</span> in <span class="tip" data-tip="celebrations|庆祝活动｜celebrate 是「庆祝」（celebrate your birthday 过生日），加 -ion 变名词 celebration = 庆祝（活动）。这里是复数，指各种庆祝活动、节日｜同一家：celebrate → celebration｜in celebration of 为庆祝……">celebrations</span> in China.</span>
+    <span class="sentence complex" data-idx="1"><span class="tip" data-tip="Spring Festival|春节｜中国农历新年，一家人团聚的节日｜英语里春节常说 Spring Festival，也可以说 Chinese New Year" data-pn="1">Spring Festival</span> dishes are <span class="tip" data-tip="full of|充满，装满｜be full of = 里面装满了。a bottle full of water 一瓶满满的水。Spring Festival dishes are full of special cultural meanings = 春节的菜里藏着很多特别的文化含义｜同义：be filled with">full of</span> special <span class="tip" data-tip="cultural|文化的｜culture 是「文化」，加 -al 变形容词 cultural = 文化的。cultural meaning 文化含义，cultural exchange 文化交流｜同一家：culture → cultural｜高考作文常用话题词">cultural</span> <span class="tip" data-tip="meaning|意思，含义｜mean 是「意思是」，meaning 是名词「意思」。the meaning of each dish = 每道菜的含义｜这里的 meaning 不是单词的意思，而是菜背后的寓意、说法">meanings</span>, and are <span class="tip" data-tip="are seen as|被看作是｜see A as B = 把 A 看成 B。这里变成被动：are seen as a way = 被看作一种方式｜同类：regard A as B，think of A as B。高考常考 see/regard/think of ... as ...">seen as</span> a way for people to <span class="tip" data-tip="express|表达｜ex-（向外）+ press（挤）= 把心里的想法挤出来 = 表达。express your hopes 说出你的愿望，express thanks 表示感谢｜名词 expression 表达，也指「表情」｜作文好用，比 say 高级">express</span> their <span class="tip" data-tip="hopes and wishes|希望和愿望｜hope 你认识，wish 是「愿望」（make a wish 许愿，生日蜡烛前许的愿就是 wish）。两个词并排，意思就是「心愿」｜都是名词，复数 hopes、wishes">hopes and wishes</span> for the <span class="tip" data-tip="coming|即将到来的｜come 加 -ing，放在名词前面 = 马上要来的。the coming year = 马上要来的这一年 = 来年｜the coming exam 即将到来的考试，the coming week 下周">coming</span> year.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">菜里有什么</span><span class="sb-core">Spring Festival dishes are full of special cultural meanings,</span> <span class="sb-chip sb-core-chip">菜有什么用</span><span class="sb-core">and are seen as a way</span> <span class="sb-chip sb-rest-chip">什么方式</span><span class="sb-rest">for people to express their hopes and wishes for the coming year.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Spring Festival dishes are full of special cultural meanings</em><span class="arrow">→</span>春节的菜里有很多特别的文化含义</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and are seen as a way</em><span class="arrow">→</span>and 后面是同一批菜的第二件事：被看作是一种方式</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for people to express their hopes and wishes for the coming year</em><span class="arrow">→</span>什么方式：让人们表达对来年的心愿</div></div></div><div class="sb-tip">💡 and 前后是同一个主语时，后一半常常把主语省掉了：dishes are full of ..., and (dishes) are seen as ...。读到 and 后面没有主语，就回去找前面那个。</div></div>
+    <div class="analysis" id="analysis-1"><p>先抓主干：Spring Festival dishes are full of special cultural meanings，春节的菜里藏着很多特别的文化含义。再用 and 接上第二件事：and are seen as a way，被看作是一种方式。</p><p>什么方式呢？for people to express their hopes and wishes for the coming year，让人们把自己的心愿表达出来，是对来年的心愿。读的时候把它拆成两段：第一段说菜里有什么，第二段说菜是做什么用的。</p></div>
+    <div class="translation-inline">食物在中国的庆祝活动中扮演着重要角色。春节的菜肴蕴含着特别的文化含义，被看作是人们表达对来年希望与心愿的一种方式。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">菜里有什么</span><span class="sb-core">Spring Festival dishes are full of special cultural meanings,</span> <span class="sb-chip sb-core-chip">菜有什么用</span><span class="sb-core">and are seen as a way</span> <span class="sb-chip sb-rest-chip">什么方式</span><span class="sb-rest">for people to express their hopes and wishes for the coming year.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Spring Festival dishes are full of special cultural meanings</em><span class="arrow">→</span>春节的菜里有很多特别的文化含义</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and are seen as a way</em><span class="arrow">→</span>and 后面是同一批菜的第二件事：被看作是一种方式</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for people to express their hopes and wishes for the coming year</em><span class="arrow">→</span>什么方式：让人们表达对来年的心愿</div></div></div><div class="sb-tip">💡 and 前后是同一个主语时，后一半常常把主语省掉了：dishes are full of ..., and (dishes) are seen as ...。读到 and 后面没有主语，就回去找前面那个。</div></div>
+  </div>
+  <div class="paragraph" id="para-menu">
+    <span class="sentence" data-idx="2"><span class="tip" data-tip="Celebrate|庆祝｜这里是一句号召：Celebrate Spring Festival with ... = 用……来庆祝春节。句子开头直接用动词，是「请……」的意思，广告、标语里很常见｜同一家：celebrate → celebration（庆祝活动）">Celebrate</span> <span class="tip" data-tip="Spring Festival|春节｜中国农历新年，一家人团聚的节日｜英语里春节常说 Spring Festival，也可以说 Chinese New Year" data-pn="1">Spring Festival</span> with a <span class="tip" data-tip="Lucky|幸运的，吉利的｜luck 是「运气」，加 -y 变形容词 lucky = 有运气的、带来好运的。a lucky number 吉利的数字｜同一家：luck → lucky → luckily（幸运地）；反义 unlucky 倒霉的（un- = 不）">Lucky</span> New Year's <span class="tip" data-tip="Eve|前夜，前一天的晚上｜New Year's Eve = 新年前夜。放在中国语境里，就是除夕｜类似：Christmas Eve 平安夜（圣诞节前一晚）。Eve 本身就是「节日前夜」的意思" data-pn="1" data-level="选必">Eve</span> Dinner!</span>
+    <div class="translation-inline">用一顿吉祥的年夜饭来庆祝春节吧！</div>
+  </div>
+  <div class="restaurant-name">Deep-fried fish in sweet and sour sauce</div>
+  <div class="paragraph" id="para-fish">
+    <span class="sentence complex" data-idx="3">The Chinese word for fish is “鱼” which <span class="tip" data-tip="sounds the same as|听起来和……一样｜sound 在这里是连系动词，sounds the same = 听着一样。sound + 形容词 = 听起来……：sounds great 听起来很棒｜the same as = 和……一样。这里是在说：鱼（yu）和余（yu）读音相同">sounds the same as</span> “余” (<span class="tip" data-tip="surplus|剩余，有余｜超纲词，课本脚注给了意思：盈余。简单想：花不完、吃不完、多出来的部分。后面括号里的「余」就是这个字｜年年有余 = 每年都有富余，这是中国人最爱的吉利话" data-level="超纲">surplus</span>), <span class="tip" data-tip="indicating|表示，象征着｜indicate = 指出、表明。这里是接在上文后面补一句：读音一样，所以表示「有吃有余、有钱有余」｜名词 indication 迹象；高考阅读常见：indicate 同义 show" data-level="选必">indicating</span> <span class="tip" data-tip="plenty of|大量的，很多的｜plenty of + 名词 = 很多。plenty of food 很多吃的，plenty of time 时间很充足｜plenty 是名词「充足」，plentiful 是形容词「丰富的」（见下文）｜作文好用，比 a lot of 稍微高级">plenty of</span> food and <span class="tip" data-tip="wealth|财富｜wealthy 是「有钱的」，wealth 是名词，指钱和值钱的东西。health 健康、wealth 财富，两个词长得像，意思各管一边｜高考常见：health and wealth；同一家：wealth → wealthy（-y 变形容词）">wealth</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">The Chinese word for fish is “鱼”</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">which sounds the same as “余” (surplus),</span> <span class="sb-chip sb-rest-chip">所以表示</span><span class="sb-rest">indicating plenty of food and wealth.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The Chinese word for fish is “鱼”</em><span class="arrow">→</span>中文里鱼这个字是「鱼」</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which sounds the same as “余” (surplus)</em><span class="arrow">→</span>which 是插进来介绍这个字：读音和「余」一样</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>indicating plenty of food and wealth</em><span class="arrow">→</span>最后补上意思：表示吃的、钱财都有余</div></div></div><div class="sb-tip">💡 逗号 + 一个 -ing 词（indicating ...）常常是在补充「这样一来表示什么」，不用急着当主干。读完主干，再看它补了什么。</div></div>
+    <div class="analysis" id="analysis-3"><p>主干很短：The Chinese word for fish is 鱼，中文里鱼这个字是「鱼」。后面 which sounds the same as 余，是插进来说明：这个字读起来和「余」一样。</p><p>最后 indicating plenty of food and wealth 是补一句结果：所以表示有吃有余、有钱有余。surplus 是脚注里的词，就是「多出来的」。</p></div>
+    <span class="sentence" data-idx="4">So the dish <span class="tip" data-tip="literally|字面上，按字面意思｜letter 是「字母」，literally = 照着字母/字面来读。the dish literally means ... = 这道菜按字面意思就是……｜口语里也能表示「简直」。这里只用「按字面」｜高考阅读见过，认识就好" data-level="拓展">literally</span> means a <span class="tip" data-tip="surplus|剩余，有余｜超纲词，课本脚注给了意思：盈余。简单想：花不完、吃不完、多出来的部分。后面括号里的「余」就是这个字｜年年有余 = 每年都有富余，这是中国人最爱的吉利话" data-level="超纲">surplus</span> of food and <span class="tip" data-tip="symbolises|象征，代表｜symbol 是「符号、象征」，加 -ise 变动词 symbolise = 象征着。一个东西代表一个意思：The dove symbolises peace. 鸽子象征和平｜同一家：symbol → symbolise（美式拼 symbolize），高考说「象征」就用它" data-level="拓展">symbolises</span> <span class="tip" data-tip="plentiful|丰富的，充足的｜plenty 是「大量」，加 -ful（充满……的）= 到处都是的 = 丰富的。plentiful wealth = 满满的财富｜同一家：plenty → plentiful｜类似：careful 小心的，useful 有用的，都是名词 + -ful" data-level="超纲">plentiful</span> <span class="tip" data-tip="wealth|财富｜wealthy 是「有钱的」，wealth 是名词，指钱和值钱的东西。health 健康、wealth 财富，两个词长得像，意思各管一边｜高考常见：health and wealth；同一家：wealth → wealthy（-y 变形容词）">wealth</span>.</span>
+    <div class="translation-inline">中文里“鱼”这个字，读音和“余”（盈余）相同，表示有吃有余、财富充足。所以这道菜字面上的意思就是食物有余，象征着财富丰厚。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">The Chinese word for fish is “鱼”</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">which sounds the same as “余” (surplus),</span> <span class="sb-chip sb-rest-chip">所以表示</span><span class="sb-rest">indicating plenty of food and wealth.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The Chinese word for fish is “鱼”</em><span class="arrow">→</span>中文里鱼这个字是「鱼」</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which sounds the same as “余” (surplus)</em><span class="arrow">→</span>which 是插进来介绍这个字：读音和「余」一样</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>indicating plenty of food and wealth</em><span class="arrow">→</span>最后补上意思：表示吃的、钱财都有余</div></div></div><div class="sb-tip">💡 逗号 + 一个 -ing 词（indicating ...）常常是在补充「这样一来表示什么」，不用急着当主干。读完主干，再看它补了什么。</div></div>
+  </div>
+  <div class="restaurant-name">Chinese dumplings</div>
+  <div class="paragraph" id="para-dumplings">
+    <span class="sentence" data-idx="5">Chinese <span class="tip" data-tip="dumplings|饺子｜面皮包着馅，煮熟了吃。Chinese dumplings 就是中国的饺子。后面 also called jiaozi 说的是它的中文拼音名｜英语里这个词常用复数，因为一吃就是一盘">dumplings</span>, also called <span class="tip" data-tip="jiaozi|饺子（拼音）｜这是中文词「饺子」的拼音，国外介绍饺子时就写 jiaozi。后面括号里的「饺子」两个字，是把汉字也列出来，方便对照" data-level="超纲">jiaozi</span> (饺子), are small pieces of <span class="tip" data-tip="dough|生面团｜课本脚注给了意思。做饺子皮、包子、面包，都先和面，和好的那一团就是 dough｜超纲词，句子后面 wrapped around a filling 可以帮你猜：一块块面团，包着馅" data-level="超纲">dough</span> <span class="tip" data-tip="wrapped around|包裹着，围着｜wrap 是「包」（wrap a present 包礼物），wrapped around = 绕在……外面包起来。small pieces of dough wrapped around a filling = 一小块面皮，包着馅儿｜wrap up 包好，裹紧" data-level="拓展">wrapped around</span> a <span class="tip" data-tip="filling|馅，填充物｜fill 是「装满」，filling 是被装进去的东西 = 馅料。饺子里的肉和菜，就是 filling｜另一个意思是「补牙的填充」，这里只记馅就行">filling</span>.</span>
+    <span class="sentence" data-idx="6"><span class="tip" data-tip="jiaozi|饺子（拼音）｜这是中文词「饺子」的拼音，国外介绍饺子时就写 jiaozi。后面括号里的「饺子」两个字，是把汉字也列出来，方便对照" data-level="超纲">Jiaozi</span> in Chinese means “<span class="tip" data-tip="transition|过渡，交替｜超纲词。想一个画面：一年到头的那一刻，旧的一年过渡到新的一年。后面 of years 帮你猜：transition of years = 年与年之间的交替｜饺子读音近「交子」，就是新旧年交替的那一刻" data-level="超纲">transition</span> of years”.</span>
+    <span class="sentence complex" data-idx="7">The <span class="tip" data-tip="shape|形状｜round shape 圆形，in the shape of a heart 心形的。The shape of jiaozi = 饺子的形状｜高考作文描述东西常用：shape, size, colour">shape</span> of <span class="tip" data-tip="jiaozi|饺子（拼音）｜这是中文词「饺子」的拼音，国外介绍饺子时就写 jiaozi。后面括号里的「饺子」两个字，是把汉字也列出来，方便对照" data-level="超纲">jiaozi</span> is also <span class="tip" data-tip="similar to|和……相似｜be similar to = 和……差不多，像。The shape is similar to the currency = 形状像古代钱币｜同一家：similar → similarity 相似点；反义 different from 不同于｜高考常考 similar to">similar to</span> the <span class="tip" data-tip="currency|货币，通用的钱｜超纲词。看后面 used in ancient China 帮你猜：古代中国用的那种东西，就是钱。foreign currency 外币｜注意：这里的饺子形状像古代的元宝，所以人们觉得它会带来钱" data-level="超纲">currency</span> used in <span class="tip" data-tip="ancient|古代的，古老的｜ancient China 古代中国，ancient city 古城。比 old 更有「很久很久以前」的味道｜高考常考，反义 modern 现代的">ancient</span> China, so it is <span class="tip" data-tip="it is believed that|人们相信……，据信……｜believe 是「相信」，it is believed that + 句子 = 人们相信……。写作文介绍传说、习俗时好用：It is believed that red brings good luck. 人们相信红色带来好运｜同类：It is said that ...，It is thought that ...">believed that</span> they will <span class="tip" data-tip="bring|带来｜bring + 好处/麻烦 = 带来某种结果。bring wealth and prosperity = 带来财富和繁荣｜bring good luck 带来好运，bring happiness 带来快乐。作文常用">bring</span> <span class="tip" data-tip="wealth|财富｜wealthy 是「有钱的」，wealth 是名词，指钱和值钱的东西。health 健康、wealth 财富，两个词长得像，意思各管一边｜高考常见：health and wealth；同一家：wealth → wealthy（-y 变形容词）">wealth</span> and <span class="tip" data-tip="prosperity|繁荣，兴旺｜课本脚注给了意思：繁荣。形容词是 prosperous 兴旺的。这里指日子过得红红火火，不缺钱｜wealth and prosperity 经常一起出现，就是「财源滚滚、日子兴旺」｜作文好用：bring prosperity to the country" data-level="超纲">prosperity</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">形状像什么</span><span class="sb-core">The shape of jiaozi is also similar to the currency</span> <span class="sb-chip sb-ins-chip">哪种钱 · 先跳过</span><span class="sb-ins">used in ancient China,</span> <span class="sb-chip sb-core-chip">所以</span><span class="sb-core">so it is believed</span> <span class="sb-chip sb-rest-chip">相信什么</span><span class="sb-rest">that they will bring wealth and prosperity.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The shape of jiaozi is also similar to the currency</em><span class="arrow">→</span>饺子的形状像（古代的）钱</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>used in ancient China</em><span class="arrow">→</span>是哪种钱：古代中国用的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>so it is believed that ...</em><span class="arrow">→</span>so 带出结果：所以人们相信……</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>they will bring wealth and prosperity</em><span class="arrow">→</span>相信的内容：它们会带来财富和兴旺</div></div></div><div class="sb-tip">💡 it is believed that + 一整句，It 先占位，不用翻译，意思就是「人们相信……」。名词后面直接跟 used in ...（过去式的动词）是在说明「哪一种」：the currency used in ancient China = 古代中国用的钱。</div></div>
+    <div class="analysis" id="analysis-7"><p>这句最长，先抓 so 前后。前半：The shape of jiaozi is also similar to the currency used in ancient China，饺子的形状也像古代中国用的钱。currency 后面的 used in ancient China 是在说明哪一种钱：古代中国用的。</p><p>so 后面是结果：it is believed that they will bring wealth and prosperity，所以人们相信它们会带来财富和兴旺。it is believed that 的意思是「人们相信」，后面那一整句才是人们相信的内容。</p></div>
+    <div class="translation-inline">中国饺子，也叫“饺子”，是用一小块一小块面团包着馅做成的。“饺子”在中文里的意思是“年岁交替”。饺子的形状也和古代中国使用的钱币相似，所以人们相信它们会带来财富与兴旺。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">形状像什么</span><span class="sb-core">The shape of jiaozi is also similar to the currency</span> <span class="sb-chip sb-ins-chip">哪种钱 · 先跳过</span><span class="sb-ins">used in ancient China,</span> <span class="sb-chip sb-core-chip">所以</span><span class="sb-core">so it is believed</span> <span class="sb-chip sb-rest-chip">相信什么</span><span class="sb-rest">that they will bring wealth and prosperity.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The shape of jiaozi is also similar to the currency</em><span class="arrow">→</span>饺子的形状像（古代的）钱</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>used in ancient China</em><span class="arrow">→</span>是哪种钱：古代中国用的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>so it is believed that ...</em><span class="arrow">→</span>so 带出结果：所以人们相信……</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>they will bring wealth and prosperity</em><span class="arrow">→</span>相信的内容：它们会带来财富和兴旺</div></div></div><div class="sb-tip">💡 it is believed that + 一整句，It 先占位，不用翻译，意思就是「人们相信……」。名词后面直接跟 used in ...（过去式的动词）是在说明「哪一种」：the currency used in ancient China = 古代中国用的钱。</div></div>
+  </div>
+  <div class="restaurant-name">Eight Treasure rice pudding</div>
+  <div class="paragraph" id="para-pudding">
+    <span class="sentence" data-idx="8">All eight kinds of <span class="tip" data-tip="ingredients|（做菜的）原料，配料｜课本脚注给了意思。做一道菜需要的所有东西：米、肉、菜、糖，都叫 ingredients｜想想 in（里面）+ gredi：都是放进锅里的东西。all eight kinds of ingredients = 八种原料都在里面" data-level="超纲">ingredients</span> in this <span class="tip" data-tip="pudding|布丁，甜点｜英国人爱吃的软软的甜食。Eight Treasure rice pudding 就是用糯米做的软甜点，八宝饭｜在英国，pudding 也可以泛指饭后甜点" data-level="选必">pudding</span> <span class="tip" data-tip="symbolise|象征，代表｜symbol 是「符号、象征」，加 -ise 变动词 symbolise = 象征着。这家人你已经见过：symbol → symbolise｜这里 symbolise four joys = 四个丸子代表四种喜事" data-level="拓展">symbolise</span> good <span class="tip" data-tip="good luck|好运｜luck 是运气，good luck = 好运。Good luck! 是祝福语，祝你好运｜bring good luck 带来好运，a good luck charm 带来好运的小饰物">luck</span> and happiness.</span>
+    <span class="sentence complex" data-idx="9">It also looks like a <span class="tip" data-tip="Treasure|宝贝，珍宝｜treasure 是藏起来的宝贝：pirate 的 treasure（海盗的宝藏）你见过吧？这里指八种珍贵的食材，像宝贝一样｜treasure 也可以当动词：treasure friendship 珍惜友谊">treasure</span> bowl, which can <span class="tip" data-tip="gather|聚集，收集｜gather 是「把东西聚到一起」。gather fortune = 把财运聚拢来。后面 gathering together 是「大家聚到一起」｜gather 也可以说人聚会：Family members gather for dinner. 一家人聚在一起吃饭" data-level="选必">gather</span> <span class="tip" data-tip="fortune|财运，财富，好运｜fortune 本身就是钱财和运气。gather fortune = 把好运和钱财都聚过来｜make a fortune 发大财｜这里 bring fortune（上面的问题里）就是「带来好运和钱财」" data-level="选必">fortune</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">像什么</span><span class="sb-core">It also looks like a treasure bowl,</span> <span class="sb-chip sb-rest-chip">插进来介绍</span><span class="sb-rest">which can gather fortune.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It also looks like a treasure bowl</em><span class="arrow">→</span>它看起来也像一只聚宝盆</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which can gather fortune</em><span class="arrow">→</span>which 补一句：这只盆能把财运聚过来</div></div></div><div class="sb-tip">💡 逗号 + which，which 指的是它前面那个名词（treasure bowl），后面是在补充这个东西有什么用。</div></div>
+    <div class="analysis" id="analysis-9"><p>It also looks like a treasure bowl，它看起来也像一只聚宝盆。后面 which can gather fortune 是插进来补一句：这只聚宝盆，能把财运聚拢来。</p><p>which 指的是前面的 treasure bowl，不是整句话。</p></div>
+    <div class="translation-inline">这道布丁里的八种原料，象征着好运和幸福。它看起来也像一只聚宝盆，能把财运聚拢起来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">像什么</span><span class="sb-core">It also looks like a treasure bowl,</span> <span class="sb-chip sb-rest-chip">插进来介绍</span><span class="sb-rest">which can gather fortune.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It also looks like a treasure bowl</em><span class="arrow">→</span>它看起来也像一只聚宝盆</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which can gather fortune</em><span class="arrow">→</span>which 补一句：这只盆能把财运聚过来</div></div></div><div class="sb-tip">💡 逗号 + which，which 指的是它前面那个名词（treasure bowl），后面是在补充这个东西有什么用。</div></div>
+  </div>
+  <div class="restaurant-name">Four Joy meatballs</div>
+  <div class="paragraph" id="para-meatballs">
+    <span class="sentence complex" data-idx="10">The four <span class="tip" data-tip="meatballs|肉丸子｜meat 肉 + ball 球 = 肉做的球。Four Joy meatballs = 四喜丸子，四个大丸子｜Spaghetti and meatballs 肉丸意面，国外的人也爱吃" data-level="超纲">meatballs</span> in this dish <span class="tip" data-tip="symbolise|象征，代表｜symbol 是「符号、象征」，加 -ise 变动词 symbolise = 象征着。这家人你已经见过：symbol → symbolise｜这里 symbolise four joys = 四个丸子代表四种喜事" data-level="拓展">symbolise</span> four <span class="tip" data-tip="joys|喜事，乐事｜joy 是「快乐」，用复数 joys 指一件件让人高兴的事。the joys of life 生活的乐趣｜joyful 是「快乐的」（joy + -ful），一家人：joy → joyful → enjoy（en- = 使……）" data-level="选必">joys</span> in life: <span class="tip" data-tip="blessing|福气，祝福｜bless 是「保佑、祝福」，blessing 是名词「福」。春节贴的「福」字，就是 blessing｜后面一连串 blessing, wealth, longevity and happiness，是四种好事：福、财、寿、喜" data-level="拓展">blessing</span>, <span class="tip" data-tip="wealth|财富｜wealthy 是「有钱的」，wealth 是名词，指钱和值钱的东西。health 健康、wealth 财富，两个词长得像，意思各管一边｜高考常见：health and wealth；同一家：wealth → wealthy（-y 变形容词）">wealth</span>, <span class="tip" data-tip="longevity|长寿｜超纲词，靠前后文猜。long 长，后面 -ity 变名词，longevity = 活得长。blessing（福）、wealth（财）、longevity（寿）、happiness（喜），一个比一个吉利｜长辈生日常说祝你 longevity" data-level="超纲">longevity</span> and happiness.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">四个丸子象征</span><span class="sb-core">The four meatballs in this dish symbolise four joys in life:</span> <span class="sb-chip sb-rest-chip">四种喜事</span><span class="sb-rest">blessing, wealth, longevity and happiness.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The four meatballs in this dish symbolise four joys in life</em><span class="arrow">→</span>四个丸子象征生活中的四种喜事</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>blessing, wealth, longevity and happiness</em><span class="arrow">→</span>冒号后面是在一一列举：福、财、寿、喜</div></div></div><div class="sb-tip">💡 冒号 : 后面常常是前面那句话的具体内容。这里 four joys 后面直接列出了四个词，不认识 longevity 也没关系，它排在 blessing、wealth、happiness 一起，肯定也是好事。</div></div>
+    <div class="analysis" id="analysis-10"><p>主干：The four meatballs in this dish symbolise four joys in life，这道菜里的四个丸子象征生活里的四种喜事。冒号后面一连串就是这四种喜事：blessing, wealth, longevity and happiness。</p><p>后一句也有一个值得看的地方：standing for happiness in the new year，是接在 symbol of gathering together 后面补一句：代表新的一年里的幸福。</p></div>
+    <span class="sentence" data-idx="11">The round <span class="tip" data-tip="shape|形状｜round shape 圆形，in the shape of a heart 心形的。The shape of jiaozi = 饺子的形状｜高考作文描述东西常用：shape, size, colour">shape</span> is also a <span class="tip" data-tip="symbol|象征，标志｜a symbol of ... = ……的象征。The round shape is a symbol of gathering together = 圆圆的形状象征团聚｜同一家：symbol → symbolise｜高考常见：a symbol of peace/friendship" data-level="拓展">symbol</span> of <span class="tip" data-tip="gather|聚集，收集｜gather 是「把东西聚到一起」。gather fortune = 把财运聚拢来。后面 gathering together 是「大家聚到一起」｜gather 也可以说人聚会：Family members gather for dinner. 一家人聚在一起吃饭" data-level="选必">gathering</span> together, <span class="tip" data-tip="standing for|代表，象征｜stand for = 站在……的位置上，替它说话 = 代表。A stands for B：这个字母代表这个意思。here standing for happiness = 代表新年里的幸福｜另一个意思是「忍受」，这里不是，别搞混">standing for</span> happiness in the new year.</span>
+    <div class="translation-inline">这道菜里的四个丸子，象征着生活里的四种喜事：福、财、寿、喜。圆圆的形状也象征团聚，代表新的一年里的幸福。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">四个丸子象征</span><span class="sb-core">The four meatballs in this dish symbolise four joys in life:</span> <span class="sb-chip sb-rest-chip">四种喜事</span><span class="sb-rest">blessing, wealth, longevity and happiness.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The four meatballs in this dish symbolise four joys in life</em><span class="arrow">→</span>四个丸子象征生活中的四种喜事</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>blessing, wealth, longevity and happiness</em><span class="arrow">→</span>冒号后面是在一一列举：福、财、寿、喜</div></div></div><div class="sb-tip">💡 冒号 : 后面常常是前面那句话的具体内容。这里 four joys 后面直接列出了四个词，不认识 longevity 也没关系，它排在 blessing、wealth、happiness 一起，肯定也是好事。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（24个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="celebrations" onclick="vocabClick(this.dataset.w)">celebrations</span>
+          <span class="vocab-meaning">庆祝活动</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">celebrate 是「庆祝」（celebrate your birthday 过生日），加 -ion 变名词 celebration = 庆祝（活动）。这里是复数，指各种庆祝活动、节日<br>同一家：celebrate → celebration<br>in celebration of 为庆祝……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cultural" onclick="vocabClick(this.dataset.w)">cultural</span>
+          <span class="vocab-meaning">文化的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">culture 是「文化」，加 -al 变形容词 cultural = 文化的。cultural meaning 文化含义，cultural exchange 文化交流<br>同一家：culture → cultural<br>高考作文常用话题词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="meaning" onclick="vocabClick(this.dataset.w)">meaning</span>
+          <span class="vocab-meaning">意思，含义</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">mean 是「意思是」，meaning 是名词「意思」。the meaning of each dish = 每道菜的含义<br>这里的 meaning 不是单词的意思，而是菜背后的寓意、说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="express" onclick="vocabClick(this.dataset.w)">express</span>
+          <span class="vocab-meaning">表达</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ex-（向外）+ press（挤）= 把心里的想法挤出来 = 表达。express your hopes 说出你的愿望，express thanks 表示感谢<br>名词 expression 表达，也指「表情」<br>作文好用，比 say 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="coming" onclick="vocabClick(this.dataset.w)">coming</span>
+          <span class="vocab-meaning">即将到来的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">come 加 -ing，放在名词前面 = 马上要来的。the coming year = 马上要来的这一年 = 来年<br>the coming exam 即将到来的考试，the coming week 下周</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Celebrate" onclick="vocabClick(this.dataset.w)">Celebrate</span>
+          <span class="vocab-meaning">庆祝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里是一句号召：Celebrate Spring Festival with ... = 用……来庆祝春节。句子开头直接用动词，是「请……」的意思，广告、标语里很常见<br>同一家：celebrate → celebration（庆祝活动）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Lucky" onclick="vocabClick(this.dataset.w)">Lucky</span>
+          <span class="vocab-meaning">幸运的，吉利的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">luck 是「运气」，加 -y 变形容词 lucky = 有运气的、带来好运的。a lucky number 吉利的数字<br>同一家：luck → lucky → luckily（幸运地）；反义 unlucky 倒霉的（un- = 不）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wealth" onclick="vocabClick(this.dataset.w)">wealth</span>
+          <span class="vocab-meaning">财富</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wealthy 是「有钱的」，wealth 是名词，指钱和值钱的东西。health 健康、wealth 财富，两个词长得像，意思各管一边<br>高考常见：health and wealth；同一家：wealth → wealthy（-y 变形容词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dumplings" onclick="vocabClick(this.dataset.w)">dumplings</span>
+          <span class="vocab-meaning">饺子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">面皮包着馅，煮熟了吃。Chinese dumplings 就是中国的饺子。后面 also called jiaozi 说的是它的中文拼音名<br>英语里这个词常用复数，因为一吃就是一盘</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="filling" onclick="vocabClick(this.dataset.w)">filling</span>
+          <span class="vocab-meaning">馅，填充物</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fill 是「装满」，filling 是被装进去的东西 = 馅料。饺子里的肉和菜，就是 filling<br>另一个意思是「补牙的填充」，这里只记馅就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shape" onclick="vocabClick(this.dataset.w)">shape</span>
+          <span class="vocab-meaning">形状</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">round shape 圆形，in the shape of a heart 心形的。The shape of jiaozi = 饺子的形状<br>高考作文描述东西常用：shape, size, colour</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ancient" onclick="vocabClick(this.dataset.w)">ancient</span>
+          <span class="vocab-meaning">古代的，古老的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ancient China 古代中国，ancient city 古城。比 old 更有「很久很久以前」的味道<br>高考常考，反义 modern 现代的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bring" onclick="vocabClick(this.dataset.w)">bring</span>
+          <span class="vocab-meaning">带来</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bring + 好处/麻烦 = 带来某种结果。bring wealth and prosperity = 带来财富和繁荣<br>bring good luck 带来好运，bring happiness 带来快乐。作文常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Treasure" onclick="vocabClick(this.dataset.w)">Treasure</span>
+          <span class="vocab-meaning">宝贝，珍宝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">treasure 是藏起来的宝贝：pirate 的 treasure（海盗的宝藏）你见过吧？这里指八种珍贵的食材，像宝贝一样<br>treasure 也可以当动词：treasure friendship 珍惜友谊</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="indicating" onclick="vocabClick(this.dataset.w)">indicating</span>
+          <span class="vocab-meaning">表示，象征着</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">indicate = 指出、表明。这里是接在上文后面补一句：读音一样，所以表示「有吃有余、有钱有余」<br>名词 indication 迹象；高考阅读常见：indicate 同义 show</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pudding" onclick="vocabClick(this.dataset.w)">pudding</span>
+          <span class="vocab-meaning">布丁，甜点</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">英国人爱吃的软软的甜食。Eight Treasure rice pudding 就是用糯米做的软甜点，八宝饭<br>在英国，pudding 也可以泛指饭后甜点</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="gather" onclick="vocabClick(this.dataset.w)">gather</span>
+          <span class="vocab-meaning">聚集，收集</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">gather 是「把东西聚到一起」。gather fortune = 把财运聚拢来。后面 gathering together 是「大家聚到一起」<br>gather 也可以说人聚会：Family members gather for dinner. 一家人聚在一起吃饭</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fortune" onclick="vocabClick(this.dataset.w)">fortune</span>
+          <span class="vocab-meaning">财运，财富，好运</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">fortune 本身就是钱财和运气。gather fortune = 把好运和钱财都聚过来<br>make a fortune 发大财<br>这里 bring fortune（上面的问题里）就是「带来好运和钱财」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="joys" onclick="vocabClick(this.dataset.w)">joys</span>
+          <span class="vocab-meaning">喜事，乐事</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">joy 是「快乐」，用复数 joys 指一件件让人高兴的事。the joys of life 生活的乐趣<br>joyful 是「快乐的」（joy + -ful），一家人：joy → joyful → enjoy（en- = 使……）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="literally" onclick="vocabClick(this.dataset.w)">literally</span>
+          <span class="vocab-meaning">字面上，按字面意思</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">letter 是「字母」，literally = 照着字母/字面来读。the dish literally means ... = 这道菜按字面意思就是……<br>口语里也能表示「简直」。这里只用「按字面」<br>高考阅读见过，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="symbolises" onclick="vocabClick(this.dataset.w)">symbolises</span>
+          <span class="vocab-meaning">象征，代表</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">symbol 是「符号、象征」，加 -ise 变动词 symbolise = 象征着。一个东西代表一个意思：The dove symbolises peace. 鸽子象征和平<br>同一家：symbol → symbolise（美式拼 symbolize），高考说「象征」就用它</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="symbolise" onclick="vocabClick(this.dataset.w)">symbolise</span>
+          <span class="vocab-meaning">象征，代表</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">symbol 是「符号、象征」，加 -ise 变动词 symbolise = 象征着。这家人你已经见过：symbol → symbolise<br>这里 symbolise four joys = 四个丸子代表四种喜事</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="blessing" onclick="vocabClick(this.dataset.w)">blessing</span>
+          <span class="vocab-meaning">福气，祝福</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bless 是「保佑、祝福」，blessing 是名词「福」。春节贴的「福」字，就是 blessing<br>后面一连串 blessing, wealth, longevity and happiness，是四种好事：福、财、寿、喜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="symbol" onclick="vocabClick(this.dataset.w)">symbol</span>
+          <span class="vocab-meaning">象征，标志</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">a symbol of ... = ……的象征。The round shape is a symbol of gathering together = 圆圆的形状象征团聚<br>同一家：symbol → symbolise<br>高考常见：a symbol of peace/friendship</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出每道菜的寓意</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：「菜名 + 寓意」这类说明怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是介绍节日食物的小文章，没有考题。高考阅读里的「介绍文化、习俗」类文章，结构几乎都一样：先说是什么，再说为什么，读的时候带着 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 每道菜的「寓意」从哪来？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这篇一共有三种来源：<strong>读音</strong>（鱼 = 余）、<strong>样子</strong>（饺子像古代钱币、八宝饭像聚宝盆、丸子是圆的）、<strong>数量</strong>（八种原料、四个丸子）。高考问「为什么说 X 象征 Y」，答案往往就是这三种之一。</p>
+    <p style="margin-bottom:6px;"><strong>② 找标志词：<em>symbolise</em>、<em>stand for</em>、<em>is believed</em>。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这几个词出现的地方，就是答案出现的地方。symbolise / a symbol of / standing for 后面接的是寓意。It is believed that ... 后面接的是人们的看法，不是作者的断言。</p>
+    <p style="margin-bottom:6px;"><strong>③ 遇到生词，先看有没有「解释」。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">比如 <em>dough</em> 不认识，后面 wrapped around a filling 帮你猜；<em>longevity</em> 排在 blessing、wealth、happiness 后面，肯定也是好事。课本脚注里的 surplus、dough、prosperity、ingredient，也是靠上下文猜得出来的。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">play a major role in ...</div><div class="writing-phrase-cn">在……中起重要作用</div><div class="writing-phrase-src">原句：<em>Food plays a major role in celebrations in China.</em></div><div class="writing-phrase-use">作文套用：Sports <em>play a major role in</em> our school life. 作文里写「……很重要」，用它比 is important 好看得多。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be full of ...</div><div class="writing-phrase-cn">充满……</div><div class="writing-phrase-src">原句：<em>Spring Festival dishes are full of special cultural meanings</em></div><div class="writing-phrase-use">作文套用：Our school life is <em>full of</em> fun. 写感受、写场景都能用，比 has a lot of 自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A is seen as a way to do ...</div><div class="writing-phrase-cn">A 被看作做……的一种方式</div><div class="writing-phrase-src">原句：<em>are seen as a way for people to express their hopes and wishes</em></div><div class="writing-phrase-use">作文套用：Learning English is seen as <em>a way to</em> know the world. 写「看法」的万能框架：A is seen as ...</div></div><div class="writing-phrase"><div class="writing-phrase-en">A symbolises B</div><div class="writing-phrase-cn">A 象征 B</div><div class="writing-phrase-src">原句：<em>The four meatballs in this dish symbolise four joys in life</em></div><div class="writing-phrase-use">作文套用：The red lanterns <em>symbolise</em> good luck. 介绍传统文化（春节、剪纸、灯笼）时的必备动词。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A stands for B</div><div class="writing-phrase-cn">A 代表 B</div><div class="writing-phrase-src">原句：<em>standing for happiness in the new year</em></div><div class="writing-phrase-use">作文套用：The red envelope <em>stands for</em> good wishes. 同样表示象征，换着用，句子不重复。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is believed that ...</div><div class="writing-phrase-cn">人们相信……</div><div class="writing-phrase-src">原句：<em>so it is believed that they will bring wealth and prosperity</em></div><div class="writing-phrase-use">作文套用：<em>It is believed that</em> eating dumplings brings luck. 介绍习俗、传说的开头句，不用说 I think。</div></div><div class="writing-phrase"><div class="writing-phrase-en">bring ... to ...</div><div class="writing-phrase-cn">给……带来……</div><div class="writing-phrase-src">原句：<em>they will bring wealth and prosperity</em></div><div class="writing-phrase-use">作文套用：The festival <em>brings joy to</em> every family. 书面表达里常用，比 make people happy 高级。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Food plays a major role in celebrations in China.",
+  "Spring Festival dishes are full of special cultural meanings, and are seen as a way for people to express their hopes and wishes for the coming year.",
+  "Celebrate Spring Festival with a Lucky New Year's Eve Dinner!",
+  "The Chinese word for fish is “鱼” which sounds the same as “余” (surplus), indicating plenty of food and wealth.",
+  "So the dish literally means a surplus of food and symbolises plentiful wealth.",
+  "Chinese dumplings, also called jiaozi (饺子), are small pieces of dough wrapped around a filling.",
+  "Jiaozi in Chinese means “transition of years”.",
+  "The shape of jiaozi is also similar to the currency used in ancient China, so it is believed that they will bring wealth and prosperity.",
+  "All eight kinds of ingredients in this pudding symbolise good luck and happiness.",
+  "It also looks like a treasure bowl, which can gather fortune.",
+  "The four meatballs in this dish symbolise four joys in life: blessing, wealth, longevity and happiness.",
+  "The round shape is also a symbol of gathering together, standing for happiness in the new year."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/U3RC1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu1_u3rc1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu1_u3rc1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu1_u3rc1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

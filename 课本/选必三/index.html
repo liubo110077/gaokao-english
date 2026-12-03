@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北师大版选择性必修第三册 · 课文精读</title>
+<style>
+:root {
+  --bg:       #f8f7f4;
+  --surface:  #ffffff;
+  --border:   #e5e3de;
+  --text:     #1a1917;
+  --muted:    #6b6865;
+  --accent:   #2563eb;
+  --accent-l: #eff6ff;
+  --green:    #16a34a;
+  --green-l:  #dcfce7;
+  --orange:   #d97706;
+  --orange-l: #fef3c7;
+  --red:      #dc2626;
+  --red-l:    #fee2e2;
+  --radius:   10px;
+  --shadow:   0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+}
+[data-theme=dark] {
+  --bg:      #18181b;
+  --surface: #27272a;
+  --border:  #3f3f46;
+  --text:    #fafafa;
+  --muted:   #a1a1aa;
+  --accent:  #60a5fa;
+  --accent-l:#1e3a5f;
+  --green:   #4ade80;
+  --green-l: #052e16;
+  --orange:  #fbbf24;
+  --orange-l:#451a03;
+  --red:     #f87171;
+  --red-l:   #450a0a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+/* ── Layout ── */
+.wrapper { max-width: min(960px, 92vw); margin: 0 auto; padding: 32px 0 64px; }
+
+/* ── Header ── */
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+.header-left h1 { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
+.header-left .subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.total-badge { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: var(--accent-l); color: var(--accent); }
+.total-badge.has-due { background: var(--orange-l); color: var(--orange); }
+.theme-btn { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.theme-btn:hover { background: var(--border); }
+
+/* ── Overall progress bar ── */
+.overall-bar { margin-bottom: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+.overall-bar-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.overall-bar-label span { font-size: 13px; color: var(--muted); }
+.overall-bar-label strong { font-size: 14px; font-weight: 600; }
+.bar-track { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; display: flex; }
+.bar-seg { height: 100%; border-radius: 0; transition: width .4s ease; }
+.bar-seg.known  { background: var(--green); }
+.bar-seg.due    { background: var(--orange); }
+
+/* ── Cards grid ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 18px; }
+
+/* ── Passage card ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12), 0 8px 32px rgba(0,0,0,.08); }
+
+.card-top { padding: 18px 18px 14px; flex: 1; }
+.card-tags { display: flex; gap: 6px; margin-bottom: 10px; }
+.tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; letter-spacing: .3px; text-transform: uppercase; }
+.tag-a { background: #fce7f3; color: #9d174d; }
+.tag-b { background: #e0f2fe; color: #0369a1; }
+.tag-c { background: #f0fdf4; color: #15803d; }
+.tag-d { background: #fdf4ff; color: #7e22ce; }
+[data-theme=dark] .tag-a { background: #4a0d2a; color: #f9a8d4; }
+[data-theme=dark] .tag-b { background: #0c2d47; color: #7dd3fc; }
+[data-theme=dark] .tag-c { background: #0a2d1a; color: #86efac; }
+[data-theme=dark] .tag-d { background: #2e1a40; color: #d8b4fe; }
+.tag-t { background: #fef3c7; color: #92400e; }
+[data-theme=dark] .tag-t { background: #451a03; color: #fcd34d; }
+.tag-q { background: var(--accent-l); color: var(--accent); font-weight: 600; }
+
+.card-title { font-size: 17px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
+.card-desc  { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+
+/* Vocab progress section */
+.vocab-progress { margin-bottom: 10px; }
+.vocab-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.vocab-label { font-size: 12px; color: var(--muted); }
+.vocab-counts { font-size: 12px; display: flex; gap: 8px; }
+.vc-known  { color: var(--green); font-weight: 600; }
+.vc-due    { color: var(--orange); font-weight: 600; }
+.vc-unseen { color: var(--muted); }
+.mini-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; display: flex; }
+.mini-seg { height: 100%; transition: width .4s ease; }
+.mini-seg.known { background: var(--green); }
+.mini-seg.due   { background: var(--orange); }
+
+/* Status line */
+.card-status { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.dot.started { background: var(--green); }
+.dot.due     { background: var(--orange); }
+
+/* Card footer */
+.card-foot { border-top: 1px solid var(--border); padding: 12px 18px; }
+.card-btn { display: block; width: 100%; padding: 9px; border-radius: 8px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; transition: all .15s; }
+.card-btn-primary  { background: var(--accent); color: #fff; }
+.card-btn-primary:hover  { opacity: .9; }
+.card-btn-secondary { background: var(--accent-l); color: var(--accent); }
+.card-btn-secondary:hover { opacity: .85; }
+.card-btn-new { background: var(--border); color: var(--muted); }
+.card-btn-new:hover { background: var(--muted); color: var(--surface); }
+
+/* Due pill */
+.due-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: var(--orange-l); color: var(--orange); }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .wrapper { padding: 20px 0 40px; }
+  header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ── Larger type for iPad / desktop (>=700px) ── */
+@media (min-width:700px){
+  .wrapper{max-width:min(1100px,97vw)}
+  .header-left h1{font-size:26px}.header-left .subtitle{font-size:16px}.total-badge{font-size:15px}
+  .overall-bar-label span{font-size:16px}.overall-bar-label strong{font-size:17px}
+  .tag{font-size:13px}.card-title{font-size:21px}.card-desc{font-size:16px}
+  .vocab-label,.vocab-counts,.card-status{font-size:14px}
+  .card-btn{font-size:17px;padding:11px}.due-pill{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="header-left">
+      <h1>北师大版选择性必修第三册 · 课文精读</h1>
+      <div class="subtitle">课文 · 词汇 &amp; 长难句精讲 · 已做 16 / 16 篇 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 全部课本</a></div>
+    </div>
+    <div class="header-right">
+      <span class="total-badge" id="totalBadge">加载中…</span>
+      <button class="theme-btn" id="themeBtn" title="切换主题">☀︎</button>
+    </div>
+  </header>
+
+  <div class="overall-bar">
+    <div class="overall-bar-label">
+      <span>词汇进度</span>
+      <strong id="overallText">—</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-seg known" id="overallKnown" style="width:0%"></div>
+      <div class="bar-seg due"   id="overallDue"   style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="cards" id="cards">
+    <!-- filled by JS -->
+  </div>
+
+</div>
+
+<script>
+const PASSAGES = [
+ {
+  "key": "x3u7l1",
+  "unit": 7,
+  "unitName": "Careers",
+  "tag": "Lesson 1 · 阅读",
+  "kind": "主课文",
+  "title": "Success Comes with a High EQ",
+  "titleZh": "高情商带来成功",
+  "pages": "PDF 第 10-13 页",
+  "file": "U7L1-HighEQ.html",
+  "planned": false,
+  "desc": "讲 EQ 和 IQ 的比较：智商让你被录用，情商让你升职；情商还可以通过教育提高",
+  "total": 52,
+  "prefix": "srs_xuanbi3_x3u7l1_"
+ },
+ {
+  "key": "x3u7l3",
+  "unit": 7,
+  "unitName": "Careers",
+  "tag": "Lesson 3 · 阅读",
+  "kind": "主课文",
+  "title": "Meet the New Boss: You",
+  "titleZh": "认识新老板：你",
+  "pages": "PDF 第 16-19 页",
+  "file": "U7L3-NewBossYou.html",
+  "planned": false,
+  "desc": "讲未来的职业：过去一份工作干一辈子，现在行业变化太快，你得不断学新技能，做自己事业的老板",
+  "total": 31,
+  "prefix": "srs_xuanbi3_x3u7l3_"
+ },
+ {
+  "key": "x3u7w",
+  "unit": 7,
+  "unitName": "Careers",
+  "tag": "写作范文",
+  "kind": "写作范文",
+  "title": "A Letter of Application",
+  "titleZh": "一封求职信",
+  "pages": "PDF 第 20-21 页",
+  "file": "U7W-LetterOfApplication.html",
+  "planned": false,
+  "desc": "写作范文：李梅玲写信申请学校报纸的兼职记者。看一封正式求职信怎么分五步写：为什么写、为什么想做、人品、能力、结尾",
+  "total": 24,
+  "prefix": "srs_xuanbi3_x3u7w_"
+ },
+ {
+  "key": "x3u7rc1",
+  "unit": 7,
+  "unitName": "Careers",
+  "tag": "拓展阅读 1",
+  "kind": "拓展阅读",
+  "title": "How to Be Successful in a New Environment?",
+  "titleZh": "如何在新环境中取得成功？",
+  "pages": "PDF 第 23 页",
+  "file": "U7RC1-NewEnvironment.html",
+  "planned": false,
+  "desc": "拓展阅读：到了新环境，怎样让别人认可你、尊重你？五条建议：好学、有判断力、自信、目标清楚、乐于帮人",
+  "total": 35,
+  "prefix": "srs_xuanbi3_x3u7rc1_"
+ },
+ {
+  "key": "x3u7rc2",
+  "unit": 7,
+  "unitName": "Careers",
+  "tag": "拓展阅读 2",
+  "kind": "拓展阅读",
+  "title": "Working in the Dark",
+  "titleZh": "在黑暗中工作",
+  "pages": "PDF 第 24-25 页",
+  "file": "U7RC2-WorkingInTheDark.html",
+  "planned": false,
+  "desc": "夜班工人的自述：天文摄影师、铁路工人、保安、呼叫中心职员，为什么在夜里工作，又打算怎么办",
+  "total": 30,
+  "prefix": "srs_xuanbi3_x3u7rc2_"
+ },
+ {
+  "key": "x3u8l1",
+  "unit": 8,
+  "unitName": "Literature",
+  "tag": "Lesson 1 · 阅读",
+  "kind": "主课文",
+  "title": "The Last Leaf",
+  "titleZh": "最后一片叶子",
+  "pages": "PDF 第 32-35 页",
+  "file": "U8L1-LastLeaf.html",
+  "planned": false,
+  "desc": "欧·亨利的短篇小说：病中的女孩数着窗外常春藤的叶子，相信最后一片落下时自己就会死去",
+  "total": 41,
+  "prefix": "srs_xuanbi3_x3u8l1_"
+ },
+ {
+  "key": "x3u8l3",
+  "unit": 8,
+  "unitName": "Literature",
+  "tag": "Lesson 3 · 阅读",
+  "kind": "主课文",
+  "title": "20,000 Leagues Under the Sea",
+  "titleZh": "《海底两万里》",
+  "pages": "PDF 第 38-41 页",
+  "file": "U8L3-20000Leagues.html",
+  "planned": false,
+  "desc": "凡尔纳《海底两万里》选段：教授落水、仆人康塞尔救他，醒来发现脚下的“大鲸鱼”其实是一艘铁船",
+  "total": 73,
+  "prefix": "srs_xuanbi3_x3u8l3_"
+ },
+ {
+  "key": "x3u8w",
+  "unit": 8,
+  "unitName": "Literature",
+  "tag": "写作范文",
+  "kind": "写作范文",
+  "title": "A Continuation of a Story",
+  "titleZh": "故事续写",
+  "pages": "PDF 第 42-43 页",
+  "file": "U8W-StoryContinuation.html",
+  "planned": false,
+  "desc": "给《海底两万里》选段续写的范文：被带进黑暗的潜艇，被关、被查看、吃饼干，最后一句有感悟",
+  "total": 19,
+  "prefix": "srs_xuanbi3_x3u8w_"
+ },
+ {
+  "key": "x3u8rc1",
+  "unit": 8,
+  "unitName": "Literature",
+  "tag": "拓展阅读 1",
+  "kind": "拓展阅读",
+  "title": "Romanticism in Poetry",
+  "titleZh": "诗歌中的浪漫主义",
+  "pages": "PDF 第 45 页",
+  "file": "U8RC1-Romanticism.html",
+  "planned": false,
+  "desc": "什么是浪漫主义，以及英国诗人华兹华斯和中国诗人李白各自的成长和诗歌特点",
+  "total": 32,
+  "prefix": "srs_xuanbi3_x3u8rc1_"
+ },
+ {
+  "key": "x3u8rc2",
+  "unit": 8,
+  "unitName": "Literature",
+  "tag": "拓展阅读 2",
+  "kind": "拓展阅读",
+  "title": "The Prince of Denmark's Death",
+  "titleZh": "丹麦王子之死",
+  "pages": "PDF 第 46-47 页",
+  "file": "U8RC2-PrinceOfDenmark.html",
+  "planned": false,
+  "desc": "《哈姆雷特》结尾的击剑比赛：毒酒、毒剑，一场阴谋让几个人接连倒下",
+  "total": 30,
+  "prefix": "srs_xuanbi3_x3u8rc2_"
+ },
+ {
+  "key": "x3u9l1",
+  "unit": 9,
+  "unitName": "Human Biology",
+  "tag": "Lesson 1 · 阅读",
+  "kind": "主课文",
+  "title": "To Clone or Not to Clone?",
+  "titleZh": "克隆还是不克隆？",
+  "pages": "PDF 第 54-57 页",
+  "file": "U9L1-Clone.html",
+  "planned": false,
+  "desc": "克隆是什么？从天然克隆到多莉羊，再到中国的两只克隆猴，以及人们的支持和担忧",
+  "total": 61,
+  "prefix": "srs_xuanbi3_x3u9l1_"
+ },
+ {
+  "key": "x3u9l3",
+  "unit": 9,
+  "unitName": "Human Biology",
+  "tag": "Lesson 3 · 阅读",
+  "kind": "主课文",
+  "title": "Epidemics Explained",
+  "titleZh": "流行病解析",
+  "pages": "PDF 第 60-63 页",
+  "file": "U9L3-Epidemics.html",
+  "planned": false,
+  "desc": "什么叫「流行病」？从罗马帝国的瘟疫、黑死病，到西班牙流感、SARS 和埃博拉，看人类怎样一次次面对大疫",
+  "total": 48,
+  "prefix": "srs_xuanbi3_x3u9l3_"
+ },
+ {
+  "key": "x3u9w",
+  "unit": 9,
+  "unitName": "Human Biology",
+  "tag": "写作范文",
+  "kind": "写作范文",
+  "title": "A Summary (2)",
+  "titleZh": "内容摘要（二）",
+  "pages": "PDF 第 64-65 页",
+  "file": "U9W-Summary2.html",
+  "planned": false,
+  "desc": "把课文《流行病解析》压缩成四小段的摘要范文：定义、历史、21世纪、今天，只留要点",
+  "total": 40,
+  "prefix": "srs_xuanbi3_x3u9w_"
+ },
+ {
+  "key": "x3u9rc1",
+  "unit": 9,
+  "unitName": "Human Biology",
+  "tag": "拓展阅读 1",
+  "kind": "拓展阅读",
+  "title": "Traditional Chinese Medicine",
+  "titleZh": "中医",
+  "pages": "PDF 第 67 页",
+  "file": "U9RC1-TCM.html",
+  "planned": false,
+  "desc": "中医是什么：历史、基本想法（阴阳、五行、气）和常见疗法（草药、针灸）",
+  "total": 50,
+  "prefix": "srs_xuanbi3_x3u9rc1_"
+ },
+ {
+  "key": "x3u9rc2",
+  "unit": 9,
+  "unitName": "Human Biology",
+  "tag": "拓展阅读 2",
+  "kind": "拓展阅读",
+  "title": "DNA Detectives",
+  "titleZh": "DNA 侦探",
+  "pages": "PDF 第 68-69 页",
+  "file": "U9RC2-DNADetectives.html",
+  "planned": false,
+  "desc": "DNA 侦探怎么破案：一桩 31 年前的命案靠凶手女儿的 DNA 找到了凶手，天文学家哥白尼的墓地靠一本旧书里的头发确认了身份。",
+  "total": 50,
+  "prefix": "srs_xuanbi3_x3u9rc2_"
+ },
+ {
+  "key": "x3u9lit",
+  "unit": 9,
+  "unitName": "Human Biology",
+  "tag": "文学欣赏",
+  "kind": "文学欣赏",
+  "title": "The Shepherd Andreas",
+  "titleZh": "牧羊人安德烈亚斯（游记选段）",
+  "pages": "PDF 第 73-75 页",
+  "file": "U9LIT-TravelWriting.html",
+  "planned": false,
+  "desc": "游记文学简介，加上一段游记选段：作者在希腊小岛上，语言不通的牧羊人靠比划向她要一杯茶",
+  "total": 51,
+  "prefix": "srs_xuanbi3_x3u9lit_"
+ }
+];
+
+// ── SRS helpers ──
+function getSrsStats(prefix, total) {
+  const now = Date.now();
+  let known = 0, due = 0, lastStudied = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k.startsWith(prefix)) continue;
+    try {
+      const s = JSON.parse(localStorage.getItem(k));
+      if (!s) continue;
+      if (s.nextReview) lastStudied = Math.max(lastStudied, s.nextReview - (s.interval || 1) * 86400000);
+      if (now >= (s.nextReview || 0)) due++;
+      else known++;
+    } catch {}
+  }
+  const unseen = Math.max(0, total - known - due);
+  return { known, due, unseen, total, lastStudied };
+}
+
+function formatDate(ts) {
+  if (!ts) return null;
+  const d = new Date(ts);
+  const now = new Date();
+  const diffDays = Math.floor((now - d) / 86400000);
+  if (diffDays === 0) return '今天';
+  if (diffDays === 1) return '昨天';
+  if (diffDays < 7)  return diffDays + '天前';
+  return `${d.getMonth()+1}/${d.getDate()}`;
+}
+
+// ── Render cards ──
+function render() {
+  const container = document.getElementById('cards');
+  container.innerHTML = '';
+
+  let totalKnown = 0, totalDue = 0, totalAll = 0;
+
+  let lastUnit = null;
+  PASSAGES.forEach(p => {
+    if (p.unit !== lastUnit) {
+      lastUnit = p.unit;
+      const h = document.createElement('h2');
+      h.style.cssText = 'grid-column:1/-1;font-size:17px;margin:18px 0 0';
+      h.textContent = 'Unit ' + p.unit + ' · ' + p.unitName;
+      container.appendChild(h);
+    }
+    if (p.planned) {
+      const c = document.createElement('div');
+      c.className = 'card'; c.style.opacity = '.55';
+      c.innerHTML = `<div class="card-top"><div class="card-tags"><span class="tag tag-t">${p.tag}</span></div>
+        <div class="card-title">${p.title}</div><div class="card-desc">${p.titleZh}　${p.pages}</div></div>
+        <div class="card-foot"><span class="card-btn card-btn-new">待添加</span></div>`;
+      container.appendChild(c);
+      return;
+    }
+    const st = getSrsStats(p.prefix, p.total);
+    totalKnown += st.known;
+    totalDue   += st.due;
+    totalAll   += p.total;
+
+    const pct = p.total > 0;
+    const knownPct  = pct ? (st.known / p.total * 100).toFixed(1) : 0;
+    const duePct    = pct ? (st.due   / p.total * 100).toFixed(1) : 0;
+    const started   = st.known + st.due > 0;
+    const dateStr   = formatDate(st.lastStudied);
+
+    let statusDot = `<span class="dot${started ? (st.due > 0 ? ' due' : ' started') : ''}"></span>`;
+    let statusTxt;
+    if (!started) {
+      statusTxt = '尚未开始';
+    } else if (st.due > 0) {
+      statusTxt = `${st.due}个词待复习`;
+    } else {
+      statusTxt = '全部已掌握 ✓';
+    }
+    if (dateStr) statusTxt += `　上次：${dateStr}`;
+
+    let btnCls, btnTxt;
+    if (!started) {
+      btnCls = 'card-btn card-btn-new';
+      btnTxt = '开始学习';
+    } else if (st.due > 0) {
+      btnCls = 'card-btn card-btn-primary';
+      btnTxt = `复习 ${st.due} 个词`;
+    } else {
+      btnCls = 'card-btn card-btn-secondary';
+      btnTxt = '再次学习';
+    }
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-tags">
+          <span class="tag tag-t">${p.tag}</span>
+          ${p.tag.indexOf(p.kind) === -1 ? `<span class="tag tag-q">${p.kind}</span>` : ''}
+          ${st.due > 0 ? `<span class="due-pill">📌 ${st.due}待复习</span>` : ''}
+        </div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.titleZh}　${p.desc}</div>
+        <div class="vocab-progress">
+          <div class="vocab-row">
+            <span class="vocab-label">词汇（${p.total}词）</span>
+            <div class="vocab-counts">
+              <span class="vc-known">${st.known} 已掌握</span>
+              ${st.due > 0    ? `<span class="vc-due">${st.due} 待复习</span>` : ''}
+              ${st.unseen > 0 ? `<span class="vc-unseen">${st.unseen} 未学</span>` : ''}
+            </div>
+          </div>
+          <div class="mini-bar">
+            <div class="mini-seg known" style="width:${knownPct}%"></div>
+            <div class="mini-seg due"   style="width:${duePct}%"></div>
+          </div>
+        </div>
+        <div class="card-status">
+          ${statusDot}
+          <span>${statusTxt}</span>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="${btnCls}" href="${p.file}">${btnTxt}</a>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // Overall bar
+  const pctK = (totalKnown / totalAll * 100).toFixed(1);
+  const pctD = (totalDue   / totalAll * 100).toFixed(1);
+  document.getElementById('overallKnown').style.width = pctK + '%';
+  document.getElementById('overallDue').style.width   = pctD + '%';
+  document.getElementById('overallText').textContent =
+    `${totalKnown} 已掌握 / ${totalDue} 待复习 / ${totalAll - totalKnown - totalDue} 未学`;
+
+  // Header badge
+  const badge = document.getElementById('totalBadge');
+  if (totalDue > 0) {
+    badge.textContent = `📌 共 ${totalDue} 词待复习`;
+    badge.className = 'total-badge has-due';
+  } else if (totalKnown > 0) {
+    badge.textContent = `✓ ${totalKnown}/${totalAll} 词已掌握`;
+    badge.className = 'total-badge';
+  } else {
+    badge.textContent = `共 ${totalAll} 个词汇`;
+    badge.className = 'total-badge';
+  }
+}
+
+// ── Theme ──
+const THEME_KEY = 'theme';
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.getElementById('themeBtn').textContent = dark ? '☀︎' : '☽';
+}
+let dark = localStorage.getItem(THEME_KEY) === '1' ||
+  (localStorage.getItem(THEME_KEY) === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+applyTheme(dark);
+document.getElementById('themeBtn').addEventListener('click', () => {
+  dark = !dark;
+  applyTheme(dark);
+  localStorage.setItem(THEME_KEY, dark ? '1' : '0');
+});
+
+render();
+
+
+</script>
+</body>
+</html>

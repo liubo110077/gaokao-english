@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修二 · Unit 6 · Anne Frank and Her Diary</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修二 · Unit 6 · Anne Frank and Her Diary</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第二册 · Unit 6 The Admirable · 拓展阅读 2</div>
+  <div class="passage-subtitle">Anne Frank and Her Diary</div>
+
+  <div class="restaurant-name">关于这本日记</div>
+  <div class="paragraph" id="para-side">
+    <span class="sentence complex" data-idx="0">Since 1947, The Diary of <span class="tip" data-tip="Anne Frank|安妮·弗兰克（1929—1945）｜德国出生的犹太女孩，写下了世界闻名的日记｜The Diary of Anne Frank 是日记的书名" data-pn="1" data-level="超纲">Anne Frank</span> has been one of the most <span class="tip" data-tip="powerful|有力量的，震撼人心的｜power 是力量，加 -ful（充满……的）= 充满力量的。a powerful speech 有感染力的演讲｜这里不是肌肉有力，而是这本书读完很震撼｜同一家：power → powerful，反义 powerless 无力的（-less = 没有）" data-level="选必">powerful</span> <span class="tip" data-tip="accounts|叙述，记述｜account 最常见是「账户」，但这里是「一段说法、一份记录」：an account of the war = 对那场战争的叙述｜高考阅读里常见：a first-hand account 亲身经历的记述｜别被「账户」带偏，看后面接 of + 事情" data-level="选必">accounts</span> of the experience of the <span class="tip" data-tip="Holocaust|大屠杀（专指二战时纳粹杀害犹太人）｜书脚注已经给了意思：大屠杀。第二次世界大战时，德国纳粹有计划地杀害了大约六百万犹太人，这件事就叫 the Holocaust｜首字母大写，是历史上的专有事件，认识就好" data-level="超纲">Holocaust</span> and has helped to give a <span class="tip" data-tip="human face|让人看到真实的面孔｜give a human face to sth = 给一件事一张「人的脸」。几百万人遇难，只是一个数字，读到一个女孩的日记，才让你看到一个具体的、有名有姓的人｜画面感：从「六百万」变成「一个叫安妮的姑娘」">human face</span> to the <span class="tip" data-tip="suffering|苦难，痛苦｜suffer 是「受苦」，名词 suffering = 受的苦。the suffering of the poor 穷人的苦难｜同一家：suffer → suffering，高考常考 suffer from 遭受（疾病、痛苦）：suffer from a cold" data-level="选必">suffering</span> it <span class="tip" data-tip="involved|涉及，包含｜involve = 把……卷进去、牵涉到。the suffering it involved = 这件事里包含的苦难｜it 指 the Holocaust。高考常考：be involved in 参与/卷入，get involved in 参与到……里" data-level="拓展">involved</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Since 1947,</span> <span class="sb-chip sb-core-chip">它是什么</span><span class="sb-core">The Diary of Anne Frank has been one of the most powerful accounts</span> <span class="sb-chip sb-rest-chip">哪方面的</span><span class="sb-rest">of the experience of the Holocaust</span> <span class="sb-chip sb-core-chip">它还做了什么</span><span class="sb-core">and has helped to give a human face to the suffering it involved.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The Diary of Anne Frank has been one of the most powerful accounts</em><span class="arrow">→</span>《安妮日记》一直是最有力的记述之一</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>of the experience of the Holocaust</em><span class="arrow">→</span>是哪方面的记述：大屠杀的经历</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and has helped to give a human face to the suffering it involved</em><span class="arrow">→</span>and 后面是第二件事：还帮助让苦难有了「人的面孔」</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Since 1947</em><span class="arrow">→</span>从 1947 年起</div></div></div><div class="sb-tip">💡 and 前后是两件并排的事，主语只说一次：书 has been ... and has helped ...。碰到一长串 of ... of ...，先跳过，抓住 has been 和 has helped 两个动作。</div></div>
+    <div class="analysis" id="analysis-0"><p>这句话很长，但主干很短：《安妮日记》has been one of the most powerful accounts——一直是最有力的记述之一。of the experience of the Holocaust 说明是哪方面的记述：大屠杀的经历。</p><p>后半句 and has helped to give a human face to the suffering it involved，是并排的第二件事：它还帮助我们看到那场苦难背后真实的人。开头 Since 1947 只是在交代时间：从 1947 年起。</p></div>
+    <span class="sentence" data-idx="1">Although it was written by a young girl in a <span class="tip" data-tip="terrible|可怕的，糟糕的｜terrible 是非常不好的事。a terrible storm 可怕的暴风雨，a terrible situation 糟糕透顶的处境｜口语也说 I feel terrible. 我难受极了。写不好的事，比 bad 更有力">terrible</span> <span class="tip" data-tip="situation|处境，状况｜situation 是你此刻所处的情形。a difficult situation 困难的处境，in this situation 在这种情况下｜作文好用：no matter what situation you are in">situation</span>, it <span class="tip" data-tip="conveys|传达｜convey a message = 把一个信息送到读者那里。像快递：作者把想说的话「运」到你这里｜高考阅读常考：convey 近义 express，tell；convey thanks 表达谢意" data-level="超纲">conveys</span> a message of <span class="tip" data-tip="courage|勇气｜害怕却还是去做，才叫 courage。show courage 表现出勇气，have the courage to do sth 有勇气做某事｜同一家：courage → courageous 勇敢的。作文夸人：with courage and hope">courage</span> and hope.</span>
+    <div class="translation-inline">自1947年以来，《安妮日记》一直是对大屠杀经历最有力的记述之一，并帮助人们看到了那场苦难背后真实的人。虽然它是由一个年轻女孩在可怕的处境中写下的，但它传达的是一种勇气和希望的信息。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Since 1947,</span> <span class="sb-chip sb-core-chip">它是什么</span><span class="sb-core">The Diary of Anne Frank has been one of the most powerful accounts</span> <span class="sb-chip sb-rest-chip">哪方面的</span><span class="sb-rest">of the experience of the Holocaust</span> <span class="sb-chip sb-core-chip">它还做了什么</span><span class="sb-core">and has helped to give a human face to the suffering it involved.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The Diary of Anne Frank has been one of the most powerful accounts</em><span class="arrow">→</span>《安妮日记》一直是最有力的记述之一</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>of the experience of the Holocaust</em><span class="arrow">→</span>是哪方面的记述：大屠杀的经历</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and has helped to give a human face to the suffering it involved</em><span class="arrow">→</span>and 后面是第二件事：还帮助让苦难有了「人的面孔」</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Since 1947</em><span class="arrow">→</span>从 1947 年起</div></div></div><div class="sb-tip">💡 and 前后是两件并排的事，主语只说一次：书 has been ... and has helped ...。碰到一长串 of ... of ...，先跳过，抓住 has been 和 has helped 两个动作。</div></div>
+  </div>
+  <div class="paragraph" id="para-p1">
+    <span class="sentence complex" data-idx="2"><span class="tip" data-tip="Throughout history|纵观历史，在整个历史上｜through 是「穿过」，throughout 是「从头到尾贯穿」。throughout history = 历史上每个时代｜throughout the year 一年到头，throughout the country 全国各地｜作文开头好用：Throughout history, people have ..." data-level="选必">Throughout history</span>, we can find examples of <span class="tip" data-tip="inspiring|鼓舞人心的，激励人的｜inspire 是「激励、给人灵感」，inspiring = 能让人受到鼓舞的。an inspiring story 励志的故事｜同一家：inspire 激励 → inspiring 鼓舞人心的 → inspired 受到鼓舞的。作文写偶像、写榜样时很好用" data-level="选必">inspiring</span> young people who showed <span class="tip" data-tip="courage|勇气｜害怕却还是去做，才叫 courage。show courage 表现出勇气，have the courage to do sth 有勇气做某事｜同一家：courage → courageous 勇敢的。作文夸人：with courage and hope">courage</span> and hope in times of <span class="tip" data-tip="extreme|极度的，极端的｜extreme 是「到了尽头」，不能再多了。extreme cold 极寒，extreme sports 极限运动｜extremely 是它的副词（-ly），后文还会遇到：extremely difficult = 极其困难。同一家：extreme → extremely" data-level="选必">extreme</span> <span class="tip" data-tip="hardship|艰难，困苦｜hard 是「难」，加 -ship 变名词，就像 friend → friendship。times of extreme hardship = 极其艰难的时期｜同一家：hard → hardship。作文里写克服困难：overcome hardship">hardship</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">大背景 · 先跳过</span><span class="sb-ins">Throughout history,</span> <span class="sb-chip sb-core-chip">能找到什么</span><span class="sb-core">we can find examples of inspiring young people</span> <span class="sb-chip sb-rest-chip">这些人怎么样</span><span class="sb-rest">who showed courage and hope</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">in times of extreme hardship.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>we can find examples of inspiring young people</em><span class="arrow">→</span>我们能找到鼓舞人的年轻人的例子</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who showed courage and hope</em><span class="arrow">→</span>who 插进来介绍：这些年轻人表现出勇气和希望</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in times of extreme hardship</em><span class="arrow">→</span>他们是什么时候表现的：极其艰难的时期</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Throughout history</em><span class="arrow">→</span>纵观历史</div></div></div><div class="sb-tip">💡 名词后面跟 who ...，就是在补充介绍这个人：young people who showed courage = 那些表现出勇气的年轻人。先读主干，再回头看 who。</div></div>
+    <div class="analysis" id="analysis-2"><p>主干是：we can find examples of inspiring young people——我们能找到一些鼓舞人的年轻人的例子。who showed courage and hope 是插进来介绍这些年轻人的：他们表现出了勇气和希望。</p><p>最后 in times of extreme hardship 说的是什么时候：在极其艰难的时期。开头 Throughout history 只是说「纵观历史」，是个大背景。</p></div>
+    <span class="sentence" data-idx="3">Anne Frank is one of them.</span>
+    <span class="sentence" data-idx="4">Her diary is one of the most important diaries ever written.</span>
+    <div class="translation-inline">纵观历史，我们能找到一些鼓舞人心的年轻人，他们在极度艰难的时期表现出了勇气和希望。安妮·弗兰克就是其中之一。她的日记是有史以来最重要的日记之一。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">大背景 · 先跳过</span><span class="sb-ins">Throughout history,</span> <span class="sb-chip sb-core-chip">能找到什么</span><span class="sb-core">we can find examples of inspiring young people</span> <span class="sb-chip sb-rest-chip">这些人怎么样</span><span class="sb-rest">who showed courage and hope</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">in times of extreme hardship.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>we can find examples of inspiring young people</em><span class="arrow">→</span>我们能找到鼓舞人的年轻人的例子</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who showed courage and hope</em><span class="arrow">→</span>who 插进来介绍：这些年轻人表现出勇气和希望</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in times of extreme hardship</em><span class="arrow">→</span>他们是什么时候表现的：极其艰难的时期</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Throughout history</em><span class="arrow">→</span>纵观历史</div></div></div><div class="sb-tip">💡 名词后面跟 who ...，就是在补充介绍这个人：young people who showed courage = 那些表现出勇气的年轻人。先读主干，再回头看 who。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="5">Anne was born on 12 June, 1929, in <span class="tip" data-tip="Frankfurt|法兰克福｜德国中西部的一座大城市｜Germany 德国" data-pn="1" data-level="超纲">Frankfurt</span>, Germany.</span>
+    <span class="sentence" data-idx="6">Her family was <span class="tip" data-tip="Jewish|犹太人的｜Jew 是犹太人，Jewish 是形容词「犹太的」。her family was Jewish = 她家是犹太人家庭。犹太人是一个古老的民族，二战时遭到纳粹的迫害｜课文里的 Jews 就是「犹太人们」" data-level="超纲">Jewish</span>.</span>
+    <span class="sentence" data-idx="7">During <span class="tip" data-tip="World War II|第二次世界大战｜1939 年到 1945 年的世界大战，德国是发起方之一｜读作 World War Two" data-pn="1">World War II</span>, they had to live in a secret <span class="tip" data-tip="hiding place|藏身处｜hide 是「躲、藏」，hiding 是它加 -ing，hiding place = 躲起来的地方。secret hiding place = 秘密藏身处｜同一家：hide（躲）→ hid（过去式）→ hidden（过去分词）→ hiding（正在躲）。hide-and-seek 捉迷藏">hiding place</span> to <span class="tip" data-tip="escape|逃脱，躲开｜escape the Nazi Holocaust = 躲开纳粹的大屠杀。escape from prison 从监狱逃出来｜高考常考：escape + 名词，也可以 escape from + 地方。名词也是 escape：a narrow escape 死里逃生" data-level="选必">escape</span> the <span class="tip" data-tip="Nazi|纳粹｜二战时统治德国的政党和它的成员，脚注写：纳粹主义者。他们发动战争，还杀害了大量犹太人｜读作 /ˈnɑːtsi/。the Nazis 纳粹们，Nazi Germany 纳粹德国｜认识就好" data-level="超纲">Nazi</span> <span class="tip" data-tip="Holocaust|大屠杀（专指二战时纳粹杀害犹太人）｜书脚注已经给了意思：大屠杀。第二次世界大战时，德国纳粹有计划地杀害了大约六百万犹太人，这件事就叫 the Holocaust｜首字母大写，是历史上的专有事件，认识就好" data-level="超纲">Holocaust</span>.</span>
+    <span class="sentence" data-idx="8">This was a time when the German <span class="tip" data-tip="Nazis|纳粹分子们｜Nazi 是纳粹，加 s 表示好多个。the German Nazis = 德国的纳粹们，他们当时掌握着德国的权力｜这个词认识就好，读历史类文章会遇到" data-level="超纲">Nazis</span> were <span class="tip" data-tip="killing|杀害｜kill 是「杀、使死亡」，were killing Jews = 当时正在杀犹太人，说的是那段时间一直在发生的事｜同一家：kill → killer 凶手。文中 this was a time when... 说的是「那是一个……的时代」">killing</span> Jews.</span>
+    <span class="sentence" data-idx="9">Around six million Jews died in the <span class="tip" data-tip="Holocaust|大屠杀（专指二战时纳粹杀害犹太人）｜书脚注已经给了意思：大屠杀。第二次世界大战时，德国纳粹有计划地杀害了大约六百万犹太人，这件事就叫 the Holocaust｜首字母大写，是历史上的专有事件，认识就好" data-level="超纲">Holocaust</span>.</span>
+    <div class="translation-inline">安妮1929年6月12日出生在德国的法兰克福。她的家庭是犹太人。第二次世界大战期间，他们不得不住进一个秘密藏身处，以躲避纳粹的大屠杀。那是德国纳粹在杀害犹太人的年代。大屠杀中大约有六百万犹太人死去。</div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="10">Anne’s father was a <span class="tip" data-tip="successful|成功的｜success 成功，加 -ful 变形容词。a successful businessman = 一位成功的商人｜同一家：succeed → success → successful。高考常考：be successful in doing sth 在……方面成功">successful</span> <span class="tip" data-tip="businessman|商人｜business 是生意，man 是人，businessman = 做生意的人，女的叫 businesswoman。business 的读音 /ˈbɪznəs/，别按字母读｜同一家：business 生意 → businessman 商人" data-level="超纲">businessman</span> in Germany.</span>
+    <span class="sentence" data-idx="11">When the Nazis <span class="tip" data-tip="took control of|掌控，控制住｜take control of = 把……抓在手里管起来。the Nazis took control of the country = 纳粹掌握了国家的权力｜高考常考：take control of sth 控制；be in control of 掌管；lose control 失控">took control of</span> the country in 1933, the Frank family moved to <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰首都，以运河闻名｜the Netherlands 荷兰" data-pn="1" data-level="超纲">Amsterdam</span> in the Netherlands.</span>
+    <span class="sentence" data-idx="12">Later, this city became <span class="tip" data-tip="unsafe|不安全的｜safe 是安全的，un- 表示「不」，unsafe = 不安全的。this city became unsafe = 这座城市变得不安全了｜un- 加在形容词前表否定：unhappy 不开心，unfair 不公平，unkind 不友善。同一家：safe → unsafe → safety">unsafe</span>, so Anne’s father <span class="tip" data-tip="prepared|准备，布置好｜prepare 是「准备」，prepared some secret rooms = 把几间秘密的房间准备好了｜高考常考：prepare for 为……做准备，be prepared for 已经准备好。同一家：prepare → preparation 准备">prepared</span> some secret rooms above his offices.</span>
+    <span class="sentence" data-idx="13">On 6 July, 1942, Anne moved into this “secret <span class="tip" data-tip="annexe|附属建筑，后屋｜脚注写：辅楼。就是依附在主楼后面的小楼或隔出来的小房间。the secret annexe = 藏在办公楼后面的秘密房间，外面看不出来｜英式拼写，美国人拼成 annex｜认识就好" data-level="超纲">annexe</span>” with her parents, her <span class="tip" data-tip="older sister|姐姐｜old 加 -er 是「更老的」，older sister = 年纪更大的姐妹，也就是姐姐。younger sister = 妹妹｜英语里 sister 不分姐妹，要说清楚就加 older / younger；older brother 哥哥">older sister</span> <span class="tip" data-tip="Margot|玛戈｜安妮的姐姐，全名 Margot Frank" data-pn="1" data-level="超纲">Margot</span>, and four other <span class="tip" data-tip="Jewish|犹太人的｜Jew 是犹太人，Jewish 是形容词「犹太的」。her family was Jewish = 她家是犹太人家庭。犹太人是一个古老的民族，二战时遭到纳粹的迫害｜课文里的 Jews 就是「犹太人们」" data-level="超纲">Jewish</span> people.</span>
+    <div class="translation-inline">安妮的父亲是德国一位成功的商人。1933年纳粹掌控了这个国家，弗兰克一家搬到了荷兰的阿姆斯特丹。后来，这座城市也变得不安全，于是安妮的父亲在他的办公室上方准备了几间秘密的房间。1942年7月6日，安妮和父母、姐姐玛戈，以及另外四个犹太人，一起搬进了这个“秘密后屋”。</div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="14">The <span class="tip" data-tip="annexe|附属建筑，后屋｜脚注写：辅楼。就是依附在主楼后面的小楼或隔出来的小房间。the secret annexe = 藏在办公楼后面的秘密房间，外面看不出来｜英式拼写，美国人拼成 annex｜认识就好" data-level="超纲">annexe</span> was small and <span class="tip" data-tip="crowded|拥挤的｜crowd 是「人群」，加 -ed 变形容词，crowded = 里面全是人，挤得很。a crowded bus 拥挤的公交车｜想象：八个人挤在几间小屋里，连走路都要小心｜同一家：crowd → crowded" data-level="选必">crowded</span>.</span>
+    <span class="sentence" data-idx="15">Everyone had to be very quiet.</span>
+    <span class="sentence" data-idx="16">They were often hungry and always afraid of being <span class="tip" data-tip="caught|被抓住｜catch 是「抓住」，caught 是它的过去分词。afraid of being caught = 怕被抓到。be caught 被发现、被逮到｜画面：外面一有脚步声，屋里所有人都不敢出声。高考常考：catch 的变化 catch—caught—caught">caught</span>.</span>
+    <span class="sentence" data-idx="17"><span class="tip" data-tip="To keep busy|为了让自己有事做｜To do sth, ... 放在句首，是在说目的：为了……。keep busy = 让自己一直忙着，别闲下来胡思乱想｜在这么憋屈的地方，写日记就是 Anne 给自己找的「事做」。作文好用：To keep fit, I run every morning.">To keep busy</span>, Anne wrote in her diary.</span>
+    <span class="sentence" data-idx="18">She <span class="tip" data-tip="described|描述，描写｜describe = 用话把东西画出来、写出来。described her daily life = 把她每天的生活写了下来｜名词 description 描述。高考写作常用：describe sth in detail 详细描述">described</span> her daily life and her <span class="tip" data-tip="struggles|挣扎，艰难的斗争｜struggle 是「费很大力气去对付困难」。her struggles = 她遇到的种种难处，和内心的挣扎｜搭配：struggle with sth 与……搏斗，struggle for freedom 为自由而奋斗。作文写克服困难很好用" data-level="选必">struggles</span>, but also wrote about her hopes and dreams.</span>
+    <span class="sentence" data-idx="19">“I don’t think of all the <span class="tip" data-tip="misery|不幸，痛苦｜脚注写：不幸。misery 是非常难过、日子很苦的状态。the misery = 那些苦难的事｜形容词 miserable 悲惨的。同一家：misery → miserable。她的意思是：我不盯着苦的地方看" data-level="超纲">misery</span>,” she wrote, “but of the <span class="tip" data-tip="beauty|美，美好的东西｜beautiful 你认识，beauty 是它的名词，意思是「美、美好」。the beauty that still remains = 世界上仍然留下的美好｜画面：窗外的树、天空，都是她眼里的美。同一家：beauty → beautiful" data-level="拓展">beauty</span> that still <span class="tip" data-tip="remains|仍然存在，剩下｜remain = 留下来、还在。the beauty that still remains = 仍然留下来的美好｜remain + 形容词 = 保持某种状态：remain calm 保持冷静。高考常考：remain = stay">remains</span>.”</span>
+    <div class="translation-inline">后屋又小又拥挤。每个人都必须非常安静。他们常常挨饿，而且总是害怕被抓。为了让自己有事可做，安妮在日记里写作。她描述了自己的日常生活和种种艰难，也写下了她的希望和梦想。“我不去想所有的苦难，”她写道，“而是想那些依然留存的美好。”</div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="20">The family was <span class="tip" data-tip="in hiding|躲藏着｜in hiding = 处在躲藏的状态，不敢露面。the family was in hiding for two years = 一家人躲了两年｜hide（躲）→ hid → hidden → hiding 是一家。life in hiding 躲藏的日子">in hiding</span> for two years.</span>
+    <span class="sentence" data-idx="21">During that time, Anne kept a diary and wrote in it almost every day.</span>
+    <span class="sentence" data-idx="22">On 4 August, 1944, the <span class="tip" data-tip="annexe|附属建筑，后屋｜脚注写：辅楼。就是依附在主楼后面的小楼或隔出来的小房间。the secret annexe = 藏在办公楼后面的秘密房间，外面看不出来｜英式拼写，美国人拼成 annex｜认识就好" data-level="超纲">annexe</span> was <span class="tip" data-tip="discovered|被发现｜discover 是「发现」，dis-（去掉）+ cover（盖住）= 把盖子掀开 = 发现。the annexe was discovered = 藏身的地方被发现了｜名词 discovery 发现。高考常考：discover 发现原本就在那里的东西，invent 发明新东西">discovered</span> and everyone <span class="tip" data-tip="hiding there|躲在那里的｜hiding 是 hide（躲）的 -ing 形式，everyone hiding there = 每一个躲在那里的人｜hide → hid → hidden → hiding 是一家，here 放后面，是在说明是「哪些人」">hiding there</span> were sent to <span class="tip" data-tip="labour camps|劳改营，劳动营｜labour 是「劳动」，camp 是「营地」，脚注写：劳改营。纳粹把犹太人关进去强迫干活，条件极差｜labour 是英式拼写，美国拼 labor。Labour Day 是劳动节｜camp 你熟悉：summer camp 夏令营" data-level="拓展">labour camps</span>.</span>
+    <span class="sentence" data-idx="23">Anne and her sister Margot died in a German <span class="tip" data-tip="camp|营地，集中营｜camp 一般是「露营地」，这里是纳粹关人的营地。a German camp = 德国的一个营地（就是前面说的劳改营）｜camp 还能当动词：go camping 去露营">camp</span> in March 1945.</span>
+    <span class="sentence complex" data-idx="24">Of all the people who <span class="tip" data-tip="had hidden|（之前）躲着｜hide 的变化：hide（躲）→ hid → hidden。had hidden = 在那之前一直躲着。the people who had hidden = 那些躲过的人｜同一家：hide → hid → hidden → hiding">had hidden</span> in the <span class="tip" data-tip="annexe|附属建筑，后屋｜脚注写：辅楼。就是依附在主楼后面的小楼或隔出来的小房间。the secret annexe = 藏在办公楼后面的秘密房间，外面看不出来｜英式拼写，美国人拼成 annex｜认识就好" data-level="超纲">annexe</span>, only <span class="tip" data-tip="Otto Frank|奥托·弗兰克｜安妮的爸爸" data-pn="1" data-level="超纲">Otto Frank</span>, Anne’s father, <span class="tip" data-tip="survived|幸存，活下来｜sur- 有「越过」的意思，vive 是「活」，survive = 活着越过危险。only Otto Frank survived = 只有 Otto 活了下来｜名词 survivor 幸存者，survive 后面可以直接接灾难：survive the war 在战争中活下来。同一家：survive → survivor" data-level="选必">survived</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">在谁当中 · 先跳过</span><span class="sb-ins">Of all the people who had hidden in the annexe,</span> <span class="sb-chip sb-core-chip">只有谁</span><span class="sb-core">only Otto Frank,</span> <span class="sb-chip sb-ins-chip">补充身份</span><span class="sb-ins">Anne’s father,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">survived.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>only Otto Frank survived</em><span class="arrow">→</span>只有 Otto Frank 活了下来</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>Anne’s father</em><span class="arrow">→</span>逗号中间是补充：他是安妮的爸爸</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Of all the people who had hidden in the annexe</em><span class="arrow">→</span>在所有躲在后屋的人里</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>who had hidden in the annexe</em><span class="arrow">→</span>who 后面说明是哪些人：躲在那里的人</div></div></div><div class="sb-tip">💡 Of all ... , only ... 是「在所有……当中，只有……」，先划范围，再说结果。两个逗号夹住的一小段，多半是补充说明，可以先跳过。</div></div>
+    <div class="analysis" id="analysis-24"><p>先抓主干：only Otto Frank survived——只有 Otto 活了下来。中间 Anne’s father 是在补一句：他是安妮的爸爸，前后有逗号，读的时候可以先跳过。</p><p>开头 Of all the people who had hidden in the annexe，意思是「在所有躲在那间后屋里的人当中」，who had hidden in the annexe 是在说明是哪些人。这个 Of all ... 是在划范围：从这些人里挑出结果。</p></div>
+    <div class="translation-inline">这家人躲藏了两年。在这期间，安妮几乎每天都写日记。1944年8月4日，后屋被发现了，躲在里面的所有人都被送去了劳改营。安妮和姐姐玛戈于1945年3月死在德国的一个集中营里。在所有躲在后屋的人当中，只有安妮的父亲奥托·弗兰克活了下来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">在谁当中 · 先跳过</span><span class="sb-ins">Of all the people who had hidden in the annexe,</span> <span class="sb-chip sb-core-chip">只有谁</span><span class="sb-core">only Otto Frank,</span> <span class="sb-chip sb-ins-chip">补充身份</span><span class="sb-ins">Anne’s father,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">survived.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>only Otto Frank survived</em><span class="arrow">→</span>只有 Otto Frank 活了下来</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>Anne’s father</em><span class="arrow">→</span>逗号中间是补充：他是安妮的爸爸</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Of all the people who had hidden in the annexe</em><span class="arrow">→</span>在所有躲在后屋的人里</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>who had hidden in the annexe</em><span class="arrow">→</span>who 后面说明是哪些人：躲在那里的人</div></div></div><div class="sb-tip">💡 Of all ... , only ... 是「在所有……当中，只有……」，先划范围，再说结果。两个逗号夹住的一小段，多半是补充说明，可以先跳过。</div></div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="25">Anne’s diary was <span class="tip" data-tip="discovered|被发现｜discover 是「发现」，dis-（去掉）+ cover（盖住）= 把盖子掀开 = 发现。the annexe was discovered = 藏身的地方被发现了｜名词 discovery 发现。高考常考：discover 发现原本就在那里的东西，invent 发明新东西">discovered</span> by friends and <span class="tip" data-tip="returned|归还，送回｜return 常用的意思是「回来」，这里是「把东西还回去」。returned to Otto Frank = 被送还给 Otto｜return sth to sb 把东西还给某人，return home 回家。高考常考：return 的这两个用法">returned</span> to Otto Frank after the war.</span>
+    <span class="sentence" data-idx="26">The diary was <span class="tip" data-tip="originally|原来，起初｜origin 是「起源」，original 是「最初的」，加 -ly 变 originally = 最初是……。originally written in Dutch = 一开始是用荷兰语写的｜同一家：origin → original → originally。后面常有「后来变了」" data-level="选必">originally</span> written in <span class="tip" data-tip="Dutch|荷兰语，荷兰的｜Dutch 既是「荷兰语」，也是「荷兰人的」。Anne 家搬到荷兰，所以用荷兰语写日记｜the Dutch 荷兰人，Holland 荷兰（俗称）。认识就好">Dutch</span>.</span>
+    <span class="sentence" data-idx="27">Since then, it has been <span class="tip" data-tip="published|出版，发表｜publish = 把书、文章印出来给大家看。published in 67 languages = 被翻译成 67 种语言出版｜名词 publisher 出版社。高考常考：be published 被出版，publish a book 出一本书。同一家：publish → publisher" data-level="选必">published</span> in <span class="tip" data-tip="at least|至少｜least 是「最少」，at least 67 = 最少 67 种，说不定更多。at least 也能说「至少」：at least once a week 一周至少一次｜反义：at most 至多。作文写数据很好用">at least</span> 67 languages and 31 million <span class="tip" data-tip="copies|（书的）册，本｜copy 作名词，指同一本书印出来的「一本」。31 million copies have been sold = 卖出了三千一百万本｜copy 还能是复印、复制：make a copy。copy 变复数：y 变 ies">copies</span> have been sold.</span>
+    <span class="sentence" data-idx="28">The English <span class="tip" data-tip="version|版本，译本｜同一本书有不同的样子，就是不同的 version。the English version = 英文版｜the Chinese version 中文版，a new version 新版本。高考常考：version 常指某种语言的版本" data-level="拓展">version</span> is called The Diary of a Young Girl.</span>
+    <span class="sentence" data-idx="29">Today, the <span class="tip" data-tip="annexe|附属建筑，后屋｜脚注写：辅楼。就是依附在主楼后面的小楼或隔出来的小房间。the secret annexe = 藏在办公楼后面的秘密房间，外面看不出来｜英式拼写，美国人拼成 annex｜认识就好" data-level="超纲">annexe</span> building in Amsterdam where Anne and her family hid is a <span class="tip" data-tip="museum|博物馆｜把有历史价值的东西放在里面给人看的地方。science museum 科学馆，visit a museum 参观博物馆｜这里 annexe 变成了博物馆：当年躲人的地方，现在让世界来参观、记住这段历史">museum</span> called <span class="tip" data-tip="Anne Frank House|安妮·弗兰克之家｜阿姆斯特丹的一座博物馆" data-pn="1" data-level="超纲">Anne Frank House</span>.</span>
+    <div class="translation-inline">安妮的日记被朋友们发现，并在战后交还给了奥托·弗兰克。这本日记最初是用荷兰语写的。自那以后，它已经被翻译成至少67种语言出版，售出了3100万册。英文版叫《一个年轻女孩的日记》。如今，阿姆斯特丹那座安妮一家曾经藏身的后屋建筑，成了一座叫“安妮·弗兰克之家”的博物馆。</div>
+  </div>
+  <div class="paragraph" id="para-p7">
+    <span class="sentence" data-idx="30">Although Anne’s life in hiding was <span class="tip" data-tip="extremely|极其，非常｜extreme（极度的）加 -ly 变副词，extremely difficult = 极其困难。比 very 更强｜同一家：extreme → extremely。作文好用：It is extremely important to ..." data-level="选必">extremely</span> difficult, her diary <span class="tip" data-tip="reveals|显示出，透露｜reveal = 把盖着的东西掀开给你看。her diary reveals her positive attitude = 日记让你看出她积极的态度｜高考阅读常考：reveal 近义 show" data-level="选必">reveals</span> her <span class="tip" data-tip="positive|积极的，乐观的｜positive attitude = 积极的态度。be positive about sth 对……有信心｜反义：negative 消极的。同一家：positive ↔ negative。作文里写「态度」「想法」都用：Be positive!" data-level="选必">positive</span> <span class="tip" data-tip="attitude|态度｜对一件事的看法和做法。a positive attitude 积极的态度，change your attitude to sth 改变对……的态度｜高考作文常见：attitude to / towards，后面用 to，不用 for" data-level="选必">attitude</span>.</span>
+    <span class="sentence" data-idx="31">For example, in 1944, she wrote, “<span class="tip" data-tip="In spite of everything|尽管发生了这一切｜in spite of = 尽管，后面接名词或 everything。尽管躲藏、挨饿、害怕，她还是相信……｜同义：despite。作文好用：In spite of the rain, we went hiking. 一出现 in spite of，后面一定有转弯：but 的意思" data-level="超纲">In spite of everything</span> I still believe that people are really <span class="tip" data-tip="good at heart|心地善良，本性是好的｜heart 是心，good at heart = 骨子里是好的，表面可能有缺点。She is rough, but good at heart. 她很凶，但心地善良｜Anne 的意思：不管人们做了多可怕的事，我还是相信人本质是好的">good at heart</span>.”</span>
+    <div class="translation-inline">虽然安妮躲藏的生活极其艰难，但她的日记显示出她积极的态度。例如，1944年她写道：“尽管发生了这一切，我仍然相信人们的本性是善良的。”</div>
+  </div>
+  <div class="paragraph" id="para-p8">
+    <span class="sentence" data-idx="32">Anne Frank’s diary has <span class="tip" data-tip="inspired|鼓舞，激励｜inspire sb = 给某人力量和灵感。has inspired teenagers everywhere = 激励了各地的青少年｜inspire 家族：inspire 激励 → inspiring 鼓舞人心的 → inspiration 灵感。作文写偶像：She inspired me to ..." data-level="选必">inspired</span> teenagers everywhere.</span>
+    <span class="sentence complex" data-idx="33">“The good news,” she wrote, “is that you don’t know how great you can be, how much you can love, what you can <span class="tip" data-tip="accomplish|完成，做成｜脚注写：完成。accomplish a goal = 实现目标，accomplish a task 完成任务｜名词 accomplishment 成就。比 finish 更强调「做成了一件了不起的事」。作文里写目标可以用" data-level="超纲">accomplish</span>, and what your <span class="tip" data-tip="potential|潜力，潜能｜你身上还没用出来的力量。what your potential is = 你到底有多大潜力｜高考常考：reach your full potential 发挥出全部潜力，a potential problem 潜在的问题。超纲词，但在作文里很好用" data-level="拓展">potential</span> is!”</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">好消息是</span><span class="sb-core">“The good news,” she wrote, “is that</span> <span class="sb-chip sb-core-chip">你不知道</span><span class="sb-core">you don’t know</span> <span class="sb-chip sb-rest-chip">三个并排的</span><span class="sb-rest">how great you can be, how much you can love, what you can accomplish, and what your potential is!”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The good news is that you don't know ...</em><span class="arrow">→</span>好消息是，你不知道……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how great you can be</em><span class="arrow">→</span>第一样你不知道：自己能多优秀</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>how much you can love</em><span class="arrow">→</span>第二样：自己能爱多深</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>what you can accomplish, and what your potential is</em><span class="arrow">→</span>第三、四样：能做成什么、潜力有多大</div></div></div><div class="sb-tip">💡 she wrote 夹在引语中间，是在交代「谁说的」，读的时候直接跳过。know 后面跟了一串 how / what 的小句子，用逗号并排，都是「你不知道的事」。</div></div>
+    <div class="analysis" id="analysis-33"><p>开头 The good news 加 she wrote，是在说「她写道：好消息是……」。真正的内容在 is that 后面：you don’t know how great you can be，你不知道自己能有多棒。</p><p>后面的 how much you can love、what you can accomplish、what your potential is，是并排的三个小问题，意思都是「你不知道……」：你能爱得多深、能做成什么、你的潜力有多大。</p></div>
+    <div class="translation-inline">安妮·弗兰克的日记激励了世界各地的青少年。她写道：“好消息是，你不知道自己能有多棒，能爱得多深，能完成什么，你的潜力有多大！”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">好消息是</span><span class="sb-core">“The good news,” she wrote, “is that</span> <span class="sb-chip sb-core-chip">你不知道</span><span class="sb-core">you don’t know</span> <span class="sb-chip sb-rest-chip">三个并排的</span><span class="sb-rest">how great you can be, how much you can love, what you can accomplish, and what your potential is!”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The good news is that you don't know ...</em><span class="arrow">→</span>好消息是，你不知道……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how great you can be</em><span class="arrow">→</span>第一样你不知道：自己能多优秀</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>how much you can love</em><span class="arrow">→</span>第二样：自己能爱多深</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>what you can accomplish, and what your potential is</em><span class="arrow">→</span>第三、四样：能做成什么、潜力有多大</div></div></div><div class="sb-tip">💡 she wrote 夹在引语中间，是在交代「谁说的」，读的时候直接跳过。know 后面跟了一串 how / what 的小句子，用逗号并排，都是「你不知道的事」。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（37个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="terrible" onclick="vocabClick(this.dataset.w)">terrible</span>
+          <span class="vocab-meaning">可怕的，糟糕的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">terrible 是非常不好的事。a terrible storm 可怕的暴风雨，a terrible situation 糟糕透顶的处境<br>口语也说 I feel terrible. 我难受极了。写不好的事，比 bad 更有力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="situation" onclick="vocabClick(this.dataset.w)">situation</span>
+          <span class="vocab-meaning">处境，状况</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">situation 是你此刻所处的情形。a difficult situation 困难的处境，in this situation 在这种情况下<br>作文好用：no matter what situation you are in</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="courage" onclick="vocabClick(this.dataset.w)">courage</span>
+          <span class="vocab-meaning">勇气</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">害怕却还是去做，才叫 courage。show courage 表现出勇气，have the courage to do sth 有勇气做某事<br>同一家：courage → courageous 勇敢的。作文夸人：with courage and hope</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hardship" onclick="vocabClick(this.dataset.w)">hardship</span>
+          <span class="vocab-meaning">艰难，困苦</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hard 是「难」，加 -ship 变名词，就像 friend → friendship。times of extreme hardship = 极其艰难的时期<br>同一家：hard → hardship。作文里写克服困难：overcome hardship</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="killing" onclick="vocabClick(this.dataset.w)">killing</span>
+          <span class="vocab-meaning">杀害</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">kill 是「杀、使死亡」，were killing Jews = 当时正在杀犹太人，说的是那段时间一直在发生的事<br>同一家：kill → killer 凶手。文中 this was a time when... 说的是「那是一个……的时代」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="successful" onclick="vocabClick(this.dataset.w)">successful</span>
+          <span class="vocab-meaning">成功的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">success 成功，加 -ful 变形容词。a successful businessman = 一位成功的商人<br>同一家：succeed → success → successful。高考常考：be successful in doing sth 在……方面成功</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unsafe" onclick="vocabClick(this.dataset.w)">unsafe</span>
+          <span class="vocab-meaning">不安全的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">safe 是安全的，un- 表示「不」，unsafe = 不安全的。this city became unsafe = 这座城市变得不安全了<br>un- 加在形容词前表否定：unhappy 不开心，unfair 不公平，unkind 不友善。同一家：safe → unsafe → safety</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prepared" onclick="vocabClick(this.dataset.w)">prepared</span>
+          <span class="vocab-meaning">准备，布置好</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">prepare 是「准备」，prepared some secret rooms = 把几间秘密的房间准备好了<br>高考常考：prepare for 为……做准备，be prepared for 已经准备好。同一家：prepare → preparation 准备</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="caught" onclick="vocabClick(this.dataset.w)">caught</span>
+          <span class="vocab-meaning">被抓住</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">catch 是「抓住」，caught 是它的过去分词。afraid of being caught = 怕被抓到。be caught 被发现、被逮到<br>画面：外面一有脚步声，屋里所有人都不敢出声。高考常考：catch 的变化 catch—caught—caught</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="described" onclick="vocabClick(this.dataset.w)">described</span>
+          <span class="vocab-meaning">描述，描写</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">describe = 用话把东西画出来、写出来。described her daily life = 把她每天的生活写了下来<br>名词 description 描述。高考写作常用：describe sth in detail 详细描述</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="remains" onclick="vocabClick(this.dataset.w)">remains</span>
+          <span class="vocab-meaning">仍然存在，剩下</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">remain = 留下来、还在。the beauty that still remains = 仍然留下来的美好<br>remain + 形容词 = 保持某种状态：remain calm 保持冷静。高考常考：remain = stay</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="discovered" onclick="vocabClick(this.dataset.w)">discovered</span>
+          <span class="vocab-meaning">被发现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">discover 是「发现」，dis-（去掉）+ cover（盖住）= 把盖子掀开 = 发现。the annexe was discovered = 藏身的地方被发现了<br>名词 discovery 发现。高考常考：discover 发现原本就在那里的东西，invent 发明新东西</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="camp" onclick="vocabClick(this.dataset.w)">camp</span>
+          <span class="vocab-meaning">营地，集中营</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">camp 一般是「露营地」，这里是纳粹关人的营地。a German camp = 德国的一个营地（就是前面说的劳改营）<br>camp 还能当动词：go camping 去露营</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="returned" onclick="vocabClick(this.dataset.w)">returned</span>
+          <span class="vocab-meaning">归还，送回</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">return 常用的意思是「回来」，这里是「把东西还回去」。returned to Otto Frank = 被送还给 Otto<br>return sth to sb 把东西还给某人，return home 回家。高考常考：return 的这两个用法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Dutch" onclick="vocabClick(this.dataset.w)">Dutch</span>
+          <span class="vocab-meaning">荷兰语，荷兰的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Dutch 既是「荷兰语」，也是「荷兰人的」。Anne 家搬到荷兰，所以用荷兰语写日记<br>the Dutch 荷兰人，Holland 荷兰（俗称）。认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="copies" onclick="vocabClick(this.dataset.w)">copies</span>
+          <span class="vocab-meaning">（书的）册，本</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">copy 作名词，指同一本书印出来的「一本」。31 million copies have been sold = 卖出了三千一百万本<br>copy 还能是复印、复制：make a copy。copy 变复数：y 变 ies</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="museum" onclick="vocabClick(this.dataset.w)">museum</span>
+          <span class="vocab-meaning">博物馆</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">把有历史价值的东西放在里面给人看的地方。science museum 科学馆，visit a museum 参观博物馆<br>这里 annexe 变成了博物馆：当年躲人的地方，现在让世界来参观、记住这段历史</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="powerful" onclick="vocabClick(this.dataset.w)">powerful</span>
+          <span class="vocab-meaning">有力量的，震撼人心的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">power 是力量，加 -ful（充满……的）= 充满力量的。a powerful speech 有感染力的演讲<br>这里不是肌肉有力，而是这本书读完很震撼<br>同一家：power → powerful，反义 powerless 无力的（-less = 没有）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accounts" onclick="vocabClick(this.dataset.w)">accounts</span>
+          <span class="vocab-meaning">叙述，记述</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">account 最常见是「账户」，但这里是「一段说法、一份记录」：an account of the war = 对那场战争的叙述<br>高考阅读里常见：a first-hand account 亲身经历的记述<br>别被「账户」带偏，看后面接 of + 事情</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suffering" onclick="vocabClick(this.dataset.w)">suffering</span>
+          <span class="vocab-meaning">苦难，痛苦</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">suffer 是「受苦」，名词 suffering = 受的苦。the suffering of the poor 穷人的苦难<br>同一家：suffer → suffering，高考常考 suffer from 遭受（疾病、痛苦）：suffer from a cold</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="inspiring" onclick="vocabClick(this.dataset.w)">inspiring</span>
+          <span class="vocab-meaning">鼓舞人心的，激励人的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">inspire 是「激励、给人灵感」，inspiring = 能让人受到鼓舞的。an inspiring story 励志的故事<br>同一家：inspire 激励 → inspiring 鼓舞人心的 → inspired 受到鼓舞的。作文写偶像、写榜样时很好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extreme" onclick="vocabClick(this.dataset.w)">extreme</span>
+          <span class="vocab-meaning">极度的，极端的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extreme 是「到了尽头」，不能再多了。extreme cold 极寒，extreme sports 极限运动<br>extremely 是它的副词（-ly），后文还会遇到：extremely difficult = 极其困难。同一家：extreme → extremely</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="escape" onclick="vocabClick(this.dataset.w)">escape</span>
+          <span class="vocab-meaning">逃脱，躲开</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">escape the Nazi Holocaust = 躲开纳粹的大屠杀。escape from prison 从监狱逃出来<br>高考常考：escape + 名词，也可以 escape from + 地方。名词也是 escape：a narrow escape 死里逃生</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crowded" onclick="vocabClick(this.dataset.w)">crowded</span>
+          <span class="vocab-meaning">拥挤的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">crowd 是「人群」，加 -ed 变形容词，crowded = 里面全是人，挤得很。a crowded bus 拥挤的公交车<br>想象：八个人挤在几间小屋里，连走路都要小心<br>同一家：crowd → crowded</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="struggles" onclick="vocabClick(this.dataset.w)">struggles</span>
+          <span class="vocab-meaning">挣扎，艰难的斗争</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">struggle 是「费很大力气去对付困难」。her struggles = 她遇到的种种难处，和内心的挣扎<br>搭配：struggle with sth 与……搏斗，struggle for freedom 为自由而奋斗。作文写克服困难很好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="survived" onclick="vocabClick(this.dataset.w)">survived</span>
+          <span class="vocab-meaning">幸存，活下来</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">sur- 有「越过」的意思，vive 是「活」，survive = 活着越过危险。only Otto Frank survived = 只有 Otto 活了下来<br>名词 survivor 幸存者，survive 后面可以直接接灾难：survive the war 在战争中活下来。同一家：survive → survivor</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="originally" onclick="vocabClick(this.dataset.w)">originally</span>
+          <span class="vocab-meaning">原来，起初</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">origin 是「起源」，original 是「最初的」，加 -ly 变 originally = 最初是……。originally written in Dutch = 一开始是用荷兰语写的<br>同一家：origin → original → originally。后面常有「后来变了」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="published" onclick="vocabClick(this.dataset.w)">published</span>
+          <span class="vocab-meaning">出版，发表</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">publish = 把书、文章印出来给大家看。published in 67 languages = 被翻译成 67 种语言出版<br>名词 publisher 出版社。高考常考：be published 被出版，publish a book 出一本书。同一家：publish → publisher</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extremely" onclick="vocabClick(this.dataset.w)">extremely</span>
+          <span class="vocab-meaning">极其，非常</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extreme（极度的）加 -ly 变副词，extremely difficult = 极其困难。比 very 更强<br>同一家：extreme → extremely。作文好用：It is extremely important to ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reveals" onclick="vocabClick(this.dataset.w)">reveals</span>
+          <span class="vocab-meaning">显示出，透露</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">reveal = 把盖着的东西掀开给你看。her diary reveals her positive attitude = 日记让你看出她积极的态度<br>高考阅读常考：reveal 近义 show</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="positive" onclick="vocabClick(this.dataset.w)">positive</span>
+          <span class="vocab-meaning">积极的，乐观的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">positive attitude = 积极的态度。be positive about sth 对……有信心<br>反义：negative 消极的。同一家：positive ↔ negative。作文里写「态度」「想法」都用：Be positive!</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attitude" onclick="vocabClick(this.dataset.w)">attitude</span>
+          <span class="vocab-meaning">态度</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">对一件事的看法和做法。a positive attitude 积极的态度，change your attitude to sth 改变对……的态度<br>高考作文常见：attitude to / towards，后面用 to，不用 for</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="inspired" onclick="vocabClick(this.dataset.w)">inspired</span>
+          <span class="vocab-meaning">鼓舞，激励</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">inspire sb = 给某人力量和灵感。has inspired teenagers everywhere = 激励了各地的青少年<br>inspire 家族：inspire 激励 → inspiring 鼓舞人心的 → inspiration 灵感。作文写偶像：She inspired me to ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="involved" onclick="vocabClick(this.dataset.w)">involved</span>
+          <span class="vocab-meaning">涉及，包含</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">involve = 把……卷进去、牵涉到。the suffering it involved = 这件事里包含的苦难<br>it 指 the Holocaust。高考常考：be involved in 参与/卷入，get involved in 参与到……里</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="beauty" onclick="vocabClick(this.dataset.w)">beauty</span>
+          <span class="vocab-meaning">美，美好的东西</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">beautiful 你认识，beauty 是它的名词，意思是「美、美好」。the beauty that still remains = 世界上仍然留下的美好<br>画面：窗外的树、天空，都是她眼里的美。同一家：beauty → beautiful</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="version" onclick="vocabClick(this.dataset.w)">version</span>
+          <span class="vocab-meaning">版本，译本</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">同一本书有不同的样子，就是不同的 version。the English version = 英文版<br>the Chinese version 中文版，a new version 新版本。高考常考：version 常指某种语言的版本</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="potential" onclick="vocabClick(this.dataset.w)">potential</span>
+          <span class="vocab-meaning">潜力，潜能</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">你身上还没用出来的力量。what your potential is = 你到底有多大潜力<br>高考常考：reach your full potential 发挥出全部潜力，a potential problem 潜在的问题。超纲词，但在作文里很好用</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清时间线</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：读人物介绍类文章，先画时间线<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一篇人物介绍加日记摘录，没有考题。高考阅读里常有这类文章，爱考「某事发生在哪一年」「谁做了什么」「作者对她什么态度」。读的时候可以做这 3 件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 把年份和事情配成对。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">1929 出生，1933 搬家到阿姆斯特丹，1942 躲进后屋，1944 被发现，1945 去世，1947 日记出版。每个数字后面都是一件事，细节题就是在问这些配对，读完自己默写一遍时间线最快。</p>
+    <p style="margin-bottom:6px;"><strong>② 注意 Although / In spite of 后面的转弯。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">Although Anne’s life in hiding was extremely difficult, her diary reveals her positive attitude——前半句说难，后半句才是作者想强调的：她很乐观。「前面让步，后面才是重点」，是高考推断作者观点最常用的信号。</p>
+    <p style="margin-bottom:6px;"><strong>③ 引语是作者的「证据」。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">文章先说「她态度积极」，再用 “In spite of everything I still believe...” 来证明。先下结论，再给引语当证据，题目问「哪句话能说明她的态度」，答案就在引语里。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Throughout history, ...</div><div class="writing-phrase-cn">纵观历史，……</div><div class="writing-phrase-src">原句：<em>Throughout history, we can find examples of inspiring young people ...</em></div><div class="writing-phrase-use">作文套用：Throughout history, <em>people have used stories to pass on wisdom</em>. 议论文开头用它引出话题，比 in the past 高级。</div></div><div class="writing-phrase"><div class="writing-phrase-en">in times of ...</div><div class="writing-phrase-cn">在……的时期/时候</div><div class="writing-phrase-src">原句：<em>who showed courage and hope in times of extreme hardship</em></div><div class="writing-phrase-use">作文套用：Friends show their true value <em>in times of trouble</em>. 说「在困难时」用 in times of，作文里很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Although ..., ...</div><div class="writing-phrase-cn">虽然……，但是……（让步）</div><div class="writing-phrase-src">原句：<em>Although it was written by a young girl in a terrible situation, it conveys a message of courage and hope.</em></div><div class="writing-phrase-use">作文套用：<em>Although</em> I was nervous, I gave the speech. 汉语「虽然……但是……」，英语只用其中一个：用了 Although 就别再写 but。</div></div><div class="writing-phrase"><div class="writing-phrase-en">To keep busy, ...</div><div class="writing-phrase-cn">为了……，（主句）</div><div class="writing-phrase-src">原句：<em>To keep busy, Anne wrote in her diary.</em></div><div class="writing-phrase-use">作文套用：<em>To improve my English</em>, I read aloud every morning. 把目的放在句首，比 In order to 简洁，建议信里解释「为什么这么做」很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In spite of ..., ...</div><div class="writing-phrase-cn">尽管……，（还是……）</div><div class="writing-phrase-src">原句：<em>In spite of everything I still believe that people are really good at heart.</em></div><div class="writing-phrase-use">作文套用：<em>In spite of the heavy rain</em>, we finished the game. 后面接名词，不接句子；和 despite 是一个意思。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... has inspired sb</div><div class="writing-phrase-cn">……激励了某人</div><div class="writing-phrase-src">原句：<em>Anne Frank’s diary has inspired teenagers everywhere.</em></div><div class="writing-phrase-use">作文套用：Her story has <em>inspired me to</em> work harder. 写偶像、榜样对自己的影响，用 inspire sb to do sth 一句就够。</div></div><div class="writing-phrase"><div class="writing-phrase-en">one of the most ... ever + 过去分词</div><div class="writing-phrase-cn">有史以来最……之一</div><div class="writing-phrase-src">原句：<em>Her diary is one of the most important diaries ever written.</em></div><div class="writing-phrase-use">作文套用：It is one of the most <em>moving</em> films I have ever seen. 夸一本书、一部电影、一个人，用这个最高级句型很稳。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Although</span><span class="conn-item">Later</span><span class="conn-item">so</span><span class="conn-item">but also</span><span class="conn-item">Since then</span><span class="conn-item">For example</span><span class="conn-item">In spite of everything</span><div class="conn-note">Later / Since then 带时间往前走，so 说结果，but also 加一层，For example 举例，Although / In spite of 先让步再转弯。作文里把 and / but 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Since 1947, The Diary of Anne Frank has been one of the most powerful accounts of the experience of the Holocaust and has helped to give a human face to the suffering it involved.",
+  "Although it was written by a young girl in a terrible situation, it conveys a message of courage and hope.",
+  "Throughout history, we can find examples of inspiring young people who showed courage and hope in times of extreme hardship.",
+  "Anne Frank is one of them.",
+  "Her diary is one of the most important diaries ever written.",
+  "Anne was born on 12 June, 1929, in Frankfurt, Germany.",
+  "Her family was Jewish.",
+  "During World War II, they had to live in a secret hiding place to escape the Nazi Holocaust.",
+  "This was a time when the German Nazis were killing Jews.",
+  "Around six million Jews died in the Holocaust.",
+  "Anne’s father was a successful businessman in Germany.",
+  "When the Nazis took control of the country in 1933, the Frank family moved to Amsterdam in the Netherlands.",
+  "Later, this city became unsafe, so Anne’s father prepared some secret rooms above his offices.",
+  "On 6 July, 1942, Anne moved into this “secret annexe” with her parents, her older sister Margot, and four other Jewish people.",
+  "The annexe was small and crowded.",
+  "Everyone had to be very quiet.",
+  "They were often hungry and always afraid of being caught.",
+  "To keep busy, Anne wrote in her diary.",
+  "She described her daily life and her struggles, but also wrote about her hopes and dreams.",
+  "“I don’t think of all the misery,” she wrote, “but of the beauty that still remains.”",
+  "The family was in hiding for two years.",
+  "During that time, Anne kept a diary and wrote in it almost every day.",
+  "On 4 August, 1944, the annexe was discovered and everyone hiding there were sent to labour camps.",
+  "Anne and her sister Margot died in a German camp in March 1945.",
+  "Of all the people who had hidden in the annexe, only Otto Frank, Anne’s father, survived.",
+  "Anne’s diary was discovered by friends and returned to Otto Frank after the war.",
+  "The diary was originally written in Dutch.",
+  "Since then, it has been published in at least 67 languages and 31 million copies have been sold.",
+  "The English version is called The Diary of a Young Girl.",
+  "Today, the annexe building in Amsterdam where Anne and her family hid is a museum called Anne Frank House.",
+  "Although Anne’s life in hiding was extremely difficult, her diary reveals her positive attitude.",
+  "For example, in 1944, she wrote, “In spite of everything I still believe that people are really good at heart.”",
+  "Anne Frank’s diary has inspired teenagers everywhere.",
+  "“The good news,” she wrote, “is that you don’t know how great you can be, how much you can love, what you can accomplish, and what your potential is!”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B2U6RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu2_b2u6rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu2_b2u6rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu2_b2u6rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

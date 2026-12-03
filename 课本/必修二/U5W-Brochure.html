@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修二 · Unit 5 · A Brochure</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修二 · Unit 5 · A Brochure</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第二册 · Unit 5 Humans and Nature · 写作范文</div>
+  <div class="passage-subtitle">A Brochure</div>
+
+  <div class="paragraph" id="para-title">
+    <span class="sentence" data-idx="0">How to <span class="tip" data-tip="Survive|（在危险中）活下来，幸存｜survive an earthquake = 在地震中活下来。看到 how to survive 就知道：这是教你怎么保命的指南｜名词 survival 生存。同一家：survive → survival。作文好用：survive in the wild 在野外生存" data-level="选必">Survive</span> an <span class="tip" data-tip="Earthquake|地震｜earth 是「大地」，quake 是「发抖」，earthquake = 大地在发抖 = 地震。后面你会看到单独的 quake，意思一样，是短的说法｜同类：flood 洪水，fire 火灾，都是 disaster（灾难）">Earthquake</span></span>
+    <span class="sentence" data-idx="1">Earthquake <span class="tip" data-tip="Safety|安全｜safe 是「安全的」，加 -ty 变名词 = 安全。Earthquake Safety = 地震安全（知识）｜safety first 安全第一，safety rules 安全规则。同一家：safe → safely → safety">Safety</span></span>
+    <div class="translation-inline">如何在地震中生存。地震安全。</div>
+  </div>
+  <div class="paragraph" id="para-h1">
+    <span class="sentence" data-idx="2">If you’re <span class="tip" data-tip="indoors|在室内｜in + door（门）+ s = 在门里面 = 室内。反义词 outdoors（在室外）就在下面｜这一对词没有 the，也不接地点，直接说：stay indoors 待在屋里，play outdoors 在外面玩" data-level="超纲">indoors</span></span>
+    <div class="translation-inline">如果你在室内。</div>
+  </div>
+  <div class="paragraph" id="para-in1">
+    <span class="sentence" data-idx="3">Don’t run, but <span class="tip" data-tip="protect|保护｜protect A from B = 保护 A 不受 B 的伤害。protect yourself = 保护你自己｜同一家：protect → protection 保护（名词）｜protect the environment 保护环境，作文好用">protect</span> yourself.</span>
+    <span class="sentence" data-idx="4">Don’t <span class="tip" data-tip="try to|努力去做，试图｜try to do sth = 努力去做某事，后面接动词原形。Don't try to run = 别想着去跑（跑出去）。try doing 是「试试做」，意思不同｜高考常考 try to do 和 try doing 的区别">try to</span> <span class="tip" data-tip="run out of|跑出（去）｜run out of the building = 从大楼里跑出去。注意和 run out of food（食物用完了）不一样：后面是地点，就是「跑出」，是食物、时间，就是「用完」｜高考常考这个区别">run out of</span> the building <span class="tip" data-tip="during|在……期间｜during + 一段时间/一件事 = 在那段时间里。during an earthquake = 地震的时候｜during the holiday 假期中。注意 during 后面接名词，不接句子；接句子用 when / while">during</span> an earthquake.</span>
+    <span class="sentence complex" data-idx="5"><span class="tip" data-tip="The most important thing|最重要的事｜important 是「重要的」，the most important thing = 最重要的是……。后面常接 is to do：The most important thing is to stay calm. 最重要的是保持冷静｜作文表达观点好用：The most important thing is ...">The most important thing</span> is to protect yourself <span class="tip" data-tip="as much as you can|尽你所能｜as + much + as + you can = 能做多少做多少。protect yourself as much as you can = 尽量保护好自己｜同类：as soon as you can 尽快，as quickly as possible 尽可能快。高考作文常用：as much as possible">as much as you can</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">最重要的事</span><span class="sb-core">The most important thing</span> <span class="sb-chip sb-core-chip">是什么</span><span class="sb-core">is to protect yourself</span> <span class="sb-chip sb-rest-chip">尽量</span><span class="sb-rest">as much as you can.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The most important thing is to protect yourself</em><span class="arrow">→</span>最重要的事是保护你自己</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as much as you can</em><span class="arrow">→</span>补充：尽你所能（尽量做到）</div></div></div><div class="sb-tip">💡 The most important thing is to do ... 里，to 后面就是「最重要的事」的内容。写建议信时，先用它提出重点，再给具体做法。</div></div>
+    <div class="analysis" id="analysis-5"><p>主干很简单：The most important thing is to protect yourself，最重要的事就是保护好你自己。is 后面的 to protect yourself 就是内容，说的是「这件最重要的事是什么」。</p><p>最后 as much as you can 是补充：尽你所能，能多保护就多保护。这种「最重要的是……」的句子，很适合写建议信里的重点。</p></div>
+    <div class="translation-inline">不要跑，要保护好自己。地震时不要想着跑出大楼。最重要的是尽你所能保护好自己。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">最重要的事</span><span class="sb-core">The most important thing</span> <span class="sb-chip sb-core-chip">是什么</span><span class="sb-core">is to protect yourself</span> <span class="sb-chip sb-rest-chip">尽量</span><span class="sb-rest">as much as you can.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The most important thing is to protect yourself</em><span class="arrow">→</span>最重要的事是保护你自己</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as much as you can</em><span class="arrow">→</span>补充：尽你所能（尽量做到）</div></div></div><div class="sb-tip">💡 The most important thing is to do ... 里，to 后面就是「最重要的事」的内容。写建议信时，先用它提出重点，再给具体做法。</div></div>
+  </div>
+  <div class="paragraph" id="para-in2">
+    <span class="sentence" data-idx="6"><span class="tip" data-tip="DROP down|蹲下，趴下｜drop 是「掉下去」，drop down = 身体放低、趴到地上。Drop down onto your hands and knees. = 趴下，用手和膝盖撑着｜drop 还有「掉」：Don't drop your phone. 别摔了手机">Drop</span>, <span class="tip" data-tip="COVER|盖住，护住｜cover 是「盖上」：cover the book 把书盖上。这里 cover your head = 用手把头护住，别被东西砸到｜后面还会出现 cover your whole body：盖住整个身体">cover</span> and <span class="tip" data-tip="HOLD ON|抓牢，抓住不放｜hold 是「拿着、抓着」，hold on = 一直抓着不松手。hold on to your shelter = 抓住你的躲避处不放，这样桌子晃动时你不会被甩开｜口语里 Hold on! 还有「等一下」的意思，打电话常说">hold on</span>.</span>
+    <span class="sentence" data-idx="7">DROP down onto your hands and <span class="tip" data-tip="knees|膝盖｜knee 是腿中间弯的地方，复数 knees。hands and knees = 手和膝盖着地，像小孩子爬一样｜on your knees 跪着">knees</span>.</span>
+    <span class="sentence" data-idx="8">COVER your head and <span class="tip" data-tip="neck|脖子｜head（头）和 neck（脖子）都是要保护的重要部位。cover your head and neck = 护住头和脖子｜长脖子的动物：giraffe（长颈鹿）的 neck 很长">neck</span> with your hands, arms or hard <span class="tip" data-tip="objects|物体，东西｜object 是「能看到、摸到的东西」，比 thing 更正式。hard objects = 硬的东西，比如书本、书包｜falling objects = 掉下来的东西。名词 object 还有「目标」的意思，这里是「物体」">objects</span>.</span>
+    <span class="sentence complex" data-idx="9"><span class="tip" data-tip="If possible|如果可能的话｜possible 是「可能的」，If possible = 如果有办法的话，用来给建议留余地：能做到就做，做不到别勉强｜同义：if you can。作文好用：Please reply as soon as possible.">If possible</span>, find a strong <span class="tip" data-tip="shelter|遮蔽处，避难所｜能挡住东西、让人躲起来的地方。a strong shelter = 结实的、能躲的地方（比如结实的桌子下面）｜shelter 也可作动词：shelter from the rain 躲雨，a bus shelter 公交站的候车亭" data-level="拓展">shelter</span> <span class="tip" data-tip="nearby|附近的｜near（近）+ by（旁边）= 在旁边近处。find a strong shelter nearby = 找一个在附近的结实的躲避处｜nearby 作形容词也可：a nearby shop 附近的商店" data-level="选必">nearby</span> which will cover your <span class="tip" data-tip="whole|整个的｜your whole body = 你整个身体，一点也不露在外面｜the whole day 一整天，the whole class 全班。同义：all the，entire。高考常考 whole 的用法：the whole world">whole</span> body.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">留余地 · 先跳过</span><span class="sb-ins">If possible,</span> <span class="sb-chip sb-core-chip">找什么</span><span class="sb-core">find a strong shelter nearby</span> <span class="sb-chip sb-rest-chip">什么样的</span><span class="sb-rest">which will cover your whole body.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>find a strong shelter nearby</em><span class="arrow">→</span>在附近找一个结实的躲避处</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which will cover your whole body</em><span class="arrow">→</span>这个躲避处什么样：能盖住你整个身体</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>If possible</em><span class="arrow">→</span>如果可能的话</div></div></div><div class="sb-tip">💡 名词后面跟 which，是在补充说明这个名词：a shelter which will cover your whole body = 一个能盖住你全身的躲避处。先找主干，再回来看补充。</div></div>
+    <div class="analysis" id="analysis-9"><p>先读主干：find a strong shelter nearby，在附近找一个结实的躲避处。if possible 是说「如果可以的话」，只是留余地。</p><p>which will cover your whole body 是插进来介绍这个躲避处的：它要能把你整个身体都盖住。所以这句话告诉你：不是随便躲，要找一个大到能护住全身的地方。</p></div>
+    <span class="sentence" data-idx="10">HOLD ON to your shelter until the <span class="tip" data-tip="shaking|摇晃，震动｜shake 是「摇」，shaking = 摇晃（的状态）。until the shaking stops = 一直到摇晃停下来｜shake hands 握手，shake your head 摇头。地震时「摇」得厉害，就是 shake">shaking</span> stops.</span>
+    <div class="translation-inline">趴下，护住头，抓牢。趴下，用手和膝盖撑地。用手、胳膊或硬的东西护住你的头和脖子。如果可能，在附近找一个结实的躲避处，能盖住你的整个身体。抓牢你的躲避处，一直到震动停止。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">留余地 · 先跳过</span><span class="sb-ins">If possible,</span> <span class="sb-chip sb-core-chip">找什么</span><span class="sb-core">find a strong shelter nearby</span> <span class="sb-chip sb-rest-chip">什么样的</span><span class="sb-rest">which will cover your whole body.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>find a strong shelter nearby</em><span class="arrow">→</span>在附近找一个结实的躲避处</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which will cover your whole body</em><span class="arrow">→</span>这个躲避处什么样：能盖住你整个身体</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>If possible</em><span class="arrow">→</span>如果可能的话</div></div></div><div class="sb-tip">💡 名词后面跟 which，是在补充说明这个名词：a shelter which will cover your whole body = 一个能盖住你全身的躲避处。先找主干，再回来看补充。</div></div>
+  </div>
+  <div class="paragraph" id="para-h2">
+    <span class="sentence" data-idx="11">If you’re <span class="tip" data-tip="outdoors|在室外｜out + door + s = 在门外面 = 室外，和 indoors 正好相反。stay outdoors 待在外面｜outdoor 是形容词：outdoor activities 户外活动，作文里写运动、郊游常用" data-level="超纲">outdoors</span></span>
+    <div class="translation-inline">如果你在室外。</div>
+  </div>
+  <div class="paragraph" id="para-out1">
+    <span class="sentence" data-idx="12">Move away from anything that can fall.</span>
+    <span class="sentence" data-idx="13">Move to <span class="tip" data-tip="open areas|开阔的地方｜open 是「开着的」，area 是「地区、一片地方」，open areas = 空旷的、没有房子和树的地方，比如操场、空地｜你在室外时，要走到这样的地方">open areas</span>.</span>
+    <span class="sentence" data-idx="14">Buildings, trees, <span class="tip" data-tip="streetlights|路灯｜street（街道）+ light（灯）= 街上的灯 = 路灯。streetlights 是复数｜power lines 你下面就看到：电线" data-level="超纲">streetlights</span> and <span class="tip" data-tip="power lines|电线，输电线｜power 是「电力」，line 是「线」，power lines = 把电送到各处的线（很高的电线杆上那种）｜地震时这些东西可能掉下来，所以要远离" data-level="选必">power lines</span> can fall down <span class="tip" data-tip="during|在……期间｜during + 一段时间/一件事 = 在那段时间里。during an earthquake = 地震的时候｜during the holiday 假期中。注意 during 后面接名词，不接句子；接句子用 when / while">during</span> an earthquake.</span>
+    <div class="translation-inline">远离一切可能掉下来的东西。走到空旷的地方。建筑、树、路灯和电线在地震时都可能倒下来。</div>
+  </div>
+  <div class="paragraph" id="para-out2">
+    <span class="sentence" data-idx="15">Find a <span class="tip" data-tip="shelter|遮蔽处，避难所｜能挡住东西、让人躲起来的地方。a strong shelter = 结实的、能躲的地方（比如结实的桌子下面）｜shelter 也可作动词：shelter from the rain 躲雨，a bus shelter 公交站的候车亭" data-level="拓展">shelter</span> where you can stay.</span>
+    <span class="sentence complex" data-idx="16">If you are near <span class="tip" data-tip="objects|物体，东西｜object 是「能看到、摸到的东西」，比 thing 更正式。hard objects = 硬的东西，比如书本、书包｜falling objects = 掉下来的东西。名词 object 还有「目标」的意思，这里是「物体」">objects</span> that can fall, find a shelter to <span class="tip" data-tip="protect|保护｜protect A from B = 保护 A 不受 B 的伤害。protect yourself = 保护你自己｜同一家：protect → protection 保护（名词）｜protect the environment 保护环境，作文好用">protect</span> yourself from them.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">条件 · 先跳过</span><span class="sb-ins">If you are near objects that can fall,</span> <span class="sb-chip sb-core-chip">怎么办</span><span class="sb-core">find a shelter</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to protect yourself from them.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>find a shelter</em><span class="arrow">→</span>找一个躲避处</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to protect yourself from them</em><span class="arrow">→</span>为了什么：保护自己不受它们伤害（them = 会掉的东西）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>If you are near objects that can fall</em><span class="arrow">→</span>如果你靠近会掉下来的东西</div></div></div><div class="sb-tip">💡 If ... , 开头的是条件，逗号后面才是要做的事。看到 If 先别急，找到逗号，后面那一块才是主干。</div></div>
+    <div class="analysis" id="analysis-16"><p>开头 If you are near objects that can fall 是说一个条件：如果你在会掉东西的物体旁边。that can fall 说明是哪种物体：会掉下来的。</p><p>逗号后面才是主干：find a shelter to protect yourself from them，找一个躲避处，保护自己不被它们砸到。to protect yourself from them 是说「为了什么」，them 指的就是前面那些会掉下来的东西。</p></div>
+    <div class="translation-inline">找一个能待的躲避处。如果你在会掉下东西的物体附近，就找一个躲避处，保护自己不被它们砸到。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">条件 · 先跳过</span><span class="sb-ins">If you are near objects that can fall,</span> <span class="sb-chip sb-core-chip">怎么办</span><span class="sb-core">find a shelter</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to protect yourself from them.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>find a shelter</em><span class="arrow">→</span>找一个躲避处</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to protect yourself from them</em><span class="arrow">→</span>为了什么：保护自己不受它们伤害（them = 会掉的东西）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>If you are near objects that can fall</em><span class="arrow">→</span>如果你靠近会掉下来的东西</div></div></div><div class="sb-tip">💡 If ... , 开头的是条件，逗号后面才是要做的事。看到 If 先别急，找到逗号，后面那一块才是主干。</div></div>
+  </div>
+  <div class="paragraph" id="para-out3">
+    <span class="sentence" data-idx="17">Wait before moving to another place.</span>
+    <span class="sentence" data-idx="18"><span class="tip" data-tip="objects|物体，东西｜object 是「能看到、摸到的东西」，比 thing 更正式。hard objects = 硬的东西，比如书本、书包｜falling objects = 掉下来的东西。名词 object 还有「目标」的意思，这里是「物体」">Objects</span> may also fall after an earthquake and there are always strong <span class="tip" data-tip="aftershocks|余震｜after（之后）+ shock（冲击，震动）= 大地震之后接着来的小地震。有的小，有的也很强｜aftershock 一个词，复数 aftershocks。写地震新闻时常见：There were strong aftershocks." data-level="选必">aftershocks</span>.</span>
+    <span class="sentence" data-idx="19"><span class="tip" data-tip="Observe|观察｜observe = 仔细看、认真留意。Observe carefully before you move away. = 在离开之前先仔细看看周围有没有危险｜高考阅读里还会遇到：observe the rules 遵守规则（这是另一个意思）" data-level="选必">Observe</span> carefully before you move away.</span>
+    <div class="translation-inline">先等一等，再去别处。地震之后东西也可能掉下来，而且总会有强烈的余震。离开前要仔细观察。</div>
+  </div>
+  <div class="paragraph" id="para-h3">
+    <span class="sentence" data-idx="20">If you’re in a car</span>
+    <div class="translation-inline">如果你在车里。</div>
+  </div>
+  <div class="paragraph" id="para-car1">
+    <span class="sentence" data-idx="21">Stop.</span>
+    <span class="sentence" data-idx="22">Stop your car <span class="tip" data-tip="as soon as you can|尽快｜as soon as you can = 能多快就多快。Stop your car as soon as you can = 尽快把车停下来｜同义：as soon as possible（ASAP）。高考常考：as soon as 一……就……">as soon as you can</span>, but <span class="tip" data-tip="avoid|避免，躲开｜avoid + 名词/doing = 避开某事。avoid stopping near a building = 别把车停在大楼边上；Avoid bridges = 躲开桥｜高考常考：avoid doing sth，后面不能接 to do。作文好用：avoid making mistakes">avoid</span> stopping near a building or under a tree.</span>
+    <div class="translation-inline">停车。尽快把车停下来，但是要避免把车停在大楼附近或树下。</div>
+  </div>
+  <div class="paragraph" id="para-car2">
+    <span class="sentence" data-idx="23">Stay <span class="tip" data-tip="seated|坐着的｜seat 是「座位」，seated = 坐在座位上的。Stay seated = 一直坐着别下车｜take a seat 请坐，Please be seated. 请坐（正式场合）。同一家：seat → seated">seated</span>.</span>
+    <span class="sentence" data-idx="24">Stay <span class="tip" data-tip="calm|冷静的，镇定的｜Stay calm = 保持冷静。遇到危险越慌越容易出事，所以说明书里常常这样提醒｜Calm down! 冷静下来！keep calm 保持镇定，作文好用" data-level="选必">calm</span> in your car.</span>
+    <span class="sentence" data-idx="25">The car’s <span class="tip" data-tip="metal|金属｜metal 是铁、钢、铜这类硬的材料。the car's metal body = 车子的金属车身，能挡住掉下来的东西｜metal 的反义不是木头，只是另一种材料：wood 木头，plastic 塑料" data-level="选必">metal</span> body can <span class="tip" data-tip="protect|保护｜protect A from B = 保护 A 不受 B 的伤害。protect yourself = 保护你自己｜同一家：protect → protection 保护（名词）｜protect the environment 保护环境，作文好用">protect</span> you from falling <span class="tip" data-tip="objects|物体，东西｜object 是「能看到、摸到的东西」，比 thing 更正式。hard objects = 硬的东西，比如书本、书包｜falling objects = 掉下来的东西。名词 object 还有「目标」的意思，这里是「物体」">objects</span>.</span>
+    <div class="translation-inline">一直坐着。在车里保持冷静。车的金属车身可以保护你不被掉下来的东西砸到。</div>
+  </div>
+  <div class="paragraph" id="para-car3">
+    <span class="sentence" data-idx="26">Drive carefully when the <span class="tip" data-tip="quake|地震（简写）｜earthquake 的短说法：earth（大地）+ quake（发抖）。when the quake stops = 地震停了的时候｜quake 作动词是「发抖」" data-level="超纲">quake</span> stops.</span>
+    <span class="sentence complex" data-idx="27"><span class="tip" data-tip="avoid|避免，躲开｜avoid + 名词/doing = 避开某事。avoid stopping near a building = 别把车停在大楼边上；Avoid bridges = 躲开桥｜高考常考：avoid doing sth，后面不能接 to do。作文好用：avoid making mistakes">Avoid</span> <span class="tip" data-tip="bridges|桥｜bridge 是桥，复数 bridges。地震时桥可能被震坏，所以过桥要小心｜cross a bridge 过桥，build a bridge 造桥。作文里也有比喻用法：a bridge between two cultures 两种文化之间的桥梁">bridges</span> that have been <span class="tip" data-tip="damaged|受损的，被损坏的｜damage 是「损坏」（可作动词和名词），damaged = 已经被弄坏的。damaged bridges = 已经坏了的桥｜be damaged by sth 被……损坏。作文好用：Pollution damages our health. 污染损害健康" data-level="拓展">damaged</span> or may be damaged by the <span class="tip" data-tip="aftershocks|余震｜after（之后）+ shock（冲击，震动）= 大地震之后接着来的小地震。有的小，有的也很强｜aftershock 一个词，复数 aftershocks。写地震新闻时常见：There were strong aftershocks." data-level="选必">aftershocks</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">避开</span><span class="sb-core">Avoid bridges</span> <span class="sb-chip sb-rest-chip">哪些桥 · 已经坏了</span><span class="sb-rest">that have been damaged</span> <span class="sb-chip sb-rest-chip">哪些桥 · 可能坏</span><span class="sb-rest">or may be damaged by the aftershocks.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Avoid bridges</em><span class="arrow">→</span>避开桥</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that have been damaged</em><span class="arrow">→</span>哪些桥：已经被损坏的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or may be damaged by the aftershocks</em><span class="arrow">→</span>还有哪些：可能被余震损坏的</div></div></div><div class="sb-tip">💡 that 后面是在说明前面的名词是哪一种：bridges that have been damaged = 已经被损坏的那种桥。or 连着的两块，就是两种并列的情况。</div></div>
+    <div class="analysis" id="analysis-27"><p>主干：Avoid bridges，避开桥。后面 that have been damaged or may be damaged by the aftershocks 是在说「哪些桥」：已经被损坏的，或者可能被余震损坏的。</p><p>所以不是所有桥都不能走，而是有问题或者可能有问题的桥才要躲。or 把两种桥并在一起：已经坏了的，以及可能会坏的。</p></div>
+    <div class="translation-inline">地震停了之后要小心开车。避开已经被损坏、或者可能被余震损坏的桥。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">避开</span><span class="sb-core">Avoid bridges</span> <span class="sb-chip sb-rest-chip">哪些桥 · 已经坏了</span><span class="sb-rest">that have been damaged</span> <span class="sb-chip sb-rest-chip">哪些桥 · 可能坏</span><span class="sb-rest">or may be damaged by the aftershocks.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Avoid bridges</em><span class="arrow">→</span>避开桥</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that have been damaged</em><span class="arrow">→</span>哪些桥：已经被损坏的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or may be damaged by the aftershocks</em><span class="arrow">→</span>还有哪些：可能被余震损坏的</div></div></div><div class="sb-tip">💡 that 后面是在说明前面的名词是哪一种：bridges that have been damaged = 已经被损坏的那种桥。or 连着的两块，就是两种并列的情况。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（21个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Earthquake" onclick="vocabClick(this.dataset.w)">Earthquake</span>
+          <span class="vocab-meaning">地震</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">earth 是「大地」，quake 是「发抖」，earthquake = 大地在发抖 = 地震。后面你会看到单独的 quake，意思一样，是短的说法<br>同类：flood 洪水，fire 火灾，都是 disaster（灾难）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Safety" onclick="vocabClick(this.dataset.w)">Safety</span>
+          <span class="vocab-meaning">安全</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">safe 是「安全的」，加 -ty 变名词 = 安全。Earthquake Safety = 地震安全（知识）<br>safety first 安全第一，safety rules 安全规则。同一家：safe → safely → safety</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protect" onclick="vocabClick(this.dataset.w)">protect</span>
+          <span class="vocab-meaning">保护</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect A from B = 保护 A 不受 B 的伤害。protect yourself = 保护你自己<br>同一家：protect → protection 保护（名词）<br>protect the environment 保护环境，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="during" onclick="vocabClick(this.dataset.w)">during</span>
+          <span class="vocab-meaning">在……期间</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">during + 一段时间/一件事 = 在那段时间里。during an earthquake = 地震的时候<br>during the holiday 假期中。注意 during 后面接名词，不接句子；接句子用 when / while</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="COVER" onclick="vocabClick(this.dataset.w)">COVER</span>
+          <span class="vocab-meaning">盖住，护住</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cover 是「盖上」：cover the book 把书盖上。这里 cover your head = 用手把头护住，别被东西砸到<br>后面还会出现 cover your whole body：盖住整个身体</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="knees" onclick="vocabClick(this.dataset.w)">knees</span>
+          <span class="vocab-meaning">膝盖</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">knee 是腿中间弯的地方，复数 knees。hands and knees = 手和膝盖着地，像小孩子爬一样<br>on your knees 跪着</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="neck" onclick="vocabClick(this.dataset.w)">neck</span>
+          <span class="vocab-meaning">脖子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">head（头）和 neck（脖子）都是要保护的重要部位。cover your head and neck = 护住头和脖子<br>长脖子的动物：giraffe（长颈鹿）的 neck 很长</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="objects" onclick="vocabClick(this.dataset.w)">objects</span>
+          <span class="vocab-meaning">物体，东西</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">object 是「能看到、摸到的东西」，比 thing 更正式。hard objects = 硬的东西，比如书本、书包<br>falling objects = 掉下来的东西。名词 object 还有「目标」的意思，这里是「物体」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="whole" onclick="vocabClick(this.dataset.w)">whole</span>
+          <span class="vocab-meaning">整个的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">your whole body = 你整个身体，一点也不露在外面<br>the whole day 一整天，the whole class 全班。同义：all the，entire。高考常考 whole 的用法：the whole world</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shaking" onclick="vocabClick(this.dataset.w)">shaking</span>
+          <span class="vocab-meaning">摇晃，震动</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">shake 是「摇」，shaking = 摇晃（的状态）。until the shaking stops = 一直到摇晃停下来<br>shake hands 握手，shake your head 摇头。地震时「摇」得厉害，就是 shake</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="avoid" onclick="vocabClick(this.dataset.w)">avoid</span>
+          <span class="vocab-meaning">避免，躲开</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">avoid + 名词/doing = 避开某事。avoid stopping near a building = 别把车停在大楼边上；Avoid bridges = 躲开桥<br>高考常考：avoid doing sth，后面不能接 to do。作文好用：avoid making mistakes</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="seated" onclick="vocabClick(this.dataset.w)">seated</span>
+          <span class="vocab-meaning">坐着的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">seat 是「座位」，seated = 坐在座位上的。Stay seated = 一直坐着别下车<br>take a seat 请坐，Please be seated. 请坐（正式场合）。同一家：seat → seated</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bridges" onclick="vocabClick(this.dataset.w)">bridges</span>
+          <span class="vocab-meaning">桥</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bridge 是桥，复数 bridges。地震时桥可能被震坏，所以过桥要小心<br>cross a bridge 过桥，build a bridge 造桥。作文里也有比喻用法：a bridge between two cultures 两种文化之间的桥梁</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Survive" onclick="vocabClick(this.dataset.w)">Survive</span>
+          <span class="vocab-meaning">（在危险中）活下来，幸存</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">survive an earthquake = 在地震中活下来。看到 how to survive 就知道：这是教你怎么保命的指南<br>名词 survival 生存。同一家：survive → survival。作文好用：survive in the wild 在野外生存</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nearby" onclick="vocabClick(this.dataset.w)">nearby</span>
+          <span class="vocab-meaning">附近的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">near（近）+ by（旁边）= 在旁边近处。find a strong shelter nearby = 找一个在附近的结实的躲避处<br>nearby 作形容词也可：a nearby shop 附近的商店</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="aftershocks" onclick="vocabClick(this.dataset.w)">aftershocks</span>
+          <span class="vocab-meaning">余震</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">after（之后）+ shock（冲击，震动）= 大地震之后接着来的小地震。有的小，有的也很强<br>aftershock 一个词，复数 aftershocks。写地震新闻时常见：There were strong aftershocks.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Observe" onclick="vocabClick(this.dataset.w)">Observe</span>
+          <span class="vocab-meaning">观察</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">observe = 仔细看、认真留意。Observe carefully before you move away. = 在离开之前先仔细看看周围有没有危险<br>高考阅读里还会遇到：observe the rules 遵守规则（这是另一个意思）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="calm" onclick="vocabClick(this.dataset.w)">calm</span>
+          <span class="vocab-meaning">冷静的，镇定的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">Stay calm = 保持冷静。遇到危险越慌越容易出事，所以说明书里常常这样提醒<br>Calm down! 冷静下来！keep calm 保持镇定，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="metal" onclick="vocabClick(this.dataset.w)">metal</span>
+          <span class="vocab-meaning">金属</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">metal 是铁、钢、铜这类硬的材料。the car's metal body = 车子的金属车身，能挡住掉下来的东西<br>metal 的反义不是木头，只是另一种材料：wood 木头，plastic 塑料</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shelter" onclick="vocabClick(this.dataset.w)">shelter</span>
+          <span class="vocab-meaning">遮蔽处，避难所</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">能挡住东西、让人躲起来的地方。a strong shelter = 结实的、能躲的地方（比如结实的桌子下面）<br>shelter 也可作动词：shelter from the rain 躲雨，a bus shelter 公交站的候车亭</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="damaged" onclick="vocabClick(this.dataset.w)">damaged</span>
+          <span class="vocab-meaning">受损的，被损坏的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">damage 是「损坏」（可作动词和名词），damaged = 已经被弄坏的。damaged bridges = 已经坏了的桥<br>be damaged by sth 被……损坏。作文好用：Pollution damages our health. 污染损害健康</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出三个情景各怎么做</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：说明书、指南类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一份「怎么做」的宣传册，没有故事，只有建议。高考阅读和应用文里常有这类文章，读的时候可以用 3 个办法：</p>
+    <p style="margin-bottom:6px;"><strong>① 先看小标题，再看加粗的那一句。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">小标题是情景：<em>If you’re indoors / outdoors / in a car</em>。每条建议的第一句（粗体）是「做什么」，后面一两句是「为什么」或「怎么做」。比如 <em>Stay seated.</em> 后面接着解释：车的金属车身能保护你。题目问「为什么要这样」，答案就在加粗那句后面。</p>
+    <p style="margin-bottom:6px;"><strong>② 数一数「该做」和「别做」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">全文几乎都是以动词开头的命令句（<em>Drop, Cover, Stop, Wait, Avoid ...</em>），这叫「祈使句」，直接对读者说话。<em>Don’t run</em>、<em>Avoid bridges</em> 是「别做」，其余是「该做」。读完把「别做」的圈出来：室内别跑出去、停车别靠大楼和树、别走坏了的桥。</p>
+    <p style="margin-bottom:6px;"><strong>③ 一个情景一个情景分开记。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">室内：趴下、护头、抓牢；室外：远离会掉的东西、找躲避处、先等一等再动；车里：停车、坐好、小心开车。三个情景的建议各不相同，别混在一起。写作文时也是同样的办法：先分情景，再给每个情景两三条建议。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Don’t ..., but ...</div><div class="writing-phrase-cn">不要……，而要……</div><div class="writing-phrase-src">原句：<em>Don’t run, but protect yourself.</em></div><div class="writing-phrase-use">作文套用：Don’t <em>be afraid</em>, but <em>ask your teacher for help</em>. 建议信里先说「别做什么」，再说「该做什么」，一句话两层意思，很清楚。</div></div><div class="writing-phrase"><div class="writing-phrase-en">The most important thing is to ...</div><div class="writing-phrase-cn">最重要的是……</div><div class="writing-phrase-src">原句：<em>The most important thing is to protect yourself as much as you can.</em></div><div class="writing-phrase-use">作文套用：The most important thing is to <em>stay calm and keep practising</em>. 建议信、倡议书里先提最关键的一条，后面再补充。</div></div><div class="writing-phrase"><div class="writing-phrase-en">If possible, ...</div><div class="writing-phrase-cn">如果可能的话，……</div><div class="writing-phrase-src">原句：<em>If possible, find a strong shelter nearby which will cover your whole body.</em></div><div class="writing-phrase-use">作文套用：<em>If possible</em>, please reply before Friday. 给建议、提要求时留一点余地，语气更礼貌。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... as much as you can / as soon as you can</div><div class="writing-phrase-cn">尽你所能 / 尽快</div><div class="writing-phrase-src">原句：<em>protect yourself as much as you can; Stop your car as soon as you can</em></div><div class="writing-phrase-use">作文套用：Please read <em>as many books as you can</em>. / Please contact me <em>as soon as you can</em>. 书信结尾的万能小句，比 quickly 和 very much 更自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Avoid doing ...</div><div class="writing-phrase-cn">避免做……</div><div class="writing-phrase-src">原句：<em>avoid stopping near a building or under a tree</em></div><div class="writing-phrase-use">作文套用：Avoid <em>using your phone</em> in class. 提「别做什么」又不想太硬的时候用，后面接 doing，不接 to do。</div></div><div class="writing-phrase"><div class="writing-phrase-en">protect A from B</div><div class="writing-phrase-cn">保护 A 不受 B 伤害</div><div class="writing-phrase-src">原句：<em>The car’s metal body can protect you from falling objects.</em></div><div class="writing-phrase-use">作文套用：Wearing a hat can <em>protect you from</em> the sun. 倡议书里写环保、安全话题时好用：<em>protect our environment from pollution</em>。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... until ...</div><div class="writing-phrase-cn">……直到……</div><div class="writing-phrase-src">原句：<em>HOLD ON to your shelter until the shaking stops.</em></div><div class="writing-phrase-use">作文套用：Please wait here <em>until</em> the teacher comes. 说明「持续到什么时候」，写通知、安排时间时很实用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">but</span><span class="conn-item">also</span><span class="conn-item">before</span><span class="conn-item">until</span><span class="conn-item">If possible</span><span class="conn-item">as soon as</span><div class="conn-note">If possible 留余地，but 转折，before / until 说明时间。写建议、通知时，用它们把「做什么」和「什么时候做」连清楚</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "How to Survive an Earthquake",
+  "Earthquake Safety",
+  "If you’re indoors",
+  "Don’t run, but protect yourself.",
+  "Don’t try to run out of the building during an earthquake.",
+  "The most important thing is to protect yourself as much as you can.",
+  "Drop, cover and hold on.",
+  "DROP down onto your hands and knees.",
+  "COVER your head and neck with your hands, arms or hard objects.",
+  "If possible, find a strong shelter nearby which will cover your whole body.",
+  "HOLD ON to your shelter until the shaking stops.",
+  "If you’re outdoors",
+  "Move away from anything that can fall.",
+  "Move to open areas.",
+  "Buildings, trees, streetlights and power lines can fall down during an earthquake.",
+  "Find a shelter where you can stay.",
+  "If you are near objects that can fall, find a shelter to protect yourself from them.",
+  "Wait before moving to another place.",
+  "Objects may also fall after an earthquake and there are always strong aftershocks.",
+  "Observe carefully before you move away.",
+  "If you’re in a car",
+  "Stop.",
+  "Stop your car as soon as you can, but avoid stopping near a building or under a tree.",
+  "Stay seated.",
+  "Stay calm in your car.",
+  "The car’s metal body can protect you from falling objects.",
+  "Drive carefully when the quake stops.",
+  "Avoid bridges that have been damaged or may be damaged by the aftershocks."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B2U5W/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu2_b2u5w_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu2_b2u5w_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu2_b2u5w_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

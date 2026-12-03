@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必一 · Unit 2 · The Importance of Failure</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必一 · Unit 2 · The Importance of Failure</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第一册 · Unit 2 Success · 拓展阅读 2</div>
+  <div class="passage-subtitle">The Importance of Failure</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">When the <span class="tip" data-tip="world-famous|世界闻名的｜world 世界 + famous 出名，连起来就是出名到全世界都知道。同类：world-class 世界一流的｜作文好用：a world-famous scientist 世界著名的科学家">world-famous</span> <span class="tip" data-tip="author|作者，作家｜写书、写文章的人。the author of the book 这本书的作者｜writer 也是作者，author 更强调「某本书的作者」，作文里写名人时用" data-level="选必">author</span> <span class="tip" data-tip="J. K. Rowling|J. K. 罗琳｜英国作家，写了《哈利·波特》系列小说" data-pn="1" data-level="超纲">J. K. Rowling</span> gave a <span class="tip" data-tip="speech|演讲，讲话｜give a speech 发表演讲，make a speech 也行。a graduation speech 毕业演讲｜speak 说话 → speech 演讲，口头表达，作文里常见：give a speech at the school">speech</span> at a <span class="tip" data-tip="Harvard University|哈佛大学｜美国一所世界著名的大学，在波士顿附近" data-pn="1" data-level="超纲">Harvard University</span> <span class="tip" data-tip="graduation ceremony|毕业典礼｜graduate 是「毕业」，加 -ion 变名词 graduation = 毕业。ceremony 是「典礼，仪式」，opening ceremony 开幕式，wedding ceremony 婚礼｜同一家：graduate 毕业（动词）→ graduation 毕业 → graduate 毕业生" data-level="超纲">graduation ceremony</span>, some may have been a little surprised by the <span class="tip" data-tip="topic|话题，主题｜演讲、文章、聊天围绕的那个事。the topic of the speech = 演讲的话题｜choose a topic 选个话题，change the topic 换话题。作文题目就是 topic" data-level="选必">topic</span> she <span class="tip" data-tip="chose|选择了（choose 的过去式）｜choose - chose - chosen。the topic she chose = 她选的话题（she chose 补充说明是哪个话题）｜名词 choice 选择，高考常考变形">chose</span>: “The <span class="tip" data-tip="Benefits|好处，益处｜benefit 是「对你有好处的东西」。the benefits of exercise 运动的好处。benefit from sth = 从某事中受益｜高考作文高频词，写「好处」比 good things 好得多" data-level="选必">Benefits</span> of <span class="tip" data-tip="Failure|失败｜fail 是「失败，不及格」，加 -ure 变名词 failure = 失败。反义词：success 成功｜同一家：fail → failure；succeed → success → successful。名言：Failure is the mother of success. 失败乃成功之母" data-level="选必">Failure</span>”.</span>
+    <div class="translation-inline">当世界著名作家 J. K. 罗琳在哈佛大学毕业典礼上发表演讲时，有些人可能对她选择的话题有点惊讶：“失败的好处”。</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence complex" data-idx="1">Rowling's first <span class="tip" data-tip="novel|长篇小说｜a novel 一本小说，作者叫 novelist。a detective novel 侦探小说｜novel 当形容词还有「新奇的」，这里是小说" data-level="拓展">novel</span> was <span class="tip" data-tip="rejected|被拒绝，被退稿｜re- 是「回」，ject 是「扔」：被扔回来 = 被拒绝。投稿被拒就是 rejected｜同一家：reject 拒绝 → rejection 拒绝（下面第三段有）。reject an idea 拒绝一个想法，高考常见" data-level="拓展">rejected</span> by 12 <span class="tip" data-tip="publishers|出版社，出版商｜publish 是「出版」，加 -er 变成「做这件事的单位」。a book publisher 图书出版商｜同一家：publish 出版 → published 出版了的 → publisher 出版商 → publication 出版物" data-level="选必">publishers</span> before it was finally <span class="tip" data-tip="published|（书）被出版｜和上面 publishers 是一家，被动：was published = 被出版了。before it was finally published = 终于被出版之前，说明前面被拒了很多次" data-level="选必">published</span>, yet <span class="tip" data-tip="paradoxically|自相矛盾地，说也奇怪｜课文注释：adv. 自相矛盾地。按常理，失败不会帮人成功，这里偏偏是失败帮了她，所以说「自相矛盾地」｜超纲词，课本给了注释。形容词 paradoxical，名词 paradox 悖论" data-level="超纲">paradoxically</span>, it was this experience that helped her to <span class="tip" data-tip="succeed|成功｜succeed in doing sth 成功做成某事。helped her to succeed = 帮助她成功｜同一家：succeed 动词 → success 成功（名词）→ successful 成功的，写作文常用。反义：fail 失败">succeed</span>: “<span class="tip" data-tip="Failure|失败｜fail 是「失败，不及格」，加 -ure 变名词 failure = 失败。反义词：success 成功｜同一家：fail → failure；succeed → success → successful。名言：Failure is the mother of success. 失败乃成功之母" data-level="选必">Failure</span> taught me things about myself that I could have <span class="tip" data-tip="learnt|学到（learn 的过去式）｜英式拼写 learnt = 美式 learned。things that I could have learnt no other way = 用别的办法我学不到的东西｜could have learnt 的意思是「本来可能学到」，这里用 no other way，是说没有别的方法">learnt</span> no other way.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">被拒</span><span class="sb-core">Rowling's first novel was rejected by 12 publishers</span> <span class="sb-chip sb-rest-chip">直到</span><span class="sb-rest">before it was finally published,</span> <span class="sb-chip sb-ins-chip">说也奇怪 · 先跳过</span><span class="sb-ins">yet paradoxically,</span> <span class="sb-chip sb-core-chip">恰恰是这帮了她</span><span class="sb-core">it was this experience that helped her to succeed:</span> <span class="sb-chip sb-rest-chip">她的话</span><span class="sb-rest">“Failure taught me things about myself that I could have learnt no other way.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Rowling's first novel was rejected by 12 publishers</em><span class="arrow">→</span>罗琳的第一部小说被 12 家出版社拒绝</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>before it was finally published</em><span class="arrow">→</span>交代时间：在它终于出版之前</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>it was this experience that helped her to succeed</em><span class="arrow">→</span>转折：恰恰是这段经历帮了她成功</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>things about myself that I could have learnt no other way</em><span class="arrow">→</span>冒号后她自己说：失败教我的，别的办法学不到</div></div></div><div class="sb-tip">💡 it was ... that ... 是强调句：把「this experience」特别点出来，意思是「正是这段经历」。yet 当 but 用，表示出乎意料。</div></div>
+    <div class="analysis" id="analysis-1"><p>先抓主干：Rowling's first novel was rejected by 12 publishers，罗琳的第一部小说被 12 家出版社拒绝了。before it was finally published 是在交代时间：在它终于出版之前。</p><p>后面 yet paradoxically 是说「说也奇怪」，然后是 it was this experience that helped her to succeed：恰恰是这段经历帮助她成功。冒号后面是她自己的话：失败教给我一些关于自己的事，是别的办法学不到的。</p></div>
+    <span class="sentence" data-idx="2">I <span class="tip" data-tip="discovered|发现，发觉｜discover 是「发现以前不知道的事」，和 find 比更像「才知道」。I discovered that I had a strong will = 我发现自己意志很强｜discover 的家：discovery 发现（名词）">discovered</span> that I had a strong <span class="tip" data-tip="will|意志力｜will 在这里是名词「意志」，不是「将要」。a strong will = 坚强的意志，he has a strong will 他意志坚定｜同义：determination 决心，课文后面会遇到｜作文里写意志坚强：with a strong will">will</span>, and more <span class="tip" data-tip="discipline|自律，纪律｜自己管住自己、有规矩做事的能力。strong discipline 很强的自律，school discipline 校规校纪｜self-discipline 自律（self = 自己）。高考话题阅读里常见" data-level="拓展">discipline</span> than I had expected.”</span>
+    <div class="translation-inline">罗琳的第一部小说被 12 家出版社拒绝，才终于出版。可说也奇怪，恰恰是这段经历帮助她取得了成功：“失败教给我一些关于自己的事，是用别的办法学不到的。我发现自己的意志很坚强，自律能力也比我预想的更强。”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">被拒</span><span class="sb-core">Rowling's first novel was rejected by 12 publishers</span> <span class="sb-chip sb-rest-chip">直到</span><span class="sb-rest">before it was finally published,</span> <span class="sb-chip sb-ins-chip">说也奇怪 · 先跳过</span><span class="sb-ins">yet paradoxically,</span> <span class="sb-chip sb-core-chip">恰恰是这帮了她</span><span class="sb-core">it was this experience that helped her to succeed:</span> <span class="sb-chip sb-rest-chip">她的话</span><span class="sb-rest">“Failure taught me things about myself that I could have learnt no other way.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Rowling's first novel was rejected by 12 publishers</em><span class="arrow">→</span>罗琳的第一部小说被 12 家出版社拒绝</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>before it was finally published</em><span class="arrow">→</span>交代时间：在它终于出版之前</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>it was this experience that helped her to succeed</em><span class="arrow">→</span>转折：恰恰是这段经历帮了她成功</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>things about myself that I could have learnt no other way</em><span class="arrow">→</span>冒号后她自己说：失败教我的，别的办法学不到</div></div></div><div class="sb-tip">💡 it was ... that ... 是强调句：把「this experience」特别点出来，意思是「正是这段经历」。yet 当 but 用，表示出乎意料。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="3">The <span class="tip" data-tip="late|已故的｜the late + 人名 = 已经去世的某人。the late Apple CEO Steve Jobs = 已故的苹果公司首席执行官乔布斯｜late 你认识是「晚」，这里是书面里指人已不在了的说法">late</span> <span class="tip" data-tip="Apple|苹果公司｜美国一家著名的科技公司，做 iPhone、电脑等" data-pn="1">Apple</span> <span class="tip" data-tip="CEO|首席执行官｜chief executive officer 的缩写，是公司里管事的最高负责人，常说成「总裁」" data-level="超纲">CEO</span> <span class="tip" data-tip="Steve Jobs|史蒂夫·乔布斯｜美国企业家，苹果公司的创始人之一，2011 年去世" data-pn="1" data-level="超纲">Steve Jobs</span> experienced failure early in his <span class="tip" data-tip="career|职业生涯，事业｜一个人一辈子做的事业。early in his career = 在他事业刚开始的时候｜career 的家：career choice 职业选择。作文里写「未来的职业」常用 career" data-level="拓展">career</span>, when he was <span class="tip" data-tip="fired|被解雇，被开除｜fire 是火，也有「开除」的意思。be fired from a company = 被公司开除（像被火烧掉了饭碗）｜fire 还有「开火」「火」的意思，这里是「开除」">fired</span> from the company he had <span class="tip" data-tip="co-founded|共同创办｜co- 是「共同」，found 是「创建」（注意，不是 find 的过去式，find 的过去式是 found）。co-found = 一起创办｜同一家：found 创办 → founder 创始人 → foundation 基础、基金会｜co- 的家人：co-worker 同事，cooperate 合作">co-founded</span>.</span>
+    <span class="sentence" data-idx="4">He felt <span class="tip" data-tip="despair|绝望｜hope 是希望，despair 就是一点希望都没有了。feel despair = 感到绝望，in despair 绝望地｜反义：hope｜写心情很糟时用：fall into despair" data-level="超纲">despair</span> and <span class="tip" data-tip="rejection|拒绝，被拒的感觉｜和上面 rejected 一家：reject 拒绝 → rejection 被拒绝（名词）。He felt despair and rejection. = 他感到绝望，也觉得自己被抛弃了、不被需要" data-level="拓展">rejection</span>.</span>
+    <span class="sentence" data-idx="5">However, it was, <span class="tip" data-tip="in his view|在他看来｜view 是「看法」，in his view = 按他的看法。in my view = 在我看来，同 in my opinion｜写作文发表观点时好用：In my view, we should..." data-level="选必">in his view</span>, “the best thing that could have ever happened to me.</span>
+    <span class="sentence complex" data-idx="6">The <span class="tip" data-tip="heaviness|沉重（感）｜heavy 是重，加 -ness 变名词，说「重的那种感觉」。the heaviness of being successful = 做成功者的那种沉重感，因为大家都盯着你、不能输｜同一类：-ness 的词：kindness 善良，happiness 快乐，lightness 轻松">heaviness</span> of being successful was <span class="tip" data-tip="replaced by|被……取代，被……替换｜re- 再 + place 位置 = 换了一个位置上的东西。A was replaced by B = A 被 B 取代了｜replace A with B 用 B 换掉 A。高考常考">replaced by</span> the <span class="tip" data-tip="lightness|轻松（感），轻盈｜light 是「轻」，和 heaviness 是一对反义词：沉重 vs 轻松。这里是乔布斯的比喻：以前是背着成功的重担，现在像一个新手一样，一身轻松｜同一类：-ness 的词，light → lightness">lightness</span> of being a <span class="tip" data-tip="beginner|初学者，新手｜begin 开始，加 -er = 刚开始的人。a beginner again = 又变回新手｜beginners 的课叫 beginner class。作文里：a beginner in English">beginner</span> again, less sure about everything.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">什么被取代</span><span class="sb-core">The heaviness of being successful was replaced by</span> <span class="sb-chip sb-core-chip">换成了</span><span class="sb-core">the lightness of being a beginner again,</span> <span class="sb-chip sb-rest-chip">补充</span><span class="sb-rest">less sure about everything.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>The heaviness of being successful</em><span class="arrow">→</span>先读：成功者的沉重感</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>was replaced by the lightness of being a beginner again</em><span class="arrow">→</span>被……取代：重新当新手的轻松感</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>less sure about everything</em><span class="arrow">→</span>补一句：对什么都不太有把握</div></div></div><div class="sb-tip">💡 A was replaced by B = B 取代了 A。读这种比喻句时，先把两个词配对：heaviness 对 lightness，successful 对 beginner，答题就把它翻成大白话。</div></div>
+    <div class="analysis" id="analysis-6"><p>这句话是比喻，两个词配对：heaviness 沉重，lightness 轻松。主干是：The heaviness of being successful was replaced by the lightness of being a beginner again。做成功者的沉重感，被重新当新手的轻松感取代了。</p><p>后面 less sure about everything 是补充：对什么都不那么有把握。意思是：成功时背着包袱，输了反而一身轻，像新手一样重新开始。</p></div>
+    <span class="sentence" data-idx="7">It <span class="tip" data-tip="freed|使自由，解放｜free 你认识是「自由的」，当动词是「让……自由」。It freed me to do... = 它让我可以自由去做……｜free A from B 让 A 摆脱 B">freed</span> me to enter one of the most <span class="tip" data-tip="creative|有创造力的｜create 创造 → creative 有创造力的 → creativity 创造力。creative periods = 最有创造力的时期｜同一家：create → creative → creation 创造 → creator 创造者。作文好用：creative ideas" data-level="选必">creative</span> periods in my life.”</span>
+    <div class="translation-inline">已故的苹果公司首席执行官史蒂夫·乔布斯，在事业早期也经历过失败，他被自己共同创办的公司开除了。他感到绝望，也觉得被抛弃。然而，在他看来，那是“可能发生在我身上最好的事。成功者的沉重感，被重新做一个新手的轻松感所取代，我对一切都没那么有把握了。它让我可以自由进入我人生中最有创造力的时期之一。”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">什么被取代</span><span class="sb-core">The heaviness of being successful was replaced by</span> <span class="sb-chip sb-core-chip">换成了</span><span class="sb-core">the lightness of being a beginner again,</span> <span class="sb-chip sb-rest-chip">补充</span><span class="sb-rest">less sure about everything.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>The heaviness of being successful</em><span class="arrow">→</span>先读：成功者的沉重感</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>was replaced by the lightness of being a beginner again</em><span class="arrow">→</span>被……取代：重新当新手的轻松感</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>less sure about everything</em><span class="arrow">→</span>补一句：对什么都不太有把握</div></div></div><div class="sb-tip">💡 A was replaced by B = B 取代了 A。读这种比喻句时，先把两个词配对：heaviness 对 lightness，successful 对 beginner，答题就把它翻成大白话。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="8"><span class="tip" data-tip="Talented|有才华的｜talent 才能 + -ed = 有才华的。a talented designer 有才华的设计师｜同一家：talent 才能 → talented 有才华的" data-level="选必">Talented</span> fashion <span class="tip" data-tip="designer|设计师｜design 设计，加 -er 就是「做设计的人」。fashion designer 时装设计师｜同一家：design 设计 → designer 设计师｜类似：teach → teacher，write → writer" data-level="选必">designer</span> <span class="tip" data-tip="Vera Wang|王薇薇｜美国的华裔时装设计师，以婚纱设计闻名" data-pn="1" data-level="超纲">Vera Wang</span> has built a <span class="tip" data-tip="global|全球的｜globe 是地球仪、地球，global = 全球的。global fashion empire = 遍布全球的时尚帝国｜global warming 全球变暖（高考话题）" data-level="选必">global</span> fashion <span class="tip" data-tip="empire|帝国，（比喻）大事业｜本来是国家大、统治很多地方，比如古罗马帝国。fashion empire 是比喻：她做的时尚事业像帝国一样庞大｜emperor 皇帝是它的家人" data-level="超纲">empire</span>, yet life wasn't always so <span class="tip" data-tip="straightforward|简单顺利的，不拐弯的｜straight 直，forward 向前：一直往前走不拐弯。life wasn't always so straightforward = 人生并不总是一帆风顺｜也可以说一个人「直率」：a straightforward answer 直截了当的回答" data-level="拓展">straightforward</span>.</span>
+    <span class="sentence" data-idx="9">A <span class="tip" data-tip="dedicated|专心投入的｜dedicate 是「把自己献给某事」，dedicated 是「很投入、很专注的」。a dedicated ice skater = 一个很专注的滑冰运动员｜同一家：dedicate → dedicated → dedication 奉献。be dedicated to sth 致力于某事" data-level="超纲">dedicated</span> <span class="tip" data-tip="ice skater|滑冰运动员｜skate 是「滑冰」，加 -er 就是滑冰的人。ice skating 滑冰运动｜ice 冰你认识，skater 前面加 ice 说明是在冰上滑的">ice skater</span> as a young woman, Wang was <span class="tip" data-tip="bitterly|痛苦地，苦涩地｜bitter 是苦味（苦咖啡 bitter coffee），心里发苦就是 bitter。bitterly disappointed = 苦涩地失望，非常失望｜bitter 的家：bitter → bitterly。作文里写强烈的失落感" data-level="拓展">bitterly</span> <span class="tip" data-tip="disappointed|失望的｜be disappointed at/with/in sth = 对某事失望。人感到失望用 disappointed，让人失望的事物用 disappointing｜名词 disappointment 失望。高考常考这对 -ed / -ing 词" data-level="拓展">disappointed</span> when she <span class="tip" data-tip="did not make the 1968 US Olympic team|没能进入 1968 年美国奥运队｜make the team = 进入队伍、入选。这里 make 不是「制作」，是「成功地进入」：make the school team 入选校队｜Olympic 是「奥运会的」。1968 是年份" data-level="超纲">did not make the 1968 US Olympic team</span>.</span>
+    <span class="sentence" data-idx="10">She gave up sport and joined <span class="tip" data-tip="Vogue|《Vogue》杂志，《时尚》｜一本世界著名的时尚杂志" data-pn="1" data-level="超纲">Vogue</span> as an <span class="tip" data-tip="assistant|助理，助手｜assist 是「帮助」，assistant = 帮忙做事的人。an assistant editor = 助理编辑｜assistance 帮助（名词）。作文里：with the assistance of 在……的帮助下" data-level="拓展">assistant</span> <span class="tip" data-tip="editor|编辑｜edit 是「编辑，修改」，加 -er 就是做编辑的人。editor-in-chief 总编辑，主编｜在杂志、报社、出版社里负责稿件的人" data-level="选必">editor</span>, but was <span class="tip" data-tip="crushed|被压垮，心碎的｜crush 是「压碎」，压碎一个罐子是 crush。人被 crushed = 心里像被压碎一样，非常难过，崩溃了｜写心情：feel crushed 感到崩溃" data-level="超纲">crushed</span>.</span>
+    <span class="sentence" data-idx="11">After 15 years at the magazine, she was <span class="tip" data-tip="passed over for promotion|升职时被跳过｜pass over = 从旁边走过去，不选你。be passed over for promotion = 升职时被略过，没轮到她｜promotion 是「晋升」，promote 是动词：be promoted to manager 升为经理（高考常见）" data-level="拓展">passed over for promotion</span> to <span class="tip" data-tip="editor-in-chief|主编，总编辑｜editor 是编辑，in chief 是「在最高位」，editor-in-chief = 编辑里的最高位 = 主编｜类似：commander-in-chief 总司令" data-level="选必">editor-in-chief</span>.</span>
+    <span class="sentence" data-idx="12">However, this <span class="tip" data-tip="setback|挫折，倒退｜set 放，back 往回：把你放回原地 = 被拉回一步 = 挫折。meet with a setback 遇到挫折，overcome setbacks 克服挫折｜课文后面 hit setbacks 也是它（碰上挫折）｜作文里写「挫折」：setbacks 比 trouble 更地道" data-level="超纲">setback</span> <span class="tip" data-tip="prompted|促使，推动｜prompt 本来是「迅速的」，当动词有「推一把」的意思。this setback prompted her to set up... = 这个挫折促使她去创办……｜prompt sb to do sth = 促使某人做某事，同 lead to，encourage" data-level="超纲">prompted</span> her to <span class="tip" data-tip="set up|创办，建立｜set 放，up 起来：把东西建起来。set up her own label = 创办自己的品牌，set up a club 成立社团｜高考常考的短语动词：set up a company 开公司">set up</span> her own <span class="tip" data-tip="bridal|新娘的，婚礼的｜bride 是新娘，bridal 是「新娘的」，bridal dress 婚纱。bridal fashion label = 婚纱品牌｜同一家：bride 新娘 → bridal 新娘的，bridegroom 新郎" data-level="超纲">bridal</span> fashion <span class="tip" data-tip="label|品牌，标签｜label 本来是衣服里的小标签。fashion label = 时装品牌，她把自己的名字当成品牌挂出来｜label 当动词：label sth 给东西贴标签，这里是名词" data-level="拓展">label</span>.</span>
+    <span class="sentence" data-idx="13"><span class="tip" data-tip="The rest is history|后面的事大家都知道了｜字面是「剩下的就是历史」，意思是：后来的事（她很成功）已经人人皆知，不用再讲了。讲故事时用来收尾，留一点悬念｜口语和书面都爱用">The rest is history</span>.</span>
+    <div class="translation-inline">才华横溢的时装设计师王薇薇打造了一个全球时尚帝国，但人生并不总是那么一帆风顺。年轻时她是一名专注的滑冰运动员，当她没能入选 1968 年美国奥运队时，她痛苦地失望了。她放弃了运动，进入《Vogue》杂志做助理编辑，却被压垮了。在杂志社工作 15 年后，她在晋升主编时被跳过了。然而，这次挫折促使她创办了自己的婚纱时装品牌。后来的事，大家都知道了。</div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="14"><span class="tip" data-tip="Ang Lee|李安｜华人电影导演，在美国学习和工作" data-pn="1" data-level="超纲">Ang Lee</span>, a <span class="tip" data-tip="worldwide-famous|全世界都出名的｜worldwide 是「遍及全世界的」，world 世界 + wide 宽广。和前面 world-famous 是一个意思｜worldwide 本身也很常用：worldwide trade 全球贸易">worldwide-famous</span> <span class="tip" data-tip="director|导演，主管｜direct 当动词是「指导、导演」，加 -or = 做这件事的人。movie director 电影导演｜direct 还有「直接的」「指路」，这里是「导演」">director</span>, wasn't successful <span class="tip" data-tip="either|也（用在否定句里）｜either 放在否定句末或「not...either」，意思是「也不」。wasn't successful either = 也不成功｜肯定句里「也」用 too；否定句里「也」用 either。高考常考">either</span> as a student or as an actor.</span>
+    <span class="sentence complex" data-idx="15">Twice failing the college <span class="tip" data-tip="entrance examination|入学考试｜entrance 是「入口」（enter 进入 → entrance 入口），entrance examination = 进门的考试 = 入学考试。the college entrance examination = 高考｜enter 进入 → entrance 入口 → 同一家" data-level="选必">entrance examination</span> at home, Lee <span class="tip" data-tip="turned to|转向，改为｜turn to sth = 转向另一件事。Lee turned to study drama = 他转去学戏剧｜turn to sb for help 向某人求助（高考常考）">turned to</span> study <span class="tip" data-tip="drama|戏剧，表演｜drama 是舞台上演的戏。study drama = 学戏剧，drama club 戏剧社｜drama 也可以是「戏剧性的事」" data-level="拓展">drama</span> in the US, but his poor English <span class="tip" data-tip="prevented him from|阻止他做……｜prevent sb from doing sth = 阻止某人做某事。his poor English prevented him from becoming an actor = 他英语不好，成不了演员｜高考常考：prevent...from，stop...from，keep...from 都是「阻止……做」" data-level="选必">prevented him from</span> becoming an actor.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">Twice failing the college entrance examination at home,</span> <span class="sb-chip sb-core-chip">转去学戏剧</span><span class="sb-core">Lee turned to study drama in the US,</span> <span class="sb-chip sb-rest-chip">但是</span><span class="sb-rest">but his poor English prevented him from becoming an actor.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Lee turned to study drama in the US</em><span class="arrow">→</span>李安转去美国学戏剧</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but his poor English prevented him from becoming an actor</em><span class="arrow">→</span>but 转折：英语不好，当不成演员</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Twice failing the college entrance examination at home</em><span class="arrow">→</span>在国内两次没考上大学</div></div></div><div class="sb-tip">💡 句子以 -ing 开头，是在交代背景，先别管它，找到逗号后面的主语，再回头看。prevent sb from doing = 阻止某人做某事。</div></div>
+    <div class="analysis" id="analysis-15"><p>开头 Twice failing the college entrance examination at home 是在交代背景：在国内考了两次大学都没考上。读到逗号之后，才是主干：Lee turned to study drama in the US，李安转去美国学戏剧。</p><p>but 后面是转折：but his poor English prevented him from becoming an actor，可他英语不好，成不了演员。prevent 某人 from doing 就是「阻止某人做某事」。</p></div>
+    <span class="sentence" data-idx="16">After being <span class="tip" data-tip="accepted for|被录取｜accept 是「接受」，大学接受了你就是「录取」。be accepted for a major = 被录取了某个专业｜be accepted by a university 被大学录取。高考常考">accepted for</span> a directing <span class="tip" data-tip="major|专业（大学里主修的）｜a directing major = 导演专业。他选择的是读大学的专业｜major 还有形容词「主要的」：a major problem 主要问题。这里是名词专业，study a major" data-level="选必">major</span>, Lee spent six years looking for <span class="tip" data-tip="opportunities|机会｜looking for opportunities = 寻找机会。opportunity 比 chance 更正式、更常用在写作里｜an opportunity to do sth 做某事的机会，作文好用" data-level="选必">opportunities</span> to direct a film, but was only asked to <span class="tip" data-tip="look after|照看，照顾｜look 看，after 在后面：跟在后面照看。look after the equipment = 看管设备，look after a baby 照顾婴儿｜look after = take care of，高考常考。这里李安拍不了电影，只能给人看管拍摄设备">look after</span> <span class="tip" data-tip="filming|拍摄（电影）｜film 当动词是「拍电影」，filming = 拍摄。filming equipment = 拍摄用的设备｜film 的家：film 电影 → filming 拍摄 → filmmaker 电影制作人">filming</span> <span class="tip" data-tip="equipment|设备，器材｜不可数名词，不加 s。a piece of equipment 一件设备，sports equipment 运动器材｜filming equipment = 拍电影的设备，摄影机、灯这些" data-level="选必">equipment</span>.</span>
+    <span class="sentence" data-idx="17">He then spent most of his time writing <span class="tip" data-tip="plays|剧本，戏剧｜play 当名词是「戏剧」，write plays = 写剧本。这里不是「玩」，是「戏」｜和上面 drama 呼应：他学戏剧，就去写剧本">plays</span> which were <span class="tip" data-tip="rejected|被拒绝，被退稿｜re- 是「回」，ject 是「扔」：被扔回来 = 被拒绝。投稿被拒就是 rejected｜同一家：reject 拒绝 → rejection 拒绝（下面第三段有）。reject an idea 拒绝一个想法，高考常见" data-level="拓展">rejected</span> by more than 30 companies <span class="tip" data-tip="within two weeks|两周之内｜within 是「在……之内」，within two weeks = 不超过两周。说的是剧本被拒绝得很快，不到两周就被三十多家拒绝了｜注意：within 表示一段时间内，in 表示「过了……之后」" data-level="选必">within two weeks</span>.</span>
+    <span class="sentence" data-idx="18">During six years with no <span class="tip" data-tip="income|收入｜in 进来，come 来：进来的钱 = 收入。no income = 没有收入。a high income 高收入｜和 outcome 结果是亲戚：out 出去 + come = 结果。高考常考" data-level="选必">income</span>, he had to <span class="tip" data-tip="depend on|依靠，依赖｜depend on sb = 靠某人。he had to depend on his wife = 他不得不靠妻子养活｜depend on 还能说「取决于」：It depends on you. 看你了（高考常考）｜形容词 dependent 依赖的，independent 独立的">depend on</span> his wife.</span>
+    <span class="sentence" data-idx="19">In the end, with his wife's <span class="tip" data-tip="encouragement|鼓励｜courage 是勇气，en- 是「使有」，encourage = 使有勇气 = 鼓励，encouragement 是名词。with his wife's encouragement = 在妻子的鼓励下｜同一家：courage 勇气 → encourage 鼓励 → encouragement 鼓励。反义 discourage 使泄气">encouragement</span> and his <span class="tip" data-tip="determination|决心，毅力｜determine 是「决定」，determination 是「下定决心的那股劲」。with determination = 带着决心｜同一家：determine → determined 坚决的 → determination 决心。作文好用：show great determination" data-level="选必">determination</span>, all his <span class="tip" data-tip="efforts|努力｜make an effort 做出努力，spare no effort 不遗余力｜effort 是名词，努力的行为，复数 efforts 指「各种努力」。作文好用：make every effort to do" data-level="选必">efforts</span> finally <span class="tip" data-tip="paid off|有了回报，成功｜pay 付出，off 完成：付出终于有回报了。all his efforts finally paid off = 他所有的努力终于有了回报｜Hard work pays off. 努力会有回报。作文好用">paid off</span>.</span>
+    <div class="translation-inline">李安，一位世界著名的导演，无论当学生还是当演员，都不算成功。他在国内两次没有考上大学，于是转到美国学戏剧，但他糟糕的英语让他当不成演员。被导演专业录取后，李安花了六年时间寻找拍电影的机会，却只被安排去看管拍摄设备。后来他把大部分时间用来写剧本，这些剧本在两周内被三十多家公司拒绝。在没有收入的六年里，他不得不依靠妻子。最终，在妻子的鼓励和他自己的决心下，他所有的努力终于有了回报。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">Twice failing the college entrance examination at home,</span> <span class="sb-chip sb-core-chip">转去学戏剧</span><span class="sb-core">Lee turned to study drama in the US,</span> <span class="sb-chip sb-rest-chip">但是</span><span class="sb-rest">but his poor English prevented him from becoming an actor.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Lee turned to study drama in the US</em><span class="arrow">→</span>李安转去美国学戏剧</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but his poor English prevented him from becoming an actor</em><span class="arrow">→</span>but 转折：英语不好，当不成演员</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Twice failing the college entrance examination at home</em><span class="arrow">→</span>在国内两次没考上大学</div></div></div><div class="sb-tip">💡 句子以 -ing 开头，是在交代背景，先别管它，找到逗号后面的主语，再回头看。prevent sb from doing = 阻止某人做某事。</div></div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="20">All these <span class="tip" data-tip="individuals|个人，个体｜individual 是「一个人」，强调单个的、独立的人。all these individuals = 所有这些人｜形容词 individual 个人的，a personal / individual style" data-level="选必">individuals</span> share something <span class="tip" data-tip="in common|共同的，共有的｜share something in common = 有共同点。have something in common with sb 和某人有共同点｜Do you have anything in common? 你们有什么共同点吗？">in common</span>: At <span class="tip" data-tip="tough|艰难的，困难的｜tough 是「硬的、难对付的」。tough moments = 艰难时刻，a tough decision 艰难的决定｜形容人：a tough man 坚强的人。作文里：in tough times 在艰难时期" data-level="选必">tough</span> moments in their lives, they showed <span class="tip" data-tip="grit|毅力，坚韧｜课文接下来就会解释：对某事的热情，加上努力坚持下去的决心。grit 本来是沙砾，粗粗的小石子，磨不烂的东西｜人有 grit，就是磨不垮、不怕苦｜同一家：grit → grittier（更有毅力的）。超纲词，课文自己讲了，是考点" data-level="超纲">grit</span>.</span>
+    <span class="sentence" data-idx="21">But what is “<span class="tip" data-tip="grit|毅力，坚韧｜课文接下来就会解释：对某事的热情，加上努力坚持下去的决心。grit 本来是沙砾，粗粗的小石子，磨不烂的东西｜人有 grit，就是磨不垮、不怕苦｜同一家：grit → grittier（更有毅力的）。超纲词，课文自己讲了，是考点" data-level="超纲">grit</span>” <span class="tip" data-tip="exactly|确切地，究竟｜exact 是「准确的」，exactly = 准确地。But what is grit exactly? = 那么 grit 到底是什么？｜口语也常说 Exactly! 完全正确！">exactly</span>?</span>
+    <span class="sentence complex" data-idx="22"><span class="tip" data-tip="Put simply|简单地说｜把话说得简单些。put 在这里是「表达」：Put simply, ... = 简单说，……｜类似：in short，in a word。作文里解释概念时好用">Put simply</span>, it's a <span class="tip" data-tip="passion|热情，热爱｜对某件事特别热爱、特别投入。a passion for sth = 对某事的热爱。follow your passion 追随你的热情｜形容词 passionate 热情的" data-level="拓展">passion</span> for something and the <span class="tip" data-tip="determination|决心，毅力｜determine 是「决定」，determination = 下定决心的那股劲。the determination to work hard = 努力工作的决心｜同一家：determine → determined → determination。作文里写意志：with great determination" data-level="选必">determination</span> to work hard and to <span class="tip" data-tip="stick to|坚持，不放弃｜stick 是「粘住」，stick to it = 粘在上面不松手 = 坚持做下去。stick to a plan 坚持计划，stick to your dream 坚持梦想｜高考常考。作文好用">stick to</span> it.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">简单说 · 先跳过</span><span class="sb-ins">Put simply,</span> <span class="sb-chip sb-core-chip">它是什么：一</span><span class="sb-core">it's a passion for something</span> <span class="sb-chip sb-core-chip">它是什么：二</span><span class="sb-core">and the determination to work hard and to stick to it.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>it's a passion for something</em><span class="arrow">→</span>它是对某事的热情</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and the determination to work hard and to stick to it</em><span class="arrow">→</span>and 后面是第二样：努力、坚持下去的决心</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Put simply</em><span class="arrow">→</span>简单地说</div></div></div><div class="sb-tip">💡 解释一个词时，Put simply 后面常常给出定义。看到 and 连起来的两样东西，分开读：热情 + 决心。</div></div>
+    <div class="analysis" id="analysis-22"><p>Put simply 是「简单地说」，先跳过。主干是 it's a passion for something and the determination to work hard and to stick to it。它是对某事的热情，加上努力、坚持下去的决心。</p><p>and 把两样东西连在一起：第一样 a passion for something，热情；第二样 the determination to work hard and to stick to it，决心。所以 grit = 热情 + 决心。</p></div>
+    <span class="sentence" data-idx="23">It's very easy to give up when we <span class="tip" data-tip="hit setbacks|碰上挫折｜hit 本来是「打」，也有「碰上、遇到」：hit a problem 碰到问题。setback 是挫折（前面出现过）｜hit setbacks = 遇到挫折。作文里：hit a low point 跌入低谷" data-level="超纲">hit setbacks</span>, but people who have <span class="tip" data-tip="grit|毅力，坚韧｜课文接下来就会解释：对某事的热情，加上努力坚持下去的决心。grit 本来是沙砾，粗粗的小石子，磨不烂的东西｜人有 grit，就是磨不垮、不怕苦｜同一家：grit → grittier（更有毅力的）。超纲词，课文自己讲了，是考点" data-level="超纲">grit</span> keep going.</span>
+    <div class="translation-inline">所有这些人有一个共同点：在人生的艰难时刻，他们都表现出了 grit（毅力）。但 grit 到底是什么？简单来说，它是对某件事的热情，加上努力工作并坚持下去的决心。遇到挫折时，我们很容易放弃，但有毅力的人会继续前行。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">简单说 · 先跳过</span><span class="sb-ins">Put simply,</span> <span class="sb-chip sb-core-chip">它是什么：一</span><span class="sb-core">it's a passion for something</span> <span class="sb-chip sb-core-chip">它是什么：二</span><span class="sb-core">and the determination to work hard and to stick to it.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>it's a passion for something</em><span class="arrow">→</span>它是对某事的热情</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and the determination to work hard and to stick to it</em><span class="arrow">→</span>and 后面是第二样：努力、坚持下去的决心</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Put simply</em><span class="arrow">→</span>简单地说</div></div></div><div class="sb-tip">💡 解释一个词时，Put simply 后面常常给出定义。看到 and 连起来的两样东西，分开读：热情 + 决心。</div></div>
+  </div>
+  <div class="paragraph" id="para-p7">
+    <span class="sentence" data-idx="24">So, how can we become “<span class="tip" data-tip="grittier|更有毅力的｜grit（毅力）+ y 变形容词 gritty = 有毅力的，再加 -ier 变比较级 grittier = 更有毅力的。就像 sun → sunny → sunnier 一样｜同一家：grit → gritty → grittier" data-level="超纲">grittier</span>”?</span>
+    <span class="sentence" data-idx="25"><span class="tip" data-tip="This is where the importance of failure comes in|这正是失败的重要性起作用的地方｜This is where... = 这就是……的地方。comes in = 进来、起作用。意思是：说到这里，失败的重要性就体现出来了｜类似：That is where you come in. 这就是你出场的地方" data-level="选必">This is where the importance of failure comes in</span>: If we can learn how to <span class="tip" data-tip="manage|应对，处理（这里不是「管理」）｜manage failure = 把失败应付过去、处理好。不是管理失败，是学会面对它｜manage to do sth 设法做成某事（高考常考）。这里 manage + 名词 = 应对">manage</span> <span class="tip" data-tip="Failure|失败｜fail 是「失败，不及格」，加 -ure 变名词 failure = 失败。反义词：success 成功｜同一家：fail → failure；succeed → success → successful。名言：Failure is the mother of success. 失败乃成功之母" data-level="选必">failure</span>, we'll learn how to succeed.</span>
+    <span class="sentence complex" data-idx="26">By <span class="tip" data-tip="working through|逐步处理，一步步经历过去｜work through sth = 一步步把问题处理掉，一个一个熬过去。working through a series of failures = 一次一次地从失败里走出来｜work through 还有「通读、做完」的意思">working through</span> <span class="tip" data-tip="a series of|一连串，一系列｜series 单复数同形。a series of failures = 一连串的失败。a TV series 电视剧集｜a series of + 复数名词，作文里写一连串的事：a series of events" data-level="选必">a series of</span> failures, we're better <span class="tip" data-tip="prepared for|为……做好准备｜prepare 是「准备」，be prepared for sth = 对某事有准备。we're better prepared for the bigger challenges = 我们对更大的挑战准备得更好｜preparation 准备（名词）。作文常用：be well prepared for">prepared for</span> the bigger <span class="tip" data-tip="challenges|挑战，困难｜challenge 是「需要努力应对的难事」。face a challenge 面对挑战，meet the challenge 迎接挑战｜challenge 也可以当动词，作文里：a great challenge 巨大的挑战" data-level="选必">challenges</span> we'll face in the <span class="tip" data-tip="adult|成年人，成人｜adult 指长大了的人，反义 child。the adult world = 成年人的世界｜adult 也作形容词：adult life 成人的生活。高考常见" data-level="选必">adult</span> world: We'll have the <span class="tip" data-tip="resilience|适应力，复原力｜课文注释：n. 适应力。想象一个皮球，被压下去还能弹回来，这就是 resilience：遇到打击，还能恢复、站起来的能力｜形容词 resilient。超纲词，课本给了注释｜和后面的 keep going（坚持下去）连起来看" data-level="超纲">resilience</span> we need to keep going.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">方法 · 先跳过</span><span class="sb-ins">By working through a series of failures,</span> <span class="sb-chip sb-core-chip">准备得更好</span><span class="sb-core">we're better prepared for the bigger challenges</span> <span class="sb-chip sb-ins-chip">哪些挑战</span><span class="sb-ins">we'll face in the adult world:</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">We'll have the resilience we need to keep going.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>we're better prepared for the bigger challenges</em><span class="arrow">→</span>我们对更大的挑战准备得更好</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>we'll face in the adult world</em><span class="arrow">→</span>哪些挑战：我们在成人世界要面对的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>We'll have the resilience we need to keep going</em><span class="arrow">→</span>冒号后：我们会有坚持下去需要的适应力</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>By working through a series of failures</em><span class="arrow">→</span>靠一次次熬过失败</div></div></div><div class="sb-tip">💡 名词后面直接跟「we + 动词」（没有 that），是在说明「是哪些」：the challenges we'll face = 我们将面对的挑战；the resilience we need = 我们需要的适应力。</div></div>
+    <div class="analysis" id="analysis-26"><p>开头 By working through a series of failures 是在说方法：一次一次经历失败。主干是 we're better prepared for the bigger challenges，我们对更大的挑战准备得更好。</p><p>中间 we'll face in the adult world 是插进来的：是我们在成人世界里要面对的挑战。冒号后面是结果：We'll have the resilience we need to keep going，我们会有继续走下去需要的适应力。</p></div>
+    <span class="sentence" data-idx="27">We'll have true <span class="tip" data-tip="grit|毅力，坚韧｜课文接下来就会解释：对某事的热情，加上努力坚持下去的决心。grit 本来是沙砾，粗粗的小石子，磨不烂的东西｜人有 grit，就是磨不垮、不怕苦｜同一家：grit → grittier（更有毅力的）。超纲词，课文自己讲了，是考点" data-level="超纲">grit</span>.</span>
+    <div class="translation-inline">那么，我们怎样才能变得更有“毅力”？这正是失败的重要性发挥作用的地方：如果我们能学会如何应对失败，就会学会如何成功。通过一次次熬过一系列失败，我们会为成年人世界里更大的挑战做好更充分的准备：我们将拥有继续前行所需的适应力。我们将拥有真正的 grit。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">方法 · 先跳过</span><span class="sb-ins">By working through a series of failures,</span> <span class="sb-chip sb-core-chip">准备得更好</span><span class="sb-core">we're better prepared for the bigger challenges</span> <span class="sb-chip sb-ins-chip">哪些挑战</span><span class="sb-ins">we'll face in the adult world:</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">We'll have the resilience we need to keep going.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>we're better prepared for the bigger challenges</em><span class="arrow">→</span>我们对更大的挑战准备得更好</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>we'll face in the adult world</em><span class="arrow">→</span>哪些挑战：我们在成人世界要面对的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>We'll have the resilience we need to keep going</em><span class="arrow">→</span>冒号后：我们会有坚持下去需要的适应力</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>By working through a series of failures</em><span class="arrow">→</span>靠一次次熬过失败</div></div></div><div class="sb-tip">💡 名词后面直接跟「we + 动词」（没有 that），是在说明「是哪些」：the challenges we'll face = 我们将面对的挑战；the resilience we need = 我们需要的适应力。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（56个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="world-famous" onclick="vocabClick(this.dataset.w)">world-famous</span>
+          <span class="vocab-meaning">世界闻名的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">world 世界 + famous 出名，连起来就是出名到全世界都知道。同类：world-class 世界一流的<br>作文好用：a world-famous scientist 世界著名的科学家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="speech" onclick="vocabClick(this.dataset.w)">speech</span>
+          <span class="vocab-meaning">演讲，讲话</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">give a speech 发表演讲，make a speech 也行。a graduation speech 毕业演讲<br>speak 说话 → speech 演讲，口头表达，作文里常见：give a speech at the school</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="chose" onclick="vocabClick(this.dataset.w)">chose</span>
+          <span class="vocab-meaning">选择了（choose 的过去式）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">choose - chose - chosen。the topic she chose = 她选的话题（she chose 补充说明是哪个话题）<br>名词 choice 选择，高考常考变形</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="succeed" onclick="vocabClick(this.dataset.w)">succeed</span>
+          <span class="vocab-meaning">成功</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">succeed in doing sth 成功做成某事。helped her to succeed = 帮助她成功<br>同一家：succeed 动词 → success 成功（名词）→ successful 成功的，写作文常用。反义：fail 失败</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="learnt" onclick="vocabClick(this.dataset.w)">learnt</span>
+          <span class="vocab-meaning">学到（learn 的过去式）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">英式拼写 learnt = 美式 learned。things that I could have learnt no other way = 用别的办法我学不到的东西<br>could have learnt 的意思是「本来可能学到」，这里用 no other way，是说没有别的方法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="discovered" onclick="vocabClick(this.dataset.w)">discovered</span>
+          <span class="vocab-meaning">发现，发觉</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">discover 是「发现以前不知道的事」，和 find 比更像「才知道」。I discovered that I had a strong will = 我发现自己意志很强<br>discover 的家：discovery 发现（名词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="will" onclick="vocabClick(this.dataset.w)">will</span>
+          <span class="vocab-meaning">意志力</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">will 在这里是名词「意志」，不是「将要」。a strong will = 坚强的意志，he has a strong will 他意志坚定<br>同义：determination 决心，课文后面会遇到<br>作文里写意志坚强：with a strong will</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="late" onclick="vocabClick(this.dataset.w)">late</span>
+          <span class="vocab-meaning">已故的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the late + 人名 = 已经去世的某人。the late Apple CEO Steve Jobs = 已故的苹果公司首席执行官乔布斯<br>late 你认识是「晚」，这里是书面里指人已不在了的说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fired" onclick="vocabClick(this.dataset.w)">fired</span>
+          <span class="vocab-meaning">被解雇，被开除</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fire 是火，也有「开除」的意思。be fired from a company = 被公司开除（像被火烧掉了饭碗）<br>fire 还有「开火」「火」的意思，这里是「开除」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="co-founded" onclick="vocabClick(this.dataset.w)">co-founded</span>
+          <span class="vocab-meaning">共同创办</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">co- 是「共同」，found 是「创建」（注意，不是 find 的过去式，find 的过去式是 found）。co-found = 一起创办<br>同一家：found 创办 → founder 创始人 → foundation 基础、基金会<br>co- 的家人：co-worker 同事，cooperate 合作</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="heaviness" onclick="vocabClick(this.dataset.w)">heaviness</span>
+          <span class="vocab-meaning">沉重（感）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">heavy 是重，加 -ness 变名词，说「重的那种感觉」。the heaviness of being successful = 做成功者的那种沉重感，因为大家都盯着你、不能输<br>同一类：-ness 的词：kindness 善良，happiness 快乐，lightness 轻松</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lightness" onclick="vocabClick(this.dataset.w)">lightness</span>
+          <span class="vocab-meaning">轻松（感），轻盈</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">light 是「轻」，和 heaviness 是一对反义词：沉重 vs 轻松。这里是乔布斯的比喻：以前是背着成功的重担，现在像一个新手一样，一身轻松<br>同一类：-ness 的词，light → lightness</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="beginner" onclick="vocabClick(this.dataset.w)">beginner</span>
+          <span class="vocab-meaning">初学者，新手</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">begin 开始，加 -er = 刚开始的人。a beginner again = 又变回新手<br>beginners 的课叫 beginner class。作文里：a beginner in English</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="freed" onclick="vocabClick(this.dataset.w)">freed</span>
+          <span class="vocab-meaning">使自由，解放</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">free 你认识是「自由的」，当动词是「让……自由」。It freed me to do... = 它让我可以自由去做……<br>free A from B 让 A 摆脱 B</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="worldwide-famous" onclick="vocabClick(this.dataset.w)">worldwide-famous</span>
+          <span class="vocab-meaning">全世界都出名的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">worldwide 是「遍及全世界的」，world 世界 + wide 宽广。和前面 world-famous 是一个意思<br>worldwide 本身也很常用：worldwide trade 全球贸易</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="director" onclick="vocabClick(this.dataset.w)">director</span>
+          <span class="vocab-meaning">导演，主管</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">direct 当动词是「指导、导演」，加 -or = 做这件事的人。movie director 电影导演<br>direct 还有「直接的」「指路」，这里是「导演」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="either" onclick="vocabClick(this.dataset.w)">either</span>
+          <span class="vocab-meaning">也（用在否定句里）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">either 放在否定句末或「not...either」，意思是「也不」。wasn't successful either = 也不成功<br>肯定句里「也」用 too；否定句里「也」用 either。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="filming" onclick="vocabClick(this.dataset.w)">filming</span>
+          <span class="vocab-meaning">拍摄（电影）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">film 当动词是「拍电影」，filming = 拍摄。filming equipment = 拍摄用的设备<br>film 的家：film 电影 → filming 拍摄 → filmmaker 电影制作人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="plays" onclick="vocabClick(this.dataset.w)">plays</span>
+          <span class="vocab-meaning">剧本，戏剧</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">play 当名词是「戏剧」，write plays = 写剧本。这里不是「玩」，是「戏」<br>和上面 drama 呼应：他学戏剧，就去写剧本</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="encouragement" onclick="vocabClick(this.dataset.w)">encouragement</span>
+          <span class="vocab-meaning">鼓励</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">courage 是勇气，en- 是「使有」，encourage = 使有勇气 = 鼓励，encouragement 是名词。with his wife's encouragement = 在妻子的鼓励下<br>同一家：courage 勇气 → encourage 鼓励 → encouragement 鼓励。反义 discourage 使泄气</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="exactly" onclick="vocabClick(this.dataset.w)">exactly</span>
+          <span class="vocab-meaning">确切地，究竟</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">exact 是「准确的」，exactly = 准确地。But what is grit exactly? = 那么 grit 到底是什么？<br>口语也常说 Exactly! 完全正确！</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="manage" onclick="vocabClick(this.dataset.w)">manage</span>
+          <span class="vocab-meaning">应对，处理（这里不是「管理」）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">manage failure = 把失败应付过去、处理好。不是管理失败，是学会面对它<br>manage to do sth 设法做成某事（高考常考）。这里 manage + 名词 = 应对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="author" onclick="vocabClick(this.dataset.w)">author</span>
+          <span class="vocab-meaning">作者，作家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">写书、写文章的人。the author of the book 这本书的作者<br>writer 也是作者，author 更强调「某本书的作者」，作文里写名人时用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="topic" onclick="vocabClick(this.dataset.w)">topic</span>
+          <span class="vocab-meaning">话题，主题</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">演讲、文章、聊天围绕的那个事。the topic of the speech = 演讲的话题<br>choose a topic 选个话题，change the topic 换话题。作文题目就是 topic</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Benefits" onclick="vocabClick(this.dataset.w)">Benefits</span>
+          <span class="vocab-meaning">好处，益处</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">benefit 是「对你有好处的东西」。the benefits of exercise 运动的好处。benefit from sth = 从某事中受益<br>高考作文高频词，写「好处」比 good things 好得多</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Failure" onclick="vocabClick(this.dataset.w)">Failure</span>
+          <span class="vocab-meaning">失败</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">fail 是「失败，不及格」，加 -ure 变名词 failure = 失败。反义词：success 成功<br>同一家：fail → failure；succeed → success → successful。名言：Failure is the mother of success. 失败乃成功之母</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="publishers" onclick="vocabClick(this.dataset.w)">publishers</span>
+          <span class="vocab-meaning">出版社，出版商</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">publish 是「出版」，加 -er 变成「做这件事的单位」。a book publisher 图书出版商<br>同一家：publish 出版 → published 出版了的 → publisher 出版商 → publication 出版物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="published" onclick="vocabClick(this.dataset.w)">published</span>
+          <span class="vocab-meaning">（书）被出版</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">和上面 publishers 是一家，被动：was published = 被出版了。before it was finally published = 终于被出版之前，说明前面被拒了很多次</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="creative" onclick="vocabClick(this.dataset.w)">creative</span>
+          <span class="vocab-meaning">有创造力的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">create 创造 → creative 有创造力的 → creativity 创造力。creative periods = 最有创造力的时期<br>同一家：create → creative → creation 创造 → creator 创造者。作文好用：creative ideas</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Talented" onclick="vocabClick(this.dataset.w)">Talented</span>
+          <span class="vocab-meaning">有才华的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">talent 才能 + -ed = 有才华的。a talented designer 有才华的设计师<br>同一家：talent 才能 → talented 有才华的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="designer" onclick="vocabClick(this.dataset.w)">designer</span>
+          <span class="vocab-meaning">设计师</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">design 设计，加 -er 就是「做设计的人」。fashion designer 时装设计师<br>同一家：design 设计 → designer 设计师<br>类似：teach → teacher，write → writer</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="global" onclick="vocabClick(this.dataset.w)">global</span>
+          <span class="vocab-meaning">全球的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">globe 是地球仪、地球，global = 全球的。global fashion empire = 遍布全球的时尚帝国<br>global warming 全球变暖（高考话题）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="editor" onclick="vocabClick(this.dataset.w)">editor</span>
+          <span class="vocab-meaning">编辑</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">edit 是「编辑，修改」，加 -er 就是做编辑的人。editor-in-chief 总编辑，主编<br>在杂志、报社、出版社里负责稿件的人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="editor-in-chief" onclick="vocabClick(this.dataset.w)">editor-in-chief</span>
+          <span class="vocab-meaning">主编，总编辑</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">editor 是编辑，in chief 是「在最高位」，editor-in-chief = 编辑里的最高位 = 主编<br>类似：commander-in-chief 总司令</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="major" onclick="vocabClick(this.dataset.w)">major</span>
+          <span class="vocab-meaning">专业（大学里主修的）</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a directing major = 导演专业。他选择的是读大学的专业<br>major 还有形容词「主要的」：a major problem 主要问题。这里是名词专业，study a major</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="opportunities" onclick="vocabClick(this.dataset.w)">opportunities</span>
+          <span class="vocab-meaning">机会</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">looking for opportunities = 寻找机会。opportunity 比 chance 更正式、更常用在写作里<br>an opportunity to do sth 做某事的机会，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="equipment" onclick="vocabClick(this.dataset.w)">equipment</span>
+          <span class="vocab-meaning">设备，器材</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">不可数名词，不加 s。a piece of equipment 一件设备，sports equipment 运动器材<br>filming equipment = 拍电影的设备，摄影机、灯这些</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="income" onclick="vocabClick(this.dataset.w)">income</span>
+          <span class="vocab-meaning">收入</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">in 进来，come 来：进来的钱 = 收入。no income = 没有收入。a high income 高收入<br>和 outcome 结果是亲戚：out 出去 + come = 结果。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="determination" onclick="vocabClick(this.dataset.w)">determination</span>
+          <span class="vocab-meaning">决心，毅力</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">determine 是「决定」，determination 是「下定决心的那股劲」。with determination = 带着决心<br>同一家：determine → determined 坚决的 → determination 决心。作文好用：show great determination</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="efforts" onclick="vocabClick(this.dataset.w)">efforts</span>
+          <span class="vocab-meaning">努力</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">make an effort 做出努力，spare no effort 不遗余力<br>effort 是名词，努力的行为，复数 efforts 指「各种努力」。作文好用：make every effort to do</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="individuals" onclick="vocabClick(this.dataset.w)">individuals</span>
+          <span class="vocab-meaning">个人，个体</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">individual 是「一个人」，强调单个的、独立的人。all these individuals = 所有这些人<br>形容词 individual 个人的，a personal / individual style</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tough" onclick="vocabClick(this.dataset.w)">tough</span>
+          <span class="vocab-meaning">艰难的，困难的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">tough 是「硬的、难对付的」。tough moments = 艰难时刻，a tough decision 艰难的决定<br>形容人：a tough man 坚强的人。作文里：in tough times 在艰难时期</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="challenges" onclick="vocabClick(this.dataset.w)">challenges</span>
+          <span class="vocab-meaning">挑战，困难</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">challenge 是「需要努力应对的难事」。face a challenge 面对挑战，meet the challenge 迎接挑战<br>challenge 也可以当动词，作文里：a great challenge 巨大的挑战</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="adult" onclick="vocabClick(this.dataset.w)">adult</span>
+          <span class="vocab-meaning">成年人，成人</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">adult 指长大了的人，反义 child。the adult world = 成年人的世界<br>adult 也作形容词：adult life 成人的生活。高考常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="novel" onclick="vocabClick(this.dataset.w)">novel</span>
+          <span class="vocab-meaning">长篇小说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">a novel 一本小说，作者叫 novelist。a detective novel 侦探小说<br>novel 当形容词还有「新奇的」，这里是小说</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rejected" onclick="vocabClick(this.dataset.w)">rejected</span>
+          <span class="vocab-meaning">被拒绝，被退稿</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">re- 是「回」，ject 是「扔」：被扔回来 = 被拒绝。投稿被拒就是 rejected<br>同一家：reject 拒绝 → rejection 拒绝（下面第三段有）。reject an idea 拒绝一个想法，高考常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="discipline" onclick="vocabClick(this.dataset.w)">discipline</span>
+          <span class="vocab-meaning">自律，纪律</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">自己管住自己、有规矩做事的能力。strong discipline 很强的自律，school discipline 校规校纪<br>self-discipline 自律（self = 自己）。高考话题阅读里常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="career" onclick="vocabClick(this.dataset.w)">career</span>
+          <span class="vocab-meaning">职业生涯，事业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">一个人一辈子做的事业。early in his career = 在他事业刚开始的时候<br>career 的家：career choice 职业选择。作文里写「未来的职业」常用 career</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rejection" onclick="vocabClick(this.dataset.w)">rejection</span>
+          <span class="vocab-meaning">拒绝，被拒的感觉</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">和上面 rejected 一家：reject 拒绝 → rejection 被拒绝（名词）。He felt despair and rejection. = 他感到绝望，也觉得自己被抛弃了、不被需要</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="straightforward" onclick="vocabClick(this.dataset.w)">straightforward</span>
+          <span class="vocab-meaning">简单顺利的，不拐弯的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">straight 直，forward 向前：一直往前走不拐弯。life wasn't always so straightforward = 人生并不总是一帆风顺<br>也可以说一个人「直率」：a straightforward answer 直截了当的回答</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bitterly" onclick="vocabClick(this.dataset.w)">bitterly</span>
+          <span class="vocab-meaning">痛苦地，苦涩地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bitter 是苦味（苦咖啡 bitter coffee），心里发苦就是 bitter。bitterly disappointed = 苦涩地失望，非常失望<br>bitter 的家：bitter → bitterly。作文里写强烈的失落感</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappointed" onclick="vocabClick(this.dataset.w)">disappointed</span>
+          <span class="vocab-meaning">失望的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">be disappointed at/with/in sth = 对某事失望。人感到失望用 disappointed，让人失望的事物用 disappointing<br>名词 disappointment 失望。高考常考这对 -ed / -ing 词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="assistant" onclick="vocabClick(this.dataset.w)">assistant</span>
+          <span class="vocab-meaning">助理，助手</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">assist 是「帮助」，assistant = 帮忙做事的人。an assistant editor = 助理编辑<br>assistance 帮助（名词）。作文里：with the assistance of 在……的帮助下</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="label" onclick="vocabClick(this.dataset.w)">label</span>
+          <span class="vocab-meaning">品牌，标签</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">label 本来是衣服里的小标签。fashion label = 时装品牌，她把自己的名字当成品牌挂出来<br>label 当动词：label sth 给东西贴标签，这里是名词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="drama" onclick="vocabClick(this.dataset.w)">drama</span>
+          <span class="vocab-meaning">戏剧，表演</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">drama 是舞台上演的戏。study drama = 学戏剧，drama club 戏剧社<br>drama 也可以是「戏剧性的事」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="passion" onclick="vocabClick(this.dataset.w)">passion</span>
+          <span class="vocab-meaning">热情，热爱</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">对某件事特别热爱、特别投入。a passion for sth = 对某事的热爱。follow your passion 追随你的热情<br>形容词 passionate 热情的</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出四个人的共同点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：举例论证的文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是「观点 + 一串例子」的文章。高考阅读里这类文章很常见，题目爱问「作者举这些例子是为了说明什么」「文章主旨是什么」。读的时候抓 3 件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 开头的话题 + 最后的结论。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">开头：罗琳讲 <em>The Benefits of Failure</em>（失败的好处）。结尾：<em>We'll have true grit.</em> 中间所有例子，都是在证明「失败能练出 grit」。</p>
+    <p style="margin-bottom:6px;"><strong>② 数例子，找每个例子的「失败 → 结果」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">罗琳：被拒 12 次 → 发现自己意志强。乔布斯：被开除 → 进入最有创造力的时期。王薇薇：错过奥运、没升主编 → 创办自己的品牌。李安：两次没考上、六年没收入 → 终于成功。每个例子的模式都一样。</p>
+    <p style="margin-bottom:6px;"><strong>③ 找定义句：Put simply。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">文章中间专门解释了一个关键词：<em>Put simply, it's a passion for something and the determination to work hard and to stick to it.</em> 这种「简单地说」后面的话，就是答案。看到 <em>Put simply / that is to say / in other words</em>，把它圈出来。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">..., yet ...</div><div class="writing-phrase-cn">……，然而……</div><div class="writing-phrase-src">原句：<em>Rowling's first novel was rejected by 12 publishers ..., yet paradoxically, it was this experience that helped her to succeed</em></div><div class="writing-phrase-use">作文套用：He studied hard, <em>yet</em> he failed the test. yet = but，但语气更强，表示出乎意料。</div></div><div class="writing-phrase"><div class="writing-phrase-en">in his / my view</div><div class="writing-phrase-cn">在他/我看来</div><div class="writing-phrase-src">原句：<em>However, it was, in his view, "the best thing ..."</em></div><div class="writing-phrase-use">作文套用：<em>In my view</em>, failure is a good teacher. 表达观点，比 I think 更正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">prevent sb from doing sth</div><div class="writing-phrase-cn">阻止某人做某事</div><div class="writing-phrase-src">原句：<em>his poor English prevented him from becoming an actor</em></div><div class="writing-phrase-use">作文套用：Heavy rain <em>prevented us from</em> going out. 写「因为……而不能」时的好用句型。</div></div><div class="writing-phrase"><div class="writing-phrase-en">all one's efforts paid off</div><div class="writing-phrase-cn">所有的努力都有了回报</div><div class="writing-phrase-src">原句：<em>all his efforts finally paid off</em></div><div class="writing-phrase-use">作文套用：If you work hard, your efforts will <em>pay off</em>. 作文结尾鼓励别人：努力会有回报。</div></div><div class="writing-phrase"><div class="writing-phrase-en">share something in common</div><div class="writing-phrase-cn">有共同点</div><div class="writing-phrase-src">原句：<em>All these individuals share something in common</em></div><div class="writing-phrase-use">作文套用：All of us <em>share something in common</em>: we love music. 写「大家都有的特点」时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Put simply, ...</div><div class="writing-phrase-cn">简单地说，……</div><div class="writing-phrase-src">原句：<em>Put simply, it's a passion for something and ...</em></div><div class="writing-phrase-use">作文套用：<em>Put simply</em>, reading is a window to the world. 解释一个概念或下结论，用它开头。</div></div><div class="writing-phrase"><div class="writing-phrase-en">stick to ...</div><div class="writing-phrase-cn">坚持……</div><div class="writing-phrase-src">原句：<em>the determination to work hard and to stick to it</em></div><div class="writing-phrase-use">作文套用：We should <em>stick to</em> our dreams. 作文里鼓励坚持，比 keep 有力。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">yet</span><span class="conn-item">However</span><span class="conn-item">but</span><span class="conn-item">either</span><span class="conn-item">In the end</span><span class="conn-item">Put simply</span><span class="conn-item">So</span><div class="conn-note">yet 转折，However 转折（更正式），In the end 最终，Put simply 简单说，So 引出下面的问题。作文里把 but / and / finally 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "When the world-famous author J. K. Rowling gave a speech at a Harvard University graduation ceremony, some may have been a little surprised by the topic she chose: “The Benefits of Failure”.",
+  "Rowling's first novel was rejected by 12 publishers before it was finally published, yet paradoxically, it was this experience that helped her to succeed: “Failure taught me things about myself that I could have learnt no other way.",
+  "I discovered that I had a strong will, and more discipline than I had expected.”",
+  "The late Apple CEO Steve Jobs experienced failure early in his career, when he was fired from the company he had co-founded.",
+  "He felt despair and rejection.",
+  "However, it was, in his view, “the best thing that could have ever happened to me.",
+  "The heaviness of being successful was replaced by the lightness of being a beginner again, less sure about everything.",
+  "It freed me to enter one of the most creative periods in my life.”",
+  "Talented fashion designer Vera Wang has built a global fashion empire, yet life wasn't always so straightforward.",
+  "A dedicated ice skater as a young woman, Wang was bitterly disappointed when she did not make the 1968 US Olympic team.",
+  "She gave up sport and joined Vogue as an assistant editor, but was crushed.",
+  "After 15 years at the magazine, she was passed over for promotion to editor-in-chief.",
+  "However, this setback prompted her to set up her own bridal fashion label.",
+  "The rest is history.",
+  "Ang Lee, a worldwide-famous director, wasn't successful either as a student or as an actor.",
+  "Twice failing the college entrance examination at home, Lee turned to study drama in the US, but his poor English prevented him from becoming an actor.",
+  "After being accepted for a directing major, Lee spent six years looking for opportunities to direct a film, but was only asked to look after filming equipment.",
+  "He then spent most of his time writing plays which were rejected by more than 30 companies within two weeks.",
+  "During six years with no income, he had to depend on his wife.",
+  "In the end, with his wife's encouragement and his determination, all his efforts finally paid off.",
+  "All these individuals share something in common: At tough moments in their lives, they showed grit.",
+  "But what is “grit” exactly?",
+  "Put simply, it's a passion for something and the determination to work hard and to stick to it.",
+  "It's very easy to give up when we hit setbacks, but people who have grit keep going.",
+  "So, how can we become “grittier”?",
+  "This is where the importance of failure comes in: If we can learn how to manage failure, we'll learn how to succeed.",
+  "By working through a series of failures, we're better prepared for the bigger challenges we'll face in the adult world: We'll have the resilience we need to keep going.",
+  "We'll have true grit."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X1U2RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi1_x1u2rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi1_x1u2rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi1_x1u2rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

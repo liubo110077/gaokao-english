@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 9 · DNA Detectives</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 9 · DNA Detectives</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 9 Human Biology · 拓展阅读 2</div>
+  <div class="passage-subtitle">DNA Detectives</div>
+
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="0">DNA detectives can be used to <span class="tip" data-tip="identify|认出，确认身份｜看出「这就是那个人 / 那个东西」。identify the person who killed the girl = 认出是谁杀了那个女孩；identified by DNA evidence = 靠 DNA 证据确认了身份｜同一家：identify（动词）→ identity（身份，名词）→ identification（确认身份；身份证件）。高考常考，作文里 identify the problem 找出问题也能用" data-level="拓展">identify</span> <span class="tip" data-tip="genetic|基因的，遗传的｜gene 是「基因」，加 -tic 变成形容词 genetic = 和基因有关的。genetic information = 基因信息，也就是藏在每个人身体里的「身体说明书」｜后面 genetic material 里的 genetic 同一个词。课本注释：genetic adj. 基因的" data-level="超纲">genetic</span> information <span class="tip" data-tip="in order to|为了｜in order to do sth = 为了做某事，后面接动词原形。DNA 可以用来查基因信息，目的是为了发现疾病｜高考写作超好用，比单独一个 to 更正式：in order to improve my English｜否定说 in order not to do">in order to</span> <span class="tip" data-tip="detect|发现，检测出｜你认识 detective（侦探），侦探干的事就是 detect：把藏起来的东西找出来。detect disease = 查出疾病｜同一家：detect（动词）→ detective（侦探）→ detection（发现，检测）。课文标题 DNA Detectives 就是「DNA 侦探」" data-level="拓展">detect</span> <span class="tip" data-tip="disease|疾病｜比 illness 更专业，常指有名字、有原因的病，比如心脏病 heart disease。cure a disease 治好病｜高考话题阅读里常见：prevent diseases 预防疾病" data-level="选必">disease</span>.</span>
+    <span class="sentence" data-idx="1">But with the <span class="tip" data-tip="development|发展，进步｜develop 是「发展」，加 -ment 变名词。with the development of technology = 随着科技的发展｜with the development of ..., ... 是作文开头高频句型，写「社会变化」时拿来就能用">development</span> of <span class="tip" data-tip="technology|科技，技术｜science and technology 科学技术。modern technology 现代科技｜高考作文万能话题，高频词，拼写要会：t-e-c-h-n-o-l-o-g-y">technology</span>, the DNA detective has been used in other <span class="tip" data-tip="aspects|方面｜一件事像一个多面体，每一面就是一个 aspect。in other aspects = 在别的方面｜in many aspects 在许多方面，in every aspect 在各个方面。作文里写「在哪些方面有影响」好用" data-level="选必">aspects</span>.</span>
+    <span class="sentence" data-idx="2">For example, DNA detectives can <span class="tip" data-tip="figure out|弄清楚，搞明白｜figure 在这里是动脑筋算，figure out = 琢磨出答案。DNA 能 figure out 一个人是谁，人与人是什么关系｜figure out the answer 想出答案，figure out how to do 弄明白怎么做。高考常考的短语动词" data-level="选必">figure out</span> a person's <span class="tip" data-tip="identity|身份，是谁｜identify 认出「是谁」，identity 就是那个「是谁」：名字、来历、你到底是什么人。a person's identity = 一个人的身份｜同一家：identify → identity → identification。identity card（ID card）身份证" data-level="选必">identity</span> and how people were <span class="tip" data-tip="related|有关系的，有亲属关系的｜relate 是「联系」，related = 被联系起来的。how people were related = 人们之间是什么关系（是不是亲戚）｜同一家：relate → related → relative（亲戚，就是「有关系的人」）→ relationship（关系）。be related to 和……有关">related</span>.</span>
+    <div class="translation-inline">DNA 侦探可以用来识别基因信息，以便发现疾病。但是随着科技的发展，DNA 侦探已经被用到了其他方面。例如，DNA 侦探可以弄清一个人的身份，以及人们之间是什么亲属关系。</div>
+  </div>
+  <div class="restaurant-name">Criminal Found After 31 Years</div>
+  <div class="paragraph" id="para-c1">
+    <span class="sentence" data-idx="3">Nowadays, DNA detectives can help policemen catch <span class="tip" data-tip="criminals|罪犯｜crime 是「犯罪」，criminal 是干了犯罪的事的人，复数 criminals。catch criminals = 抓罪犯｜同一家：crime（犯罪）→ criminal（罪犯；犯罪的）。police 抓的就是 criminal" data-level="拓展">criminals</span>.</span>
+    <span class="sentence" data-idx="4">It has been one of the <span class="tip" data-tip="key weapons|关键武器，最重要的手段｜key 是钥匙，也是「关键的」：the key to success 成功的关键。weapon 是武器，枪和刀就是 weapon。key weapon = 最关键的「武器」，这里是打比方，说 DNA 是破案的重要手段｜高考作文里用 weapon 比喻方法也很有味道" data-level="拓展">key weapons</span> for <span class="tip" data-tip="unsolved|没有解决的，没破的｜solve 是「解决」（solve a problem），solved 是已解决的，un- 表示否定，unsolved = 还没解决的。unsolved cases = 悬案，一直没破的案子｜un- + 词 = 反义，这个规律高考很常用：unhappy、unfair、unknown">unsolved</span> cases.</span>
+    <span class="sentence complex" data-idx="5">The DNA is <span class="tip" data-tip="stored|储存，存放｜store 你认识是「商店」，作动词是「把东西存起来」，像商店把货存在仓库里。The DNA is stored in a database = DNA 被存放在数据库里｜store food 存食物；storage 储存（名词）">stored</span> in a <span class="tip" data-tip="database|数据库｜data 是数据，base 是基地，数据库 = 数据的「大本营」，把一堆信息整整齐齐存在电脑里。这里就是存放很多人 DNA 的数据库｜高考话题：information stored in a database" data-level="拓展">database</span>, where policemen can find the same or <span class="tip" data-tip="similar|相似的｜the same or similar DNA = 一模一样或者很像的 DNA。很像的 DNA 说明是亲戚｜be similar to 和……相似；反义 different。别和 same 混：same 是完全一样，similar 是差不多。高考作文比较两件事时常用">similar</span> DNA to <span class="tip" data-tip="track down|追查到，找到｜track 是「踪迹、脚印」，跟着脚印一路追下去，把人或东西找出来，就是 track down。track down suspects = 把嫌疑人追查出来｜track down 常用在「费了劲才找到」的场合：track down the information 查到那条信息" data-level="选必">track down</span> <span class="tip" data-tip="suspects|嫌疑人｜警察怀疑某人干了坏事，这个人就是 suspect。suspect 作动词是「怀疑」：I suspect he is lying 我怀疑他在说谎｜suspect 当名词时重音在前面，当动词时重音在后面。同一家：suspect（嫌疑人）、suspicious（可疑的）" data-level="拓展">suspects</span> and <span class="tip" data-tip="victims|受害者｜被坏人伤害、被灾难害到的人。victims of crime 犯罪受害者；victims of the flood 洪水受害者｜这里 victims 是案子里被害的人。高考常考：the victims of the earthquake 地震灾民" data-level="拓展">victims</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">DNA 存在哪</span><span class="sb-core">The DNA is stored in a database,</span> <span class="sb-chip sb-ins-chip">在那里能干嘛</span><span class="sb-ins">where policemen can find the same or similar DNA</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to track down suspects and victims.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The DNA is stored in a database</em><span class="arrow">→</span>DNA 存在数据库里</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where policemen can find the same or similar DNA</em><span class="arrow">→</span>where 是在补充：在这个数据库里，警察能找到一样或相似的 DNA</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to track down suspects and victims</em><span class="arrow">→</span>to 后面是目的：用来追查嫌疑人和受害者</div></div></div><div class="sb-tip">💡 逗号 + where / which 后面，常常是在给前面的名词补一句说明：这个地方能干什么。先读主干，再回头补这一句。</div></div>
+    <div class="analysis" id="analysis-5"><p>主干很短：The DNA is stored in a database，DNA 被存在一个数据库里。逗号后面的 where 是在告诉你：在这个数据库里，警察能做什么。</p><p>where policemen can find the same or similar DNA，警察能在里面找到一样或相似的 DNA。最后 to track down suspects and victims 说目的：为了追查嫌疑人和受害者。读这种句子，先抓主干，where 和 to 后面都是往后补充。</p></div>
+    <div class="translation-inline">如今，DNA 侦探可以帮助警察抓捕罪犯。它已经成为侦破悬案的重要手段之一。DNA 被存放在数据库中，警察可以在里面找到相同或相似的 DNA，来追查嫌疑人和受害者。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">DNA 存在哪</span><span class="sb-core">The DNA is stored in a database,</span> <span class="sb-chip sb-ins-chip">在那里能干嘛</span><span class="sb-ins">where policemen can find the same or similar DNA</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">to track down suspects and victims.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The DNA is stored in a database</em><span class="arrow">→</span>DNA 存在数据库里</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where policemen can find the same or similar DNA</em><span class="arrow">→</span>where 是在补充：在这个数据库里，警察能找到一样或相似的 DNA</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to track down suspects and victims</em><span class="arrow">→</span>to 后面是目的：用来追查嫌疑人和受害者</div></div></div><div class="sb-tip">💡 逗号 + where / which 后面，常常是在给前面的名词补一句说明：这个地方能干什么。先读主干，再回头补这一句。</div></div>
+  </div>
+  <div class="paragraph" id="para-c2">
+    <span class="sentence" data-idx="6">A 17-year-old girl, <span class="tip" data-tip="Melanie Road|梅拉妮·罗德，一位 17 岁的英国女孩｜下面第一个案子里的人" data-pn="1" data-level="超纲">Melanie Road</span>, was on her way home alone at night in <span class="tip" data-tip="Bath|巴斯，英国西南部的一座古城｜后面括号里的 UK 就是英国（the United Kingdom）" data-pn="1" data-level="拓展">Bath</span> (UK) on 8 June, 1984.</span>
+    <span class="sentence" data-idx="7">Her body was found the next day in a <span class="tip" data-tip="pool of blood|一滩血｜pool 你见过是「游泳池」，本意是一洼水。a pool of blood = 地上积着的一滩血，画面很强｜pool of water 一洼水。这里是在描述发现女孩时的场景">pool of blood</span>.</span>
+    <div class="translation-inline">1984 年 6 月 8 日夜里，17 岁的女孩梅拉妮·罗德独自走在回家的路上，地点是英国的巴斯。第二天，人们发现她倒在一滩血泊中。</div>
+  </div>
+  <div class="paragraph" id="para-c3">
+    <span class="sentence" data-idx="8">Police <span class="tip" data-tip="questioned|审问，询问｜question 你认识是「问题」，这里作动词：警察对嫌疑人一个个提问，也就是「问话、盘问」。Police questioned several suspects = 警察询问了几个嫌疑人｜还有一个意思是「怀疑」：question the result 质疑结果">questioned</span> several <span class="tip" data-tip="suspects|嫌疑人｜警察怀疑某人干了坏事，这个人就是 suspect。suspect 作动词是「怀疑」：I suspect he is lying 我怀疑他在说谎｜suspect 当名词时重音在前面，当动词时重音在后面。同一家：suspect（嫌疑人）、suspicious（可疑的）" data-level="拓展">suspects</span>, but they couldn't <span class="tip" data-tip="identify|认出，确认身份｜看出「这就是那个人 / 那个东西」。identify the person who killed the girl = 认出是谁杀了那个女孩；identified by DNA evidence = 靠 DNA 证据确认了身份｜同一家：identify（动词）→ identity（身份，名词）→ identification（确认身份；身份证件）。高考常考，作文里 identify the problem 找出问题也能用" data-level="拓展">identify</span> the person who killed the girl.</span>
+    <span class="sentence" data-idx="9">From Melanie's body, the police have found a <span class="tip" data-tip="full|完整的，全套的｜full 本来是「满的」，a full DNA profile = 一份满满当当、没缺漏的 DNA 资料。full 在这里 = complete｜full name 全名，full time 全职，in full 全部地">full</span> DNA <span class="tip" data-tip="profile|资料，档案，概况｜profile 本来是侧脸的轮廓，后来指「把一个人的特点勾勒出来的一份资料」。a DNA profile = 从 DNA 里测出来的一份「身份档案」｜同一家：profile（名词）→ profiled（被做成档案，动词过去式）。social media profile 是你的账号主页，也是同一个意思" data-level="拓展">profile</span> of the killer.</span>
+    <span class="sentence" data-idx="10">They <span class="tip" data-tip="worked through|逐个处理，一个个过完｜work through 是从头到尾一件件做完，像做一摞试卷。worked through a database = 在数据库里一条一条地对比｜work through 还可以说「熬过难关」：work through a hard time">worked through</span> a <span class="tip" data-tip="database|数据库｜data 是数据，base 是基地，数据库 = 数据的「大本营」，把一堆信息整整齐齐存在电脑里。这里就是存放很多人 DNA 的数据库｜高考话题：information stored in a database" data-level="拓展">database</span> of 12,000 male names who were either <span class="tip" data-tip="witnesses|目击者，证人｜witness 是「亲眼看到事情发生的人」。either witnesses or suspects = 要么是目击者，要么是嫌疑人｜witness 还能作动词：witness a car accident 亲眼看到车祸。witness 就是「亲眼见证」" data-level="拓展">witnesses</span> or <span class="tip" data-tip="suspects|嫌疑人｜警察怀疑某人干了坏事，这个人就是 suspect。suspect 作动词是「怀疑」：I suspect he is lying 我怀疑他在说谎｜suspect 当名词时重音在前面，当动词时重音在后面。同一家：suspect（嫌疑人）、suspicious（可疑的）" data-level="拓展">suspects</span> at the time; but no <span class="tip" data-tip="match|吻合，匹配｜match 常见意思是「比赛」（football match），这里是「两样东西正好对上」：a match was found = 找到了对得上的那一份。matched Copernicus' portraits = 和画像吻合｜match 作动词：The shoes match your dress. 鞋和裙子很配。高考常考「吻合」这个意思">match</span> was found.</span>
+    <div class="translation-inline">警察询问了几个嫌疑人，但他们无法确认杀害女孩的人是谁。从梅拉妮的遗体上，警方提取到了凶手完整的 DNA 资料。他们在一个有 12000 个男性姓名的数据库里逐个排查，这些人当时要么是目击者，要么是嫌疑人，但是没有找到吻合的。</div>
+  </div>
+  <div class="paragraph" id="para-c4">
+    <span class="sentence" data-idx="11">After 30 years, the criminal had still not been found.</span>
+    <span class="sentence" data-idx="12">Melanie's mother wrote to a <span class="tip" data-tip="local|当地的，本地的｜local people 当地人，local news 本地新闻，local food 当地美食。local newspaper = 当地的报纸，也就是出事那个地方的报纸｜local 和 global（全球的）是一对反义词。作文写家乡常用">local</span> newspaper: “I know it's a long time ago — to me it's only yesterday. Some people say ... <span class="tip" data-tip="let it rest|让它过去，不再追究｜rest 在这里不是休息，是「搁在那儿」：let it rest = 就让这件事停在那里，别再翻了。Some people say let it rest = 有人劝她放下，但母亲说「我做不到」｜同类说法：let it go 放手，let it be 随它去吧">let it rest</span>, but I can't.”</span>
+    <div class="translation-inline">30 年过去了，凶手仍然没有被找到。梅拉妮的母亲给当地的一家报纸写信说：“我知道这是很久以前的事了，但对我来说就像昨天一样。有些人说……让它过去吧，可我做不到。”</div>
+  </div>
+  <div class="paragraph" id="para-c5">
+    <span class="sentence" data-idx="13">In 2014, a woman was <span class="tip" data-tip="arrested|逮捕，拘留｜警察抓人，让对方不能走，就是 arrest。be arrested for ... = 因为……被逮捕。a woman was arrested for a minor incident = 一个女人因一件小事被抓｜被抓的理由放在 for 后面：be arrested for stealing 因偷东西被捕" data-level="拓展">arrested</span> for a <span class="tip" data-tip="minor|较小的，次要的，不严重的｜minor 是 major 的反义词：major 重大的，minor 次要的。a minor incident = 一件不严重的小事｜minor problem 小问题，minor injury 轻伤。高考常考：major / minor 成对出现" data-level="拓展">minor</span> <span class="tip" data-tip="incident|事件，小事故｜发生的一件事，常指不太大的意外或事故。a minor incident = 一件小事（警察处理的小纠纷）｜accident 是意外，incident 是「发生了一件事」，范围更宽。a serious incident 严重事件" data-level="拓展">incident</span> and her DNA was <span class="tip" data-tip="profiled|被做成了档案｜profile 作动词：把某人的信息整理成档案。her DNA was profiled = 她的 DNA 被检测并建了档｜同一家：profile → profiled。前面的 DNA profile 是名词，这里是动词用法，意思一样：「做出一份资料」" data-level="拓展">profiled</span>.</span>
+    <span class="sentence" data-idx="14">In July 2015, a <span class="tip" data-tip="match|吻合，匹配｜match 常见意思是「比赛」（football match），这里是「两样东西正好对上」：a match was found = 找到了对得上的那一份。matched Copernicus' portraits = 和画像吻合｜match 作动词：The shoes match your dress. 鞋和裙子很配。高考常考「吻合」这个意思">match</span> was found between her DNA and the DNA of Melanie's killer.</span>
+    <span class="sentence" data-idx="15">The police found the woman was the daughter of the killer, <span class="tip" data-tip="Christopher Hampton|克里斯托弗·汉普顿｜一个人名" data-pn="1" data-level="超纲">Christopher Hampton</span>.</span>
+    <span class="sentence" data-idx="16">The criminal was <span class="tip" data-tip="finally|最终，终于｜final 是「最后的」，加 -ly 变副词。was finally found = 终于被找到了，带着「等了很久」的感觉｜finally 常放在句子的最后一步：First..., then..., finally... 作文表示顺序好用；at last、in the end 同义">finally</span> found 31 years later.</span>
+    <div class="translation-inline">2014 年，一名女子因一起小事件被捕，她的 DNA 也被检测并建档。2015 年 7 月，她的 DNA 与梅拉妮案凶手的 DNA 比对吻合。警方发现，这名女子是凶手克里斯托弗·汉普顿的女儿。31 年后，罪犯终于被找到了。</div>
+  </div>
+  <div class="restaurant-name">Copernicus' Grave Found</div>
+  <div class="paragraph" id="para-k1">
+    <span class="sentence complex" data-idx="17"><span class="tip" data-tip="Copernicus|哥白尼（1473—1543）｜欧洲文艺复兴时期的著名天文学家，书里注释写的就是「哥白尼」" data-pn="1" data-level="超纲">Copernicus</span>, the <span class="tip" data-tip="Polish|波兰的，波兰人的｜Poland 是波兰，Polish 是「波兰的」。注意 Polish 首字母大写，小写的 polish 是「擦亮」，是另一个词" data-pn="1">Polish</span> <span class="tip" data-tip="astronomer|天文学家｜astro- 是「星星」，天文学家就是研究星星、太阳、月亮的人。astronomy 是天文学｜哥白尼最有名的发现是地球绕着太阳转。这个词超纲，认识就好，课文后面一直靠「Copernicus」帮你猜" data-level="拓展">astronomer</span> who died nearly 500 years ago, was <span class="tip" data-tip="identify|认出，确认身份｜看出「这就是那个人 / 那个东西」。identify the person who killed the girl = 认出是谁杀了那个女孩；identified by DNA evidence = 靠 DNA 证据确认了身份｜同一家：identify（动词）→ identity（身份，名词）→ identification（确认身份；身份证件）。高考常考，作文里 identify the problem 找出问题也能用" data-level="拓展">identified</span> by DNA <span class="tip" data-tip="evidence|证据｜不可数名词，不能说 evidences。DNA evidence = DNA 证据；a piece of evidence = 一条证据｜高考常考：have evidence to show... 有证据表明……。同一家：evident 明显的，obvious 同义" data-level="拓展">evidence</span> in the 21st century.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁</span><span class="sb-core">Copernicus,</span> <span class="sb-chip sb-ins-chip">他是谁 · 先跳过</span><span class="sb-ins">the Polish astronomer who died nearly 500 years ago,</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">was identified by DNA evidence</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">in the 21st century.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Copernicus was identified by DNA evidence</em><span class="arrow">→</span>哥白尼被 DNA 证据确认了身份</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the Polish astronomer who died nearly 500 years ago</em><span class="arrow">→</span>回头看逗号中间：插进来介绍他，波兰天文学家，500 年前去世</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in the 21st century</em><span class="arrow">→</span>最后补上时间：21 世纪</div></div></div><div class="sb-tip">💡 两个逗号夹着一段话，多半是在介绍前面那个人。先跳过去读主干，不影响理解；读完再回头看，就知道他是谁。</div></div>
+    <div class="analysis" id="analysis-17"><p>这句主干是：Copernicus was identified by DNA evidence，哥白尼靠 DNA 证据被确认了身份。逗号中间那一大块，是插进来介绍哥白尼是谁的。</p><p>the Polish astronomer who died nearly 500 years ago，那位波兰天文学家，大约 500 年前去世的。读的时候先把两个逗号之间的内容跳过，直接读 Copernicus was identified，再回头看那段介绍。最后 in the 21st century 说时间：21 世纪。</p></div>
+    <span class="sentence" data-idx="18">In 2005, a <span class="tip" data-tip="skull|头盖骨，头骨｜人脑袋里的那一整块骨头，万圣节的骷髅头就是 skull。课本注释：skull n. 头盖骨｜skull 是超纲词，认识就好；课文后面 identification 就是靠它" data-level="超纲">skull</span> and an <span class="tip" data-tip="incomplete|不完整的｜complete 是「完整的」，in- 表示「不」，incomplete = 不完整的。an incomplete skeleton = 缺了一些骨头的骨架｜in- 加在词前表否定：inactive 不活跃，incorrect 不正确，incomplete 不完整">incomplete</span> <span class="tip" data-tip="skeleton|骨架，骨骼｜人全身的骨头拼在一起就是 skeleton，医院和博物馆里常见的人体骨架模型。课本注释：skeleton n. 骨架｜skeleton 是超纲词，认识就好" data-level="超纲">skeleton</span> were found in <span class="tip" data-tip="Frombork|弗龙堡，波兰北部的一座小城｜靠近波罗的海，哥白尼生前长期住在这里" data-pn="1" data-level="超纲">Frombork</span>, <span class="tip" data-tip="Poland|波兰，欧洲中部的国家｜首都是华沙。前面的 Polish 就是它的形容词形式" data-pn="1">Poland</span>, where Copernicus was <span class="tip" data-tip="buried|埋葬｜bury 是「把……埋起来」，人死后埋进土里 = bury。was buried in Frombork = 被葬在弗龙堡。bury 的过去式、过去分词是 buried｜词里的 u 读短音，bury 的读音像 berry（浆果）。buried again = 又被重新安葬一次" data-level="拓展">buried</span> on 24 May, 1543.</span>
+    <div class="translation-inline">哥白尼是波兰天文学家，大约 500 年前去世，到了 21 世纪才通过 DNA 证据确认了他的身份。2005 年，人们在波兰的弗龙堡发现了一个头骨和一副不完整的骨架，哥白尼 1543 年 5 月 24 日就葬在那里。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁</span><span class="sb-core">Copernicus,</span> <span class="sb-chip sb-ins-chip">他是谁 · 先跳过</span><span class="sb-ins">the Polish astronomer who died nearly 500 years ago,</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">was identified by DNA evidence</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">in the 21st century.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Copernicus was identified by DNA evidence</em><span class="arrow">→</span>哥白尼被 DNA 证据确认了身份</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the Polish astronomer who died nearly 500 years ago</em><span class="arrow">→</span>回头看逗号中间：插进来介绍他，波兰天文学家，500 年前去世</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in the 21st century</em><span class="arrow">→</span>最后补上时间：21 世纪</div></div></div><div class="sb-tip">💡 两个逗号夹着一段话，多半是在介绍前面那个人。先跳过去读主干，不影响理解；读完再回头看，就知道他是谁。</div></div>
+  </div>
+  <div class="paragraph" id="para-k2">
+    <span class="sentence" data-idx="19">The skull was used for <span class="tip" data-tip="identification|确认身份，鉴定｜identify 是「认出身份」，加 -ication 变名词。used for identification = 被用来确认身份｜同一家：identify → identity → identification。ID card 就是 identification card 的缩写，身份证" data-level="选必">identification</span> and <span class="tip" data-tip="experts|专家｜expert 是在某一行特别懂的人。experts found that... = 专家发现……｜an expert in/on sth 某方面的专家。同一家：experience 经验。作文里引用「专家说」很常见：Experts say that..." data-level="选必">experts</span> found that it had <span class="tip" data-tip="belonged|属于｜belong to 是固定搭配，belong to sb = 属于某人。the skull had belonged to a 70-year-old man = 这个头骨曾经是一位 70 岁男人的｜had belonged 说明发生在更早以前。注意：belong 不能用被动，不能说 be belonged to" data-level="选必">belonged</span> to a 70-year-old man with a broken nose and a cut above his left eye.</span>
+    <span class="sentence complex" data-idx="20">Copernicus died at seventy, had a broken nose <span class="tip" data-tip="as a result of|因为……的结果，由于｜result 是「结果」，as a result of + 名词 = 作为……的结果 = 由于。had a broken nose as a result of a childhood accident = 因为小时候的一次事故鼻子断过｜as a result 单独用是「结果是……」。作文表原因时好用，比 because of 更书面">as a result of</span> a <span class="tip" data-tip="childhood|童年｜child 是孩子，加 -hood 表示「那个阶段」，childhood = 当孩子的那段时光。a childhood accident = 童年时的一次事故｜同样的 -hood：neighbourhood 邻里，parenthood 做父母。in my childhood 在我小时候" data-level="超纲">childhood</span> <span class="tip" data-tip="accident|事故，意外｜a car accident 车祸，by accident 偶然地，意外地｜这里 childhood accident 是小时候的一次意外，让他摔断了鼻子。高考常考：have an accident 出事故，in an accident 在事故中" data-level="选必">accident</span> and in a <span class="tip" data-tip="self-portrait|自画像｜self 是「自己」，portrait 是「画像」，self-portrait = 自己画自己。课本注释：self-portrait n. 自画像｜self- 开头的词：self-confidence 自信，self-control 自控" data-level="超纲">self-portrait</span> painted himself with a <span class="tip" data-tip="scar|疤，伤痕｜受过伤愈合后留下的印子。a scar above the left eye = 左眼上方的一道疤｜这条疤是哥白尼自己在画里画出来的，成了确认身份的线索。scar 也能比喻心里的伤痕" data-level="超纲">scar</span> above the left eye.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">线索一</span><span class="sb-core">Copernicus died at seventy,</span> <span class="sb-chip sb-core-chip">线索二</span><span class="sb-core">had a broken nose</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">as a result of a childhood accident</span> <span class="sb-chip sb-core-chip">线索三</span><span class="sb-core">and in a self-portrait painted himself with a scar above the left eye.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>Copernicus died at seventy</em><span class="arrow">→</span>先读主干的第一件：他活到 70 岁</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>had a broken nose as a result of a childhood accident</em><span class="arrow">→</span>第二件：童年事故，鼻子断过（主语还是 Copernicus，没重复写）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in a self-portrait painted himself with a scar above the left eye</em><span class="arrow">→</span>第三件：自画像里，他把自己画成左眼上方有疤</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>回头看整句</em><span class="arrow">→</span>三件事用逗号和 and 并排，主语都是 Copernicus，和前面头骨的描述一一对应</div></div></div><div class="sb-tip">💡 一个主语后面跟一串动作（died... had... painted...），用逗号和 and 连起来，主语只写一次。读的时候每个动作单独停一下，就不会乱。</div></div>
+    <div class="analysis" id="analysis-20"><p>这句话 and 前后有三件事，都是在证明「头骨主人就是哥白尼」。第一，Copernicus died at seventy，他活到 70 岁。第二，had a broken nose as a result of a childhood accident，因为童年的一次意外，鼻子断过。</p><p>第三，and in a self-portrait painted himself with a scar above the left eye，在一幅自画像里，他把自己画成左眼上面有一道疤。这三个都对得上前面那个头骨：70 岁、断过鼻子、左眼上方有伤。</p></div>
+    <span class="sentence" data-idx="21">Experts were able to <span class="tip" data-tip="reconstruct|重建，还原｜re- 是「再」，construct 是「建造」（construction 建筑），reconstruct = 重新造出来。reconstruct the man's face = 根据头骨把那个人的脸还原出来｜re- + 词 = 再一次：rebuild 重建，recycle 回收，reuse 再用" data-level="拓展">reconstruct</span> the man's face and it <span class="tip" data-tip="matched|吻合，对得上｜这里 match 作动词：it matched Copernicus' portraits = 还原出来的脸和哥白尼的画像对得上｜match 的解释看上一个：a match was found = 找到了吻合的">matched</span> Copernicus' <span class="tip" data-tip="portraits|画像，肖像｜portrait 是「画下来的一个人」。Copernicus' portraits = 哥白尼的画像｜同一家：self-portrait 自画像，portrait 在照相机出现以前就是留下一个人的样子的方法。a portrait of sb 某人的肖像" data-level="超纲">portraits</span>.</span>
+    <div class="translation-inline">这个头骨被用来确认身份，专家发现它属于一位 70 岁的男性，鼻子断过，左眼上方有一道伤口。哥白尼 70 岁去世，因童年时的一次意外鼻子断过，在一幅自画像里他把自己画成左眼上方有一道疤。专家们能够还原这个人的脸，而且和哥白尼的画像吻合。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">线索一</span><span class="sb-core">Copernicus died at seventy,</span> <span class="sb-chip sb-core-chip">线索二</span><span class="sb-core">had a broken nose</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">as a result of a childhood accident</span> <span class="sb-chip sb-core-chip">线索三</span><span class="sb-core">and in a self-portrait painted himself with a scar above the left eye.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>Copernicus died at seventy</em><span class="arrow">→</span>先读主干的第一件：他活到 70 岁</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>had a broken nose as a result of a childhood accident</em><span class="arrow">→</span>第二件：童年事故，鼻子断过（主语还是 Copernicus，没重复写）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>in a self-portrait painted himself with a scar above the left eye</em><span class="arrow">→</span>第三件：自画像里，他把自己画成左眼上方有疤</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>回头看整句</em><span class="arrow">→</span>三件事用逗号和 and 并排，主语都是 Copernicus，和前面头骨的描述一一对应</div></div></div><div class="sb-tip">💡 一个主语后面跟一串动作（died... had... painted...），用逗号和 and 连起来，主语只写一次。读的时候每个动作单独停一下，就不会乱。</div></div>
+  </div>
+  <div class="paragraph" id="para-k3">
+    <span class="sentence" data-idx="22">However, they had to <span class="tip" data-tip="perform|进行，执行｜perform 常见是「表演」（perform a play），这里是「做」：perform DNA tests = 做 DNA 检测。perform an operation 做手术，perform an experiment 做实验｜高考两个义项都考：表演；执行。这里是后一个" data-level="选必">perform</span> DNA tests to <span class="tip" data-tip="confirm|证实，确认｜他们已经有了怀疑，还要拿 DNA 来「确定下来」。confirm the identity = 确认身份｜confirm the time 确认时间；confirm the news 证实消息；confirmation 确认（名词）。订酒店、订机票收到的「确认邮件」就是 confirmation" data-level="选必">confirm</span> the <span class="tip" data-tip="identity|身份，是谁｜identify 认出「是谁」，identity 就是那个「是谁」：名字、来历、你到底是什么人。a person's identity = 一个人的身份｜同一家：identify → identity → identification。identity card（ID card）身份证" data-level="选必">identity</span> of the skull's owner.</span>
+    <span class="sentence complex" data-idx="23">They couldn't easily find <span class="tip" data-tip="genetic material|遗传物质，带基因的材料｜genetic 是「基因的」，material 是「材料」。这里指能拿来测 DNA 的东西：头发、骨头、血都算｜material 还有「素材、资料」的意思：writing material 写作素材。高考作文常用 material" data-level="超纲">genetic material</span> from Copernicus' close <span class="tip" data-tip="relatives|亲戚，亲属｜related 是「有关系的」，relatives = 有血缘关系的人，比如叔叔、表哥、姑姑。close relatives = 近亲｜同一家：relate → related → relative → relationship。找近亲的 DNA 是为了对比">relatives</span>, but they were able to find a book he had owned for <span class="tip" data-tip="decades|几十年｜decade = 十年，decades = 好几个十年 = 几十年。for decades = 一连几十年｜记法：dec 表示「十」，December 在古罗马历法里原本是第十个月。in the 1990s 也说 in the last decade of the 20th century" data-level="拓展">decades</span> at <span class="tip" data-tip="Uppsala University|乌普萨拉大学｜瑞典一所历史很悠久的大学，在瑞典不在波兰。university 是大学，Uppsala 是校名" data-pn="1" data-level="超纲">Uppsala University</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">前半：找不到</span><span class="sb-core">They couldn't easily find genetic material from Copernicus' close relatives,</span> <span class="sb-chip sb-core-chip">后半：找到书</span><span class="sb-core">but they were able to find a book</span> <span class="sb-chip sb-ins-chip">哪本书 · 先跳过</span><span class="sb-ins">he had owned for decades</span> <span class="sb-chip sb-rest-chip">在哪里</span><span class="sb-rest">at Uppsala University.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>They couldn't easily find genetic material from Copernicus' close relatives</em><span class="arrow">→</span>先读前半：不容易找到哥白尼近亲的遗传物质</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but they were able to find a book</em><span class="arrow">→</span>but 之后转折：但找到了一本书</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>he had owned for decades</em><span class="arrow">→</span>名词后面直接跟「he + 动词」，说明是哪本书：他拥有过几十年的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>at Uppsala University</em><span class="arrow">→</span>最后补上地点：在乌普萨拉大学</div></div></div><div class="sb-tip">💡 but 前后意思相反：前面「难」，后面「还好找到了」。名词后面直接跟「he + 动词」（中间没有 that），是在告诉你「哪本书」：a book he had owned = 他拥有过的那本书。</div></div>
+    <div class="analysis" id="analysis-23"><p>but 前后是对比。前半句：They couldn't easily find genetic material from Copernicus' close relatives，他们不容易找到哥白尼近亲的遗传物质。后半句：但是 they were able to find a book，他们找到了一本书。</p><p>什么书呢？he had owned for decades，是他拥有过几十年的。book 和 he 之间没有 that，意思就是「他拥有过的那本书」。最后 at Uppsala University 说书在哪里：在乌普萨拉大学。</p></div>
+    <span class="sentence" data-idx="24">They didn't have to look long to find nine <span class="tip" data-tip="hairs|几根头发｜hair 平时当头发的总称，不可数，所以不说 hairs。但一根一根数的时候要说 hairs：nine hairs = 九根头发｜hair 加 s 就是「一根一根的」。同样的词：paper（纸，不可数）和 papers（论文、试卷）">hairs</span> within the pages, some with good DNA <span class="tip" data-tip="samples|样本，样品｜sample 是从整体里拿出一小份来检验或试用。DNA samples = DNA 样本｜free sample 免费样品。商场里的试吃小块就是 sample。blood sample 血样" data-level="拓展">samples</span>.</span>
+    <span class="sentence" data-idx="25">The DNA from the hair was <span class="tip" data-tip="the same as that|和……一样的那个｜the same as ... = 和……一样。这里 that 指前面说过的 DNA：the DNA from the hair 和 that from the bones 比。避免重复说 the DNA｜the same as 后面常用 that / those 代替前面的名词：The population of China is larger than that of the US.">the same as that</span> from the bones found at Frombork.</span>
+    <span class="sentence" data-idx="26"><span class="tip" data-tip="Interestingly|有意思的是｜interesting 是「有趣的」，加 -ly 放在句首，意思是「接下来这件事挺有意思」，提醒你后面有个出乎意料的信息。作文里表示「有意思的是」｜同类开头词：Surprisingly 令人惊讶的是，Luckily 幸运的是">Interestingly</span>, the <span class="tip" data-tip="analysis|分析，化验｜analyze（英式 analyse）是「分析」，analysis 是它的名词，把东西一点点拆开来研究。DNA analysis = DNA 分析｜高考常见：data analysis 数据分析，analysis 的复数是 analyses" data-level="超纲">analysis</span> <span class="tip" data-tip="revealed|揭示，显示出，透露出｜把盖着的东西揭开，让大家看见 = reveal。the analysis revealed that... = 分析结果显示……｜reveal a secret 透露秘密，reveal the truth 揭开真相。高考阅读常见，同义 show、tell" data-level="选必">revealed</span> that Copernicus <span class="tip" data-tip="probably|很可能，大概｜probable 是「有可能的」，加 -ly 变副词。probably had blue eyes = 很可能是蓝眼睛｜比 maybe 肯定一点，可能性大约 70% 以上。作文里表达推测好用：It will probably rain.">probably</span> had blue eyes, <span class="tip" data-tip="although|虽然，尽管｜although he usually has dark eyes in his portraits = 尽管他在画像里通常是深色眼睛。前面是蓝眼睛，后面是深色，意思反着来，所以用 although｜注意：although 不能和 but 连用，中文爱说「虽然……但是……」，英文只留一个">although</span> he usually has dark eyes in his portraits.</span>
+    <div class="translation-inline">然而，他们还得做 DNA 检测，来确认头骨主人的身份。他们不容易找到哥白尼近亲的遗传物质，但是找到了他拥有过几十年的一本书，书存放在乌普萨拉大学。他们没花多少时间就在书页间找到了九根头发，其中一些带有良好的 DNA 样本。头发里的 DNA 和在弗龙堡发现的骨头里的 DNA 一样。有意思的是，分析显示哥白尼很可能是蓝眼睛，尽管他在画像里通常是深色眼睛。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">前半：找不到</span><span class="sb-core">They couldn't easily find genetic material from Copernicus' close relatives,</span> <span class="sb-chip sb-core-chip">后半：找到书</span><span class="sb-core">but they were able to find a book</span> <span class="sb-chip sb-ins-chip">哪本书 · 先跳过</span><span class="sb-ins">he had owned for decades</span> <span class="sb-chip sb-rest-chip">在哪里</span><span class="sb-rest">at Uppsala University.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>They couldn't easily find genetic material from Copernicus' close relatives</em><span class="arrow">→</span>先读前半：不容易找到哥白尼近亲的遗传物质</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but they were able to find a book</em><span class="arrow">→</span>but 之后转折：但找到了一本书</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>he had owned for decades</em><span class="arrow">→</span>名词后面直接跟「he + 动词」，说明是哪本书：他拥有过几十年的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>at Uppsala University</em><span class="arrow">→</span>最后补上地点：在乌普萨拉大学</div></div></div><div class="sb-tip">💡 but 前后意思相反：前面「难」，后面「还好找到了」。名词后面直接跟「he + 动词」（中间没有 that），是在告诉你「哪本书」：a book he had owned = 他拥有过的那本书。</div></div>
+  </div>
+  <div class="paragraph" id="para-k4">
+    <span class="sentence complex" data-idx="27">Some scientists say the team <span class="tip" data-tip="should not have announced|本不该宣布的｜should have done = 本来应该做（但没做）；should not have done = 本来不该做（但做了）。这些科学家的意思：他们不该这么早宣布，宣布得太快了｜高考常考：should have done 表示事后的遗憾或批评。You should have told me. 你本该告诉我" data-level="选必">should not have announced</span> their <span class="tip" data-tip="findings|发现，研究成果｜find 是「发现」，findings 是「发现到的东西」，指研究或调查得出的结果。announce their findings = 公布他们的发现｜the findings of the study 研究结论。高考阅读常出现" data-level="拓展">findings</span> so early — they <span class="tip" data-tip="should have looked|本来应该去看的｜should have done = 本该做而没做。这些科学家的意思：他们应该更仔细地找她妈妈那边的 DNA 来核对｜上一条 should not have announced 是一个意思：说的都是事后觉得「当时应该怎么做」">should have looked</span> more carefully for the DNA from Copernicus' mother or her <span class="tip" data-tip="relatives|亲戚，亲属｜related 是「有关系的」，relatives = 有血缘关系的人，比如叔叔、表哥、姑姑。close relatives = 近亲｜同一家：relate → related → relative → relationship。找近亲的 DNA 是为了对比">relatives</span> to check the results, as it is the mother's DNA that is <span class="tip" data-tip="passed on|传下去，传给｜pass 是传递，pass on = 把东西接着往下传。DNA is passed on to her child = DNA 传给孩子｜pass on 还有「转告」：pass on the message 转达消息。这里是基因一代传一代">passed on</span> <span class="tip" data-tip="intact|完好无损的，原封不动的｜这个词课本注释：intact adj. 完整的，不受损的。passed on intact = 原封不动地传下去，中间没有变化｜这就是为什么科学家觉得应该找妈妈的 DNA 来核对：妈妈的 DNA 传给孩子一点都没变" data-level="超纲">intact</span> to her child.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">谁说 · 先跳过</span><span class="sb-ins">Some scientists say</span> <span class="sb-chip sb-core-chip">批评一</span><span class="sb-core">the team should not have announced their findings so early —</span> <span class="sb-chip sb-core-chip">批评二</span><span class="sb-core">they should have looked more carefully for the DNA from Copernicus' mother or her relatives to check the results,</span> <span class="sb-chip sb-rest-chip">理由</span><span class="sb-rest">as it is the mother's DNA that is passed on intact to her child.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the team should not have announced their findings so early</em><span class="arrow">→</span>团队不该这么早公布发现（should not have done = 本不该做）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they should have looked more carefully for the DNA from Copernicus' mother</em><span class="arrow">→</span>破折号后面：本该更仔细地找哥白尼妈妈的 DNA</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as it is the mother's DNA that is passed on intact to her child</em><span class="arrow">→</span>as 后面是理由：因为传给孩子的、一点没变的，正是妈妈的 DNA</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Some scientists say</em><span class="arrow">→</span>这是一部分科学家的批评，不是作者的意见</div></div></div><div class="sb-tip">💡 should have done = 本该做而没做，句子里一出现就是在批评或遗憾。it is A that ... 是在强调 A：it is the mother's DNA that ... = 正是妈妈的 DNA……。</div></div>
+    <div class="analysis" id="analysis-27"><p>开头 Some scientists say 是在交代这是谁的看法，先跳过。后面是批评：the team should not have announced their findings so early，那个团队不该这么早公布发现。破折号后面接着说：他们本该更仔细地找她妈妈那边的 DNA 来核对结果。</p><p>最后 as it is the mother's DNA that is passed on intact to her child 是理由：因为正是妈妈的 DNA，原封不动地传给孩子。it is ... that 是在加强：重点就是「妈妈的 DNA」。</p></div>
+    <div class="translation-inline">一些科学家说，这个团队不该这么早就公布他们的发现，应该更仔细地去找哥白尼的母亲或她亲属的 DNA 来核对结果，因为传给孩子、保持原样不变的，正是母亲的 DNA。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">谁说 · 先跳过</span><span class="sb-ins">Some scientists say</span> <span class="sb-chip sb-core-chip">批评一</span><span class="sb-core">the team should not have announced their findings so early —</span> <span class="sb-chip sb-core-chip">批评二</span><span class="sb-core">they should have looked more carefully for the DNA from Copernicus' mother or her relatives to check the results,</span> <span class="sb-chip sb-rest-chip">理由</span><span class="sb-rest">as it is the mother's DNA that is passed on intact to her child.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the team should not have announced their findings so early</em><span class="arrow">→</span>团队不该这么早公布发现（should not have done = 本不该做）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they should have looked more carefully for the DNA from Copernicus' mother</em><span class="arrow">→</span>破折号后面：本该更仔细地找哥白尼妈妈的 DNA</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as it is the mother's DNA that is passed on intact to her child</em><span class="arrow">→</span>as 后面是理由：因为传给孩子的、一点没变的，正是妈妈的 DNA</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Some scientists say</em><span class="arrow">→</span>这是一部分科学家的批评，不是作者的意见</div></div></div><div class="sb-tip">💡 should have done = 本该做而没做，句子里一出现就是在批评或遗憾。it is A that ... 是在强调 A：it is the mother's DNA that ... = 正是妈妈的 DNA……。</div></div>
+  </div>
+  <div class="paragraph" id="para-k5">
+    <span class="sentence" data-idx="28"><span class="tip" data-tip="Despite|尽管，不管｜Despite = in spite of，后面接名词。Despite these controversies = 尽管有这些争议｜注意：despite 后面不能接句子，要接名词或 doing。Despite the rain, we went out. 尽管下雨，我们还是出去了。作文里写转折好用" data-level="选必">Despite</span> these <span class="tip" data-tip="controversies|争议，争论｜controversy 是大家吵来吵去、没有定论的事。these controversies = 这些争议，指前一段科学家们对「宣布太早」的批评｜controversial 是形容词：controversial topic 有争议的话题。高考阅读和作文话题常见" data-level="超纲">controversies</span>, the great astronomer was <span class="tip" data-tip="officially|正式地，官方地｜official 是「官方的，正式的」（official language 官方语言），加 -ly 变副词。was officially buried again = 被正式地重新安葬｜officially 表示「走完了正式的手续」，不是私下悄悄进行">officially</span> <span class="tip" data-tip="buried|埋葬｜bury 是「把……埋起来」，人死后埋进土里 = bury。was buried in Frombork = 被葬在弗龙堡。bury 的过去式、过去分词是 buried｜词里的 u 读短音，bury 的读音像 berry（浆果）。buried again = 又被重新安葬一次" data-level="拓展">buried</span> again on 22 May, 2010 in Frombork.</span>
+    <span class="sentence" data-idx="29">The search for his mother's DNA still <span class="tip" data-tip="continues|继续，持续｜continue 是「继续」，The search still continues = 寻找仍在继续。continue to do / continue doing 继续做某事｜同一家：continuous 连续的，continuation 续写（高考读后续写就是 continuation）">continues</span>.</span>
+    <div class="translation-inline">尽管有这些争议，这位伟大的天文学家还是于 2010 年 5 月 22 日在弗龙堡被正式重新安葬。对他母亲 DNA 的寻找仍在继续。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（50个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="development" onclick="vocabClick(this.dataset.w)">development</span>
+          <span class="vocab-meaning">发展，进步</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">develop 是「发展」，加 -ment 变名词。with the development of technology = 随着科技的发展<br>with the development of ..., ... 是作文开头高频句型，写「社会变化」时拿来就能用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="technology" onclick="vocabClick(this.dataset.w)">technology</span>
+          <span class="vocab-meaning">科技，技术</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">science and technology 科学技术。modern technology 现代科技<br>高考作文万能话题，高频词，拼写要会：t-e-c-h-n-o-l-o-g-y</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="related" onclick="vocabClick(this.dataset.w)">related</span>
+          <span class="vocab-meaning">有关系的，有亲属关系的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">relate 是「联系」，related = 被联系起来的。how people were related = 人们之间是什么关系（是不是亲戚）<br>同一家：relate → related → relative（亲戚，就是「有关系的人」）→ relationship（关系）。be related to 和……有关</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unsolved" onclick="vocabClick(this.dataset.w)">unsolved</span>
+          <span class="vocab-meaning">没有解决的，没破的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">solve 是「解决」（solve a problem），solved 是已解决的，un- 表示否定，unsolved = 还没解决的。unsolved cases = 悬案，一直没破的案子<br>un- + 词 = 反义，这个规律高考很常用：unhappy、unfair、unknown</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stored" onclick="vocabClick(this.dataset.w)">stored</span>
+          <span class="vocab-meaning">储存，存放</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">store 你认识是「商店」，作动词是「把东西存起来」，像商店把货存在仓库里。The DNA is stored in a database = DNA 被存放在数据库里<br>store food 存食物；storage 储存（名词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="similar" onclick="vocabClick(this.dataset.w)">similar</span>
+          <span class="vocab-meaning">相似的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the same or similar DNA = 一模一样或者很像的 DNA。很像的 DNA 说明是亲戚<br>be similar to 和……相似；反义 different。别和 same 混：same 是完全一样，similar 是差不多。高考作文比较两件事时常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="questioned" onclick="vocabClick(this.dataset.w)">questioned</span>
+          <span class="vocab-meaning">审问，询问</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">question 你认识是「问题」，这里作动词：警察对嫌疑人一个个提问，也就是「问话、盘问」。Police questioned several suspects = 警察询问了几个嫌疑人<br>还有一个意思是「怀疑」：question the result 质疑结果</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="full" onclick="vocabClick(this.dataset.w)">full</span>
+          <span class="vocab-meaning">完整的，全套的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">full 本来是「满的」，a full DNA profile = 一份满满当当、没缺漏的 DNA 资料。full 在这里 = complete<br>full name 全名，full time 全职，in full 全部地</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="match" onclick="vocabClick(this.dataset.w)">match</span>
+          <span class="vocab-meaning">吻合，匹配</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">match 常见意思是「比赛」（football match），这里是「两样东西正好对上」：a match was found = 找到了对得上的那一份。matched Copernicus' portraits = 和画像吻合<br>match 作动词：The shoes match your dress. 鞋和裙子很配。高考常考「吻合」这个意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="local" onclick="vocabClick(this.dataset.w)">local</span>
+          <span class="vocab-meaning">当地的，本地的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">local people 当地人，local news 本地新闻，local food 当地美食。local newspaper = 当地的报纸，也就是出事那个地方的报纸<br>local 和 global（全球的）是一对反义词。作文写家乡常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="finally" onclick="vocabClick(this.dataset.w)">finally</span>
+          <span class="vocab-meaning">最终，终于</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">final 是「最后的」，加 -ly 变副词。was finally found = 终于被找到了，带着「等了很久」的感觉<br>finally 常放在句子的最后一步：First..., then..., finally... 作文表示顺序好用；at last、in the end 同义</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="incomplete" onclick="vocabClick(this.dataset.w)">incomplete</span>
+          <span class="vocab-meaning">不完整的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">complete 是「完整的」，in- 表示「不」，incomplete = 不完整的。an incomplete skeleton = 缺了一些骨头的骨架<br>in- 加在词前表否定：inactive 不活跃，incorrect 不正确，incomplete 不完整</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="matched" onclick="vocabClick(this.dataset.w)">matched</span>
+          <span class="vocab-meaning">吻合，对得上</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 match 作动词：it matched Copernicus' portraits = 还原出来的脸和哥白尼的画像对得上<br>match 的解释看上一个：a match was found = 找到了吻合的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="relatives" onclick="vocabClick(this.dataset.w)">relatives</span>
+          <span class="vocab-meaning">亲戚，亲属</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">related 是「有关系的」，relatives = 有血缘关系的人，比如叔叔、表哥、姑姑。close relatives = 近亲<br>同一家：relate → related → relative → relationship。找近亲的 DNA 是为了对比</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hairs" onclick="vocabClick(this.dataset.w)">hairs</span>
+          <span class="vocab-meaning">几根头发</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hair 平时当头发的总称，不可数，所以不说 hairs。但一根一根数的时候要说 hairs：nine hairs = 九根头发<br>hair 加 s 就是「一根一根的」。同样的词：paper（纸，不可数）和 papers（论文、试卷）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Interestingly" onclick="vocabClick(this.dataset.w)">Interestingly</span>
+          <span class="vocab-meaning">有意思的是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">interesting 是「有趣的」，加 -ly 放在句首，意思是「接下来这件事挺有意思」，提醒你后面有个出乎意料的信息。作文里表示「有意思的是」<br>同类开头词：Surprisingly 令人惊讶的是，Luckily 幸运的是</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="probably" onclick="vocabClick(this.dataset.w)">probably</span>
+          <span class="vocab-meaning">很可能，大概</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">probable 是「有可能的」，加 -ly 变副词。probably had blue eyes = 很可能是蓝眼睛<br>比 maybe 肯定一点，可能性大约 70% 以上。作文里表达推测好用：It will probably rain.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="although" onclick="vocabClick(this.dataset.w)">although</span>
+          <span class="vocab-meaning">虽然，尽管</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">although he usually has dark eyes in his portraits = 尽管他在画像里通常是深色眼睛。前面是蓝眼睛，后面是深色，意思反着来，所以用 although<br>注意：although 不能和 but 连用，中文爱说「虽然……但是……」，英文只留一个</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="officially" onclick="vocabClick(this.dataset.w)">officially</span>
+          <span class="vocab-meaning">正式地，官方地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">official 是「官方的，正式的」（official language 官方语言），加 -ly 变副词。was officially buried again = 被正式地重新安葬<br>officially 表示「走完了正式的手续」，不是私下悄悄进行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="continues" onclick="vocabClick(this.dataset.w)">continues</span>
+          <span class="vocab-meaning">继续，持续</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">continue 是「继续」，The search still continues = 寻找仍在继续。continue to do / continue doing 继续做某事<br>同一家：continuous 连续的，continuation 续写（高考读后续写就是 continuation）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disease" onclick="vocabClick(this.dataset.w)">disease</span>
+          <span class="vocab-meaning">疾病</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">比 illness 更专业，常指有名字、有原因的病，比如心脏病 heart disease。cure a disease 治好病<br>高考话题阅读里常见：prevent diseases 预防疾病</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="aspects" onclick="vocabClick(this.dataset.w)">aspects</span>
+          <span class="vocab-meaning">方面</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">一件事像一个多面体，每一面就是一个 aspect。in other aspects = 在别的方面<br>in many aspects 在许多方面，in every aspect 在各个方面。作文里写「在哪些方面有影响」好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="identity" onclick="vocabClick(this.dataset.w)">identity</span>
+          <span class="vocab-meaning">身份，是谁</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">identify 认出「是谁」，identity 就是那个「是谁」：名字、来历、你到底是什么人。a person's identity = 一个人的身份<br>同一家：identify → identity → identification。identity card（ID card）身份证</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="identification" onclick="vocabClick(this.dataset.w)">identification</span>
+          <span class="vocab-meaning">确认身份，鉴定</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">identify 是「认出身份」，加 -ication 变名词。used for identification = 被用来确认身份<br>同一家：identify → identity → identification。ID card 就是 identification card 的缩写，身份证</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="experts" onclick="vocabClick(this.dataset.w)">experts</span>
+          <span class="vocab-meaning">专家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">expert 是在某一行特别懂的人。experts found that... = 专家发现……<br>an expert in/on sth 某方面的专家。同一家：experience 经验。作文里引用「专家说」很常见：Experts say that...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="belonged" onclick="vocabClick(this.dataset.w)">belonged</span>
+          <span class="vocab-meaning">属于</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">belong to 是固定搭配，belong to sb = 属于某人。the skull had belonged to a 70-year-old man = 这个头骨曾经是一位 70 岁男人的<br>had belonged 说明发生在更早以前。注意：belong 不能用被动，不能说 be belonged to</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accident" onclick="vocabClick(this.dataset.w)">accident</span>
+          <span class="vocab-meaning">事故，意外</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a car accident 车祸，by accident 偶然地，意外地<br>这里 childhood accident 是小时候的一次意外，让他摔断了鼻子。高考常考：have an accident 出事故，in an accident 在事故中</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="perform" onclick="vocabClick(this.dataset.w)">perform</span>
+          <span class="vocab-meaning">进行，执行</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">perform 常见是「表演」（perform a play），这里是「做」：perform DNA tests = 做 DNA 检测。perform an operation 做手术，perform an experiment 做实验<br>高考两个义项都考：表演；执行。这里是后一个</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="confirm" onclick="vocabClick(this.dataset.w)">confirm</span>
+          <span class="vocab-meaning">证实，确认</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">他们已经有了怀疑，还要拿 DNA 来「确定下来」。confirm the identity = 确认身份<br>confirm the time 确认时间；confirm the news 证实消息；confirmation 确认（名词）。订酒店、订机票收到的「确认邮件」就是 confirmation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="revealed" onclick="vocabClick(this.dataset.w)">revealed</span>
+          <span class="vocab-meaning">揭示，显示出，透露出</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">把盖着的东西揭开，让大家看见 = reveal。the analysis revealed that... = 分析结果显示……<br>reveal a secret 透露秘密，reveal the truth 揭开真相。高考阅读常见，同义 show、tell</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Despite" onclick="vocabClick(this.dataset.w)">Despite</span>
+          <span class="vocab-meaning">尽管，不管</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">Despite = in spite of，后面接名词。Despite these controversies = 尽管有这些争议<br>注意：despite 后面不能接句子，要接名词或 doing。Despite the rain, we went out. 尽管下雨，我们还是出去了。作文里写转折好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="identify" onclick="vocabClick(this.dataset.w)">identify</span>
+          <span class="vocab-meaning">认出，确认身份</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">看出「这就是那个人 / 那个东西」。identify the person who killed the girl = 认出是谁杀了那个女孩；identified by DNA evidence = 靠 DNA 证据确认了身份<br>同一家：identify（动词）→ identity（身份，名词）→ identification（确认身份；身份证件）。高考常考，作文里 identify the problem 找出问题也能用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="detect" onclick="vocabClick(this.dataset.w)">detect</span>
+          <span class="vocab-meaning">发现，检测出</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">你认识 detective（侦探），侦探干的事就是 detect：把藏起来的东西找出来。detect disease = 查出疾病<br>同一家：detect（动词）→ detective（侦探）→ detection（发现，检测）。课文标题 DNA Detectives 就是「DNA 侦探」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="criminals" onclick="vocabClick(this.dataset.w)">criminals</span>
+          <span class="vocab-meaning">罪犯</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">crime 是「犯罪」，criminal 是干了犯罪的事的人，复数 criminals。catch criminals = 抓罪犯<br>同一家：crime（犯罪）→ criminal（罪犯；犯罪的）。police 抓的就是 criminal</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="database" onclick="vocabClick(this.dataset.w)">database</span>
+          <span class="vocab-meaning">数据库</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">data 是数据，base 是基地，数据库 = 数据的「大本营」，把一堆信息整整齐齐存在电脑里。这里就是存放很多人 DNA 的数据库<br>高考话题：information stored in a database</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suspects" onclick="vocabClick(this.dataset.w)">suspects</span>
+          <span class="vocab-meaning">嫌疑人</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">警察怀疑某人干了坏事，这个人就是 suspect。suspect 作动词是「怀疑」：I suspect he is lying 我怀疑他在说谎<br>suspect 当名词时重音在前面，当动词时重音在后面。同一家：suspect（嫌疑人）、suspicious（可疑的）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="victims" onclick="vocabClick(this.dataset.w)">victims</span>
+          <span class="vocab-meaning">受害者</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">被坏人伤害、被灾难害到的人。victims of crime 犯罪受害者；victims of the flood 洪水受害者<br>这里 victims 是案子里被害的人。高考常考：the victims of the earthquake 地震灾民</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="profile" onclick="vocabClick(this.dataset.w)">profile</span>
+          <span class="vocab-meaning">资料，档案，概况</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">profile 本来是侧脸的轮廓，后来指「把一个人的特点勾勒出来的一份资料」。a DNA profile = 从 DNA 里测出来的一份「身份档案」<br>同一家：profile（名词）→ profiled（被做成档案，动词过去式）。social media profile 是你的账号主页，也是同一个意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="witnesses" onclick="vocabClick(this.dataset.w)">witnesses</span>
+          <span class="vocab-meaning">目击者，证人</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">witness 是「亲眼看到事情发生的人」。either witnesses or suspects = 要么是目击者，要么是嫌疑人<br>witness 还能作动词：witness a car accident 亲眼看到车祸。witness 就是「亲眼见证」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="arrested" onclick="vocabClick(this.dataset.w)">arrested</span>
+          <span class="vocab-meaning">逮捕，拘留</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">警察抓人，让对方不能走，就是 arrest。be arrested for ... = 因为……被逮捕。a woman was arrested for a minor incident = 一个女人因一件小事被抓<br>被抓的理由放在 for 后面：be arrested for stealing 因偷东西被捕</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="minor" onclick="vocabClick(this.dataset.w)">minor</span>
+          <span class="vocab-meaning">较小的，次要的，不严重的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">minor 是 major 的反义词：major 重大的，minor 次要的。a minor incident = 一件不严重的小事<br>minor problem 小问题，minor injury 轻伤。高考常考：major / minor 成对出现</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="incident" onclick="vocabClick(this.dataset.w)">incident</span>
+          <span class="vocab-meaning">事件，小事故</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">发生的一件事，常指不太大的意外或事故。a minor incident = 一件小事（警察处理的小纠纷）<br>accident 是意外，incident 是「发生了一件事」，范围更宽。a serious incident 严重事件</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="profiled" onclick="vocabClick(this.dataset.w)">profiled</span>
+          <span class="vocab-meaning">被做成了档案</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">profile 作动词：把某人的信息整理成档案。her DNA was profiled = 她的 DNA 被检测并建了档<br>同一家：profile → profiled。前面的 DNA profile 是名词，这里是动词用法，意思一样：「做出一份资料」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="astronomer" onclick="vocabClick(this.dataset.w)">astronomer</span>
+          <span class="vocab-meaning">天文学家</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">astro- 是「星星」，天文学家就是研究星星、太阳、月亮的人。astronomy 是天文学<br>哥白尼最有名的发现是地球绕着太阳转。这个词超纲，认识就好，课文后面一直靠「Copernicus」帮你猜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="evidence" onclick="vocabClick(this.dataset.w)">evidence</span>
+          <span class="vocab-meaning">证据</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">不可数名词，不能说 evidences。DNA evidence = DNA 证据；a piece of evidence = 一条证据<br>高考常考：have evidence to show... 有证据表明……。同一家：evident 明显的，obvious 同义</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="buried" onclick="vocabClick(this.dataset.w)">buried</span>
+          <span class="vocab-meaning">埋葬</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bury 是「把……埋起来」，人死后埋进土里 = bury。was buried in Frombork = 被葬在弗龙堡。bury 的过去式、过去分词是 buried<br>词里的 u 读短音，bury 的读音像 berry（浆果）。buried again = 又被重新安葬一次</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reconstruct" onclick="vocabClick(this.dataset.w)">reconstruct</span>
+          <span class="vocab-meaning">重建，还原</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">re- 是「再」，construct 是「建造」（construction 建筑），reconstruct = 重新造出来。reconstruct the man's face = 根据头骨把那个人的脸还原出来<br>re- + 词 = 再一次：rebuild 重建，recycle 回收，reuse 再用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="decades" onclick="vocabClick(this.dataset.w)">decades</span>
+          <span class="vocab-meaning">几十年</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">decade = 十年，decades = 好几个十年 = 几十年。for decades = 一连几十年<br>记法：dec 表示「十」，December 在古罗马历法里原本是第十个月。in the 1990s 也说 in the last decade of the 20th century</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="samples" onclick="vocabClick(this.dataset.w)">samples</span>
+          <span class="vocab-meaning">样本，样品</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">sample 是从整体里拿出一小份来检验或试用。DNA samples = DNA 样本<br>free sample 免费样品。商场里的试吃小块就是 sample。blood sample 血样</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="findings" onclick="vocabClick(this.dataset.w)">findings</span>
+          <span class="vocab-meaning">发现，研究成果</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">find 是「发现」，findings 是「发现到的东西」，指研究或调查得出的结果。announce their findings = 公布他们的发现<br>the findings of the study 研究结论。高考阅读常出现</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清两个案例各自的困难</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：事实报道类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是「一个现象 + 两个真实案例」的说明文，高考阅读常考这种文体。题目爱问「两个案例各遇到什么困难」「文章为什么举这两个例子」。精读时可以问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 每个案例，先抓「谁 + 什么事 + 结果」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一个：一个 17 岁女孩遇害，凶手 31 年后才被找到。第二个：哥白尼的头骨，要靠 DNA 确认身份。每个小标题（<em>Criminal Found After 31 Years</em>、<em>Copernicus' Grave Found</em>）已经把结果告诉你了，读正文是在看「怎么做到的」。</p>
+    <p style="margin-bottom:6px;"><strong>② 日期和数字，读到就圈起来。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">8 June 1984、After 30 years、In 2014、In July 2015、31 years later；还有 12,000 male names、nine hairs。高考细节题爱考「什么时候」「多少个」，而这篇的时间线是连着的：1984 → 2014 → 2015 → 31 years later。</p>
+    <p style="margin-bottom:6px;"><strong>③ 转折词后面是难点，也是考点。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">第二个案例里：<em>However</em>, they had to perform DNA tests... 说明头骨和画像对上还不够；<em>but</em> they were able to find a book... 说明难题怎么解决；<em>Some scientists say...</em> 说明还有争议；<em>Despite these controversies</em> 说明结果没被推翻。看到这些词，停一下，想一想：前面有什么问题，后面怎么处理。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">With the development of ..., ...</div><div class="writing-phrase-cn">随着……的发展，……</div><div class="writing-phrase-src">原句：<em>But with the development of technology, the DNA detective has been used in other aspects.</em></div><div class="writing-phrase-use">作文套用：With the development of <em>the Internet</em>, more and more people shop online. 北京卷作文写「社会变化带来了什么」，开头一句就够用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... can be used to do ...</div><div class="writing-phrase-cn">……可以被用来做……</div><div class="writing-phrase-src">原句：<em>DNA detectives can be used to identify genetic information in order to detect disease.</em></div><div class="writing-phrase-use">作文套用：Short videos <em>can be used to</em> learn English. 介绍一件东西的用途，被动 + to do 比 We use ... to ... 更书面。</div></div><div class="writing-phrase"><div class="writing-phrase-en">in order to ...</div><div class="writing-phrase-cn">为了……</div><div class="writing-phrase-src">原句：<em>in order to detect disease</em></div><div class="writing-phrase-use">作文套用：I get up early <em>in order to</em> have time for reading. 说「为什么这么做」的万能句，比一个 to 更正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... as a result of ...</div><div class="writing-phrase-cn">由于……（的结果）</div><div class="writing-phrase-src">原句：<em>had a broken nose as a result of a childhood accident</em></div><div class="writing-phrase-use">作文套用：He was late <em>as a result of</em> the heavy rain. 说原因，比 because of 更书面。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is A that ...</div><div class="writing-phrase-cn">正是 A……（强调）</div><div class="writing-phrase-src">原句：<em>it is the mother's DNA that is passed on intact to her child</em></div><div class="writing-phrase-use">作文套用：It is <em>reading</em> that helps me relax. 要强调一个词，把它放进 it is ... that 里，作文中一两处就够了。</div></div><div class="writing-phrase"><div class="writing-phrase-en">should (not) have done</div><div class="writing-phrase-cn">本该（本不该）做……</div><div class="writing-phrase-src">原句：<em>the team should not have announced their findings so early</em></div><div class="writing-phrase-use">作文套用：I <em>should have</em> checked my answers. 写建议信、表达遗憾时好用：You should have told me earlier.</div></div><div class="writing-phrase"><div class="writing-phrase-en">Despite + 名词, ...</div><div class="writing-phrase-cn">尽管……，……</div><div class="writing-phrase-src">原句：<em>Despite these controversies, the great astronomer was officially buried again ...</em></div><div class="writing-phrase-use">作文套用：<em>Despite</em> the heavy rain, we went to the park. 转折句型，后面接名词，不接整句。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Nowadays</span><span class="conn-item">For example</span><span class="conn-item">However</span><span class="conn-item">Interestingly</span><span class="conn-item">although</span><span class="conn-item">Despite</span><div class="conn-note">Nowadays 说现在，For example 举例子，However 转折，Interestingly 引出意外的信息，although / Despite 让步。作文里把 but 换成 however 或 despite，就是加分的小改动</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "DNA detectives can be used to identify genetic information in order to detect disease.",
+  "But with the development of technology, the DNA detective has been used in other aspects.",
+  "For example, DNA detectives can figure out a person's identity and how people were related.",
+  "Nowadays, DNA detectives can help policemen catch criminals.",
+  "It has been one of the key weapons for unsolved cases.",
+  "The DNA is stored in a database, where policemen can find the same or similar DNA to track down suspects and victims.",
+  "A 17-year-old girl, Melanie Road, was on her way home alone at night in Bath (UK) on 8 June, 1984.",
+  "Her body was found the next day in a pool of blood.",
+  "Police questioned several suspects, but they couldn't identify the person who killed the girl.",
+  "From Melanie's body, the police have found a full DNA profile of the killer.",
+  "They worked through a database of 12,000 male names who were either witnesses or suspects at the time; but no match was found.",
+  "After 30 years, the criminal had still not been found.",
+  "Melanie's mother wrote to a local newspaper: “I know it's a long time ago — to me it's only yesterday. Some people say ... let it rest, but I can't.”",
+  "In 2014, a woman was arrested for a minor incident and her DNA was profiled.",
+  "In July 2015, a match was found between her DNA and the DNA of Melanie's killer.",
+  "The police found the woman was the daughter of the killer, Christopher Hampton.",
+  "The criminal was finally found 31 years later.",
+  "Copernicus, the Polish astronomer who died nearly 500 years ago, was identified by DNA evidence in the 21st century.",
+  "In 2005, a skull and an incomplete skeleton were found in Frombork, Poland, where Copernicus was buried on 24 May, 1543.",
+  "The skull was used for identification and experts found that it had belonged to a 70-year-old man with a broken nose and a cut above his left eye.",
+  "Copernicus died at seventy, had a broken nose as a result of a childhood accident and in a self-portrait painted himself with a scar above the left eye.",
+  "Experts were able to reconstruct the man's face and it matched Copernicus' portraits.",
+  "However, they had to perform DNA tests to confirm the identity of the skull's owner.",
+  "They couldn't easily find genetic material from Copernicus' close relatives, but they were able to find a book he had owned for decades at Uppsala University.",
+  "They didn't have to look long to find nine hairs within the pages, some with good DNA samples.",
+  "The DNA from the hair was the same as that from the bones found at Frombork.",
+  "Interestingly, the analysis revealed that Copernicus probably had blue eyes, although he usually has dark eyes in his portraits.",
+  "Some scientists say the team should not have announced their findings so early — they should have looked more carefully for the DNA from Copernicus' mother or her relatives to check the results, as it is the mother's DNA that is passed on intact to her child.",
+  "Despite these controversies, the great astronomer was officially buried again on 22 May, 2010 in Frombork.",
+  "The search for his mother's DNA still continues."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U9RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u9rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u9rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u9rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

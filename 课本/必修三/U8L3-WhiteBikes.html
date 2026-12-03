@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修三 · Unit 8 · “White Bikes” on the Road</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修三 · Unit 8 · “White Bikes” on the Road</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第三册 · Unit 8 Green Living · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">“White Bikes” on the Road</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">People in <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span> have been enjoying the <span class="tip" data-tip="benefits|好处，益处｜做一件事得到的「好处」。the benefits of cycling = 骑车带来的好处。benefit 也能当动词：benefit from = 从……中受益｜环保、健康话题作文好用：the benefits of exercise 运动的好处" data-level="选必">benefits</span> of <span class="tip" data-tip="cycling|骑自行车（这项活动）｜cycle 本来是「轮子、转圈」，也能当动词「骑车」。cycling = 骑车这件事｜同一家：cycle → cycling → cyclist（骑车的人）→ bicycle（bi- 是「二」，两个轮子的车）。bike 是 bicycle 的口语短称｜cycle to school 骑车上学" data-level="拓展">cycling</span> for years.</span>
+    <span class="sentence" data-idx="1">The idea began about 50 years ago, and was first known as “white bikes”.</span>
+    <span class="sentence" data-idx="2"><span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span> is a good city for <span class="tip" data-tip="cycling|骑自行车（这项活动）｜cycle 本来是「轮子、转圈」，也能当动词「骑车」。cycling = 骑车这件事｜同一家：cycle → cycling → cyclist（骑车的人）→ bicycle（bi- 是「二」，两个轮子的车）。bike 是 bicycle 的口语短称｜cycle to school 骑车上学" data-level="拓展">cycling</span> because it’s <span class="tip" data-tip="flat|平的，平坦的｜flat road 平路。这里说整座城市地势平，没有上坡下坡，骑车不累｜还有 flat tyre 瘪了的轮胎，a flat（英式）一套公寓，看上下文分辨" data-level="选必">flat</span> and <span class="tip" data-tip="therefore|因此，所以｜its flat and therefore convenient = 城市是平的，所以骑车方便。意思和 so 一样，但更书面｜作文里把 so 换成 therefore 或 as a result，就更正式（放在形容词或动词前面）" data-level="选必">therefore</span> <span class="tip" data-tip="convenient|方便的｜It is convenient for sb to do sth. = 对某人来说做某事很方便。convenient for bikes = 对自行车很方便｜同一家：convenient → convenience（方便）→ inconvenient（in- 是「不」，不方便的）→ convenience store 便利店" data-level="选必">convenient</span> for bikes.</span>
+    <span class="sentence" data-idx="3">There are also <span class="tip" data-tip="plenty of|大量的，足够多的｜plenty of places = 很多地方，而且够用、有富余。后面可以接复数名词，也可以接不可数名词：plenty of time, plenty of food｜同义 a lot of，lots of。作文里换掉 many/much，加分">plenty of</span> places for bicycle <span class="tip" data-tip="parking|停车｜park 你认识（公园），也是动词「停车」。parking place = 停车的地方，parked = 被停放着。parking issues = 停车问题｜同一家：park → parked → parking。a car park 英式的停车场，No parking 禁止停车" data-level="拓展">parking</span> and most streets in the <span class="tip" data-tip="city centre|市中心｜centre 是英式拼写，美式是 center。in the city centre = 在市中心｜同一家：centre → central（中心的）。shopping centre 购物中心">city centre</span> have a <span class="tip" data-tip="bicycle path|自行车道｜path 是被人踩出来的小路。bicycle path = 专门给自行车走的路，不用和汽车抢道｜footpath 人行小道，path 也可比喻「道路」：the path to success 成功之路" data-level="选必">bicycle path</span>.</span>
+    <span class="sentence" data-idx="4">Because of its <span class="tip" data-tip="convenience|方便，便利｜convenient（方便的）的名词。its convenience for bicycles = 它对自行车来说的方便｜同一家：convenient → convenience → inconvenient 不方便的 → convenience store 便利店。for your convenience 为了方便你" data-level="选必">convenience</span> for bicycles, <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span> has become very <span class="tip" data-tip="popular with|受……欢迎的｜be popular with sb = 受某些人欢迎。popular with cyclists = 骑车的人很喜欢它。popular 和 people（人们）长得像，就是「很多人都喜欢」｜高考常考 be popular with / among；名词 popularity 受欢迎的程度">popular with</span> <span class="tip" data-tip="cyclists|骑自行车的人｜cycle（骑车）+ -ist（……的人）= 骑车的人。同一家：cycle → cycling → cyclist → bicycle（两个轮子）｜-ist 表示「做某事的人」：artist 艺术家，pianist 钢琴家，tourist 游客" data-level="超纲">cyclists</span> — an <span class="tip" data-tip="amazing|惊人的，了不起的｜amaze 是「使人大吃一惊」，amazing = 令人吃惊的。an amazing 38% = 高达 38%，真让人吃惊｜amazed 是人「感到吃惊」，amazing 是事「令人吃惊」，高考常考 -ed / -ing 区别。写数据时用 an amazing 比 only / as many as 更生动" data-level="选必">amazing</span> 38% of all <span class="tip" data-tip="trips|出行，行程｜trip 是「去一个地方再回来」的一趟路。all trips = 所有的出行｜a school trip 学校出游，a business trip 出差，take a trip 去旅行｜比 journey 一般更短、更轻松">trips</span> are made by bike.</span>
+    <span class="sentence" data-idx="5">Some people even call <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span> “the City of Bicycles”.</span>
+    <div class="translation-inline">多年来，阿姆斯特丹人一直在享受骑自行车带来的好处。这个想法大约始于 50 年前，最早被称为“白色自行车”。阿姆斯特丹是个适合骑车的城市，因为它地势平坦，所以对自行车来说很方便。这里还有很多停放自行车的地方，市中心大多数街道都有自行车道。由于对自行车如此方便，阿姆斯特丹深受骑车人欢迎——令人惊讶的是，所有出行中有 38% 是骑自行车。有些人甚至把阿姆斯特丹称为“自行车之城”。</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="6">Where did the idea of “white bikes” come from?</span>
+    <span class="sentence" data-idx="7">In the 1960s, a group of <span class="tip" data-tip="cycling|骑自行车（这项活动）｜cycle 本来是「轮子、转圈」，也能当动词「骑车」。cycling = 骑车这件事｜同一家：cycle → cycling → cyclist（骑车的人）→ bicycle（bi- 是「二」，两个轮子的车）。bike 是 bicycle 的口语短称｜cycle to school 骑车上学" data-level="拓展">cycling</span> <span class="tip" data-tip="fans|爱好者，粉丝｜cycling fans = 骑行爱好者，他们热爱骑车。football fan 球迷，a fan of pop music 流行乐迷｜be a fan of 是「特别喜欢」的口语说法，作文里也能用">fans</span> <span class="tip" data-tip="came up with|想出，提出｜come up with an idea = 想出一个主意，好像主意从脑子里冒上来了。常搭配 idea / plan / solution｜高考常考短语，作文好用：come up with a good way to do sth">came up with</span> an idea.</span>
+    <span class="sentence complex" data-idx="8">They believed that it would be better for everybody if cars weren’t <span class="tip" data-tip="allowed|被允许的｜allow sb to do sth = 允许某人做某事；be allowed to do = 被允许做。cars weren't allowed = 不准车进来｜高考常考：be allowed to do，allow doing（allow 后面直接接 doing 也行）。名词 permission 许可">allowed</span> in the <span class="tip" data-tip="city centre|市中心｜centre 是英式拼写，美式是 center。in the city centre = 在市中心｜同一家：centre → central（中心的）。shopping centre 购物中心">city centre</span> and only bicycles were.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他们相信</span><span class="sb-core">They believed that</span> <span class="sb-chip sb-core-chip">这样更好</span><span class="sb-core">it would be better for everybody</span> <span class="sb-chip sb-rest-chip">什么样</span><span class="sb-rest">if cars weren’t allowed in the city centre</span> <span class="sb-chip sb-rest-chip">只让谁进</span><span class="sb-rest">and only bicycles were.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They believed that it would be better for everybody</em><span class="arrow">→</span>他们相信这样对大家更好（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>if cars weren’t allowed in the city centre</em><span class="arrow">→</span>好在哪：如果市中心不让汽车进来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and only bicycles were</em><span class="arrow">→</span>最后：只让自行车进来（were 后面省了 allowed in the city centre）</div></div></div><div class="sb-tip">💡 believe / think 后面常跟一整句话，那就是「相信的内容」。if 后面说的是条件，and 后面省掉的词，到前半句里去找。</div></div>
+    <div class="analysis" id="analysis-8"><p>先抓主干：They believed that it would be better for everybody，他们相信这样对大家更好。那 it 指什么呢？看 if 后面：如果市中心不让汽车进来，会更好。it 只是先占个位置，真正的内容在后面。</p><p>最后 and only bicycles were，意思是只让自行车进来。were 后面省了 allowed in the city centre，前面刚说过，就不重复了。</p></div>
+    <span class="sentence" data-idx="9">They were <span class="tip" data-tip="hopeful|抱有希望的｜hope（希望）+ -ful（充满……的）= 满怀希望的。were hopeful that ... = 满怀希望地认为……会……｜同一家：hope → hopeful → hopeless（-less 是「没有」，没希望的）。类似 -ful：helpful，useful，careful">hopeful</span> that this would help to <span class="tip" data-tip="save energy|节约能源｜save 平时是「救、存」，这里是「省下」。energy 是电、油这类能源，也指人的精力：full of energy 精力充沛｜save energy / save water / save time 都是「省……」。环保作文必备，写节能就用它" data-level="选必">save energy</span>, <span class="tip" data-tip="reduce|减少，降低｜reduce pollution 减少污染，reduce the use of ... 减少对……的使用。比 make less 高级得多｜同义 cut down，cut back on（作文里换着用）。名词 reduction 减少" data-level="选必">reduce</span> <span class="tip" data-tip="pollution|污染｜动词 pollute 是「污染」，pollution 是污染这件事。air pollution 空气污染，noise pollution 噪音污染，water pollution 水污染｜reduce pollution 减少污染，环保作文高频">pollution</span> and <span class="tip" data-tip="provide|提供｜provide sth for sb = 给某人提供某物；provide sb with sth 也一样。provide free public transport = 提供免费的公共交通｜高考高频，作文里比 give 正式、好看：provide help，provide a chance">provide</span> free <span class="tip" data-tip="public transport|公共交通｜public 是「公共的」，transport 是「交通、运输」。bus 和 subway 都是 public transport｜travel by public transport 乘公共交通出行。transport 是英式说法，美式常说 transportation。环保作文常见：use public transport" data-level="选必">public transport</span>.</span>
+    <span class="sentence" data-idx="10">The group <span class="tip" data-tip="painted|涂上颜色，刷成……色｜paint 名词是油漆、颜料，动词是「刷漆」。painted bicycles white = 把自行车刷成白色（paint + 东西 + 颜色）｜paint a picture 画画，painter 画家。painted in bright colours = 被刷成鲜艳的颜色">painted</span> <span class="tip" data-tip="hundreds of|数以百计的，好几百的｜hundred 是一百，hundreds of = 成百上千的，不是准确的数字。hundreds of bicycles = 好几百辆自行车｜类似：thousands of 成千上万的">hundreds of</span> bicycles white and <span class="tip" data-tip="placed|放置，安放｜place 平时是「地方」，这里是动词：把东西放到某个地方。placed them in many areas = 把它们放在很多地区｜意思和 put 差不多，但更正式，作文里可当 put 的升级版">placed</span> them in many <span class="tip" data-tip="areas|地区，区域｜area 就是一块地方。in many areas around Amsterdam = 在阿姆斯特丹周围的很多地方｜in this area 在这一带，residential area 居民区。高考常考">areas</span> around <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span> for people to use.</span>
+    <span class="sentence" data-idx="11">Anyone was <span class="tip" data-tip="allowed|被允许的｜allow sb to do sth = 允许某人做某事；be allowed to do = 被允许做。cars weren't allowed = 不准车进来｜高考常考：be allowed to do，allow doing（allow 后面直接接 doing 也行）。名词 permission 许可">allowed</span> to take them and use them for short <span class="tip" data-tip="journeys|旅程，出行｜journey 是从一个地方到另一个地方的一趟路。short journeys = 短途出行｜a long journey 长途旅行。比 trip 更常指较长的路，同义 trip，travel">journeys</span>.</span>
+    <span class="sentence complex" data-idx="12">People would leave the bike in the place where they finished their <span class="tip" data-tip="journeys|旅程，出行｜journey 是从一个地方到另一个地方的一趟路。short journeys = 短途出行｜a long journey 长途旅行。比 trip 更常指较长的路，同义 trip，travel">journey</span>, <span class="tip" data-tip="so that|以便，为的是｜so that 前面是做法，后面是目的。leave the bike there so that someone else could use it = 把车留在那，好让别人接着用。后面常跟 can / could｜高考常考：so that 表目的">so that</span> someone else could then take it and use it from there.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">人们会把车留在</span><span class="sb-core">People would leave the bike in the place</span> <span class="sb-chip sb-ins-chip">哪个地方 · 先跳过</span><span class="sb-ins">where they finished their journey,</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">so that someone else could then take it and use it from there.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>People would leave the bike in the place</em><span class="arrow">→</span>人们会把车留在那个地方</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where they finished their journey</em><span class="arrow">→</span>哪个地方？他们骑完的地方</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>so that someone else could then take it and use it from there</em><span class="arrow">→</span>目的：好让别人接着拿起来再骑</div></div></div><div class="sb-tip">💡 名词后面跟 where，是在说「哪个地方」。so that 前面是做法，后面是目的，看到它就问：他这样做是为了什么？</div></div>
+    <div class="analysis" id="analysis-12"><p>主干很短：People would leave the bike in the place，人们会把车留在那个地方。where 后面是插进来介绍的：they finished their journey，就是他们骑完的地方。这里 would 是「过去常常这样」的意思。</p><p>后半句 so that 说目的：这样别人就能接着拿去用。先抓主干，再读插进来的介绍，最后看目的。</p></div>
+    <span class="sentence" data-idx="13"><span class="tip" data-tip="Soon after|不久之后｜soon（很快）+ after（之后）= 没过多久。soon after that 也一样｜写事情经过时，用它接下一件事，比 and then 好看">Soon after</span>, <span class="tip" data-tip="however|然而，不过｜转折词，意思像 but，但更书面，常放在句首或句中，前后有逗号。Soon after, however, problems came up = 可是不久，问题就来了｜作文里写转折用 However,... 很好用">however</span>, problems <span class="tip" data-tip="came up|出现，冒出来｜come up 本来是「走上来」，这里指问题「冒出来了」。problems came up = 出现了问题｜别和 come up with 混：come up 是自己冒出来，come up with 是你想出来">came up</span> and the “white bikes” all <span class="tip" data-tip="disappeared|消失，不见了｜appear 是「出现」，dis- 表示「相反」，disappear = 消失。the bikes all disappeared = 车全不见了｜同一家：appear → disappear → appearance 外表。类似 dis-：dislike 不喜欢，disagree 不同意">disappeared</span> — <span class="tip" data-tip="thieves|小偷们｜thief 是偷东西的人，复数 thieves（f 变 v 加 es，和 leaf → leaves 一样）｜同一家：steal（偷）→ stole → stolen；thief → thieves；theft（偷窃）。写小偷、被偷的事用这一家" data-level="超纲">thieves</span> <span class="tip" data-tip="stole|偷（steal 的过去式）｜steal 是「偷」，过去式 stole，过去分词 stolen。steal sth from sb = 偷某人的东西｜同一家：steal → stole → thief（小偷）→ thieves → theft（偷窃）。注意 steal 后面接被偷的东西，不接人">stole</span> them all <span class="tip" data-tip="in a matter of weeks|只用了几周｜in a matter of + 时间 = 才不过几（天/周/分钟）就……，强调时间短、速度快。这里 matter 是「事情」，不是「物质」｜in a matter of minutes 几分钟内。写「变化很快」时好用">in a matter of weeks</span>!</span>
+    <div class="translation-inline">“白色自行车”的想法是从哪儿来的？20 世纪 60 年代，一群骑行爱好者想出了一个主意。他们相信，如果市中心不让汽车进入、只允许自行车通行，对每个人都更好。他们满怀希望，认为这会有助于节约能源、减少污染，并提供免费的公共交通。这群人把数百辆自行车漆成白色，放在阿姆斯特丹周围的许多地方供人们使用。任何人都可以拿走它们，用于短途出行。人们会把车留在骑行结束的地方，这样别人就可以接着拿去用。然而不久之后，问题出现了，“白色自行车”全部消失了——小偷在几周之内就把它们全偷光了！</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他们相信</span><span class="sb-core">They believed that</span> <span class="sb-chip sb-core-chip">这样更好</span><span class="sb-core">it would be better for everybody</span> <span class="sb-chip sb-rest-chip">什么样</span><span class="sb-rest">if cars weren’t allowed in the city centre</span> <span class="sb-chip sb-rest-chip">只让谁进</span><span class="sb-rest">and only bicycles were.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They believed that it would be better for everybody</em><span class="arrow">→</span>他们相信这样对大家更好（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>if cars weren’t allowed in the city centre</em><span class="arrow">→</span>好在哪：如果市中心不让汽车进来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and only bicycles were</em><span class="arrow">→</span>最后：只让自行车进来（were 后面省了 allowed in the city centre）</div></div></div><div class="sb-tip">💡 believe / think 后面常跟一整句话，那就是「相信的内容」。if 后面说的是条件，and 后面省掉的词，到前半句里去找。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">人们会把车留在</span><span class="sb-core">People would leave the bike in the place</span> <span class="sb-chip sb-ins-chip">哪个地方 · 先跳过</span><span class="sb-ins">where they finished their journey,</span> <span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">so that someone else could then take it and use it from there.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>People would leave the bike in the place</em><span class="arrow">→</span>人们会把车留在那个地方</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where they finished their journey</em><span class="arrow">→</span>哪个地方？他们骑完的地方</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>so that someone else could then take it and use it from there</em><span class="arrow">→</span>目的：好让别人接着拿起来再骑</div></div></div><div class="sb-tip">💡 名词后面跟 where，是在说「哪个地方」。so that 前面是做法，后面是目的，看到它就问：他这样做是为了什么？</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="14">In 1999, the “white bikes” <span class="tip" data-tip="return|归来，返回｜re-（回）+ turn（转）= 转回来。the return of white bikes = 白色自行车的回归（名词）。returned to Amsterdam = 回到了阿姆斯特丹（动词）｜return a book 还书，return to school 回到学校。高考常考">returned</span> to <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span> — this time with a computer <span class="tip" data-tip="tracking system|追踪系统｜track 是顺着足迹或路线跟着走。tracking system = 能一路跟着车的位置的系统，有点像手机定位。system 系统你认识｜track 还有「跑道」「轨道」的意思，这里是动词「追踪」" data-level="选必">tracking system</span> to <span class="tip" data-tip="record|记录｜这里是动词：把发生的事记下来。record their every move = 把它们的一举一动都记下来｜名词 record 是「记录」：keep a record 做记录。写调查、数据时常用 record">record</span> their every move!</span>
+    <span class="sentence" data-idx="15">To take a bicycle, you had to <span class="tip" data-tip="put in|放进去，插入｜put in a special card = 把一张专用卡放进去（刷卡）。字面意思就行｜put in 还有「投入（时间、精力）」：put in effort 付出努力，这里不是这个意思">put in</span> a special card.</span>
+    <span class="sentence" data-idx="16">The new “white bikes” were not <span class="tip" data-tip="actually|其实，实际上｜用来说出真实情况，常带转折：前面叫它们「白色自行车」，现在告诉你真相——并不真是白的｜别翻成「现在」，现在是 now" data-level="选必">actually</span> white but <span class="tip" data-tip="painted|涂上颜色，刷成……色｜paint 名词是油漆、颜料，动词是「刷漆」。painted bicycles white = 把自行车刷成白色（paint + 东西 + 颜色）｜paint a picture 画画，painter 画家。painted in bright colours = 被刷成鲜艳的颜色">painted</span> in <span class="tip" data-tip="bright|鲜艳的，明亮的｜bright colours = 鲜艳的颜色，bright sun 明亮的太阳｜bright 还能说人聪明：a bright student。colours 是英式拼写，美式 colors">bright</span> colours.</span>
+    <span class="sentence" data-idx="17">The bikes were <span class="tip" data-tip="parking|停车｜park 你认识（公园），也是动词「停车」。parking place = 停车的地方，parked = 被停放着。parking issues = 停车问题｜同一家：park → parked → parking。a car park 英式的停车场，No parking 禁止停车" data-level="拓展">parked</span> at special <span class="tip" data-tip="parking|停车｜park 你认识（公园），也是动词「停车」。parking place = 停车的地方，parked = 被停放着。parking issues = 停车问题｜同一家：park → parked → parking。a car park 英式的停车场，No parking 禁止停车" data-level="拓展">parking</span> places.</span>
+    <span class="sentence complex" data-idx="18"><span class="tip" data-tip="Thus|因此，于是｜意思是「前面这样，所以就这样」，比 so 更书面。Thus people who wanted to use them had to ... = 所以想用车的人就得……｜同义 therefore。作文里偶尔用一次加分，别连着用" data-level="选必">Thus</span> people who wanted to use them had to take them to another special <span class="tip" data-tip="parking|停车｜park 你认识（公园），也是动词「停车」。parking place = 停车的地方，parked = 被停放着。parking issues = 停车问题｜同一家：park → parked → parking。a car park 英式的停车场，No parking 禁止停车" data-level="拓展">parking</span> place near their <span class="tip" data-tip="destination|目的地｜就是「定好要去的地方」。arrive at one's destination 到达目的地。near their destination = 靠近他们要去的地方｜tourist destination 旅游目的地，高考旅游话题常见" data-level="选必">destination</span> and leave them there.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">所以 · 先跳过</span><span class="sb-ins">Thus</span> <span class="sb-chip sb-core-chip">人们</span><span class="sb-core">people</span> <span class="sb-chip sb-ins-chip">哪些人 · 先跳过</span><span class="sb-ins">who wanted to use them</span> <span class="sb-chip sb-core-chip">得做什么</span><span class="sb-core">had to take them to another special parking place</span> <span class="sb-chip sb-rest-chip">在哪</span><span class="sb-rest">near their destination</span> <span class="sb-chip sb-core-chip">还要</span><span class="sb-core">and leave them there.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>people had to take them to another special parking place</em><span class="arrow">→</span>人们得把车骑到另一个专门的停车点</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who wanted to use them</em><span class="arrow">→</span>是哪些人？想用车的人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>near their destination and leave them there</em><span class="arrow">→</span>停在哪：靠近目的地，把车留在那儿</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Thus</em><span class="arrow">→</span>Thus = 所以，是接着前面的规则往下说</div></div></div><div class="sb-tip">💡 people who ... 里 who 后面是插进来介绍这些人的，先跳过它找后面的动作，主干就出来了：people had to take them ... 。</div></div>
+    <div class="analysis" id="analysis-18"><p>这句有点长，因为中间插了一小段。先把 who wanted to use them 拿掉：Thus people had to take them to another special parking place，所以人们得把车骑到另一个专门的停车点。</p><p>who wanted to use them 是插进来介绍 people 的：想用车的那些人。最后 near their destination and leave them there：靠近目的地，把车留在那里。开头 Thus 就是「所以」。</p></div>
+    <div class="translation-inline">1999 年，“白色自行车”回到了阿姆斯特丹——这一次配有电脑追踪系统，记录它们的一举一动！要骑一辆自行车，你得插入一张专用卡。新的“白色自行车”其实并不是白色的，而是涂成了鲜艳的颜色。这些自行车停放在专门的停车点。因此，想用车的人必须把车骑到目的地附近另一个专门的停车点，并把车留在那里。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">所以 · 先跳过</span><span class="sb-ins">Thus</span> <span class="sb-chip sb-core-chip">人们</span><span class="sb-core">people</span> <span class="sb-chip sb-ins-chip">哪些人 · 先跳过</span><span class="sb-ins">who wanted to use them</span> <span class="sb-chip sb-core-chip">得做什么</span><span class="sb-core">had to take them to another special parking place</span> <span class="sb-chip sb-rest-chip">在哪</span><span class="sb-rest">near their destination</span> <span class="sb-chip sb-core-chip">还要</span><span class="sb-core">and leave them there.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>people had to take them to another special parking place</em><span class="arrow">→</span>人们得把车骑到另一个专门的停车点</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who wanted to use them</em><span class="arrow">→</span>是哪些人？想用车的人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>near their destination and leave them there</em><span class="arrow">→</span>停在哪：靠近目的地，把车留在那儿</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Thus</em><span class="arrow">→</span>Thus = 所以，是接着前面的规则往下说</div></div></div><div class="sb-tip">💡 people who ... 里 who 后面是插进来介绍这些人的，先跳过它找后面的动作，主干就出来了：people had to take them ... 。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence complex" data-idx="19"><span class="tip" data-tip="Thanks to|多亏，由于｜thanks 你认识。Thanks to + 人/事 = 多亏了……，说出好结果的原因｜Thanks to your help, I passed the exam. 多亏你帮忙，我通过了考试。高考常考，写感谢信、写成功原因时好用">Thanks to</span> the ideas and <span class="tip" data-tip="efforts|努力｜effort 是为做成一件事花的力气。make an effort / make efforts to do sth = 努力去做某事。ideas and efforts = 想法和努力｜with great effort 费了很大劲。高考作文高频：through our efforts 通过我们的努力" data-level="选必">efforts</span> of many people, like the <span class="tip" data-tip="cycling|骑自行车（这项活动）｜cycle 本来是「轮子、转圈」，也能当动词「骑车」。cycling = 骑车这件事｜同一家：cycle → cycling → cyclist（骑车的人）→ bicycle（bi- 是「二」，两个轮子的车）。bike 是 bicycle 的口语短称｜cycle to school 骑车上学" data-level="拓展">cycling</span> <span class="tip" data-tip="fans|爱好者，粉丝｜cycling fans = 骑行爱好者，他们热爱骑车。football fan 球迷，a fan of pop music 流行乐迷｜be a fan of 是「特别喜欢」的口语说法，作文里也能用">fans</span> of the 1960s and those who <span class="tip" data-tip="enabled|使……能够｜able 你认识（be able to 能够），en- 是「使」，enable = 使能够。those who enabled the return = 让它得以回来的人｜同一家：able → enable → ability（能力）→ unable（un- 是「不」，不能的）。enable sb to do sth 让某人能做某事" data-level="选必">enabled</span> the <span class="tip" data-tip="return|归来，返回｜re-（回）+ turn（转）= 转回来。the return of white bikes = 白色自行车的回归（名词）。returned to Amsterdam = 回到了阿姆斯特丹（动词）｜return a book 还书，return to school 回到学校。高考常考">return</span> of “white bikes”, you can now enjoy clean air and easy <span class="tip" data-tip="transport|交通，出行条件｜easy transport = 出行方便。和上面 public transport 里的 transport 是同一个词｜英式说 transport，美式常说 transportation" data-level="选必">transport</span> in <span class="tip" data-tip="central|中心的，市中心的｜centre（中心）+ -al 变形容词。central Amsterdam = 阿姆斯特丹市中心｜同一家：centre → central。类似加 -al：nation → national，music → musical">central</span> <span class="tip" data-tip="Amsterdam|阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部" data-pn="1" data-level="超纲">Amsterdam</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">多亏了谁</span><span class="sb-rest">Thanks to the ideas and efforts of many people,</span> <span class="sb-chip sb-ins-chip">举例 · 先跳过</span><span class="sb-ins">like the cycling fans of the 1960s and those who enabled the return of “white bikes”,</span> <span class="sb-chip sb-core-chip">你现在能享受</span><span class="sb-core">you can now enjoy clean air and easy transport in central Amsterdam.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>you can now enjoy clean air and easy transport in central Amsterdam</em><span class="arrow">→</span>你现在能享受清洁的空气和方便的出行</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>Thanks to the ideas and efforts of many people</em><span class="arrow">→</span>多亏了谁：很多人的想法和努力</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>like the cycling fans of the 1960s and those who enabled the return of “white bikes”</em><span class="arrow">→</span>这些人是谁：60 年代的骑行爱好者，和让白色自行车回来的人</div></div></div><div class="sb-tip">💡 句子开头是 Thanks to ... 一大串，别急，找到逗号，逗号后面才是主干。中间 like ... 举例的部分可以先跳过。</div></div>
+    <div class="analysis" id="analysis-19"><p>开头 Thanks to ... 说的是「多亏了谁」，后面逗号之后才是主干：you can now enjoy clean air and easy transport in central Amsterdam，你现在能在阿姆斯特丹市中心享受清洁的空气和方便的出行。</p><p>中间 like 后面是在举例：1960 年代的骑行爱好者，以及那些让白色自行车回来的人。who enabled the return of white bikes 是介绍后一类人：让它回来的那些人。这句很长，但主干只有最后一小段。</p></div>
+    <div class="translation-inline">多亏了许多人的想法和努力——比如 20 世纪 60 年代的骑行爱好者，以及让“白色自行车”得以回归的人们——你现在可以在阿姆斯特丹市中心享受清洁的空气和便捷的交通。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">多亏了谁</span><span class="sb-rest">Thanks to the ideas and efforts of many people,</span> <span class="sb-chip sb-ins-chip">举例 · 先跳过</span><span class="sb-ins">like the cycling fans of the 1960s and those who enabled the return of “white bikes”,</span> <span class="sb-chip sb-core-chip">你现在能享受</span><span class="sb-core">you can now enjoy clean air and easy transport in central Amsterdam.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>you can now enjoy clean air and easy transport in central Amsterdam</em><span class="arrow">→</span>你现在能享受清洁的空气和方便的出行</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>Thanks to the ideas and efforts of many people</em><span class="arrow">→</span>多亏了谁：很多人的想法和努力</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>like the cycling fans of the 1960s and those who enabled the return of “white bikes”</em><span class="arrow">→</span>这些人是谁：60 年代的骑行爱好者，和让白色自行车回来的人</div></div></div><div class="sb-tip">💡 句子开头是 Thanks to ... 一大串，别急，找到逗号，逗号后面才是主干。中间 like ... 举例的部分可以先跳过。</div></div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="20"><span class="tip" data-tip="Nowadays|如今，现在这个时代｜now + a + days = 现在这些日子，常和过去对比｜同义 these days，today。写「今昔对比」的作文好用：Nowadays, more and more people ..." data-level="选必">Nowadays</span>, the idea of “white bikes” has <span class="tip" data-tip="pedalled|蹬着踏板前进｜pedal 是自行车脚下的踏板，也能当动词「蹬车」。has pedalled its way around the world = 像骑车一样一路蹬遍了全世界，这是一种形象的说法，意思是传遍世界｜pedalled 是英式拼写，美式 pedaled" data-level="超纲">pedalled</span> its way around the world and there has been a <span class="tip" data-tip="global|全球的｜globe 是地球仪，global = 地球范围的。a global increase = 全世界范围的增长｜global warming 全球变暖，a global problem 全球性问题。高考环保话题高频" data-level="选必">global</span> <span class="tip" data-tip="increase|增长，增加｜这里是名词（重音在前）：an increase in bike-sharing = 共享单车数量的增长。也能当动词 increase 增加｜反义 reduce 减少。写数据变化必备：an increase in ... of 20%，同义 rise">increase</span> in <span class="tip" data-tip="bike-sharing|共享单车｜bike 单车 + sharing 分享 = 大家共用自行车。share 你认识，shared bikes 就是被大家共用的车｜sharing 还有 car-sharing 共享汽车，sharing economy 共享经济">bike-sharing</span>.</span>
+    <div class="translation-inline">如今，“白色自行车”的理念已经一路骑遍全世界，全球范围内的共享单车越来越多。</div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="21">In China, more and more cities have their own “white bike” <span class="tip" data-tip="programmes|项目，计划｜programme 是英式拼写，美式 program。这里不是电视节目，是政府或机构做的一项有组织的计划。“white bike” programmes = 提供公共自行车的项目｜也指电脑程序、电视节目">programmes</span>.</span>
+    <span class="sentence complex" data-idx="22">Both the <span class="tip" data-tip="locals|当地人，本地人｜local 是「当地的」（local food 当地美食），这里当名词用：the locals = 本地居民。后面 tourists 是游客，正好和它相对｜local time 当地时间">locals</span> and <span class="tip" data-tip="tourists|游客｜tour（旅行游览）+ -ist（……的人）= 游客。tourist attraction 旅游景点，tour guide 导游｜同一家：tour → tourist → tourism（旅游业）。高考常考，旅游话题高频">tourists</span> like to use shared bikes because <span class="tip" data-tip="bike-sharing|共享单车｜bike 单车 + sharing 分享 = 大家共用自行车。share 你认识，shared bikes 就是被大家共用的车｜sharing 还有 car-sharing 共享汽车，sharing economy 共享经济">bike-sharing</span> is a <span class="tip" data-tip="cheap|便宜的，廉价的｜cheap and easy = 又省钱又简单。反义 expensive 贵的｜写事物的优点时说 cheap 可以，但 cheap 有时带「质量差」的味道，说人或礼物时要小心">cheap</span> and easy way to <span class="tip" data-tip="save energy|节约能源｜save 平时是「救、存」，这里是「省下」。energy 是电、油这类能源，也指人的精力：full of energy 精力充沛｜save energy / save water / save time 都是「省……」。环保作文必备，写节能就用它" data-level="选必">save energy</span>, <span class="tip" data-tip="reduce|减少，降低｜reduce pollution 减少污染，reduce the use of ... 减少对……的使用。比 make less 高级得多｜同义 cut down，cut back on（作文里换着用）。名词 reduction 减少" data-level="选必">reduce</span> air and <span class="tip" data-tip="noise|噪音，吵闹声｜noise 就是不好听的响声。noise pollution 噪音污染｜make a noise 发出响声。形容词 noisy 吵闹的（noise + y）。环保话题常见：reduce noise">noise</span> <span class="tip" data-tip="pollution|污染｜动词 pollute 是「污染」，pollution 是污染这件事。air pollution 空气污染，noise pollution 噪音污染，water pollution 水污染｜reduce pollution 减少污染，环保作文高频">pollution</span>, and enjoy the <span class="tip" data-tip="benefits|好处，益处｜做一件事得到的「好处」。the benefits of cycling = 骑车带来的好处。benefit 也能当动词：benefit from = 从……中受益｜环保、健康话题作文好用：the benefits of exercise 运动的好处" data-level="选必">benefits</span> of <span class="tip" data-tip="exercise|锻炼，运动｜do exercise 做运动，不可数。the benefits of exercise = 运动的好处｜exercise 也可以是练习题（exercises）。健康话题作文高频：take regular exercise 经常锻炼">exercise</span> in cities.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁都爱用</span><span class="sb-core">Both the locals and tourists like to use shared bikes</span> <span class="sb-chip sb-rest-chip">为什么</span><span class="sb-rest">because bike-sharing is a cheap and easy way</span> <span class="sb-chip sb-rest-chip">办法的好处</span><span class="sb-rest">to save energy, reduce air and noise pollution, and enjoy the benefits of exercise in cities.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Both the locals and tourists like to use shared bikes</em><span class="arrow">→</span>本地人和游客都爱用共享单车</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because bike-sharing is a cheap and easy way</em><span class="arrow">→</span>原因：共享单车又便宜又简单</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to save energy, reduce air and noise pollution, and enjoy the benefits of exercise</em><span class="arrow">→</span>这办法能做三件事：省能源、减污染、享受锻炼好处</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>in cities</em><span class="arrow">→</span>最后：都是在城市里</div></div></div><div class="sb-tip">💡 a way to do A, B, and C = 一个能做到 A、B、C 的办法。三件事用逗号隔开，最后一个前面加 and，这是英语里列举的固定写法，作文里也用得上。</div></div>
+    <div class="analysis" id="analysis-22"><p>主干：Both the locals and tourists like to use shared bikes，本地人和游客都爱用共享单车。because 后面是原因：bike-sharing is a cheap and easy way，共享单车是又便宜又简单的办法。</p><p>办法用来干什么？后面 to 带出三件事：save energy，reduce air and noise pollution，and enjoy the benefits of exercise in cities，节约能源、减少空气和噪音污染、享受在城市里锻炼的好处。三件事用逗号和 and 排队。</p></div>
+    <span class="sentence" data-idx="23">However, problems can also <span class="tip" data-tip="develop|出现，逐渐发生｜develop 本意是慢慢长大、发展：developing country 发展中国家。problems can develop = 问题会一点点冒出来｜和 come up 比：develop 更像「慢慢形成」，come up 更像「突然冒出」">develop</span>, like the <span class="tip" data-tip="theft|偷窃，盗窃｜thief（小偷）→ theft（偷窃这件事），和 steal 同一家。the theft of bikes = 自行车被偷｜同一家：steal → stole → stolen；thief → thieves；theft。名词，说的是「偷」这件事本身" data-level="拓展">theft</span> of bikes and <span class="tip" data-tip="parking|停车｜park 你认识（公园），也是动词「停车」。parking place = 停车的地方，parked = 被停放着。parking issues = 停车问题｜同一家：park → parked → parking。a car park 英式的停车场，No parking 禁止停车" data-level="拓展">parking</span> <span class="tip" data-tip="issues|问题，议题｜这里 issue 差不多等于 problem，常指需要讨论、解决的问题。parking issues = 停车问题｜environmental issues 环境问题，social issues 社会问题。作文里换掉 problem 更好看" data-level="选必">issues</span>.</span>
+    <span class="sentence" data-idx="24"><span class="tip" data-tip="Fortunately|幸运的是，幸好｜fortune 是好运，fortunate 是幸运的，加 -ly 变副词 fortunately。放句首说「好在……」｜同一家：fortune → fortunate → fortunately；反义 unfortunately（un- 是「不」，不幸的是）。作文写转折很好用" data-level="选必">Fortunately</span>, people are trying different ways of <span class="tip" data-tip="solving|解决｜solve a problem 解决问题。solving those problems = 解决那些问题｜名词 solution 解决办法（solve → solution）。高考作文高频：find a solution to ...，solve the problem">solving</span> those problems.</span>
+    <span class="sentence" data-idx="25">Where will <span class="tip" data-tip="bike-sharing|共享单车｜bike 单车 + sharing 分享 = 大家共用自行车。share 你认识，shared bikes 就是被大家共用的车｜sharing 还有 car-sharing 共享汽车，sharing economy 共享经济">bike-sharing</span> go in China?</span>
+    <span class="sentence" data-idx="26">You decide.</span>
+    <div class="translation-inline">在中国，越来越多的城市有了自己的“白色自行车”项目。本地居民和游客都喜欢使用共享单车，因为共享单车是一种便宜又简单的方式，既能节约能源，又能减少空气污染和噪音污染，还能让人在城市里享受锻炼的好处。不过，问题也可能出现，比如自行车被盗和停车问题。幸运的是，人们正在尝试用不同的办法来解决这些问题。共享单车在中国将走向何方？由你来决定。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁都爱用</span><span class="sb-core">Both the locals and tourists like to use shared bikes</span> <span class="sb-chip sb-rest-chip">为什么</span><span class="sb-rest">because bike-sharing is a cheap and easy way</span> <span class="sb-chip sb-rest-chip">办法的好处</span><span class="sb-rest">to save energy, reduce air and noise pollution, and enjoy the benefits of exercise in cities.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Both the locals and tourists like to use shared bikes</em><span class="arrow">→</span>本地人和游客都爱用共享单车</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because bike-sharing is a cheap and easy way</em><span class="arrow">→</span>原因：共享单车又便宜又简单</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to save energy, reduce air and noise pollution, and enjoy the benefits of exercise</em><span class="arrow">→</span>这办法能做三件事：省能源、减污染、享受锻炼好处</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>in cities</em><span class="arrow">→</span>最后：都是在城市里</div></div></div><div class="sb-tip">💡 a way to do A, B, and C = 一个能做到 A、B、C 的办法。三件事用逗号隔开，最后一个前面加 and，这是英语里列举的固定写法，作文里也用得上。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（54个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="plenty of" onclick="vocabClick(this.dataset.w)">plenty</span>
+          <span class="vocab-meaning">大量，充足</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">plenty of = 很多，而且够用。plenty of time / food。<br>同义 a lot of，lots of</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="popular with" onclick="vocabClick(this.dataset.w)">popular</span>
+          <span class="vocab-meaning">受欢迎的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">popular 和 people（人们）长得像，就是「很多人都喜欢」。be popular with sb 受某些人欢迎。<br>popularity 受欢迎的程度</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="trips" onclick="vocabClick(this.dataset.w)">trips</span>
+          <span class="vocab-meaning">出行，行程</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">trip 是「去一个地方再回来」的一趟路。all trips = 所有的出行<br>a school trip 学校出游，a business trip 出差，take a trip 去旅行<br>比 journey 一般更短、更轻松</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fans" onclick="vocabClick(this.dataset.w)">fans</span>
+          <span class="vocab-meaning">爱好者，粉丝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cycling fans = 骑行爱好者，他们热爱骑车。football fan 球迷，a fan of pop music 流行乐迷<br>be a fan of 是「特别喜欢」的口语说法，作文里也能用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="came up with" onclick="vocabClick(this.dataset.w)">idea</span>
+          <span class="vocab-meaning">主意，想法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">idea 是「主意」。come up with an idea 想出一个主意。<br>good idea 好主意 &nbsp;·&nbsp; have no idea 不知道</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="allowed" onclick="vocabClick(this.dataset.w)">allowed</span>
+          <span class="vocab-meaning">被允许的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">allow sb to do sth = 允许某人做某事；be allowed to do = 被允许做。cars weren't allowed = 不准车进来<br>高考常考：be allowed to do，allow doing（allow 后面直接接 doing 也行）。名词 permission 许可</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hopeful" onclick="vocabClick(this.dataset.w)">hopeful</span>
+          <span class="vocab-meaning">抱有希望的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hope（希望）+ -ful（充满……的）= 满怀希望的。were hopeful that ... = 满怀希望地认为……会……<br>同一家：hope → hopeful → hopeless（-less 是「没有」，没希望的）。类似 -ful：helpful，useful，careful</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pollution" onclick="vocabClick(this.dataset.w)">pollution</span>
+          <span class="vocab-meaning">污染</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">动词 pollute 是「污染」，pollution 是污染这件事。air pollution 空气污染，noise pollution 噪音污染，water pollution 水污染<br>reduce pollution 减少污染，环保作文高频</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="provide" onclick="vocabClick(this.dataset.w)">provide</span>
+          <span class="vocab-meaning">提供</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">provide sth for sb = 给某人提供某物；provide sb with sth 也一样。provide free public transport = 提供免费的公共交通<br>高考高频，作文里比 give 正式、好看：provide help，provide a chance</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="painted" onclick="vocabClick(this.dataset.w)">painted</span>
+          <span class="vocab-meaning">涂上颜色，刷成……色</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">paint 名词是油漆、颜料，动词是「刷漆」。painted bicycles white = 把自行车刷成白色（paint + 东西 + 颜色）<br>paint a picture 画画，painter 画家。painted in bright colours = 被刷成鲜艳的颜色</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="placed" onclick="vocabClick(this.dataset.w)">placed</span>
+          <span class="vocab-meaning">放置，安放</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">place 平时是「地方」，这里是动词：把东西放到某个地方。placed them in many areas = 把它们放在很多地区<br>意思和 put 差不多，但更正式，作文里可当 put 的升级版</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="areas" onclick="vocabClick(this.dataset.w)">areas</span>
+          <span class="vocab-meaning">地区，区域</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">area 就是一块地方。in many areas around Amsterdam = 在阿姆斯特丹周围的很多地方<br>in this area 在这一带，residential area 居民区。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="journeys" onclick="vocabClick(this.dataset.w)">journeys</span>
+          <span class="vocab-meaning">旅程，出行</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">journey 是从一个地方到另一个地方的一趟路。short journeys = 短途出行<br>a long journey 长途旅行。比 trip 更常指较长的路，同义 trip，travel</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="however" onclick="vocabClick(this.dataset.w)">however</span>
+          <span class="vocab-meaning">然而，不过</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">转折词，意思像 but，但更书面，常放在句首或句中，前后有逗号。Soon after, however, problems came up = 可是不久，问题就来了<br>作文里写转折用 However,... 很好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappeared" onclick="vocabClick(this.dataset.w)">disappeared</span>
+          <span class="vocab-meaning">消失，不见了</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是「出现」，dis- 表示「相反」，disappear = 消失。the bikes all disappeared = 车全不见了<br>同一家：appear → disappear → appearance 外表。类似 dis-：dislike 不喜欢，disagree 不同意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stole" onclick="vocabClick(this.dataset.w)">stole</span>
+          <span class="vocab-meaning">偷（steal 的过去式）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">steal 是「偷」，过去式 stole，过去分词 stolen。steal sth from sb = 偷某人的东西<br>同一家：steal → stole → thief（小偷）→ thieves → theft（偷窃）。注意 steal 后面接被偷的东西，不接人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="return" onclick="vocabClick(this.dataset.w)">return</span>
+          <span class="vocab-meaning">归来，返回</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re-（回）+ turn（转）= 转回来。the return of white bikes = 白色自行车的回归（名词）。returned to Amsterdam = 回到了阿姆斯特丹（动词）<br>return a book 还书，return to school 回到学校。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="record" onclick="vocabClick(this.dataset.w)">record</span>
+          <span class="vocab-meaning">记录</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里是动词：把发生的事记下来。record their every move = 把它们的一举一动都记下来<br>名词 record 是「记录」：keep a record 做记录。写调查、数据时常用 record</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bright" onclick="vocabClick(this.dataset.w)">bright</span>
+          <span class="vocab-meaning">鲜艳的，明亮的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bright colours = 鲜艳的颜色，bright sun 明亮的太阳<br>bright 还能说人聪明：a bright student。colours 是英式拼写，美式 colors</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="central" onclick="vocabClick(this.dataset.w)">central</span>
+          <span class="vocab-meaning">中心的，市中心的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">centre（中心）+ -al 变形容词。central Amsterdam = 阿姆斯特丹市中心<br>同一家：centre → central。类似加 -al：nation → national，music → musical</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="increase" onclick="vocabClick(this.dataset.w)">increase</span>
+          <span class="vocab-meaning">增长，增加</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里是名词（重音在前）：an increase in bike-sharing = 共享单车数量的增长。也能当动词 increase 增加<br>反义 reduce 减少。写数据变化必备：an increase in ... of 20%，同义 rise</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bike-sharing" onclick="vocabClick(this.dataset.w)">bike-sharing</span>
+          <span class="vocab-meaning">共享单车</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bike 单车 + sharing 分享 = 大家共用自行车。share 你认识，shared bikes 就是被大家共用的车<br>sharing 还有 car-sharing 共享汽车，sharing economy 共享经济</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="programmes" onclick="vocabClick(this.dataset.w)">programmes</span>
+          <span class="vocab-meaning">项目，计划</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">programme 是英式拼写，美式 program。这里不是电视节目，是政府或机构做的一项有组织的计划。“white bike” programmes = 提供公共自行车的项目<br>也指电脑程序、电视节目</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="locals" onclick="vocabClick(this.dataset.w)">locals</span>
+          <span class="vocab-meaning">当地人，本地人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">local 是「当地的」（local food 当地美食），这里当名词用：the locals = 本地居民。后面 tourists 是游客，正好和它相对<br>local time 当地时间</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tourists" onclick="vocabClick(this.dataset.w)">tourists</span>
+          <span class="vocab-meaning">游客</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">tour（旅行游览）+ -ist（……的人）= 游客。tourist attraction 旅游景点，tour guide 导游<br>同一家：tour → tourist → tourism（旅游业）。高考常考，旅游话题高频</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cheap" onclick="vocabClick(this.dataset.w)">cheap</span>
+          <span class="vocab-meaning">便宜的，廉价的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cheap and easy = 又省钱又简单。反义 expensive 贵的<br>写事物的优点时说 cheap 可以，但 cheap 有时带「质量差」的味道，说人或礼物时要小心</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="noise" onclick="vocabClick(this.dataset.w)">noise</span>
+          <span class="vocab-meaning">噪音，吵闹声</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">noise 就是不好听的响声。noise pollution 噪音污染<br>make a noise 发出响声。形容词 noisy 吵闹的（noise + y）。环保话题常见：reduce noise</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="exercise" onclick="vocabClick(this.dataset.w)">exercise</span>
+          <span class="vocab-meaning">锻炼，运动</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">do exercise 做运动，不可数。the benefits of exercise = 运动的好处<br>exercise 也可以是练习题（exercises）。健康话题作文高频：take regular exercise 经常锻炼</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="develop" onclick="vocabClick(this.dataset.w)">develop</span>
+          <span class="vocab-meaning">出现，逐渐发生</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">develop 本意是慢慢长大、发展：developing country 发展中国家。problems can develop = 问题会一点点冒出来<br>和 come up 比：develop 更像「慢慢形成」，come up 更像「突然冒出」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="solving" onclick="vocabClick(this.dataset.w)">solving</span>
+          <span class="vocab-meaning">解决</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">solve a problem 解决问题。solving those problems = 解决那些问题<br>名词 solution 解决办法（solve → solution）。高考作文高频：find a solution to ...，solve the problem</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="benefits" onclick="vocabClick(this.dataset.w)">benefits</span>
+          <span class="vocab-meaning">好处，益处</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">做一件事得到的「好处」。the benefits of cycling = 骑车带来的好处。benefit 也能当动词：benefit from = 从……中受益<br>环保、健康话题作文好用：the benefits of exercise 运动的好处</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flat" onclick="vocabClick(this.dataset.w)">flat</span>
+          <span class="vocab-meaning">平的，平坦的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">flat road 平路。这里说整座城市地势平，没有上坡下坡，骑车不累<br>还有 flat tyre 瘪了的轮胎，a flat（英式）一套公寓，看上下文分辨</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="therefore" onclick="vocabClick(this.dataset.w)">therefore</span>
+          <span class="vocab-meaning">因此，所以</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">its flat and therefore convenient = 城市是平的，所以骑车方便。意思和 so 一样，但更书面<br>作文里把 so 换成 therefore 或 as a result，就更正式（放在形容词或动词前面）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="convenient" onclick="vocabClick(this.dataset.w)">convenient</span>
+          <span class="vocab-meaning">方便的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">It is convenient for sb to do sth. = 对某人来说做某事很方便。convenient for bikes = 对自行车很方便<br>同一家：convenient → convenience（方便）→ inconvenient（in- 是「不」，不方便的）→ convenience store 便利店</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bicycle path" onclick="vocabClick(this.dataset.w)">path</span>
+          <span class="vocab-meaning">小路，路径</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">path 是被人踩出来的小路。bicycle path = 自行车道。<br>footpath 人行小道 &nbsp;·&nbsp; the path to success 成功之路</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="convenience" onclick="vocabClick(this.dataset.w)">convenience</span>
+          <span class="vocab-meaning">方便，便利</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">convenient（方便的）的名词。its convenience for bicycles = 它对自行车来说的方便<br>同一家：convenient → convenience → inconvenient 不方便的 → convenience store 便利店。for your convenience 为了方便你</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="amazing" onclick="vocabClick(this.dataset.w)">amazing</span>
+          <span class="vocab-meaning">惊人的，了不起的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">amaze 是「使人大吃一惊」，amazing = 令人吃惊的。an amazing 38% = 高达 38%，真让人吃惊<br>amazed 是人「感到吃惊」，amazing 是事「令人吃惊」，高考常考 -ed / -ing 区别。写数据时用 an amazing 比 only / as many as 更生动</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="save energy" onclick="vocabClick(this.dataset.w)">energy</span>
+          <span class="vocab-meaning">能源；精力</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">energy 是电、油这类能源，也指人的精力。save energy = 节约能源。<br>full of energy 精力充沛 &nbsp;·&nbsp; clean energy 清洁能源</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reduce" onclick="vocabClick(this.dataset.w)">reduce</span>
+          <span class="vocab-meaning">减少，降低</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">reduce pollution 减少污染，reduce the use of ... 减少对……的使用。比 make less 高级得多<br>同义 cut down，cut back on（作文里换着用）。名词 reduction 减少</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="public transport" onclick="vocabClick(this.dataset.w)">transport</span>
+          <span class="vocab-meaning">交通，运输</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">transport 是「交通、运输」。public transport = 公共交通（bus、subway 这些）。<br>travel by public transport 乘公共交通 &nbsp;·&nbsp; 美式常说 transportation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tracking system" onclick="vocabClick(this.dataset.w)">track</span>
+          <span class="vocab-meaning">追踪；轨道</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">track 是顺着足迹或路线跟着走。tracking system = 追踪系统。<br>track 还可以是「跑道、轨道」：running track 跑道</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="actually" onclick="vocabClick(this.dataset.w)">actually</span>
+          <span class="vocab-meaning">其实，实际上</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">用来说出真实情况，常带转折：前面叫它们「白色自行车」，现在告诉你真相——并不真是白的<br>别翻成「现在」，现在是 now</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Thus" onclick="vocabClick(this.dataset.w)">Thus</span>
+          <span class="vocab-meaning">因此，于是</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">意思是「前面这样，所以就这样」，比 so 更书面。Thus people who wanted to use them had to ... = 所以想用车的人就得……<br>同义 therefore。作文里偶尔用一次加分，别连着用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="destination" onclick="vocabClick(this.dataset.w)">destination</span>
+          <span class="vocab-meaning">目的地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">就是「定好要去的地方」。arrive at one's destination 到达目的地。near their destination = 靠近他们要去的地方<br>tourist destination 旅游目的地，高考旅游话题常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="efforts" onclick="vocabClick(this.dataset.w)">efforts</span>
+          <span class="vocab-meaning">努力</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effort 是为做成一件事花的力气。make an effort / make efforts to do sth = 努力去做某事。ideas and efforts = 想法和努力<br>with great effort 费了很大劲。高考作文高频：through our efforts 通过我们的努力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="enabled" onclick="vocabClick(this.dataset.w)">enabled</span>
+          <span class="vocab-meaning">使……能够</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">able 你认识（be able to 能够），en- 是「使」，enable = 使能够。those who enabled the return = 让它得以回来的人<br>同一家：able → enable → ability（能力）→ unable（un- 是「不」，不能的）。enable sb to do sth 让某人能做某事</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="transport" onclick="vocabClick(this.dataset.w)">transport</span>
+          <span class="vocab-meaning">交通，出行条件</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">easy transport = 出行方便。和上面 public transport 里的 transport 是同一个词<br>英式说 transport，美式常说 transportation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Nowadays" onclick="vocabClick(this.dataset.w)">Nowadays</span>
+          <span class="vocab-meaning">如今，现在这个时代</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">now + a + days = 现在这些日子，常和过去对比<br>同义 these days，today。写「今昔对比」的作文好用：Nowadays, more and more people ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="global" onclick="vocabClick(this.dataset.w)">global</span>
+          <span class="vocab-meaning">全球的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">globe 是地球仪，global = 地球范围的。a global increase = 全世界范围的增长<br>global warming 全球变暖，a global problem 全球性问题。高考环保话题高频</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="issues" onclick="vocabClick(this.dataset.w)">issues</span>
+          <span class="vocab-meaning">问题，议题</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里 issue 差不多等于 problem，常指需要讨论、解决的问题。parking issues = 停车问题<br>environmental issues 环境问题，social issues 社会问题。作文里换掉 problem 更好看</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Fortunately" onclick="vocabClick(this.dataset.w)">Fortunately</span>
+          <span class="vocab-meaning">幸运的是，幸好</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">fortune 是好运，fortunate 是幸运的，加 -ly 变副词 fortunately。放句首说「好在……」<br>同一家：fortune → fortunate → fortunately；反义 unfortunately（un- 是「不」，不幸的是）。作文写转折很好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cycling" onclick="vocabClick(this.dataset.w)">cycling</span>
+          <span class="vocab-meaning">骑自行车（这项活动）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">cycle 本来是「轮子、转圈」，也能当动词「骑车」。cycling = 骑车这件事<br>同一家：cycle → cycling → cyclist（骑车的人）→ bicycle（bi- 是「二」，两个轮子的车）。bike 是 bicycle 的口语短称<br>cycle to school 骑车上学</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="parking" onclick="vocabClick(this.dataset.w)">parking</span>
+          <span class="vocab-meaning">停车</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">park 你认识（公园），也是动词「停车」。parking place = 停车的地方，parked = 被停放着。parking issues = 停车问题<br>同一家：park → parked → parking。a car park 英式的停车场，No parking 禁止停车</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="theft" onclick="vocabClick(this.dataset.w)">theft</span>
+          <span class="vocab-meaning">偷窃，盗窃</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">thief（小偷）→ theft（偷窃这件事），和 steal 同一家。the theft of bikes = 自行车被偷<br>同一家：steal → stole → stolen；thief → thieves；theft。名词，说的是「偷」这件事本身</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清两次「白色自行车」的不同</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：看一件事是怎么一步步发展的<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇讲的是「白色自行车」这一件事怎么发展的。高考阅读里常有这种按时间推进的文章，题目爱问「后来发生了什么」「为什么失败」「现在怎么样」。读的时候可以抓 3 个点：</p>
+    <p style="margin-bottom:6px;"><strong>① 找时间词，把事情排成一条线。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这篇的时间线很清楚：<em>In the 1960s</em>（起点）→ <em>Soon after</em>（很快出事）→ <em>In 1999</em>（回归）→ <em>Nowadays</em>（现在）。看到 In 19xx、Soon after、Nowadays 就在旁边标一下，题目问「什么时候」直接回来找。</p>
+    <p style="margin-bottom:6px;"><strong>② 找「起因 → 做法 → 结果」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">60 年代：想法是少用车，做法是漆白车免费用，结果是被小偷偷光。1999 年：做法是加追踪系统、刷卡、停固定地点，结果是能用下去了。问「两次有什么不同」，就比这几格。</p>
+    <p style="margin-bottom:6px;"><strong>③ 看转折词，那里常有出题点。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;"><em>however</em>、<em>This time</em>、<em>not actually white but ...</em> 都是在告诉你「和前面不一样了」。结尾 <em>Where will bike-sharing go in China? You decide.</em> 是把问题留给读者，这种开放式结尾，题目常问「作者想表达什么」，答案是：共享单车有好处也有问题，大家要想办法解决。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Thanks to ..., you can now enjoy ...</div><div class="writing-phrase-cn">多亏了……，你现在可以享受……</div><div class="writing-phrase-src">原句：<em>Thanks to the ideas and efforts of many people, ..., you can now enjoy clean air and easy transport in central Amsterdam.</em></div><div class="writing-phrase-use">作文套用：Thanks to <em>the new bus line</em>, we can now <em>get to school in ten minutes</em>. 写「某件事带来好结果」，一句话把原因和结果都说清，书面感强。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Because of its ..., X has become very popular with ...</div><div class="writing-phrase-cn">由于……，X 变得很受……欢迎</div><div class="writing-phrase-src">原句：<em>Because of its convenience for bicycles, Amsterdam has become very popular with cyclists.</em></div><div class="writing-phrase-use">作文套用：Because of <em>its low price</em>, the club has become very popular with <em>students</em>. 介绍活动、地方受欢迎时好用，先说原因，再说结果。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., an amazing 38% of ...</div><div class="writing-phrase-cn">……，高达 38% 的……</div><div class="writing-phrase-src">原句：<em>an amazing 38% of all trips are made by bike</em></div><div class="writing-phrase-use">作文套用：an amazing <em>60%</em> of <em>students</em> take part in the activity. 在一句话里放数据，用 an amazing 让数字更有冲击力（北京卷应用文里引用调查数据时很实用）。</div></div><div class="writing-phrase"><div class="writing-phrase-en">X is a cheap and easy way to ..., ..., and ...</div><div class="writing-phrase-cn">X 是一种又便宜又简单的办法，可以……、……和……</div><div class="writing-phrase-src">原句：<em>bike-sharing is a cheap and easy way to save energy, reduce air and noise pollution, and enjoy the benefits of exercise in cities</em></div><div class="writing-phrase-use">作文套用：Walking to school is <em>a simple way to keep fit, save money and protect the environment</em>. 三个好处并列，一句就把理由说足。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It would be better for everybody if ...</div><div class="writing-phrase-cn">如果……，对每个人都更好</div><div class="writing-phrase-src">原句：<em>it would be better for everybody if cars weren’t allowed in the city centre</em></div><div class="writing-phrase-use">作文套用：It would be better for everybody if <em>we used less plastic</em>. 写建议、倡议书里的理由句，把「为什么要这样做」说得自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">However, problems can also develop, like ... Fortunately, people are trying ...</div><div class="writing-phrase-cn">不过，也可能出现问题，比如……幸运的是，人们正在尝试……</div><div class="writing-phrase-src">原句：<em>However, problems can also develop, like the theft of bikes and parking issues. Fortunately, people are trying different ways of solving those problems.</em></div><div class="writing-phrase-use">作文套用：However, <em>some problems may appear</em>, such as <em>noise</em>. Fortunately, <em>people are trying to deal with them</em>. 先说好处，再说问题，最后给希望，一段话就有层次。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">however</span><span class="conn-item">Thus</span><span class="conn-item">therefore</span><span class="conn-item">Soon after</span><span class="conn-item">Nowadays</span><span class="conn-item">Fortunately</span><span class="conn-item">because</span><div class="conn-note">Soon after / Nowadays 带时间，However 转折，Thus / therefore 说结果，Fortunately 给出好消息。写作文时用它们替换 then / but / so，句子立刻更像样</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "People in Amsterdam have been enjoying the benefits of cycling for years.",
+  "The idea began about 50 years ago, and was first known as “white bikes”.",
+  "Amsterdam is a good city for cycling because it’s flat and therefore convenient for bikes.",
+  "There are also plenty of places for bicycle parking and most streets in the city centre have a bicycle path.",
+  "Because of its convenience for bicycles, Amsterdam has become very popular with cyclists — an amazing 38% of all trips are made by bike.",
+  "Some people even call Amsterdam “the City of Bicycles”.",
+  "Where did the idea of “white bikes” come from?",
+  "In the 1960s, a group of cycling fans came up with an idea.",
+  "They believed that it would be better for everybody if cars weren’t allowed in the city centre and only bicycles were.",
+  "They were hopeful that this would help to save energy, reduce pollution and provide free public transport.",
+  "The group painted hundreds of bicycles white and placed them in many areas around Amsterdam for people to use.",
+  "Anyone was allowed to take them and use them for short journeys.",
+  "People would leave the bike in the place where they finished their journey, so that someone else could then take it and use it from there.",
+  "Soon after, however, problems came up and the “white bikes” all disappeared — thieves stole them all in a matter of weeks!",
+  "In 1999, the “white bikes” returned to Amsterdam — this time with a computer tracking system to record their every move!",
+  "To take a bicycle, you had to put in a special card.",
+  "The new “white bikes” were not actually white but painted in bright colours.",
+  "The bikes were parked at special parking places.",
+  "Thus people who wanted to use them had to take them to another special parking place near their destination and leave them there.",
+  "Thanks to the ideas and efforts of many people, like the cycling fans of the 1960s and those who enabled the return of “white bikes”, you can now enjoy clean air and easy transport in central Amsterdam.",
+  "Nowadays, the idea of “white bikes” has pedalled its way around the world and there has been a global increase in bike-sharing.",
+  "In China, more and more cities have their own “white bike” programmes.",
+  "Both the locals and tourists like to use shared bikes because bike-sharing is a cheap and easy way to save energy, reduce air and noise pollution, and enjoy the benefits of exercise in cities.",
+  "However, problems can also develop, like the theft of bikes and parking issues.",
+  "Fortunately, people are trying different ways of solving those problems.",
+  "Where will bike-sharing go in China?",
+  "You decide."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B3U8L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu3_b3u8l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu3_b3u8l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu3_b3u8l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

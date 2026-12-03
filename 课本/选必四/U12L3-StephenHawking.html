@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必四 · Unit 12 · Stephen Hawking</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必四 · Unit 12 · Stephen Hawking</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第四册 · Unit 12 Innovation · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">Stephen Hawking</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">On 14 March, 2018, one of the world's most <span class="tip" data-tip="influential|有影响力的｜influence 是「影响」，加 -ial 变形容词 influential = 能影响很多人的。one of the world's most influential scientists = 世界上最有影响力的科学家之一｜同一家：influence 名词/动词 → influential。高考作文好用：an influential person" data-level="拓展">influential</span> scientists, <span class="tip" data-tip="Stephen Hawking|史蒂芬·霍金（1942–2018），英国物理学家｜这篇课文就是介绍他的一生" data-pn="1" data-level="超纲">Stephen Hawking</span>, died at his home in <span class="tip" data-tip="England|英格兰，英国的一部分｜首都是伦敦" data-pn="1">England</span>, <span class="tip" data-tip="aged 76|76 岁（时）｜age 是「年龄」，aged 76 = 年龄是 76。写人物去世、介绍年龄时常用：died, aged 76 = 去世，享年 76｜这里的 aged 读成 /eɪdʒd/，和 old 的意思差不多">aged 76</span>.</span>
+    <span class="sentence complex" data-idx="1">Hawking was famous, not just for his <span class="tip" data-tip="brilliant|杰出的，出色的｜brilliant 本义是「闪闪发光的」，用在人和成就上就是「才华闪耀」。brilliant work 出色的工作，a brilliant idea 绝妙的主意｜英国人口语里还常说 Brilliant! = 太棒了！" data-level="拓展">brilliant</span> work in <span class="tip" data-tip="theoretical physics|理论物理学｜theory 是「理论」，theoretical = 理论上的（加 -al 变形容词）。physics 物理。theoretical physics = 不做实验，主要靠推算和想象研究物质的学科｜同一家：theory → theoretical。反义词：practical 实践的" data-level="拓展">theoretical physics</span> and <span class="tip" data-tip="cosmology|宇宙学｜研究整个宇宙怎么来、怎么变的学问。cosmos 是「宇宙」，加 -logy（学问）｜和下文 universe 说的是同一个大范围。超纲词，从 physics and cosmology 并列就能猜出是一门科学" data-level="超纲">cosmology</span>, but also for <span class="tip" data-tip="overcoming|克服，战胜｜over（越过）+ come（来）= 翻过去 = 克服。overcome difficulties 克服困难，overcome the challenge 战胜挑战｜过去式 overcame，过去分词 overcome。作文很好用，写人物的坚强常用它" data-level="拓展">overcoming</span> the <span class="tip" data-tip="challenges|挑战，难题｜challenge 是「挑战」，也指「困难、难关」。face challenges 面对挑战，meet the challenge 迎接挑战｜challenging 有挑战性的。作文常用：overcome the challenge of ..." data-level="选必">challenges</span> of <span class="tip" data-tip="ALS|渐冻症，医学上叫肌萎缩侧索硬化｜课文括号里自己解释了：一种影响肌肉控制的疾病。患上它，身体会慢慢不听使唤，但头脑不受影响｜ALS 三个字母读音：A-L-S" data-level="超纲">ALS</span> (a <span class="tip" data-tip="disease|疾病｜disease 是比较正式的「病」，指有名有姓的重病，如 heart disease 心脏病。in spite of his disease = 不管他有病｜别和 illness（生病这件事）搞混。高考常考" data-level="选必">disease</span> that <span class="tip" data-tip="affects|影响，对……起作用｜affect 是「对……产生影响」。a disease that affects muscle control = 一种影响肌肉控制的病｜注意和 effect（效果，名词）区分：affect 是动词，effect 是名词。高考常考的一对" data-level="拓展">affects</span> <span class="tip" data-tip="muscle|肌肉｜身体里让你能动的肉，muscle 里的 c 不发音：读 /ˈmʌsl/。muscle control = 控制肌肉的能力，能不能让手脚听你的话｜strong muscles 强壮的肌肉。高考超纲词，认识就好" data-level="拓展">muscle</span> <span class="tip" data-tip="control|控制｜control 是「管住、让它听指挥」：control the speed 控制速度，out of control 失控。muscle control = 控制肌肉动作的能力｜remote control 遥控器（遥远地控制）">control</span>).</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁 · 怎么样</span><span class="sb-core">Hawking was famous,</span> <span class="sb-chip sb-core-chip">不只因为</span><span class="sb-core">not just for his brilliant work in theoretical physics and cosmology,</span> <span class="sb-chip sb-core-chip">还因为</span><span class="sb-core">but also for overcoming the challenges of ALS</span> <span class="sb-chip sb-ins-chip">ALS 是什么</span><span class="sb-ins">(a disease that affects muscle control).</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Hawking was famous</em><span class="arrow">→</span>霍金很有名</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>not just for his brilliant work in theoretical physics and cosmology</em><span class="arrow">→</span>有名的原因之一：他在理论物理和宇宙学上的杰出成就</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but also for overcoming the challenges of ALS</em><span class="arrow">→</span>原因之二：克服了 ALS 带来的难题</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>a disease that affects muscle control</em><span class="arrow">→</span>最后看括号：ALS 是一种影响肌肉控制的病</div></div></div><div class="sb-tip">💡 not just A, but also B = 不只是 A，还有 B，重点在 but also 后面。高考阅读里作者想强调的往往在后半句。</div></div>
+    <div class="analysis" id="analysis-1"><p>先读主干：Hawking was famous，霍金很有名。后面 not just for ..., but also for ... 说的是有名的原因，有两个：一个是 for his brilliant work in theoretical physics and cosmology，他在理论物理和宇宙学上杰出的工作，另一个是 for overcoming the challenges of ALS，克服了渐冻症带来的难题。</p><p>最后括号里 a disease that affects muscle control 是在解释 ALS 是什么：一种影响肌肉控制的病。先看主干，再看两个原因，最后看括号里的解释。</p></div>
+    <div class="translation-inline">2018 年 3 月 14 日，世界上最有影响力的科学家之一史蒂芬·霍金在英国的家中去世，享年 76 岁。霍金之所以有名，不仅因为他在理论物理学和宇宙学方面的杰出成就，还因为他克服了渐冻症（ALS，一种影响肌肉控制的疾病）带来的种种难题。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁 · 怎么样</span><span class="sb-core">Hawking was famous,</span> <span class="sb-chip sb-core-chip">不只因为</span><span class="sb-core">not just for his brilliant work in theoretical physics and cosmology,</span> <span class="sb-chip sb-core-chip">还因为</span><span class="sb-core">but also for overcoming the challenges of ALS</span> <span class="sb-chip sb-ins-chip">ALS 是什么</span><span class="sb-ins">(a disease that affects muscle control).</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Hawking was famous</em><span class="arrow">→</span>霍金很有名</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>not just for his brilliant work in theoretical physics and cosmology</em><span class="arrow">→</span>有名的原因之一：他在理论物理和宇宙学上的杰出成就</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>but also for overcoming the challenges of ALS</em><span class="arrow">→</span>原因之二：克服了 ALS 带来的难题</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>a disease that affects muscle control</em><span class="arrow">→</span>最后看括号：ALS 是一种影响肌肉控制的病</div></div></div><div class="sb-tip">💡 not just A, but also B = 不只是 A，还有 B，重点在 but also 后面。高考阅读里作者想强调的往往在后半句。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="2">Stephen Hawking was born on 8 January, 1942, in <span class="tip" data-tip="Oxford|牛津，英格兰的一座大学城｜著名的牛津大学就在这里" data-pn="1" data-level="超纲">Oxford</span>.</span>
+    <span class="sentence" data-idx="3">He went to the University of <span class="tip" data-tip="Oxford|牛津，英格兰的一座大学城｜著名的牛津大学就在这里" data-pn="1" data-level="超纲">Oxford</span> to study <span class="tip" data-tip="physics|物理学｜physical 是「物质的、身体的」，physics 是物理。study physics 学物理｜同一家：physics 物理 → physicist 物理学家（后面 -ist 表示这个领域的人）→ physical 身体的（physical abilities 身体能力）">physics</span> in 1959.</span>
+    <span class="sentence complex" data-idx="4">At the age of 21, when Hawking spent his first year at the University of <span class="tip" data-tip="Cambridge|剑桥，英格兰的一座大学城｜著名的剑桥大学就在这里" data-pn="1" data-level="超纲">Cambridge</span>, <span class="tip" data-tip="physicians|医生（较正式）｜平时说 doctor，书面上说 physician，指内科医生，看病、开药的医生｜注意别和 physicist（物理学家）搞混：physician 看病，physicist 搞物理，只差一个字母" data-level="拓展">physicians</span> discovered he had a <span class="tip" data-tip="rare|罕见的，稀少的｜rare = 很少见。a rare disease 罕见病，rare animals 稀有动物｜rare 说的是「数量少、不常有」；肉的 rare（三分熟）是另一个意思，这里不考。反义词 common 常见的" data-level="拓展">rare</span>, <span class="tip" data-tip="slow-progressing|发展缓慢的｜progress 是「进展、前进」，progressing 是动词 -ing，说的是一步步往前发展，slow-progressing = 发展得很慢的。这里说这种病发展得比较慢｜同一家：progress → progressive 进步的">slow-progressing</span> <span class="tip" data-tip="form of|……的一种类型｜form 在这里不是「形状」，是「类型、形式」：a form of ALS = ALS 的一种类型。a rare form of cancer 一种罕见的癌症｜various forms of art 各种艺术形式">form of</span> <span class="tip" data-tip="ALS|渐冻症，医学上叫肌萎缩侧索硬化｜课文括号里自己解释了：一种影响肌肉控制的疾病。患上它，身体会慢慢不听使唤，但头脑不受影响｜ALS 三个字母读音：A-L-S" data-level="超纲">ALS</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">At the age of 21, when Hawking spent his first year at the University of Cambridge,</span> <span class="sb-chip sb-core-chip">谁 · 发现</span><span class="sb-core">physicians discovered</span> <span class="sb-chip sb-core-chip">发现了什么</span><span class="sb-core">he had a rare, slow-progressing form of ALS.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>physicians discovered</em><span class="arrow">→</span>医生发现了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he had a rare, slow-progressing form of ALS</em><span class="arrow">→</span>发现了什么：他得了一种罕见的、发展缓慢的 ALS</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>At the age of 21, when Hawking spent his first year at the University of Cambridge</em><span class="arrow">→</span>那是他 21 岁，在剑桥的第一年</div></div></div><div class="sb-tip">💡 discover / know / think 后面常常直接跟一整句话（没有 that），那一整句就是内容。句首一大串时间背景，可以先跳过，找到逗号后面的主语。</div></div>
+    <div class="analysis" id="analysis-4"><p>前面有一大段时间背景：At the age of 21, when Hawking spent his first year at the University of Cambridge，在他 21 岁、读剑桥第一年的时候。先别停在这儿，它只是交代时间。</p><p>主干是 physicians discovered he had a rare, slow-progressing form of ALS，医生发现他得了一种罕见的、发展缓慢的 ALS。discovered 后面没有 that，但后面整句话就是医生发现的内容。</p></div>
+    <span class="sentence" data-idx="5">He was only <span class="tip" data-tip="expected|预计，料想｜expect 是「期待、预料」，be expected to do = 被预计会做某事。He was only expected to live for a few years = 人们料想他只能再活几年｜expectation 期望（后文会遇到）。高考常考">expected</span> to live for a few years.</span>
+    <div class="translation-inline">史蒂芬·霍金 1942 年 1 月 8 日出生在牛津。1959 年，他进入牛津大学学习物理。21 岁那年，霍金在剑桥大学读第一年的时候，医生发现他患上了一种罕见的、发展缓慢的 ALS。当时人们只预计他还能活几年。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">At the age of 21, when Hawking spent his first year at the University of Cambridge,</span> <span class="sb-chip sb-core-chip">谁 · 发现</span><span class="sb-core">physicians discovered</span> <span class="sb-chip sb-core-chip">发现了什么</span><span class="sb-core">he had a rare, slow-progressing form of ALS.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>physicians discovered</em><span class="arrow">→</span>医生发现了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he had a rare, slow-progressing form of ALS</em><span class="arrow">→</span>发现了什么：他得了一种罕见的、发展缓慢的 ALS</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>At the age of 21, when Hawking spent his first year at the University of Cambridge</em><span class="arrow">→</span>那是他 21 岁，在剑桥的第一年</div></div></div><div class="sb-tip">💡 discover / know / think 后面常常直接跟一整句话（没有 that），那一整句就是内容。句首一大串时间背景，可以先跳过，找到逗号后面的主语。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="6">Hawking later found a job at the <span class="tip" data-tip="Institute of Astronomy|天文学研究所｜Institute 是专门做研究的机构，Astronomy 是天文学。这是剑桥大学的一个研究机构" data-pn="1" data-level="超纲">Institute of Astronomy</span> in <span class="tip" data-tip="Cambridge|剑桥，英格兰的一座大学城｜著名的剑桥大学就在这里" data-pn="1" data-level="超纲">Cambridge</span>.</span>
+    <span class="sentence complex" data-idx="7">In the early <span class="tip" data-tip="stages|阶段，时期｜stage 本来是「舞台」，也指事情发展的「阶段」。the early stages of his career = 他职业生涯的早期｜at this stage 在这个阶段，in the first stage 在第一阶段。高考常考" data-level="选必">stages</span> of his <span class="tip" data-tip="career|职业生涯，事业｜career 指一个人一辈子的工作经历：his career as a scientist 他作为科学家的生涯。start a career 开始事业｜career 和 job 不同：job 是一份具体工作，career 是长期的事业。作文常用" data-level="拓展">career</span>, his <span class="tip" data-tip="illness|疾病，病情｜ill 是「病了」，illness 是「生病这件事」：his illness got worse = 他的病情加重了。serious illness 重病｜同一家：ill → illness。和 disease 比，illness 更口语一点">illness</span> got worse, but he was <span class="tip" data-tip="allowed|被允许的｜allow = 让……可以做某事。be allowed to do sth = 被允许做某事。he was allowed to do research only = 他只被允许做研究｜allow sb to do sth 允许某人做某事。反义：forbid，not allow。高考常考">allowed</span> to do <span class="tip" data-tip="research|研究，调查｜research 是动词也是名词，做研究：do research 做研究，research on cancer 关于癌症的研究。注意 research 不可数，不说 researches｜researcher 研究员。高考话题常见">research</span> only <span class="tip" data-tip="rather than|而不是｜A rather than B = 是 A 而不是 B。这里 do research only rather than teach = 只做研究、不用教课。only 放前面是为了强调：他只被安排做研究｜would rather do A than do B 宁愿做 A 也不做 B。高考常考" data-level="选必">rather than</span> teach, which was easier for him.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">In the early stages of his career,</span> <span class="sb-chip sb-core-chip">病情</span><span class="sb-core">his illness got worse,</span> <span class="sb-chip sb-core-chip">但是安排</span><span class="sb-core">but he was allowed to do research only rather than teach,</span> <span class="sb-chip sb-ins-chip">评价 · 先跳过</span><span class="sb-ins">which was easier for him.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>his illness got worse</em><span class="arrow">→</span>他的病情加重了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but he was allowed to do research only rather than teach</em><span class="arrow">→</span>but 后面：他只被允许做研究，不用教课</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which was easier for him</em><span class="arrow">→</span>which 在评价前面整件事：这样对他更轻松</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>In the early stages of his career</em><span class="arrow">→</span>这是他职业生涯的早期</div></div></div><div class="sb-tip">💡 逗号 + which，which 常常指前面「整件事」，是在对它做评价：……，这（件事）对他来说更轻松。</div></div>
+    <div class="analysis" id="analysis-7"><p>先看前半句：In the early stages of his career, his illness got worse，在他职业生涯的早期，他的病情加重了。but 后面是转折：he was allowed to do research only rather than teach，他被安排只做研究，不用教课。</p><p>最后 which was easier for him 是在评价前面那件事：这样对他来说更轻松。which 指的是「只做研究、不教课」这整件事。</p></div>
+    <span class="sentence" data-idx="8">In 1985, he had to have an <span class="tip" data-tip="operation|手术｜operation 平时是「操作」，医院里是「手术」：have an operation 做手术。he had to have an operation = 他不得不做一次手术｜operate on sb 给某人动手术。高考常考" data-level="选必">operation</span>.</span>
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="As a result|结果，因此｜result 是「结果」，as a result = 作为结果，前面是原因，后面是它带来的结果。As a result, he lost his speech. = 结果，他失去了说话能力｜as a result of + 名词 = 由于……。作文里的因果连接词">As a result</span>, he lost his <span class="tip" data-tip="speech|说话能力；演讲｜speech 的意思有两个：说话的能力（lost his speech 失去说话能力）和演讲（give a speech 做演讲）。这里是前一个｜speak → speech 是一家：speak 说 → speech 说话、演讲">speech</span>.</span>
+    <span class="sentence" data-idx="10">Soon his doctors developed a piece of <span class="tip" data-tip="speech-generating|能发出声音的｜generate 是「产生」，generating 是动词 -ing，speech-generating = 能「生出」语言（声音）的。a piece of speech-generating equipment = 一台能帮他发出声音说话的设备｜generate electricity 发电，generate ideas 产生想法。超纲词，上下文猜" data-level="拓展">speech-generating</span> <span class="tip" data-tip="equipment|设备，器材｜equipment 是「成套的家什」：sports equipment 运动器材，medical equipment 医疗设备。注意不可数：a piece of equipment 一件设备｜equip 是动词「装备」。高考常考" data-level="选必">equipment</span> that <span class="tip" data-tip="allowed him to speak|让他能够说话｜allow sb to do sth = 让某人能够做某事。上一句也有 allowed，是「被允许」，这里是设备「让他能说话」｜同一个动词的两种用法：be allowed to do（被允许），allow sb to do（让某人能够）">allowed him to speak</span>.</span>
+    <span class="sentence" data-idx="11">However, as his <span class="tip" data-tip="illness|疾病，病情｜ill 是「病了」，illness 是「生病这件事」：his illness got worse = 他的病情加重了。serious illness 重病｜同一家：ill → illness。和 disease 比，illness 更口语一点">illness</span> became worse, he <span class="tip" data-tip="lost the use of|失去……的功能，不能再用……｜lose the use of his hands = 手不能再用来做事了。lose 是「失去」，use 是「用处、使用」｜这里说得很平实，就是手的活动能力下降了。类似：lose the use of one's legs 腿不能用">lost the use of</span> his hands.</span>
+    <div class="translation-inline">后来，霍金在剑桥的天文学研究所找到了一份工作。在他职业生涯的早期，病情加重了，不过他只被安排做研究，不用教课，这对他来说更轻松些。1985 年，他不得不做了一次手术，结果，他失去了说话的能力。不久，医生们研制出了一套能发出声音的设备，让他又能说话了。然而，随着病情继续加重，他的双手也不能再用了。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">In the early stages of his career,</span> <span class="sb-chip sb-core-chip">病情</span><span class="sb-core">his illness got worse,</span> <span class="sb-chip sb-core-chip">但是安排</span><span class="sb-core">but he was allowed to do research only rather than teach,</span> <span class="sb-chip sb-ins-chip">评价 · 先跳过</span><span class="sb-ins">which was easier for him.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>his illness got worse</em><span class="arrow">→</span>他的病情加重了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but he was allowed to do research only rather than teach</em><span class="arrow">→</span>but 后面：他只被允许做研究，不用教课</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which was easier for him</em><span class="arrow">→</span>which 在评价前面整件事：这样对他更轻松</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>In the early stages of his career</em><span class="arrow">→</span>这是他职业生涯的早期</div></div></div><div class="sb-tip">💡 逗号 + which，which 常常指前面「整件事」，是在对它做评价：……，这（件事）对他来说更轻松。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="12">Although Hawking's <span class="tip" data-tip="physical|身体的｜physical 说的是身体、肉体方面：physical exercise 体育锻炼，physical health 身体健康。physical abilities = 身体方面的能力｜和 mental（精神的）对着用。同一家：physics 物理 → physical" data-level="超纲">physical</span> abilities <span class="tip" data-tip="declined|下降，衰退｜decline = 慢慢变差、变少。physical abilities declined = 身体的能力在逐渐下降。decline 还有「婉拒」的意思：decline an invitation 谢绝邀请｜名词 decline 下降。高考常考" data-level="拓展">declined</span> over <span class="tip" data-tip="decades|十年｜decade = 十年。over decades = 经过了几十年。decade 里的 dec 是「十」，decimal 十进制，December 本来是「第十个月」（古罗马历）｜in the 1980s 在 80 年代。高考常考" data-level="拓展">decades</span>, he never <span class="tip" data-tip="ceased|停止，终止｜cease 是比较书面的「停止」，他从没停止过研究：he never ceased his studies = 他从未中断学业和研究｜cease to do / cease doing 停止做。近义：stop，书面语里更庄重" data-level="拓展">ceased</span> his studies and he developed <span class="tip" data-tip="a number of|许多，一些｜a number of + 复数名词 = 好几个，许多。a number of new ideas = 好几个新想法｜注意：a number of 后面的谓语用复数，the number of 后面的谓语用单数。高考常考的一对">a number of</span> new ideas about <span class="tip" data-tip="black holes|黑洞｜宇宙里一种引力强到连光都跑不出来的天体。课文最后面的 Fact File 专门解释了它：A black hole is a place in space where gravity is very strong｜字面理解：黑色的洞">black holes</span>.</span>
+    <span class="sentence" data-idx="13">Hawking believed that the <span class="tip" data-tip="birth|诞生，出生｜be born 是「出生」，birth 是名词「诞生」。the birth of the universe = 宇宙的诞生｜give birth to 生下，date of birth 出生日期。同一家：born → birth。高考常考">birth</span> of the <span class="tip" data-tip="universe|宇宙｜uni- 是「一」，universe = 全部合成一个整体 = 宇宙。the birth of the universe = 宇宙的诞生｜同一家：uniform 统一的，unite 联合。作文里常见 the whole universe" data-level="拓展">universe</span> (the “<span class="tip" data-tip="Big Bang|宇宙大爆炸｜科学家认为宇宙是由一次巨大的「爆炸」开始的，Big 是大，Bang 是爆炸的声音" data-pn="1" data-level="超纲">Big Bang</span>”) <span class="tip" data-tip="created|创造，产生｜create 是「造出以前没有的东西」：create a new world 创造新世界。the birth of the universe created many small black holes = 宇宙诞生时造出了许多小黑洞｜同一家：create → creative 有创造力的 → creation 创造">created</span> many small <span class="tip" data-tip="black holes|黑洞｜宇宙里一种引力强到连光都跑不出来的天体。课文最后面的 Fact File 专门解释了它：A black hole is a place in space where gravity is very strong｜字面理解：黑色的洞">black holes</span>.</span>
+    <span class="sentence" data-idx="14">His <span class="tip" data-tip="theory|理论，学说｜theory 是科学家提出的一套解释。His theory was that... = 他的理论是……。后面 that 引出的就是理论的内容｜in theory 理论上，in practice 实际上。theoretical 理论的（前面出现过）" data-level="拓展">theory</span> was that there was <span class="tip" data-tip="a sort of|一种，某种｜sort 是「种类」，a sort of hole = 一种洞。all sorts of 各种各样的｜a sort of 常用来表示有点模糊的类型：a sort of music 一类音乐。高考常考：kind/sort/type 同义" data-level="选必">a sort of</span> hole in the <span class="tip" data-tip="centre|中心，中央｜center 的英式拼写。in the centre of = 在……的正中间。city centre 市中心｜shopping centre 购物中心。注意英国英语拼 centre，美国拼 center，课文用英式">centre</span> of a <span class="tip" data-tip="black holes|黑洞｜宇宙里一种引力强到连光都跑不出来的天体。课文最后面的 Fact File 专门解释了它：A black hole is a place in space where gravity is very strong｜字面理解：黑色的洞">black hole</span>.</span>
+    <span class="sentence" data-idx="15">This hole <span class="tip" data-tip="led to|通向，导致｜lead 是「带领」，lead to = 带到某处 = 通向/导致。This hole led to another universe = 这个洞通向另一个宇宙｜lead to 的 to 是介词，后面接名词。过去式 led，读 /led/。高考常考，作文因果好用">led to</span> another <span class="tip" data-tip="universe|宇宙｜uni- 是「一」，universe = 全部合成一个整体 = 宇宙。the birth of the universe = 宇宙的诞生｜同一家：uniform 统一的，unite 联合。作文里常见 the whole universe" data-level="拓展">universe</span>, completely <span class="tip" data-tip="separate|分开的，独立的｜separate 说的是「和别的不在一起」。completely separate from our own = 完全和我们自己的（宇宙）分开｜separate from 和……分开，a separate room 单独的房间。形容词读 /ˈseprət/，动词读 /ˈsepəreɪt/">separate</span> from our own.</span>
+    <div class="translation-inline">虽然几十年里霍金的身体能力不断下降，但他从未中断自己的研究，还提出了许多关于黑洞的新想法。霍金认为，宇宙的诞生（即“大爆炸”）产生了许多小黑洞。他的理论是：在黑洞的中心有一种洞，这个洞通向另一个宇宙，那个宇宙与我们自己的宇宙完全分开。</div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="16">Hawking also wrote books.</span>
+    <span class="sentence" data-idx="17">His 1988 book, <span class="tip" data-tip="A Brief History of Time|《时间简史》｜霍金 1988 年出版的书，讲宇宙的诞生和黑洞，是世界上最畅销的科普书之一｜brief 是「简短的」，书名意思是时间的简史" data-pn="1" data-level="选必">A Brief History of Time: From the Big Bang to Black Holes</span>, sold one <span class="tip" data-tip="copy|一本，一份｜copy 在这里是「书的册数」：one copy = 一本。sold one copy for every 750 people = 每 750 个人就卖出一本。copy 也可以是动词「复印、抄」：copy the answer 抄答案｜a copy of the book 这本书的一册">copy</span> for every 750 people on Earth.</span>
+    <span class="sentence" data-idx="18">However, many people could not really understand what he had written.</span>
+    <span class="sentence" data-idx="19">Therefore, Hawking decided to write a simpler <span class="tip" data-tip="version|版本｜同一样东西的不同样子。a simpler version = 更简单的版本。the new version of the app 软件的新版本｜这里 Hawking 把书改写成了更容易读懂的版本。高考常考" data-level="拓展">version</span>, <span class="tip" data-tip="A Briefer History of Time|《时间简史（普及版）》｜brief 是「简短的」，briefer 是「更短的」，所以书名比前一本多了 -er，意思是更简短的一本。brief → briefer（比较级，加 -er）" data-pn="1" data-level="选必">A Briefer History of Time</span> (2005).</span>
+    <div class="translation-inline">霍金还写书。他 1988 年出版的《时间简史：从大爆炸到黑洞》，地球上每 750 个人就卖出了一本。然而，许多人并不能真正读懂他写的内容。因此，霍金决定写一个更简单的版本——《时间简史（普及版）》（2005 年）。</div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="20">In <span class="tip" data-tip="The Grand Design|《大设计》｜霍金和另一位科学家合写的书｜grand 是「宏大的」，design 是「设计」" data-pn="1" data-level="拓展">The Grand Design</span> (2010, with <span class="tip" data-tip="Leonard Mlodinow|列纳德·蒙洛迪诺，美国物理学家，作家｜和霍金合写了这本书" data-pn="1" data-level="超纲">Leonard Mlodinow</span>), Hawking <span class="tip" data-tip="argued|主张，论证｜argue 本来是「争吵」，这里是「提出观点并说明理由」：Hawking argued that... = 霍金提出，……｜argue with sb 和某人争吵，argue for/against 赞成/反对。高考阅读常考：the author argues that..." data-level="选必">argued</span> that we should look for a different way to discover the <span class="tip" data-tip="deepest|最深的，最深刻的｜deep 是「深」，deepest 是最高级。the deepest secrets of the universe = 宇宙最深处的秘密，最难发现的那些｜deep 还能指「深刻」：a deep understanding 深刻的理解">deepest</span> secrets of the <span class="tip" data-tip="universe|宇宙｜uni- 是「一」，universe = 全部合成一个整体 = 宇宙。the birth of the universe = 宇宙的诞生｜同一家：uniform 统一的，unite 联合。作文里常见 the whole universe" data-level="拓展">universe</span>.</span>
+    <span class="sentence complex" data-idx="21">Instead of trying to find one big new <span class="tip" data-tip="explanation|解释，说明｜explain 是「解释」，加 -ation 变名词。one big new explanation = 一个包打天下的新解释｜同一家：explain → explanation。give an explanation 作出解释。高考常考">explanation</span>, scientists should <span class="tip" data-tip="put together|把……合在一起，综合｜put + together = 把东西放在一起，这里是把想法合起来使用。put together all the ideas = 把所有想法综合起来｜put together a team 组建团队，put together a plan 做出计划">put together</span> all the ideas that they already have.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">别这样 · 先跳过</span><span class="sb-ins">Instead of trying to find one big new explanation,</span> <span class="sb-chip sb-core-chip">应该这样</span><span class="sb-core">scientists should put together all the ideas</span> <span class="sb-chip sb-rest-chip">哪些想法</span><span class="sb-rest">that they already have.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>scientists should put together all the ideas</em><span class="arrow">→</span>科学家应该把所有想法合在一起</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that they already have</em><span class="arrow">→</span>哪些想法：他们已经有的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Instead of trying to find one big new explanation</em><span class="arrow">→</span>而不是去找一个大的新解释</div></div></div><div class="sb-tip">💡 Instead of doing ..., ... = 不做……，而是……。重点永远在逗号后面。写作文提建议时：Instead of ..., we should ... 很好用。</div></div>
+    <div class="analysis" id="analysis-21"><p>开头 Instead of trying to find one big new explanation，不要一心想找一个包打天下的新解释。这只是在说「不要做什么」，先放一放。</p><p>主干在逗号后面：scientists should put together all the ideas that they already have，科学家应该把他们已经有的所有想法合在一起。that they already have 是插进来说明是哪些想法：他们已有的。</p></div>
+    <div class="translation-inline">在《大设计》（2010 年，与列纳德·蒙洛迪诺合著）一书中，霍金提出，我们应该用另一种方式去探索宇宙最深处的秘密。科学家不要一心想找出一个大的新解释，而应该把他们已有的所有想法综合起来。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">别这样 · 先跳过</span><span class="sb-ins">Instead of trying to find one big new explanation,</span> <span class="sb-chip sb-core-chip">应该这样</span><span class="sb-core">scientists should put together all the ideas</span> <span class="sb-chip sb-rest-chip">哪些想法</span><span class="sb-rest">that they already have.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>scientists should put together all the ideas</em><span class="arrow">→</span>科学家应该把所有想法合在一起</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that they already have</em><span class="arrow">→</span>哪些想法：他们已经有的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Instead of trying to find one big new explanation</em><span class="arrow">→</span>而不是去找一个大的新解释</div></div></div><div class="sb-tip">💡 Instead of doing ..., ... = 不做……，而是……。重点永远在逗号后面。写作文提建议时：Instead of ..., we should ... 很好用。</div></div>
+  </div>
+  <div class="paragraph" id="para-p7">
+    <span class="sentence" data-idx="22">At the <span class="tip" data-tip="opening|开幕，开场｜open 是「打开」，opening 是名词「开始、开幕式」。the opening of the Olympics = 奥运会的开幕式｜opening ceremony 开幕式。高考作文里常写 the opening of the new library">opening</span> of the <span class="tip" data-tip="London|伦敦，英国首都｜2012 年夏季奥运会在这里举办" data-pn="1">London</span> 2012 <span class="tip" data-tip="Olympics|奥林匹克运动会，奥运会｜四年一届的世界大型运动会，这里是 2012 年伦敦夏季奥运会" data-pn="1">Olympics</span>, Hawking said to a TV <span class="tip" data-tip="audience|观众，听众｜看电视、听演讲、看演出的那些人，audience 是一个整体：a TV audience 电视观众｜audience 作主语时可单可复。900 million = 九亿，是说有九亿人在看" data-level="选必">audience</span> of 900 million people: “Look up at the stars and not down at your feet ... be <span class="tip" data-tip="curious|好奇的｜curious = 想知道、想弄明白。be curious about 对……好奇。Be curious! = 保持好奇心｜名词 curiosity 好奇心。高考话题常见：curiosity is the key to learning" data-level="选必">curious</span>.”</span>
+    <div class="translation-inline">在 2012 年伦敦奥运会开幕式上，霍金对九亿电视观众说：“要仰望星空，不要低头看脚下……要保持好奇心。”</div>
+  </div>
+  <div class="paragraph" id="para-p8">
+    <span class="sentence" data-idx="23"><span class="tip" data-tip="In spite of|尽管，不管｜in spite of + 名词 = 不管有……，仍然……。In spite of his disease = 尽管他有病｜in spite of = despite，后面接名词或 doing，不能接句子。高考常考，作文常用于转折" data-level="超纲">In spite of</span> his <span class="tip" data-tip="disease|疾病｜disease 是比较正式的「病」，指有名有姓的重病，如 heart disease 心脏病。in spite of his disease = 不管他有病｜别和 illness（生病这件事）搞混。高考常考" data-level="选必">disease</span>, Hawking didn't <span class="tip" data-tip="consider|认为，把……看作｜consider sb/sth + 名词 = 把某人当作……。didn't consider himself an unlucky man = 不认为自己是个不幸的人｜consider 还有「考虑」的意思：consider doing sth。高考常考两个意思">consider</span> himself an <span class="tip" data-tip="unlucky|不幸的，运气不好的｜lucky 是「幸运的」，un- 表示否定，unlucky = 不走运。an unlucky man 一个倒霉的人｜同一家：luck → lucky → unlucky。un- 加形容词表示「不」">unlucky</span> man.</span>
+    <span class="sentence" data-idx="24">He said it had not <span class="tip" data-tip="prevented|阻止，妨碍｜prevent sb from doing sth = 不让某人做某事。it had not prevented him from having a family = 它并没有妨碍他拥有家庭｜prevent 和 stop 差不多，prevent ... from 常见于高考。stop sb from doing 也是一样的用法" data-level="选必">prevented</span> him from having a family, and being <span class="tip" data-tip="successful|成功的｜success 是「成功」，加 -ful 变形容词 successful = 有成就的。be successful in his work = 在工作上有所成就｜同一家：succeed 动词 → success 名词 → successful 形容词。高考常考">successful</span> in his work.</span>
+    <span class="sentence" data-idx="25">“My <span class="tip" data-tip="expectations|期望，预期｜expect 是「预料、期待」，加 -ation 变名词。expectations were reduced to zero = 对未来的期望降到了零，也就是不再对将来抱什么期待｜高考常考：meet one's expectations 达到某人期望">expectations</span> were <span class="tip" data-tip="reduced|减少，降低｜re-（向后）+ duce（引导）= 往回带 = 减少。reduced to zero = 降到零。reduce sth to ... = 把……减少到……｜reduce 是动词，名词是 reduction。作文好用：reduce pollution 减少污染" data-level="选必">reduced</span> to zero when I was 21.</span>
+    <span class="sentence" data-idx="26">Everything since then has been a <span class="tip" data-tip="bonus|额外的好处，意外之喜｜bonus 本义是「奖金」，这里是「多出来的、白得的收获」。Everything since then has been a bonus = 从那以后的每一天，都是额外赚来的｜year-end bonus 年终奖。他想表达的是对生活的感恩" data-level="拓展">bonus</span>.”</span>
+    <span class="sentence complex" data-idx="27">And he believed this was because of the help he received from his family and a large number of people and <span class="tip" data-tip="organisations|组织，机构｜organise 是「组织」，organisation 是名词 = 组织起来的团体。a large number of people and organisations = 许多人和机构｜英式拼写 organisation，美式 organization。同一家：organise → organisation" data-level="选必">organisations</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他相信</span><span class="sb-core">And he believed</span> <span class="sb-chip sb-core-chip">相信什么</span><span class="sb-core">this was because of the help</span> <span class="sb-chip sb-ins-chip">什么帮助</span><span class="sb-ins">he received from his family and a large number of people and organisations.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>And he believed this was because of the help</em><span class="arrow">→</span>他相信这是因为那些帮助</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he received</em><span class="arrow">→</span>哪些帮助：他得到的（help 后面省略了 that）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from his family and a large number of people and organisations</em><span class="arrow">→</span>帮助来自哪里：家人，以及很多人和机构</div></div></div><div class="sb-tip">💡 名词后面直接跟「he + 动词」（中间没有 that），是在告诉你「哪些」：the help he received = 他得到的帮助。</div></div>
+    <div class="analysis" id="analysis-27"><p>主干：he believed this was because of the help...，他认为这是因为那些帮助。believed 后面省略了 that，后面整句话就是他相信的内容。</p><p>help he received from his family and a large number of people and organisations 里，help 和 he 中间也省略了 that：he received 就是「他得到的」，说的是 help。意思：他得到的帮助，来自家人，还有很多人和机构。</p></div>
+    <div class="translation-inline">尽管身患疾病，霍金并不认为自己是个不幸的人。他说，疾病没有妨碍他拥有家庭，也没有妨碍他在工作中取得成功。“21 岁时，我对未来的期望降到了零。从那以后的一切，都是额外的收获。”他还认为，这是因为他得到了家人以及许多人和机构的帮助。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他相信</span><span class="sb-core">And he believed</span> <span class="sb-chip sb-core-chip">相信什么</span><span class="sb-core">this was because of the help</span> <span class="sb-chip sb-ins-chip">什么帮助</span><span class="sb-ins">he received from his family and a large number of people and organisations.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>And he believed this was because of the help</em><span class="arrow">→</span>他相信这是因为那些帮助</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>he received</em><span class="arrow">→</span>哪些帮助：他得到的（help 后面省略了 that）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from his family and a large number of people and organisations</em><span class="arrow">→</span>帮助来自哪里：家人，以及很多人和机构</div></div></div><div class="sb-tip">💡 名词后面直接跟「he + 动词」（中间没有 that），是在告诉你「哪些」：the help he received = 他得到的帮助。</div></div>
+  </div>
+  <div class="restaurant-name">WHAT IS A BLACK HOLE?</div>
+  <div class="paragraph" id="para-fact">
+    <span class="sentence" data-idx="28">A <span class="tip" data-tip="black holes|黑洞｜宇宙里一种引力强到连光都跑不出来的天体。课文最后面的 Fact File 专门解释了它：A black hole is a place in space where gravity is very strong｜字面理解：黑色的洞">black hole</span> is a place in space where <span class="tip" data-tip="gravity|引力，重力｜让东西往下掉的力。是地球 gravity 把你拉在地面上，苹果才会落下来｜where gravity is very strong = 引力非常强的地方。超纲词，课文 Fact File 里解释黑洞时用" data-level="拓展">gravity</span> is very strong.</span>
+    <span class="sentence" data-idx="29">Anything that falls into it never comes out.</span>
+    <span class="sentence" data-idx="30">Nothing can <span class="tip" data-tip="escape|逃脱，逃出｜escape from = 从……逃出来。Nothing can escape from it = 什么都逃不出它，连光也逃不出｜名词 escape 逃跑。高考阅读常见：escape from danger" data-level="选必">escape</span> from it, not even <span class="tip" data-tip="light|光｜这里 light 是名词「光」：not even light = 连光都不行。light 平时还有「轻的」「灯」两个意思：a light bag 轻的包，turn on the light 开灯｜黑洞黑，就是因为光出不来">light</span>.</span>
+    <span class="sentence" data-idx="31"><span class="tip" data-tip="As a result|结果，因此｜result 是「结果」，as a result = 作为结果，前面是原因，后面是它带来的结果。As a result, he lost his speech. = 结果，他失去了说话能力｜as a result of + 名词 = 由于……。作文里的因果连接词">As a result</span>, it is impossible to see a <span class="tip" data-tip="black holes|黑洞｜宇宙里一种引力强到连光都跑不出来的天体。课文最后面的 Fact File 专门解释了它：A black hole is a place in space where gravity is very strong｜字面理解：黑色的洞">black hole</span>.</span>
+    <div class="translation-inline">黑洞是什么？黑洞是太空中引力极强的地方。任何掉进去的东西都出不来，连光也逃不出去。因此，我们看不到黑洞。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（52个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="control" onclick="vocabClick(this.dataset.w)">control</span>
+          <span class="vocab-meaning">控制</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">control 是「管住、让它听指挥」：control the speed 控制速度，out of control 失控。muscle control = 控制肌肉动作的能力<br>remote control 遥控器（遥远地控制）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="physics" onclick="vocabClick(this.dataset.w)">physics</span>
+          <span class="vocab-meaning">物理学</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">physical 是「物质的、身体的」，physics 是物理。study physics 学物理<br>同一家：physics 物理 → physicist 物理学家（后面 -ist 表示这个领域的人）→ physical 身体的（physical abilities 身体能力）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="slow-progressing" onclick="vocabClick(this.dataset.w)">slow-progressing</span>
+          <span class="vocab-meaning">发展缓慢的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">progress 是「进展、前进」，progressing 是动词 -ing，说的是一步步往前发展，slow-progressing = 发展得很慢的。这里说这种病发展得比较慢<br>同一家：progress → progressive 进步的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="expected" onclick="vocabClick(this.dataset.w)">expected</span>
+          <span class="vocab-meaning">预计，料想</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">expect 是「期待、预料」，be expected to do = 被预计会做某事。He was only expected to live for a few years = 人们料想他只能再活几年<br>expectation 期望（后文会遇到）。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="illness" onclick="vocabClick(this.dataset.w)">illness</span>
+          <span class="vocab-meaning">疾病，病情</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ill 是「病了」，illness 是「生病这件事」：his illness got worse = 他的病情加重了。serious illness 重病<br>同一家：ill → illness。和 disease 比，illness 更口语一点</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="allowed" onclick="vocabClick(this.dataset.w)">allowed</span>
+          <span class="vocab-meaning">被允许的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">allow = 让……可以做某事。be allowed to do sth = 被允许做某事。he was allowed to do research only = 他只被允许做研究<br>allow sb to do sth 允许某人做某事。反义：forbid，not allow。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="research" onclick="vocabClick(this.dataset.w)">research</span>
+          <span class="vocab-meaning">研究，调查</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">research 是动词也是名词，做研究：do research 做研究，research on cancer 关于癌症的研究。注意 research 不可数，不说 researches<br>researcher 研究员。高考话题常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="speech" onclick="vocabClick(this.dataset.w)">speech</span>
+          <span class="vocab-meaning">说话能力；演讲</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">speech 的意思有两个：说话的能力（lost his speech 失去说话能力）和演讲（give a speech 做演讲）。这里是前一个<br>speak → speech 是一家：speak 说 → speech 说话、演讲</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a number of" onclick="vocabClick(this.dataset.w)">number</span>
+          <span class="vocab-meaning">数字；数量</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a number of + 复数 = 许多。<br>the number of + 名词 = ……的数量（谓语用单数）&nbsp;·&nbsp; phone number 电话号码</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="birth" onclick="vocabClick(this.dataset.w)">birth</span>
+          <span class="vocab-meaning">诞生，出生</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">be born 是「出生」，birth 是名词「诞生」。the birth of the universe = 宇宙的诞生<br>give birth to 生下，date of birth 出生日期。同一家：born → birth。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="created" onclick="vocabClick(this.dataset.w)">created</span>
+          <span class="vocab-meaning">创造，产生</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">create 是「造出以前没有的东西」：create a new world 创造新世界。the birth of the universe created many small black holes = 宇宙诞生时造出了许多小黑洞<br>同一家：create → creative 有创造力的 → creation 创造</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="centre" onclick="vocabClick(this.dataset.w)">centre</span>
+          <span class="vocab-meaning">中心，中央</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">center 的英式拼写。in the centre of = 在……的正中间。city centre 市中心<br>shopping centre 购物中心。注意英国英语拼 centre，美国拼 center，课文用英式</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="separate" onclick="vocabClick(this.dataset.w)">separate</span>
+          <span class="vocab-meaning">分开的，独立的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">separate 说的是「和别的不在一起」。completely separate from our own = 完全和我们自己的（宇宙）分开<br>separate from 和……分开，a separate room 单独的房间。形容词读 /ˈseprət/，动词读 /ˈsepəreɪt/</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="copy" onclick="vocabClick(this.dataset.w)">copy</span>
+          <span class="vocab-meaning">一本，一份</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">copy 在这里是「书的册数」：one copy = 一本。sold one copy for every 750 people = 每 750 个人就卖出一本。copy 也可以是动词「复印、抄」：copy the answer 抄答案<br>a copy of the book 这本书的一册</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="deepest" onclick="vocabClick(this.dataset.w)">deepest</span>
+          <span class="vocab-meaning">最深的，最深刻的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">deep 是「深」，deepest 是最高级。the deepest secrets of the universe = 宇宙最深处的秘密，最难发现的那些<br>deep 还能指「深刻」：a deep understanding 深刻的理解</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="explanation" onclick="vocabClick(this.dataset.w)">explanation</span>
+          <span class="vocab-meaning">解释，说明</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">explain 是「解释」，加 -ation 变名词。one big new explanation = 一个包打天下的新解释<br>同一家：explain → explanation。give an explanation 作出解释。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="put together" onclick="vocabClick(this.dataset.w)">together</span>
+          <span class="vocab-meaning">一起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">put together = 把东西合在一起，也就是综合、拼装。<br>get together 聚会 &nbsp;·&nbsp; put together a plan 做出计划</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="opening" onclick="vocabClick(this.dataset.w)">opening</span>
+          <span class="vocab-meaning">开幕，开场</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">open 是「打开」，opening 是名词「开始、开幕式」。the opening of the Olympics = 奥运会的开幕式<br>opening ceremony 开幕式。高考作文里常写 the opening of the new library</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="consider" onclick="vocabClick(this.dataset.w)">consider</span>
+          <span class="vocab-meaning">认为，把……看作</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">consider sb/sth + 名词 = 把某人当作……。didn't consider himself an unlucky man = 不认为自己是个不幸的人<br>consider 还有「考虑」的意思：consider doing sth。高考常考两个意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unlucky" onclick="vocabClick(this.dataset.w)">unlucky</span>
+          <span class="vocab-meaning">不幸的，运气不好的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lucky 是「幸运的」，un- 表示否定，unlucky = 不走运。an unlucky man 一个倒霉的人<br>同一家：luck → lucky → unlucky。un- 加形容词表示「不」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="successful" onclick="vocabClick(this.dataset.w)">successful</span>
+          <span class="vocab-meaning">成功的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">success 是「成功」，加 -ful 变形容词 successful = 有成就的。be successful in his work = 在工作上有所成就<br>同一家：succeed 动词 → success 名词 → successful 形容词。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="expectations" onclick="vocabClick(this.dataset.w)">expectations</span>
+          <span class="vocab-meaning">期望，预期</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">expect 是「预料、期待」，加 -ation 变名词。expectations were reduced to zero = 对未来的期望降到了零，也就是不再对将来抱什么期待<br>高考常考：meet one's expectations 达到某人期望</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="light" onclick="vocabClick(this.dataset.w)">light</span>
+          <span class="vocab-meaning">光</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 light 是名词「光」：not even light = 连光都不行。light 平时还有「轻的」「灯」两个意思：a light bag 轻的包，turn on the light 开灯<br>黑洞黑，就是因为光出不来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="challenges" onclick="vocabClick(this.dataset.w)">challenges</span>
+          <span class="vocab-meaning">挑战，难题</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">challenge 是「挑战」，也指「困难、难关」。face challenges 面对挑战，meet the challenge 迎接挑战<br>challenging 有挑战性的。作文常用：overcome the challenge of ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disease" onclick="vocabClick(this.dataset.w)">disease</span>
+          <span class="vocab-meaning">疾病</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">disease 是比较正式的「病」，指有名有姓的重病，如 heart disease 心脏病。in spite of his disease = 不管他有病<br>别和 illness（生病这件事）搞混。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stages" onclick="vocabClick(this.dataset.w)">stages</span>
+          <span class="vocab-meaning">阶段，时期</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">stage 本来是「舞台」，也指事情发展的「阶段」。the early stages of his career = 他职业生涯的早期<br>at this stage 在这个阶段，in the first stage 在第一阶段。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="operation" onclick="vocabClick(this.dataset.w)">operation</span>
+          <span class="vocab-meaning">手术</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">operation 平时是「操作」，医院里是「手术」：have an operation 做手术。he had to have an operation = 他不得不做一次手术<br>operate on sb 给某人动手术。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="equipment" onclick="vocabClick(this.dataset.w)">equipment</span>
+          <span class="vocab-meaning">设备，器材</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">equipment 是「成套的家什」：sports equipment 运动器材，medical equipment 医疗设备。注意不可数：a piece of equipment 一件设备<br>equip 是动词「装备」。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="argued" onclick="vocabClick(this.dataset.w)">argued</span>
+          <span class="vocab-meaning">主张，论证</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">argue 本来是「争吵」，这里是「提出观点并说明理由」：Hawking argued that... = 霍金提出，……<br>argue with sb 和某人争吵，argue for/against 赞成/反对。高考阅读常考：the author argues that...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="audience" onclick="vocabClick(this.dataset.w)">audience</span>
+          <span class="vocab-meaning">观众，听众</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">看电视、听演讲、看演出的那些人，audience 是一个整体：a TV audience 电视观众<br>audience 作主语时可单可复。900 million = 九亿，是说有九亿人在看</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="curious" onclick="vocabClick(this.dataset.w)">curious</span>
+          <span class="vocab-meaning">好奇的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">curious = 想知道、想弄明白。be curious about 对……好奇。Be curious! = 保持好奇心<br>名词 curiosity 好奇心。高考话题常见：curiosity is the key to learning</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prevented" onclick="vocabClick(this.dataset.w)">prevented</span>
+          <span class="vocab-meaning">阻止，妨碍</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">prevent sb from doing sth = 不让某人做某事。it had not prevented him from having a family = 它并没有妨碍他拥有家庭<br>prevent 和 stop 差不多，prevent ... from 常见于高考。stop sb from doing 也是一样的用法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reduced" onclick="vocabClick(this.dataset.w)">reduced</span>
+          <span class="vocab-meaning">减少，降低</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re-（向后）+ duce（引导）= 往回带 = 减少。reduced to zero = 降到零。reduce sth to ... = 把……减少到……<br>reduce 是动词，名词是 reduction。作文好用：reduce pollution 减少污染</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="organisations" onclick="vocabClick(this.dataset.w)">organisations</span>
+          <span class="vocab-meaning">组织，机构</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">organise 是「组织」，organisation 是名词 = 组织起来的团体。a large number of people and organisations = 许多人和机构<br>英式拼写 organisation，美式 organization。同一家：organise → organisation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="escape" onclick="vocabClick(this.dataset.w)">escape</span>
+          <span class="vocab-meaning">逃脱，逃出</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">escape from = 从……逃出来。Nothing can escape from it = 什么都逃不出它，连光也逃不出<br>名词 escape 逃跑。高考阅读常见：escape from danger</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="influential" onclick="vocabClick(this.dataset.w)">influential</span>
+          <span class="vocab-meaning">有影响力的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">influence 是「影响」，加 -ial 变形容词 influential = 能影响很多人的。one of the world's most influential scientists = 世界上最有影响力的科学家之一<br>同一家：influence 名词/动词 → influential。高考作文好用：an influential person</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="brilliant" onclick="vocabClick(this.dataset.w)">brilliant</span>
+          <span class="vocab-meaning">杰出的，出色的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">brilliant 本义是「闪闪发光的」，用在人和成就上就是「才华闪耀」。brilliant work 出色的工作，a brilliant idea 绝妙的主意<br>英国人口语里还常说 Brilliant! = 太棒了！</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="overcoming" onclick="vocabClick(this.dataset.w)">overcoming</span>
+          <span class="vocab-meaning">克服，战胜</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">over（越过）+ come（来）= 翻过去 = 克服。overcome difficulties 克服困难，overcome the challenge 战胜挑战<br>过去式 overcame，过去分词 overcome。作文很好用，写人物的坚强常用它</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="affects" onclick="vocabClick(this.dataset.w)">affects</span>
+          <span class="vocab-meaning">影响，对……起作用</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">affect 是「对……产生影响」。a disease that affects muscle control = 一种影响肌肉控制的病<br>注意和 effect（效果，名词）区分：affect 是动词，effect 是名词。高考常考的一对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="muscle" onclick="vocabClick(this.dataset.w)">muscle</span>
+          <span class="vocab-meaning">肌肉</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">身体里让你能动的肉，muscle 里的 c 不发音：读 /ˈmʌsl/。muscle control = 控制肌肉的能力，能不能让手脚听你的话<br>strong muscles 强壮的肌肉。高考超纲词，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="physicians" onclick="vocabClick(this.dataset.w)">physicians</span>
+          <span class="vocab-meaning">医生（较正式）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">平时说 doctor，书面上说 physician，指内科医生，看病、开药的医生<br>注意别和 physicist（物理学家）搞混：physician 看病，physicist 搞物理，只差一个字母</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rare" onclick="vocabClick(this.dataset.w)">rare</span>
+          <span class="vocab-meaning">罕见的，稀少的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">rare = 很少见。a rare disease 罕见病，rare animals 稀有动物<br>rare 说的是「数量少、不常有」；肉的 rare（三分熟）是另一个意思，这里不考。反义词 common 常见的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="career" onclick="vocabClick(this.dataset.w)">career</span>
+          <span class="vocab-meaning">职业生涯，事业</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">career 指一个人一辈子的工作经历：his career as a scientist 他作为科学家的生涯。start a career 开始事业<br>career 和 job 不同：job 是一份具体工作，career 是长期的事业。作文常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="speech-generating" onclick="vocabClick(this.dataset.w)">speech-generating</span>
+          <span class="vocab-meaning">能发出声音的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">generate 是「产生」，generating 是动词 -ing，speech-generating = 能「生出」语言（声音）的。a piece of speech-generating equipment = 一台能帮他发出声音说话的设备<br>generate electricity 发电，generate ideas 产生想法。超纲词，上下文猜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="declined" onclick="vocabClick(this.dataset.w)">declined</span>
+          <span class="vocab-meaning">下降，衰退</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">decline = 慢慢变差、变少。physical abilities declined = 身体的能力在逐渐下降。decline 还有「婉拒」的意思：decline an invitation 谢绝邀请<br>名词 decline 下降。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="decades" onclick="vocabClick(this.dataset.w)">decades</span>
+          <span class="vocab-meaning">十年</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">decade = 十年。over decades = 经过了几十年。decade 里的 dec 是「十」，decimal 十进制，December 本来是「第十个月」（古罗马历）<br>in the 1980s 在 80 年代。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ceased" onclick="vocabClick(this.dataset.w)">ceased</span>
+          <span class="vocab-meaning">停止，终止</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">cease 是比较书面的「停止」，他从没停止过研究：he never ceased his studies = 他从未中断学业和研究<br>cease to do / cease doing 停止做。近义：stop，书面语里更庄重</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="universe" onclick="vocabClick(this.dataset.w)">universe</span>
+          <span class="vocab-meaning">宇宙</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">uni- 是「一」，universe = 全部合成一个整体 = 宇宙。the birth of the universe = 宇宙的诞生<br>同一家：uniform 统一的，unite 联合。作文里常见 the whole universe</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="theory" onclick="vocabClick(this.dataset.w)">theory</span>
+          <span class="vocab-meaning">理论，学说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">theory 是科学家提出的一套解释。His theory was that... = 他的理论是……。后面 that 引出的就是理论的内容<br>in theory 理论上，in practice 实际上。theoretical 理论的（前面出现过）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="version" onclick="vocabClick(this.dataset.w)">version</span>
+          <span class="vocab-meaning">版本</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">同一样东西的不同样子。a simpler version = 更简单的版本。the new version of the app 软件的新版本<br>这里 Hawking 把书改写成了更容易读懂的版本。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bonus" onclick="vocabClick(this.dataset.w)">bonus</span>
+          <span class="vocab-meaning">额外的好处，意外之喜</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bonus 本义是「奖金」，这里是「多出来的、白得的收获」。Everything since then has been a bonus = 从那以后的每一天，都是额外赚来的<br>year-end bonus 年终奖。他想表达的是对生活的感恩</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="gravity" onclick="vocabClick(this.dataset.w)">gravity</span>
+          <span class="vocab-meaning">引力，重力</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">让东西往下掉的力。是地球 gravity 把你拉在地面上，苹果才会落下来<br>where gravity is very strong = 引力非常强的地方。超纲词，课文 Fact File 里解释黑洞时用</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出时间线</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：人物介绍类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是一个「人物网页」：按时间一路写下来。高考阅读里写人物的文章，题目往往围绕「他经历了什么」「他是什么样的人」。读的时候可以做三件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 圈时间，排出一条时间线。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">1942 年出生 → 1959 年上牛津 → 21 岁发现患病 → 1985 年手术 → 1988 年出版《时间简史》 → 2005 年出普及版 → 2012 年奥运会开幕式 → 2018 年去世。时间线一排出来，细节题基本都能在原文里很快找到。</p>
+    <p style="margin-bottom:6px;"><strong>② 看转折词，转折后面常常是重点。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;"><em>but he was allowed to do research only</em>、<em>However, as his illness became worse</em>、<em>Although Hawking's physical abilities declined..., he never ceased his studies</em>。这些转折都在说同一件事：身体在变差，但他没有停下来。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后几段看人物的态度。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后写他怎么看待自己：<em>didn't consider himself an unlucky man</em>、<em>Everything since then has been a bonus</em>。高考常问「作者想表达他是个怎样的人」，答案就藏在这里：乐观、感恩、保持好奇。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">not just ..., but also ...</div><div class="writing-phrase-cn">不仅……，而且……</div><div class="writing-phrase-src">原句：<em>Hawking was famous, not just for his brilliant work in theoretical physics and cosmology, but also for overcoming the challenges of ALS.</em></div><div class="writing-phrase-use">作文套用：He is famous <em>not just for</em> his skills, <em>but also for</em> his kindness. 介绍人物时，一句话讲两个优点，非常好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">overcome the challenges of ...</div><div class="writing-phrase-cn">克服……的难题</div><div class="writing-phrase-src">原句：<em>overcoming the challenges of ALS</em></div><div class="writing-phrase-use">作文套用：She <em>overcame</em> many <em>challenges</em> and won the prize. 写人物的坚强、努力，overcome 比 solve 更有力量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">As a result, ...</div><div class="writing-phrase-cn">结果，……</div><div class="writing-phrase-src">原句：<em>As a result, he lost his speech.</em></div><div class="writing-phrase-use">作文套用：I stayed up late. <em>As a result</em>, I was tired in class. 说原因带来的结果，作文里用来承接。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Instead of doing ..., ... should ...</div><div class="writing-phrase-cn">不要……，而应该……</div><div class="writing-phrase-src">原句：<em>Instead of trying to find one big new explanation, scientists should put together all the ideas that they already have.</em></div><div class="writing-phrase-use">作文套用：<em>Instead of</em> complaining, we should take action. 提建议时先说「不要做什么」，再说「应该做什么」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In spite of ..., ...</div><div class="writing-phrase-cn">尽管……，……</div><div class="writing-phrase-src">原句：<em>In spite of his disease, Hawking didn't consider himself an unlucky man.</em></div><div class="writing-phrase-use">作文套用：<em>In spite of</em> the heavy rain, we went on with the game. 转折句，后面接名词，比 but 更正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">prevent sb from doing sth</div><div class="writing-phrase-cn">妨碍某人做某事</div><div class="writing-phrase-src">原句：<em>it had not prevented him from having a family, and being successful in his work</em></div><div class="writing-phrase-use">作文套用：Bad weather can't <em>prevent us from</em> going out. 表达「什么也拦不住我」，语气比 stop 更正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">a number of + 复数名词</div><div class="writing-phrase-cn">许多……</div><div class="writing-phrase-src">原句：<em>he developed a number of new ideas about black holes</em></div><div class="writing-phrase-use">作文套用：He has read <em>a number of</em> books about space. 比 many 高级，注意后面的动词用复数。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Although</span><span class="conn-item">However</span><span class="conn-item">As a result</span><span class="conn-item">Therefore</span><span class="conn-item">Instead of</span><span class="conn-item">In spite of</span><span class="conn-item">later</span><span class="conn-item">Soon</span><div class="conn-note">Although / However 转折，As a result / Therefore 说结果，later / Soon 说先后。作文里把 and / so / but 换成它们，句子立刻高级一档</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "On 14 March, 2018, one of the world's most influential scientists, Stephen Hawking, died at his home in England, aged 76.",
+  "Hawking was famous, not just for his brilliant work in theoretical physics and cosmology, but also for overcoming the challenges of ALS (a disease that affects muscle control).",
+  "Stephen Hawking was born on 8 January, 1942, in Oxford.",
+  "He went to the University of Oxford to study physics in 1959.",
+  "At the age of 21, when Hawking spent his first year at the University of Cambridge, physicians discovered he had a rare, slow-progressing form of ALS.",
+  "He was only expected to live for a few years.",
+  "Hawking later found a job at the Institute of Astronomy in Cambridge.",
+  "In the early stages of his career, his illness got worse, but he was allowed to do research only rather than teach, which was easier for him.",
+  "In 1985, he had to have an operation.",
+  "As a result, he lost his speech.",
+  "Soon his doctors developed a piece of speech-generating equipment that allowed him to speak.",
+  "However, as his illness became worse, he lost the use of his hands.",
+  "Although Hawking's physical abilities declined over decades, he never ceased his studies and he developed a number of new ideas about black holes.",
+  "Hawking believed that the birth of the universe (the “Big Bang”) created many small black holes.",
+  "His theory was that there was a sort of hole in the centre of a black hole.",
+  "This hole led to another universe, completely separate from our own.",
+  "Hawking also wrote books.",
+  "His 1988 book, A Brief History of Time: From the Big Bang to Black Holes, sold one copy for every 750 people on Earth.",
+  "However, many people could not really understand what he had written.",
+  "Therefore, Hawking decided to write a simpler version, A Briefer History of Time (2005).",
+  "In The Grand Design (2010, with Leonard Mlodinow), Hawking argued that we should look for a different way to discover the deepest secrets of the universe.",
+  "Instead of trying to find one big new explanation, scientists should put together all the ideas that they already have.",
+  "At the opening of the London 2012 Olympics, Hawking said to a TV audience of 900 million people: “Look up at the stars and not down at your feet ... be curious.”",
+  "In spite of his disease, Hawking didn't consider himself an unlucky man.",
+  "He said it had not prevented him from having a family, and being successful in his work.",
+  "“My expectations were reduced to zero when I was 21.",
+  "Everything since then has been a bonus.”",
+  "And he believed this was because of the help he received from his family and a large number of people and organisations.",
+  "A black hole is a place in space where gravity is very strong.",
+  "Anything that falls into it never comes out.",
+  "Nothing can escape from it, not even light.",
+  "As a result, it is impossible to see a black hole."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X4U12L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi4_x4u12l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi4_x4u12l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi4_x4u12l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

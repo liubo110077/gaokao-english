@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 7 · Working in the Dark</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 7 · Working in the Dark</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 7 Careers · 拓展阅读 2</div>
+  <div class="passage-subtitle">Working in the Dark</div>
+
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="0">9 am — 5 pm: the <span class="tip" data-tip="standard|标准的，通常的｜这里 standard working day = 大多数人通用的那种工作日，朝九晚五。standard 你可以想成「大家都按这个来的」｜高考也常考名词：living standard 生活水平，standard of living 同义">standard</span> working day for most people.</span>
+    <span class="sentence" data-idx="1">However, for other people, it's <span class="tip" data-tip="bedtime|睡觉时间｜bed 是床，time 是时间，合起来就是该上床睡的时间。前面说朝九晚五是大家的工作时间，However 一转：对另一些人，这个时间是 bedtime，说明他们白天睡觉、夜里干活｜类似拼法：lunchtime 午饭时间，bedroom 卧室" data-level="超纲">bedtime</span>.</span>
+    <span class="sentence" data-idx="2">These people are the <span class="tip" data-tip="night workers|夜班工人，上夜班的人｜night 夜晚 + workers 工作的人。后面那串用破折号带出的，就是具体有哪些人｜night shift 夜班，day shift 白班">night workers</span> — <span class="tip" data-tip="nurses|护士｜nurse 是护士，医院里照顾病人的人。你见过 doctor and nurse 这一对｜nurse 也能当动词：照顾（病人）。后文故事里还会遇到 nursing = 护理">nurses</span> on <span class="tip" data-tip="night shift|夜班｜shift 本来是「转换、换班」，一批人下班、另一批人接上去，这一段时间就是一个 shift。night shift = 夜班，on night shift = 在上夜班｜work the night shift 上夜班，day shift 白班" data-level="拓展">night shift</span>, <span class="tip" data-tip="lorry drivers|卡车司机｜lorry 是英国英语里的「卡车、货车」，美国人说 truck。课本是英式英语，所以用 lorry｜driver 是司机（drive 开车 + -er 做事的人）" data-level="超纲">lorry drivers</span> crossing <span class="tip" data-tip="continents|大洲，大陆｜亚洲 Asia、欧洲 Europe 这些都是 continent。crossing continents = 跨越好几个洲，说明货车司机一开就是很远很远｜高考常见：the continent of Africa 非洲大陆" data-level="选必">continents</span> and <span class="tip" data-tip="bakers|面包师｜bake 是「烘焙」，bake a cake 烤蛋糕，加 -er 就是做这件事的人 = 面包师。bakery 是面包店｜同一家：bake → baker → bakery。面包要赶在早上前烤好，所以他们要上夜班" data-level="拓展">bakers</span> preparing breakfast bread.</span>
+    <span class="sentence complex" data-idx="3">While there may be some <span class="tip" data-tip="advantages|好处，优势｜反面是 disadvantage（dis- = 不、反）。advantage 是好处，disadvantage 是坏处。advantage 的单数 an advantage 在后文 John 那里也会出现｜take advantage of 利用，have an advantage over 比……有优势（高考作文好用）">advantages</span> to work at this time, working at night also brings <span class="tip" data-tip="particular|特别的，特定的｜particular problems = 夜班才会碰上的那些特别的问题，不是随便什么问题。同义 special｜in particular 尤其，particularly 特别地。高考阅读里常见" data-level="选必">particular</span> problems: family life is difficult and <span class="tip" data-tip="social life|社交生活，业余的交际生活｜social 是「社交的」，social life = 和朋友一起玩、聚会、逛街这些，下班后的交际圈。不是「社会生活」那种大词｜social media 社交媒体">social life</span> is <span class="tip" data-tip="limited|有限的，不多的｜limit 是「限制、极限」，加 -ed 变成「被限制住的」= 有限的。social life is limited = 社交生活很有限，想见朋友却见不到｜speed limit 限速，time limit 时间限制｜limit 作名词是限制，limited 是形容词" data-level="选必">limited</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">让一步 · 先跳过</span><span class="sb-ins">While there may be some advantages to work at this time,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">working at night also brings particular problems:</span> <span class="sb-chip sb-rest-chip">具体问题</span><span class="sb-rest">family life is difficult and social life is limited.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>working at night also brings particular problems</em><span class="arrow">→</span>夜里工作也带来特别的问题</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>family life is difficult and social life is limited</em><span class="arrow">→</span>冒号后面是具体的问题：家庭生活难，社交生活少</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>While there may be some advantages to work at this time</em><span class="arrow">→</span>虽然也许有些好处（但重点在后面）</div></div></div><div class="sb-tip">💡 While 放在句首，常常是「虽然……」，先让一步，后半句才是作者真正想说的。冒号 : 后面一般是在举例或解释前面那个词，这里就是解释 particular problems 具体是什么。</div></div>
+    <div class="analysis" id="analysis-3"><p>先看后半句的主干：working at night also brings particular problems，夜里工作也会带来特别的问题。冒号后面是在举例：家庭生活不容易，社交生活有限。</p><p>开头 While there may be some advantages to work at this time，是在让一步：虽然也许有一些好处。这种 While 开头的句子，意思是「虽然……，但是……」，重点在后半句。</p></div>
+    <span class="sentence" data-idx="4"><span class="tip" data-tip="Furthermore|而且，此外｜further 是「更远的」，Furthermore = 再往前推一步，补充一条新理由。和 Besides、In addition 差不多｜这是一个书面味很浓的连接词，作文里写第二条理由或第三条理由时好用" data-level="超纲">Furthermore</span>, <span class="tip" data-tip="cafés|咖啡馆｜café 就是咖啡馆，上面那一撇只是法语写法，读音和 cafe 一样。夜里这些店都关门了，所以夜班工人下班想找个地方坐坐都难" data-level="超纲">cafés</span> and restaurants are closed.</span>
+    <span class="sentence" data-idx="5">There are few <span class="tip" data-tip="transportation|交通，交通工具｜transport 是动词「运输」，加 -ation 变名词。transportation options = 可以选的交通方式。夜里公交地铁停了，所以 few options = 选择很少｜public transportation 公共交通，美国常用；英国多说 transport" data-level="选必">transportation</span> <span class="tip" data-tip="options|选项，可选择的方式｜option 来自 opt（选择）。few options = 没几个可选的。have no option 别无选择｜类似：choice 选择。option 在做题时常指选项，你看 A、B、C、D 就是 options" data-level="选必">options</span> and it's bad for health.</span>
+    <span class="sentence complex" data-idx="6">With all these problems, who would choose to work on the <span class="tip" data-tip="night shift|夜班｜shift 本来是「转换、换班」，一批人下班、另一批人接上去，这一段时间就是一个 shift。night shift = 夜班，on night shift = 在上夜班｜work the night shift 上夜班，day shift 白班" data-level="拓展">night shift</span> <span class="tip" data-tip="anyway|到底，究竟，不管怎样｜这句里 anyway 是「说回来，到底（谁会选）」的口气，前面列了那么多坏处，所以问：既然这样，究竟谁还会去夜里上班？｜anyway 也常表示「无论如何」：I will go anyway. 我无论如何都要去">anyway</span>, and are they <span class="tip" data-tip="planning to stay|打算留下来｜plan to do sth = 打算做某事，plan 是计划，plan 名词动词都是它。are they planning to stay in their jobs = 他们是打算一直干下去吗？｜高考常考：plan to do，别写成 plan doing。make a plan 制订计划">planning to stay</span> in their jobs?</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">With all these problems,</span> <span class="sb-chip sb-core-chip">问题一</span><span class="sb-core">who would choose to work on the night shift anyway,</span> <span class="sb-chip sb-core-chip">问题二</span><span class="sb-core">and are they planning to stay in their jobs?</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>who would choose to work on the night shift anyway</em><span class="arrow">→</span>到底谁会选择上夜班？</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and are they planning to stay in their jobs</em><span class="arrow">→</span>and 后面是第二个问题：他们打算一直干下去吗？</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>With all these problems</em><span class="arrow">→</span>有这么多问题（夜班的坏处），所以才这么问</div></div></div><div class="sb-tip">💡 With ... 开头、逗号隔开的一小段，一般是在交代背景。读到它先放一放，找逗号后面的主句。and 连起来的两个问句，就是作者要你带着去读后文的两个问题。</div></div>
+    <div class="analysis" id="analysis-6"><p>这是引言最后一句，一上来是两个问题连在一起：who would choose to work on the night shift anyway，到底谁会选择上夜班呢？and 后面接着问：are they planning to stay in their jobs，他们打算一直干下去吗？</p><p>开头的 With all these problems 先交代背景：有这么多问题。所以整句话的意思是：既然夜班这么多坏处，究竟谁还会去，去了又打算干多久？这句话是在引出后面四个人的故事。</p></div>
+    <div class="translation-inline">朝九晚五：这是大多数人的标准工作日。可是对另一些人来说，这却是睡觉的时间。这些人就是上夜班的人——夜班护士、跨越大洲的卡车司机，以及为早餐准备面包的面包师。虽然在这个时间工作也许有些好处，但夜里工作也会带来一些特别的问题：家庭生活不容易，社交生活也很有限。而且咖啡馆和餐馆都关门了，交通选择很少，对健康也不好。有这么多问题，到底谁会选择上夜班呢？他们又打算一直干下去吗？</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">让一步 · 先跳过</span><span class="sb-ins">While there may be some advantages to work at this time,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">working at night also brings particular problems:</span> <span class="sb-chip sb-rest-chip">具体问题</span><span class="sb-rest">family life is difficult and social life is limited.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>working at night also brings particular problems</em><span class="arrow">→</span>夜里工作也带来特别的问题</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>family life is difficult and social life is limited</em><span class="arrow">→</span>冒号后面是具体的问题：家庭生活难，社交生活少</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>While there may be some advantages to work at this time</em><span class="arrow">→</span>虽然也许有些好处（但重点在后面）</div></div></div><div class="sb-tip">💡 While 放在句首，常常是「虽然……」，先让一步，后半句才是作者真正想说的。冒号 : 后面一般是在举例或解释前面那个词，这里就是解释 particular problems 具体是什么。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">With all these problems,</span> <span class="sb-chip sb-core-chip">问题一</span><span class="sb-core">who would choose to work on the night shift anyway,</span> <span class="sb-chip sb-core-chip">问题二</span><span class="sb-core">and are they planning to stay in their jobs?</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>who would choose to work on the night shift anyway</em><span class="arrow">→</span>到底谁会选择上夜班？</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and are they planning to stay in their jobs</em><span class="arrow">→</span>and 后面是第二个问题：他们打算一直干下去吗？</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>With all these problems</em><span class="arrow">→</span>有这么多问题（夜班的坏处），所以才这么问</div></div></div><div class="sb-tip">💡 With ... 开头、逗号隔开的一小段，一般是在交代背景。读到它先放一放，找逗号后面的主句。and 连起来的两个问句，就是作者要你带着去读后文的两个问题。</div></div>
+  </div>
+  <div class="restaurant-name">Robert Moore</div>
+  <div class="paragraph" id="para-robert">
+    <span class="sentence complex" data-idx="7">“I work at night because I'm <span class="tip" data-tip="fascinated|着迷的｜be fascinated by sth = 被某事深深吸引。看星星看得入迷，一看就是几个小时，就是 fascinated。它比 interested 更强烈｜fascinating 是「令人着迷的」，fascinated 是「人感到着迷」。和 excited / exciting 同一规律，高考常考" data-level="超纲">fascinated</span> by the stars, and I have been since I was a little boy.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干 · 为什么</span><span class="sb-core">“I work at night because I'm fascinated by the stars,</span> <span class="sb-chip sb-rest-chip">补一句</span><span class="sb-rest">and I have been</span> <span class="sb-chip sb-rest-chip">从什么时候</span><span class="sb-rest">since I was a little boy.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I work at night because I'm fascinated by the stars</em><span class="arrow">→</span>我夜里工作，因为我着迷于星星</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and I have been</em><span class="arrow">→</span>and 后面省略了 fascinated：我一直是（着迷的）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>since I was a little boy</em><span class="arrow">→</span>从什么时候：从我还是小男孩起</div></div></div><div class="sb-tip">💡 and I have been 后面好像没说完？这是省略：前面说过的词不重复。读到 have been 后面直接跟 since，就回头找前面的形容词补上。</div></div>
+    <div class="analysis" id="analysis-7"><p>主干是：I work at night because I am fascinated by the stars，我在夜里工作，因为我对星星着迷。and 后面 and I have been since I was a little boy 是个省略的说法，完整的是 I have been fascinated since I was a little boy。</p><p>也就是说：从我还是小男孩的时候起，我就一直着迷。省略的就是 fascinated，因为前面已经说过了，不用重复。</p></div>
+    <span class="sentence" data-idx="8">I'm happiest when I'm looking down my <span class="tip" data-tip="telescope|望远镜｜tele- 是「远」（television 电视就是「远处的画面」），scope 是「看」。telescope = 看远处的东西 = 望远镜。前面有 stars，一搭就猜到了｜looking down 在这里是指对着镜筒往里看" data-level="拓展">telescope</span>.</span>
+    <span class="sentence" data-idx="9">The stars are amazing, and it's great taking pictures of them.</span>
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="Honestly|说实话，真的｜honest 是「诚实的」，加 -ly 变副词。Honestly 放句首 = 我说句实在话，后面是认真的决定｜同一家：honest → honestly → honesty 诚实。to be honest 说实话，Indira 后面也用到">Honestly</span>, I'm never going to change my job — I'm going to be an <span class="tip" data-tip="astro-photographer|天文摄影师｜astro- 是「星星」，photographer 是摄影师，photo 你认识（照片），photograph 是「拍照」，photographer 是拍照的人。合起来 = 专门拍星空的人｜同一家：photo → photograph → photographer。astro 还见于 astronaut 宇航员（星星 + 航行的人）" data-level="超纲">astro-photographer</span> <span class="tip" data-tip="for life|一辈子，终身｜life 是生命、一生，for life = 为了这一辈子。an astro-photographer for life = 当一辈子的天文摄影师｜同类：for ever 永远，for good 永久地。对比：all my life（John 后面说 all my life）">for life</span>.</span>
+    <span class="sentence" data-idx="11">Of course, my <span class="tip" data-tip="social life|社交生活，业余的交际生活｜social 是「社交的」，social life = 和朋友一起玩、聚会、逛街这些，下班后的交际圈。不是「社会生活」那种大词｜social media 社交媒体">social life</span> is <span class="tip" data-tip="poor|差的，贫乏的｜poor 最常见是「穷的」，但这里 my social life is poor = 我的社交生活很糟糕、很贫乏，不是说没钱｜poor 还可以说「可怜的」：the poor boy 可怜的男孩。看上下文选意思">poor</span>, but I think I've found a <span class="tip" data-tip="solution|解决办法｜solve 是「解决」，solution 是「解决的办法」。a solution to this problem = 这个问题的解决办法（后面用 to，别用 of）｜同一家：solve → solution。高考常考：the solution to sth" data-level="选必">solution</span> to this problem.</span>
+    <span class="sentence" data-idx="12">I'm going to bring my laptop to work and join a <span class="tip" data-tip="chat room|聊天室｜chat 是聊天，room 是房间，网上的聊天房间 = 聊天室。join a chat room = 加入一个聊天室。想想看：他夜里一个人对着星星，没人聊天，就想到上网找人聊｜online chat 网上聊天" data-level="选必">chat room</span> online.</span>
+    <span class="sentence" data-idx="13">I'm hoping to make friends with people <span class="tip" data-tip="abroad|在国外，到国外｜abroad 本身就含有「在」的意思，所以不说 in abroad，直接 go abroad 出国，study abroad 出国留学，people abroad = 国外的人｜注意：abroad 是副词，不是名词" data-level="超纲">abroad</span>.</span>
+    <span class="sentence" data-idx="14">They're the only people <span class="tip" data-tip="awake|醒着的，没睡的｜a- 像是「处于某种状态」，awake = 处在醒着的状态。They are the only people awake = 他们是唯一醒着的人。因为 Robert 夜里工作，国外白天，那边的人才是醒着的｜awake 反义 asleep（睡着的）。注意 awake 不放在名词前">awake</span> when I'm working!”</span>
+    <div class="translation-inline">“我在夜里工作，是因为我对星星着迷，从小就是这样。我看着望远镜的时候最快乐。星星太美了，给它们拍照也很棒。说实话，我绝不会换工作——我要一辈子做天文摄影师。当然，我的社交生活很糟，不过我想我已经找到了解决办法。我打算把笔记本电脑带到工作的地方，上网加入一个聊天室。我希望能和国外的人交朋友。他们是我工作时唯一醒着的人！”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干 · 为什么</span><span class="sb-core">“I work at night because I'm fascinated by the stars,</span> <span class="sb-chip sb-rest-chip">补一句</span><span class="sb-rest">and I have been</span> <span class="sb-chip sb-rest-chip">从什么时候</span><span class="sb-rest">since I was a little boy.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I work at night because I'm fascinated by the stars</em><span class="arrow">→</span>我夜里工作，因为我着迷于星星</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and I have been</em><span class="arrow">→</span>and 后面省略了 fascinated：我一直是（着迷的）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>since I was a little boy</em><span class="arrow">→</span>从什么时候：从我还是小男孩起</div></div></div><div class="sb-tip">💡 and I have been 后面好像没说完？这是省略：前面说过的词不重复。读到 have been 后面直接跟 since，就回头找前面的形容词补上。</div></div>
+  </div>
+  <div class="restaurant-name">Tony Baggi</div>
+  <div class="paragraph" id="para-tony">
+    <span class="sentence" data-idx="15">“My work <span class="tip" data-tip="involves|包括，涉及｜My work involves repairing... = 我的工作就是要修……，修铁轨是工作内容的一部分。involve 后面接 doing｜be involved in 参与，涉及。高考常考：involve doing sth" data-level="拓展">involves</span> <span class="tip" data-tip="repairing|修理｜repair 是修理、维修。repair a car 修车，repair the road 修路。后面 railway tracks 说明修的是铁路｜高考里 repair 常和 fix 一起出现，意思差不多">repairing</span> the <span class="tip" data-tip="railway tracks|铁轨｜railway 是铁路（rail 是轨，way 是路），track 是「轨道、小路」。railway tracks = 铁路上的那两条铁轨｜英国说 railway，美国多说 railroad。因为白天火车要跑，所以只能夜里停车来修" data-level="选必">railway tracks</span>, so we have to work at night because they can't stop the trains during the day.</span>
+    <span class="sentence" data-idx="16">It's not so bad.</span>
+    <span class="sentence" data-idx="17">Our <span class="tip" data-tip="team spirit|团队精神｜team 是队，spirit 是精神，大家一起干、互相帮忙的劲头。Our team spirit is great = 我们团队气氛特别好｜作文里写团队合作可以用：team spirit，teamwork 团队合作">team spirit</span> is great, and we <span class="tip" data-tip="get paid extra|拿到额外的工资｜get paid = 拿到工资，extra = 额外的，多出来的。夜班有补贴，所以 We get paid extra = 我们能多拿钱｜extra 你可能见过：extra time 额外时间，extra homework 额外作业｜pay 的变形：pay → paid（过去式，被付钱）" data-level="选必">get paid extra</span>.</span>
+    <span class="sentence" data-idx="18">However, I'm going to leave this job soon.</span>
+    <span class="sentence complex" data-idx="19">It's <span class="tip" data-tip="tiring|累人的｜tire 是「使疲劳」，tired 是「人感到累」，tiring 是「事情令人累」。It is tiring = 这份工作太累人｜同一家：tire → tired（人累了）→ tiring（事情累人）。和 excited / exciting 同一规律，高考常考">tiring</span> and I have to find a <span class="tip" data-tip="normal job|正常的工作｜normal 是「正常的」，这里 normal job = 白天上班晚上回家的普通工作，和夜班相对｜normal 反义 abnormal 不正常的。作文里 normal life 正常生活" data-level="选必">normal job</span> because my wife's <span class="tip" data-tip="pregnant|怀孕的｜my wife is pregnant = 我妻子怀孕了。后面 my baby 就是将要出生的孩子。所以他想晚上在家陪妻子｜这个词你认识一次就够了，考试里出现不多，但读故事常见" data-level="超纲">pregnant</span> and I want to <span class="tip" data-tip="be around|在身边，在场｜around 本来是「周围」，be around = 在附近、在身边。I want to be around in the evenings = 我想晚上能在家里陪着｜Is anybody around? 有人在吗？">be around</span> in the evenings to <span class="tip" data-tip="support|支持，照顾，扶养｜support 最常见是「支持」，这里是「在身边照顾、支撑」：support her and my baby = 照顾她和孩子。想想看，扶住一个东西不让它倒，就是 support｜高考常考：support sb in doing，supporter 支持者">support</span> her and my baby.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">累，所以要找工作</span><span class="sb-core">It's tiring and I have to find a normal job</span> <span class="sb-chip sb-rest-chip">原因一</span><span class="sb-rest">because my wife's pregnant</span> <span class="sb-chip sb-rest-chip">原因二</span><span class="sb-rest">and I want to be around in the evenings to support her and my baby.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It's tiring and I have to find a normal job</em><span class="arrow">→</span>这工作累，我得找份正常的工作</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because my wife's pregnant</em><span class="arrow">→</span>because 后面是原因一：我妻子怀孕了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and I want to be around in the evenings</em><span class="arrow">→</span>and 后面是原因二：我想晚上在家</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>to support her and my baby</em><span class="arrow">→</span>为了照顾她和宝宝</div></div></div><div class="sb-tip">💡 because 后面如果跟着 and，一般是两条并列的原因。读的时候数一数「原因一、原因二」，一条一条抓。</div></div>
+    <div class="analysis" id="analysis-19"><p>这句话里有两个 and：第一个连起来两件事：It's tiring，and I have to find a normal job，这活儿累，所以我得找个正常的工作。because 后面是原因，原因又有两个：my wife's pregnant，我妻子怀孕了；and I want to be around in the evenings to support her and my baby，我想晚上能在身边照顾她和孩子。</p><p>不要被一长串吓到，每个 and 前后都是一件完整的小事，一件一件读就行。</p></div>
+    <span class="sentence" data-idx="20">I haven't found a new job yet, but I'm hoping to be a <span class="tip" data-tip="builder|建筑工人｜build 是盖房子，builder 是盖房子的人。你认识 build，加 -er 就是做这件事的人｜building 是建筑物，build → builder → building 同一家">builder</span>.</span>
+    <span class="sentence" data-idx="21">It's hard work, but no more nights!”</span>
+    <div class="translation-inline">“我的工作是修铁轨，所以我们必须在夜里工作，因为白天不能让火车停下来。倒也不算太糟。我们团队精神很好，而且我们能拿到额外的工资。不过，我打算很快离开这份工作。它太累人了，而且我得找一份正常的工作，因为我妻子怀孕了，我想晚上能在家，照顾她和我们的宝宝。我还没找到新工作，但我希望能当建筑工人。工作很辛苦，但是再也不用上夜班了！”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">累，所以要找工作</span><span class="sb-core">It's tiring and I have to find a normal job</span> <span class="sb-chip sb-rest-chip">原因一</span><span class="sb-rest">because my wife's pregnant</span> <span class="sb-chip sb-rest-chip">原因二</span><span class="sb-rest">and I want to be around in the evenings to support her and my baby.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It's tiring and I have to find a normal job</em><span class="arrow">→</span>这工作累，我得找份正常的工作</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because my wife's pregnant</em><span class="arrow">→</span>because 后面是原因一：我妻子怀孕了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and I want to be around in the evenings</em><span class="arrow">→</span>and 后面是原因二：我想晚上在家</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>to support her and my baby</em><span class="arrow">→</span>为了照顾她和宝宝</div></div></div><div class="sb-tip">💡 because 后面如果跟着 and，一般是两条并列的原因。读的时候数一数「原因一、原因二」，一条一条抓。</div></div>
+  </div>
+  <div class="restaurant-name">John Millar</div>
+  <div class="paragraph" id="para-john">
+    <span class="sentence" data-idx="22">“When I came to this country, the only work I could find was as a night <span class="tip" data-tip="security guard|保安｜security 是「安全」，guard 是「守卫」，security guard = 守着大楼安全的人，图里就是穿制服的那个。夜里大楼没人，保安要一直守着｜safe 安全的 → safety 安全 → security 安保（侧重防坏人）" data-level="拓展">security guard</span>.</span>
+    <span class="sentence" data-idx="23">This job is <span class="tip" data-tip="boring|无聊的｜bore 是「使厌烦」，boring 是「令人厌烦的」，bored 是「人觉得无聊」。This job is boring = 这工作很无聊。夜里太安静，没事做｜和 tiring / tired 同一规律：bored 是人，boring 是事。高考常考">boring</span> because it's so <span class="tip" data-tip="quiet|安静的｜quiet 你认识，这里是「安静得没事做」的无聊。注意 quiet 和 quite（相当）长得像，别混｜long quiet nights 就是一个个漫长又安静的夜晚">quiet</span>, but I've decided to <span class="tip" data-tip="turn this problem into an advantage|把这个问题变成优势｜turn A into B = 把 A 变成 B。就像把水变成冰。John 觉得夜里太安静是问题，但他想：安静正好可以读书｜turn into 也能说「变成」：Water turns into ice. 高考作文好用：turn difficulties into chances">turn this problem into an advantage</span>.</span>
+    <span class="sentence" data-idx="24">Next month, I'm going to start a <span class="tip" data-tip="degree|学位｜读完大学拿到毕业证书的那个学位。a degree in literature = 文学学位。start a degree = 开始读学位课程｜degree 另一个高考常考的意思是「程度」：to some degree 在某种程度上；还有温度单位「度」">degree</span> in <span class="tip" data-tip="literature|文学｜literature 指小说、诗歌这些文学作品，degree in literature = 文学学位。学文学要读很多书，所以夜里安静正好读｜选必课文里常见：Literature 栏目就是文学欣赏" data-level="选必">literature</span> by <span class="tip" data-tip="distance learning|远程学习，函授｜distance 是距离，learning 是学习，隔着距离学 = 不用去学校，在家（或在值班室）通过网络或资料自己学｜by distance learning = 用远程学习的方式。所以他夜里值班也能读书｜long-distance 长距离的" data-level="选必">distance learning</span>.</span>
+    <span class="sentence" data-idx="25">I'm going to read my <span class="tip" data-tip="course books|课程用书，教材｜course 是「课程」，course book = 这门课要读的书。夜里值班时他就能翻教材｜course 还有一个高考超常考的搭配：of course 当然。别把它们当成同一个意思">course books</span> during the long <span class="tip" data-tip="quiet|安静的｜quiet 你认识，这里是「安静得没事做」的无聊。注意 quiet 和 quite（相当）长得像，别混｜long quiet nights 就是一个个漫长又安静的夜晚">quiet</span> nights!</span>
+    <span class="sentence" data-idx="26">I don't want to be a <span class="tip" data-tip="security guard|保安｜security 是「安全」，guard 是「守卫」，security guard = 守着大楼安全的人，图里就是穿制服的那个。夜里大楼没人，保安要一直守着｜safe 安全的 → safety 安全 → security 安保（侧重防坏人）" data-level="拓展">security guard</span> <span class="tip" data-tip="all my life|一辈子，一生｜all my life = 我的整个一生。I do not want to be a security guard all my life = 我不想一辈子当保安。注意和前面 Robert 说的 for life 比一比：一个想当一辈子，一个不想｜all one's life 是固定说法">all my life</span>.</span>
+    <span class="sentence" data-idx="27">I'd like to be a teacher.</span>
+    <span class="sentence" data-idx="28">I'm going to <span class="tip" data-tip="apply for|申请｜apply for sth = 申请某物，如申请工作、申请学校：apply for a job 申请工作。后面 teacher-training course 就是他要申请的课程｜application 申请（名词），applicant 申请人。高考作文写申请信常用" data-level="选必">apply for</span> a <span class="tip" data-tip="teacher-training course|教师培训课程｜train 是训练，training 是训练、培训，teacher-training = 培养老师的。John 想先读完学位，再去读培养老师的课程｜train → training → trainer 教练。高考常见：training course 培训班">teacher-training course</span> when I finish my <span class="tip" data-tip="degree|学位｜读完大学拿到毕业证书的那个学位。a degree in literature = 文学学位。start a degree = 开始读学位课程｜degree 另一个高考常考的意思是「程度」：to some degree 在某种程度上；还有温度单位「度」">degree</span>.</span>
+    <span class="sentence complex" data-idx="29"><span class="tip" data-tip="What I would really like to do|我真正想做的是……｜What I would really like to do is ... = 我最想做的事是……。What 在这里的意思是「……的那件事」，主干其实就是：事 + is + 做什么。后面接 working with... and helping...，就是他想做的两件事｜作文里表达理想：What I want to do is to help others">What I'd really like to do</span> is working with high school students and helping them with their future.”</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我最想做的事</span><span class="sb-core">What I'd really like to do</span> <span class="sb-chip sb-core-chip">就是</span><span class="sb-core">is</span> <span class="sb-chip sb-rest-chip">答案：两件事</span><span class="sb-rest">working with high school students and helping them with their future.”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>What I'd really like to do</em><span class="arrow">→</span>先读开头：我最想做的那件事（先当一个空格）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>is working with high school students</em><span class="arrow">→</span>is 后面是答案：和高中生一起工作</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and helping them with their future</em><span class="arrow">→</span>and 后面是第二件：帮他们规划将来</div></div></div><div class="sb-tip">💡 What 开头、后面带 is 的句子，是「……的那件事就是……」。读时把 What 到 is 之前先当成一个空格，is 后面就是答案。这个句型在作文里也好用：What I want to do is to help others.</div></div>
+    <div class="analysis" id="analysis-29"><p>这句话的结构是：What I'd really like to do is working with high school students and helping them with their future。主语是 What I'd really like to do，意思是「我最想做的那件事」，is 后面才是答案。</p><p>答案是两件事：working with high school students，和高中生一起工作；helping them with their future，帮他们走好将来的路。你可以先把前半句想成一个大空格：我最想做的事 = ______。</p></div>
+    <div class="translation-inline">“我来到这个国家时，我能找到的唯一工作就是夜班保安。这份工作很无聊，因为太安静了，不过我已经决定把这个问题变成一个优势。下个月，我要开始通过远程学习读一个文学学位。我要在漫长而安静的夜里读我的课程用书！我不想一辈子当保安。我想当老师。读完学位后，我打算申请一个教师培训课程。我真正想做的，是和高中生一起工作，帮助他们走向未来。”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我最想做的事</span><span class="sb-core">What I'd really like to do</span> <span class="sb-chip sb-core-chip">就是</span><span class="sb-core">is</span> <span class="sb-chip sb-rest-chip">答案：两件事</span><span class="sb-rest">working with high school students and helping them with their future.”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>What I'd really like to do</em><span class="arrow">→</span>先读开头：我最想做的那件事（先当一个空格）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>is working with high school students</em><span class="arrow">→</span>is 后面是答案：和高中生一起工作</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and helping them with their future</em><span class="arrow">→</span>and 后面是第二件：帮他们规划将来</div></div></div><div class="sb-tip">💡 What 开头、后面带 is 的句子，是「……的那件事就是……」。读时把 What 到 is 之前先当成一个空格，is 后面就是答案。这个句型在作文里也好用：What I want to do is to help others.</div></div>
+  </div>
+  <div class="restaurant-name">Indira Patel</div>
+  <div class="paragraph" id="para-indira">
+    <span class="sentence" data-idx="30">“I work in a <span class="tip" data-tip="call centre|呼叫中心，客服中心｜call 是打电话，centre 是中心，英式拼写（美式 center）。call centre = 一群人专门接电话、回答客户问题的地方。Indira 接的是英国人打来的电话｜customer service 客服">call centre</span> in <span class="tip" data-tip="India|印度，南亚国家｜和英国有很多联系，英语在印度也广泛使用" data-pn="1">India</span>, but I answer calls from people in <span class="tip" data-tip="the UK|英国｜United Kingdom 的缩写，包括英格兰、苏格兰等。和 India 隔着很远，所以两边白天黑夜刚好相反" data-pn="1">the UK</span> so I have to work at night because of the <span class="tip" data-tip="time difference|时差｜difference 是差别，time difference = 时间上的差别 = 时差。因为印度的白天，在英国是夜里，所以她要熬夜接英国人的电话｜different 不同的 → difference 差别（同一家，-ent 变 -ence）。作文里 the time difference 也能用">time difference</span> between <span class="tip" data-tip="India|印度，南亚国家｜和英国有很多联系，英语在印度也广泛使用" data-pn="1">India</span> and <span class="tip" data-tip="the UK|英国｜United Kingdom 的缩写，包括英格兰、苏格兰等。和 India 隔着很远，所以两边白天黑夜刚好相反" data-pn="1">the UK</span>.</span>
+    <span class="sentence" data-idx="31">It's a good job with a good <span class="tip" data-tip="salary|薪水，工资｜salary 是每个月固定拿的工资，尤其是坐办公室的那种。a good salary = 工资不错。她还说 good job，两个一起｜pay 是比较通用的说法：pay 工资，paid 被付钱。salary 更正式。高考阅读常见" data-level="拓展">salary</span>.</span>
+    <span class="sentence" data-idx="32">It's also interesting because I can use my English.</span>
+    <span class="sentence" data-idx="33">But, <span class="tip" data-tip="to be honest|说实话｜honest 是诚实的，to be honest = 说句老实话。后面通常跟一句真实的、有点出乎意料的话：这里是承认夜班让她情绪低落｜和前面 Robert 的 Honestly 是一家：honest → honestly。作文口语化的连接，书面少用">to be honest</span>, working at night is <span class="tip" data-tip="depressing|令人沮丧的，让人心情低落的｜depress 是「使沮丧」，depressing 是「令人沮丧的」，depressed 是「人感到沮丧」。working at night is depressing = 夜里工作让人情绪低落｜和 boring / bored 同一规律：事物是 -ing，人是 -ed。depression 是抑郁" data-level="拓展">depressing</span> — I <span class="tip" data-tip="miss|想念｜miss 最常见是「错过」，但这里 I miss my friends and family = 我想念朋友和家人。想念一个人，就是「他不在，我觉得少了点什么」｜miss the bus 错过公交车，miss you 想你。高考两个意思都考">miss</span> my friends and family — so I'd like to leave this job soon.</span>
+    <span class="sentence" data-idx="34">However, <span class="tip" data-tip="well-paid|工资高的｜well 是「好」，paid 是「被付钱」，well-paid = 报酬好的。well-paid jobs = 工资高的工作｜同一家：pay → paid → well-paid。反义 badly paid 工资低的。作文里写好工作的标准：well-paid">well-paid</span> jobs aren't easy to find, so I don't know what I'm going to do, really.</span>
+    <span class="sentence" data-idx="35">Well, if I can't find a new job, <span class="tip" data-tip="I guess|我想，我猜｜guess 是「猜」，I guess ... = 我觉得……吧，口气比 I think 随意一点。Well, if I cannot find a new job, I guess I can stay = 要是找不到新工作，我想就只能留在这里了，带点无奈的口气｜高考也考：guess 猜｜美国人常说 I guess">I guess</span> I can stay in this one and <span class="tip" data-tip="save more money|多存钱｜save 最常见是「救」，这里是「存下来、省下来」。save money = 把钱存起来。Indira 想的是：虽然夜班累，但还能多存点钱｜save time 节省时间，save the earth 拯救地球。高考常考 save 的不同意思">save more money</span>.</span>
+    <span class="sentence" data-idx="36">I can still see my family and friends <span class="tip" data-tip="at the weekend|在周末｜英国英语说 at the weekend，美国说 on the weekend，你会在课本里见到前者｜周末 weekend = week + end，一周的尾巴">at the weekend</span>.”</span>
+    <div class="translation-inline">“我在印度的一个呼叫中心工作，但我接的是英国人打来的电话，所以因为印度和英国之间的时差，我必须在夜里工作。这是一份好工作，工资也不错。它也很有意思，因为我能用上我的英语。不过说实话，夜里工作让人情绪低落——我想念我的朋友和家人——所以我想早点离开这份工作。可是，工资高的工作不容易找，所以我真的不知道该怎么办。嗯，如果找不到新工作，我想我就留在这里，多存点钱吧。我周末还是能见到家人和朋友的。”</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（30个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="standard" onclick="vocabClick(this.dataset.w)">standard</span>
+          <span class="vocab-meaning">标准的，通常的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 standard working day = 大多数人通用的那种工作日，朝九晚五。standard 你可以想成「大家都按这个来的」<br>高考也常考名词：living standard 生活水平，standard of living 同义</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nurses" onclick="vocabClick(this.dataset.w)">nurses</span>
+          <span class="vocab-meaning">护士</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nurse 是护士，医院里照顾病人的人。你见过 doctor and nurse 这一对<br>nurse 也能当动词：照顾（病人）。后文故事里还会遇到 nursing = 护理</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="advantages" onclick="vocabClick(this.dataset.w)">advantages</span>
+          <span class="vocab-meaning">好处，优势</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">反面是 disadvantage（dis- = 不、反）。advantage 是好处，disadvantage 是坏处。advantage 的单数 an advantage 在后文 John 那里也会出现<br>take advantage of 利用，have an advantage over 比……有优势（高考作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="anyway" onclick="vocabClick(this.dataset.w)">anyway</span>
+          <span class="vocab-meaning">到底，究竟，不管怎样</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这句里 anyway 是「说回来，到底（谁会选）」的口气，前面列了那么多坏处，所以问：既然这样，究竟谁还会去夜里上班？<br>anyway 也常表示「无论如何」：I will go anyway. 我无论如何都要去</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Honestly" onclick="vocabClick(this.dataset.w)">Honestly</span>
+          <span class="vocab-meaning">说实话，真的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">honest 是「诚实的」，加 -ly 变副词。Honestly 放句首 = 我说句实在话，后面是认真的决定<br>同一家：honest → honestly → honesty 诚实。to be honest 说实话，Indira 后面也用到</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="poor" onclick="vocabClick(this.dataset.w)">poor</span>
+          <span class="vocab-meaning">差的，贫乏的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">poor 最常见是「穷的」，但这里 my social life is poor = 我的社交生活很糟糕、很贫乏，不是说没钱<br>poor 还可以说「可怜的」：the poor boy 可怜的男孩。看上下文选意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="awake" onclick="vocabClick(this.dataset.w)">awake</span>
+          <span class="vocab-meaning">醒着的，没睡的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a- 像是「处于某种状态」，awake = 处在醒着的状态。They are the only people awake = 他们是唯一醒着的人。因为 Robert 夜里工作，国外白天，那边的人才是醒着的<br>awake 反义 asleep（睡着的）。注意 awake 不放在名词前</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="repairing" onclick="vocabClick(this.dataset.w)">repairing</span>
+          <span class="vocab-meaning">修理</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">repair 是修理、维修。repair a car 修车，repair the road 修路。后面 railway tracks 说明修的是铁路<br>高考里 repair 常和 fix 一起出现，意思差不多</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tiring" onclick="vocabClick(this.dataset.w)">tiring</span>
+          <span class="vocab-meaning">累人的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">tire 是「使疲劳」，tired 是「人感到累」，tiring 是「事情令人累」。It is tiring = 这份工作太累人<br>同一家：tire → tired（人累了）→ tiring（事情累人）。和 excited / exciting 同一规律，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="support" onclick="vocabClick(this.dataset.w)">support</span>
+          <span class="vocab-meaning">支持，照顾，扶养</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">support 最常见是「支持」，这里是「在身边照顾、支撑」：support her and my baby = 照顾她和孩子。想想看，扶住一个东西不让它倒，就是 support<br>高考常考：support sb in doing，supporter 支持者</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="builder" onclick="vocabClick(this.dataset.w)">builder</span>
+          <span class="vocab-meaning">建筑工人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">build 是盖房子，builder 是盖房子的人。你认识 build，加 -er 就是做这件事的人<br>building 是建筑物，build → builder → building 同一家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="boring" onclick="vocabClick(this.dataset.w)">boring</span>
+          <span class="vocab-meaning">无聊的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bore 是「使厌烦」，boring 是「令人厌烦的」，bored 是「人觉得无聊」。This job is boring = 这工作很无聊。夜里太安静，没事做<br>和 tiring / tired 同一规律：bored 是人，boring 是事。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="quiet" onclick="vocabClick(this.dataset.w)">quiet</span>
+          <span class="vocab-meaning">安静的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">quiet 你认识，这里是「安静得没事做」的无聊。注意 quiet 和 quite（相当）长得像，别混<br>long quiet nights 就是一个个漫长又安静的夜晚</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="degree" onclick="vocabClick(this.dataset.w)">degree</span>
+          <span class="vocab-meaning">学位</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">读完大学拿到毕业证书的那个学位。a degree in literature = 文学学位。start a degree = 开始读学位课程<br>degree 另一个高考常考的意思是「程度」：to some degree 在某种程度上；还有温度单位「度」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="miss" onclick="vocabClick(this.dataset.w)">miss</span>
+          <span class="vocab-meaning">想念</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">miss 最常见是「错过」，但这里 I miss my friends and family = 我想念朋友和家人。想念一个人，就是「他不在，我觉得少了点什么」<br>miss the bus 错过公交车，miss you 想你。高考两个意思都考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="well-paid" onclick="vocabClick(this.dataset.w)">well-paid</span>
+          <span class="vocab-meaning">工资高的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">well 是「好」，paid 是「被付钱」，well-paid = 报酬好的。well-paid jobs = 工资高的工作<br>同一家：pay → paid → well-paid。反义 badly paid 工资低的。作文里写好工作的标准：well-paid</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="save more money" onclick="vocabClick(this.dataset.w)">save</span>
+          <span class="vocab-meaning">节省，储蓄；拯救</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">save money = 存钱、省钱；save 还有「救」：save a life 救一条命。<br>save time 节约时间 &nbsp;·&nbsp; saving 储蓄</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="continents" onclick="vocabClick(this.dataset.w)">continents</span>
+          <span class="vocab-meaning">大洲，大陆</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">亚洲 Asia、欧洲 Europe 这些都是 continent。crossing continents = 跨越好几个洲，说明货车司机一开就是很远很远<br>高考常见：the continent of Africa 非洲大陆</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="particular" onclick="vocabClick(this.dataset.w)">particular</span>
+          <span class="vocab-meaning">特别的，特定的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">particular problems = 夜班才会碰上的那些特别的问题，不是随便什么问题。同义 special<br>in particular 尤其，particularly 特别地。高考阅读里常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="limited" onclick="vocabClick(this.dataset.w)">limited</span>
+          <span class="vocab-meaning">有限的，不多的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">limit 是「限制、极限」，加 -ed 变成「被限制住的」= 有限的。social life is limited = 社交生活很有限，想见朋友却见不到<br>speed limit 限速，time limit 时间限制<br>limit 作名词是限制，limited 是形容词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="transportation" onclick="vocabClick(this.dataset.w)">transportation</span>
+          <span class="vocab-meaning">交通，交通工具</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">transport 是动词「运输」，加 -ation 变名词。transportation options = 可以选的交通方式。夜里公交地铁停了，所以 few options = 选择很少<br>public transportation 公共交通，美国常用；英国多说 transport</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="options" onclick="vocabClick(this.dataset.w)">options</span>
+          <span class="vocab-meaning">选项，可选择的方式</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">option 来自 opt（选择）。few options = 没几个可选的。have no option 别无选择<br>类似：choice 选择。option 在做题时常指选项，你看 A、B、C、D 就是 options</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="solution" onclick="vocabClick(this.dataset.w)">solution</span>
+          <span class="vocab-meaning">解决办法</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">solve 是「解决」，solution 是「解决的办法」。a solution to this problem = 这个问题的解决办法（后面用 to，别用 of）<br>同一家：solve → solution。高考常考：the solution to sth</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="get paid extra" onclick="vocabClick(this.dataset.w)">extra</span>
+          <span class="vocab-meaning">额外的，另外的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extra 是「额外的、多出来的」。get paid extra = 多拿钱。<br>extra time 额外时间 &nbsp;·&nbsp; extra homework 额外作业</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="literature" onclick="vocabClick(this.dataset.w)">literature</span>
+          <span class="vocab-meaning">文学</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">literature 指小说、诗歌这些文学作品，degree in literature = 文学学位。学文学要读很多书，所以夜里安静正好读<br>选必课文里常见：Literature 栏目就是文学欣赏</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bakers" onclick="vocabClick(this.dataset.w)">bakers</span>
+          <span class="vocab-meaning">面包师</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">bake 是「烘焙」，bake a cake 烤蛋糕，加 -er 就是做这件事的人 = 面包师。bakery 是面包店<br>同一家：bake → baker → bakery。面包要赶在早上前烤好，所以他们要上夜班</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="telescope" onclick="vocabClick(this.dataset.w)">telescope</span>
+          <span class="vocab-meaning">望远镜</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tele- 是「远」（television 电视就是「远处的画面」），scope 是「看」。telescope = 看远处的东西 = 望远镜。前面有 stars，一搭就猜到了<br>looking down 在这里是指对着镜筒往里看</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="involves" onclick="vocabClick(this.dataset.w)">involves</span>
+          <span class="vocab-meaning">包括，涉及</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">My work involves repairing... = 我的工作就是要修……，修铁轨是工作内容的一部分。involve 后面接 doing<br>be involved in 参与，涉及。高考常考：involve doing sth</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="salary" onclick="vocabClick(this.dataset.w)">salary</span>
+          <span class="vocab-meaning">薪水，工资</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">salary 是每个月固定拿的工资，尤其是坐办公室的那种。a good salary = 工资不错。她还说 good job，两个一起<br>pay 是比较通用的说法：pay 工资，paid 被付钱。salary 更正式。高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="depressing" onclick="vocabClick(this.dataset.w)">depressing</span>
+          <span class="vocab-meaning">令人沮丧的，让人心情低落的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">depress 是「使沮丧」，depressing 是「令人沮丧的」，depressed 是「人感到沮丧」。working at night is depressing = 夜里工作让人情绪低落<br>和 boring / bored 同一规律：事物是 -ing，人是 -ed。depression 是抑郁</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出四个人各自的打算</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：几个人的自述怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是「一个引言 + 四个人的自述」，高考阅读里这种「几个人各说各的」文章很常见，题目爱问「谁做什么」「谁打算怎么办」。精读时可以给每个人建一张小表：</p>
+    <p style="margin-bottom:6px;"><strong>① 先抓每个人的「工作」和「为什么夜里干」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">Robert：拍星星，因为迷星星。Tony：修铁轨，因为白天火车不能停。John：当保安，只找到这一份。Indira：接英国电话，因为时差。每个人开头一两句就交代了，先把这个填好。</p>
+    <p style="margin-bottom:6px;"><strong>② 再抓每个人的「打算」：看 going to 和 hoping to。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这四段里满是 I'm going to ...、I'm hoping to ...、I'd like to ...。Robert 打算用聊天室交朋友，Tony 想当建筑工人，John 打算读学位当老师，Indira 想离开但暂时留下存钱。出题人最爱问「他接下来打算怎么办」，扫这些词就能找到。</p>
+    <p style="margin-bottom:6px;"><strong>③ 注意转折词：But、However。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">Tony 先说 It's not so bad，再用 However 转到「我要离开」；Indira 先说好工作，再用 But 转到「情绪低落」。转折后面才是他真实的想法，选择题的正确答案常常就藏在这里。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">..., but it is not so bad</div><div class="writing-phrase-cn">……，倒也不算太糟</div><div class="writing-phrase-src">原句：<em>It's not so bad.</em></div><div class="writing-phrase-use">作文套用：The homework is hard, <em>but it is not so bad</em>. 说缺点之后让一步，语气更真实。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I am going to ... / I am hoping to ...</div><div class="writing-phrase-cn">我打算……／我希望……</div><div class="writing-phrase-src">原句：<em>I'm going to bring my laptop to work and join a chat room online.</em></div><div class="writing-phrase-use">作文套用：I am going to <em>join the school volunteer club</em>. 写「计划」就用 be going to，写「愿望」用 be hoping to，一个比一个委婉。</div></div><div class="writing-phrase"><div class="writing-phrase-en">turn A into B</div><div class="writing-phrase-cn">把 A 变成 B</div><div class="writing-phrase-src">原句：<em>I've decided to turn this problem into an advantage.</em></div><div class="writing-phrase-use">作文套用：We should <em>turn difficulties into chances</em>. 作文里写「把困难变成机会」，一句话就有力量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">What I would really like to do is ...</div><div class="writing-phrase-cn">我真正想做的是……</div><div class="writing-phrase-src">原句：<em>What I'd really like to do is working with high school students ...</em></div><div class="writing-phrase-use">作文套用：What I would like to do is <em>to help children in need</em>. 表达理想、愿望的好句型，开头先吊一下，后面给答案。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., but I think I have found a solution to ...</div><div class="writing-phrase-cn">……，不过我想我找到了解决办法</div><div class="writing-phrase-src">原句：<em>my social life is poor, but I think I've found a solution to this problem</em></div><div class="writing-phrase-use">作文套用：I think I have found a solution <em>to the problem</em>. 作文里先提问题再给办法，结构清楚。</div></div><div class="writing-phrase"><div class="writing-phrase-en">because of the time difference between A and B</div><div class="writing-phrase-cn">因为 A 和 B 之间的时差</div><div class="writing-phrase-src">原句：<em>because of the time difference between India and the UK</em></div><div class="writing-phrase-use">作文套用：Because of the time difference, <em>we can only talk online at night</em>. because of + 名词，写原因很方便。</div></div><div class="writing-phrase"><div class="writing-phrase-en">to be honest, ...</div><div class="writing-phrase-cn">说实话……</div><div class="writing-phrase-src">原句：<em>But, to be honest, working at night is depressing</em></div><div class="writing-phrase-use">作文套用：<em>To be honest</em>, I do not like getting up early. 书信、口语里用来引出真心话。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">However</span><span class="conn-item">Furthermore</span><span class="conn-item">Honestly</span><span class="conn-item">Of course</span><span class="conn-item">But</span><span class="conn-item">to be honest</span><span class="conn-item">Well</span><div class="conn-note">However 和 But 转折，Furthermore 加一条理由，Honestly / to be honest 说真心话，Of course 承认一点再转。作文里把 and / but 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "9 am — 5 pm: the standard working day for most people.",
+  "However, for other people, it's bedtime.",
+  "These people are the night workers — nurses on night shift, lorry drivers crossing continents and bakers preparing breakfast bread.",
+  "While there may be some advantages to work at this time, working at night also brings particular problems: family life is difficult and social life is limited.",
+  "Furthermore, cafés and restaurants are closed.",
+  "There are few transportation options and it's bad for health.",
+  "With all these problems, who would choose to work on the night shift anyway, and are they planning to stay in their jobs?",
+  "“I work at night because I'm fascinated by the stars, and I have been since I was a little boy.",
+  "I'm happiest when I'm looking down my telescope.",
+  "The stars are amazing, and it's great taking pictures of them.",
+  "Honestly, I'm never going to change my job — I'm going to be an astro-photographer for life.",
+  "Of course, my social life is poor, but I think I've found a solution to this problem.",
+  "I'm going to bring my laptop to work and join a chat room online.",
+  "I'm hoping to make friends with people abroad.",
+  "They're the only people awake when I'm working!”",
+  "“My work involves repairing the railway tracks, so we have to work at night because they can't stop the trains during the day.",
+  "It's not so bad.",
+  "Our team spirit is great, and we get paid extra.",
+  "However, I'm going to leave this job soon.",
+  "It's tiring and I have to find a normal job because my wife's pregnant and I want to be around in the evenings to support her and my baby.",
+  "I haven't found a new job yet, but I'm hoping to be a builder.",
+  "It's hard work, but no more nights!”",
+  "“When I came to this country, the only work I could find was as a night security guard.",
+  "This job is boring because it's so quiet, but I've decided to turn this problem into an advantage.",
+  "Next month, I'm going to start a degree in literature by distance learning.",
+  "I'm going to read my course books during the long quiet nights!",
+  "I don't want to be a security guard all my life.",
+  "I'd like to be a teacher.",
+  "I'm going to apply for a teacher-training course when I finish my degree.",
+  "What I'd really like to do is working with high school students and helping them with their future.”",
+  "“I work in a call centre in India, but I answer calls from people in the UK so I have to work at night because of the time difference between India and the UK.",
+  "It's a good job with a good salary.",
+  "It's also interesting because I can use my English.",
+  "But, to be honest, working at night is depressing — I miss my friends and family — so I'd like to leave this job soon.",
+  "However, well-paid jobs aren't easy to find, so I don't know what I'm going to do, really.",
+  "Well, if I can't find a new job, I guess I can stay in this one and save more money.",
+  "I can still see my family and friends at the weekend.”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U7RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u7rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u7rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u7rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

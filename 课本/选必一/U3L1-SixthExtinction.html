@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必一 · Unit 3 · The Sixth Extinction</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必一 · Unit 3 · The Sixth Extinction</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第一册 · Unit 3 Conservation · Lesson 1 · 阅读</div>
+  <div class="passage-subtitle">The Sixth Extinction</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence complex" data-idx="0"><span class="tip" data-tip="Extinctions|物种灭绝（名词）｜一种生物彻底没有了，一只都不剩，就是 extinction。本文的主角词，后面会反复出现｜同一家：extinct（形容词，灭绝的）→ extinction（名词，灭绝）。die out 是它的口语说法｜extinct species 已经灭绝的物种；高考环保话题阅读常见" data-level="选必">Extinctions</span>, where <span class="tip" data-tip="entire|整个的，全部的｜entire species = 整个物种，一个不剩。和 whole 意思接近：the entire world = the whole world｜entirely 完全地。作文里想强调「整个、全部」时比 all 好看" data-level="超纲">entire</span> <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> are <span class="tip" data-tip="wiped out|被彻底消灭，被抹掉｜wipe 是「擦」，用抹布把桌子擦干净。wipe out = 擦得一干二净 = 彻底消灭。entire species are wiped out = 整个物种被抹得一点不剩｜后文 wipe out 还会再见到，意思不变" data-level="超纲">wiped out</span>, are <span class="tip" data-tip="unusual|不寻常的｜usual 是「平常的」，加 un- 表示否定，就是不平常。as usual 照常，usually 通常｜同一家：usual → unusual；un- 否定还有 unhappy、unable。not unusual = 并不少见（双重否定，语气比 common 软）" data-level="拓展">not unusual</span> in our Earth's <span class="tip" data-tip="history|历史｜这里是「地球的历史」，从地球诞生到现在这么长的时间｜in history 在历史上，in the history of 在……的历史中。history 还是学校科目「历史课」">history</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主语</span><span class="sb-core">Extinctions,</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">where entire species are wiped out,</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">are not unusual</span> <span class="sb-chip sb-rest-chip">在哪</span><span class="sb-rest">in our Earth's history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Extinctions ... are not unusual</em><span class="arrow">→</span>物种灭绝并不少见</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in our Earth's history</em><span class="arrow">→</span>补上范围：在地球历史上</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>where entire species are wiped out</em><span class="arrow">→</span>回头看插进来的话：灭绝 = 整个物种被彻底消灭</div></div></div><div class="sb-tip">💡 两个逗号夹住的一段，多半是在给前面的词做解释，先跳过去，主干就出来了。这类解释在高考阅读里常常正好就是生词的意思。</div></div>
+    <div class="analysis" id="analysis-0"><p>主干很短：Extinctions are not unusual in our Earth's history，物种灭绝在地球历史上并不少见。中间 where entire species are wiped out 是插进来介绍的：灭绝是什么意思？整个物种被彻底消灭。</p><p>所以读的时候，先把逗号中间那一段跳过去，主干就清楚了。读完再回来看插进来的话，知道 Extinctions 到底指什么。</p></div>
+    <span class="sentence" data-idx="1"><span class="tip" data-tip="In fact|事实上，其实｜用来补充一个更有力的事实，前面说「不稀奇」，In fact 接着说「其实多到惊人」｜同义：actually，as a matter of fact。高考阅读里看到 In fact，后面常是作者真正想强调的数据或观点">In fact</span>, over 90 percent of all <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> that ever lived are now <span class="tip" data-tip="extinct|灭绝了的（形容词）｜和 extinction 是一家：extinct 说状态，extinction 说这件事。species that ever lived are now extinct = 曾经活过的物种现在都灭绝了｜go extinct 灭绝，extinct animals 灭绝的动物（比如恐龙）" data-level="超纲">extinct</span>.</span>
+    <span class="sentence" data-idx="2">In the last 500 million years, there have been five times when life on Earth has almost ended.</span>
+    <span class="sentence" data-idx="3">These include the third <span class="tip" data-tip="mass extinction|大规模灭绝｜mass 是「大量的、成批的」。mass extinction = 一大批物种在很短时间内一起灭绝。mass production 大规模生产，mass media 大众传媒｜本文把一次大灭绝叫一次 event（事件）" data-level="选必">mass extinction</span>, <span class="tip" data-tip="known as|被称为，叫作｜know 你认识，be known as = 被人们叫作。the third mass extinction, known as the Great Dying = 第三次大灭绝，人们把它叫作 Great Dying｜注意区分：be known for 因……而出名（known as 说名字，known for 说原因）。高考常考">known as</span> the “<span class="tip" data-tip="Great Dying|大灭绝，也译「大死亡」｜地球历史上最惨的一次物种灭绝，大约两亿五千万年前，海里和陆地上的大部分生命都没了｜dying 是 die 的 -ing 形式，字面就是「大量死亡」" data-pn="1">Great Dying</span>”, which killed 90% to 96% of all <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span>.</span>
+    <span class="sentence" data-idx="4">And the fifth event, which <span class="tip" data-tip="occurred|发生｜和 happen 差不多，书面一点。which occurred 66 million years ago = 发生在六千六百万年前的｜occur 的过去式要双写 r：occur → occurred。If a sixth extinction occurs = 如果第六次灭绝发生。高考考过 occur 和 take place 的同义替换" data-level="选必">occurred</span> 66 million years ago, caused the death of the <span class="tip" data-tip="dinosaurs|恐龙｜电影里的恐龙你肯定见过。the death of the dinosaurs = 恐龙的灭绝｜这个词高考不常考，认识就好；和 extinct 搭配最常见：dinosaurs are extinct" data-level="选必">dinosaurs</span>.</span>
+    <span class="sentence" data-idx="5">The reasons for <span class="tip" data-tip="Extinctions|物种灭绝（名词）｜一种生物彻底没有了，一只都不剩，就是 extinction。本文的主角词，后面会反复出现｜同一家：extinct（形容词，灭绝的）→ extinction（名词，灭绝）。die out 是它的口语说法｜extinct species 已经灭绝的物种；高考环保话题阅读常见" data-level="选必">extinctions</span> are <span class="tip" data-tip="varied|各种各样的，有很多种的｜vary 是「变化、不同」，varied = 有很多不同的。The reasons are varied = 原因不止一种｜同一家：vary（动词）→ varied（形容词）→ various（各种各样的）→ variety（多样性）。a variety of = 各种各样的，作文好用" data-level="选必">varied</span>.</span>
+    <span class="sentence complex" data-idx="6"><span class="tip" data-tip="According to|根据……所说｜用来引出别人的看法或研究成果：According to scientists = 科学家们说。注意不能说 according to me，说自己想法用 in my opinion｜高考阅读和写作都常用，引用数据时开头就用它">According to</span> scientists, they include <span class="tip" data-tip="volcanic eruptions|火山喷发｜volcano 是火山，volcanic 是它的形容词（火山的）；eruption 是「喷出来」。火山口喷出火和灰，就是 volcanic eruption｜超纲词，认识就好，意思靠画面就能猜" data-level="超纲">volcanic eruptions</span>, <span class="tip" data-tip="asteroids|小行星｜超纲词。看后面 hitting the Earth from space（从太空撞到地球上）就能猜到：太空里飘着的大石头，撞过来就是灾难｜恐龙灭绝的一个常见说法就是被小行星撞了" data-level="超纲">asteroids</span> <span class="tip" data-tip="hitting|撞击，打中｜hit 是「打、撞」，hit 的 -ing 形式要双写 t。asteroids hitting the Earth = 正在撞向地球的小行星（说明是哪种 asteroids）｜hit the road 上路，hit the target 命中目标">hitting</span> the Earth from space, changes in <span class="tip" data-tip="sea levels|海平面｜level 是「水平、高度」，sea level = 海水的高度。changes in sea levels = 海平面升降｜above sea level 海拔，global warming 会让 sea level rise（海平面上升）">sea levels</span>, the <span class="tip" data-tip="decrease|减少，下降｜de- 是「向下」，和 increase（增加）是一对反义词：increase 往上，decrease 往下。the decrease of ... = ……的减少｜名词和动词长得一样，重音不同。作文描述图表的好词：a sharp decrease 急剧下降" data-level="拓展">decrease</span> of the <span class="tip" data-tip="oxygen content|含氧量｜oxygen 是氧气，人呼吸需要它；content 是「里面装着的量」，oxygen content = 水里装着多少氧气。the decrease of the oxygen content = 海水里的氧气变少了｜content 还有「内容」的意思：the content of the book" data-level="选必">oxygen content</span> of the sea and <span class="tip" data-tip="global warming|全球变暖｜global 是「全球的」（globe 是地球仪），warming 是「变暖」。高考环保话题第一高频词｜相关：greenhouse gases 温室气体，climate change 气候变化。作文里写环保必备" data-level="选必">global warming</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">谁说的 · 先跳过</span><span class="sb-ins">According to scientists,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">they include</span> <span class="sb-chip sb-rest-chip">五个原因</span><span class="sb-rest">volcanic eruptions, asteroids hitting the Earth from space, changes in sea levels, the decrease of the oxygen content of the sea and global warming.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>they include</em><span class="arrow">→</span>原因包括……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>volcanic eruptions, asteroids hitting the Earth from space</em><span class="arrow">→</span>第一、二个原因：火山喷发；小行星撞地球</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>changes in sea levels, the decrease of the oxygen content of the sea and global warming</em><span class="arrow">→</span>第三到五个：海平面变化、海里氧气变少、全球变暖</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>According to scientists</em><span class="arrow">→</span>这是科学家的说法</div></div></div><div class="sb-tip">💡 include 后面一长串并列的东西，用逗号隔开，最后一个前面才有 and。读的时候看逗号，一个逗号一项，就不会读乱。</div></div>
+    <div class="analysis" id="analysis-6"><p>这句话说的是灭绝的原因有哪些。According to scientists 先说明这是科学家的说法；主干是 they include……，包括这些：</p><p>后面是一串并排的原因：火山喷发、小行星从太空撞地球、海平面变化、海里氧气含量下降，还有全球变暖。小行星那一项里，hitting the Earth from space 是在说明这是什么样的小行星。</p></div>
+    <span class="sentence" data-idx="7">Many scientists say we are now <span class="tip" data-tip="entering|进入｜enter 是「进来」，enter the room 进房间。这里不是走进房间，而是「进入一个时期」：entering the sixth mass extinction = 正走进第六次大灭绝｜entrance 入口">entering</span> the Earth's sixth <span class="tip" data-tip="mass extinction|大规模灭绝｜mass 是「大量的、成批的」。mass extinction = 一大批物种在很短时间内一起灭绝。mass production 大规模生产，mass media 大众传媒｜本文把一次大灭绝叫一次 event（事件）" data-level="选必">mass extinction</span>.</span>
+    <span class="sentence" data-idx="8">This time, human activity will be <span class="tip" data-tip="to blame|该受责备，是……的原因｜blame 是「责怪」。be to blame = 该被责怪，后面常接 for 说原因：Who is to blame for the fire? 火灾该怪谁？｜blame sb for sth 把某事怪到某人头上。human activity will be to blame = 这次要怪人类的活动" data-level="拓展">to blame</span>.</span>
+    <div class="translation-inline">物种灭绝，也就是整个物种被彻底消灭，在地球历史上并不少见。事实上，曾经存在过的所有物种中，有超过 90% 如今已经灭绝。在过去的 5 亿年里，地球上的生命曾五次几乎消失。其中包括第三次大灭绝，被称为“大灭绝”（Great Dying），它消灭了 90% 到 96% 的物种。而第五次事件发生在 6600 万年前，导致了恐龙的灭绝。灭绝的原因多种多样。据科学家说，原因包括火山喷发、小行星从太空撞击地球、海平面变化、海洋含氧量下降以及全球变暖。许多科学家说，我们正在进入地球的第六次大灭绝。这一次，人类活动难辞其咎。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主语</span><span class="sb-core">Extinctions,</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">where entire species are wiped out,</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">are not unusual</span> <span class="sb-chip sb-rest-chip">在哪</span><span class="sb-rest">in our Earth's history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Extinctions ... are not unusual</em><span class="arrow">→</span>物种灭绝并不少见</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in our Earth's history</em><span class="arrow">→</span>补上范围：在地球历史上</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>where entire species are wiped out</em><span class="arrow">→</span>回头看插进来的话：灭绝 = 整个物种被彻底消灭</div></div></div><div class="sb-tip">💡 两个逗号夹住的一段，多半是在给前面的词做解释，先跳过去，主干就出来了。这类解释在高考阅读里常常正好就是生词的意思。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">谁说的 · 先跳过</span><span class="sb-ins">According to scientists,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">they include</span> <span class="sb-chip sb-rest-chip">五个原因</span><span class="sb-rest">volcanic eruptions, asteroids hitting the Earth from space, changes in sea levels, the decrease of the oxygen content of the sea and global warming.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>they include</em><span class="arrow">→</span>原因包括……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>volcanic eruptions, asteroids hitting the Earth from space</em><span class="arrow">→</span>第一、二个原因：火山喷发；小行星撞地球</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>changes in sea levels, the decrease of the oxygen content of the sea and global warming</em><span class="arrow">→</span>第三到五个：海平面变化、海里氧气变少、全球变暖</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>According to scientists</em><span class="arrow">→</span>这是科学家的说法</div></div></div><div class="sb-tip">💡 include 后面一长串并列的东西，用逗号隔开，最后一个前面才有 and。读的时候看逗号，一个逗号一项，就不会读乱。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence complex" data-idx="9"><span class="tip" data-tip="Although|虽然｜Although it is not unusual ..., the rate ... = 虽然……不稀奇，但……（速度让人担心）。注意：中文是「虽然……但是……」，英文 although 和 but 不能一起用，只用一个｜高考写作转折好用，比 but 高级">Although</span> it is not <span class="tip" data-tip="unusual|不寻常的｜usual 是「平常的」，加 un- 表示否定，就是不平常。as usual 照常，usually 通常｜同一家：usual → unusual；un- 否定还有 unhappy、unable。not unusual = 并不少见（双重否定，语气比 common 软）" data-level="拓展">unusual</span> for <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> to <span class="tip" data-tip="die out|灭绝，消失｜die 是死，out 是「出去、没了」，die out = 一个物种死到一个都没有了 = 灭绝。和 extinct 是一家人的意思：die out → become extinct｜也可以说东西消失：old traditions are dying out 老传统正在消失。高考短语动词常考">die out</span> <span class="tip" data-tip="naturally|自然地，自然而然地｜nature 是「大自然」，naturally = 靠大自然自己的力量，不是人为的。die out naturally = 自然灭绝｜naturally 还可以表示「当然」：Naturally, he said yes。这里是第一个意思">naturally</span>, the <span class="tip" data-tip="rate|速度，比率｜这里是「速度」：the rate at which species die out = 物种灭绝的速度。rate 也可以是「比率」：birth rate 出生率，the crime rate 犯罪率｜high rate 高比率。描述图表数据很常用" data-level="选必">rate</span> at which this is now happening is <span class="tip" data-tip="cause for concern|令人担忧的原因｜cause 是「原因」，concern 是「担心」。cause for concern = 让人担心的理由｜cause 还是动词：cause a problem 引起问题（后面会反复出现，如 cause the death）。a cause of ... 是……的原因" data-level="选必">cause for concern</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">虽然 · 先跳过</span><span class="sb-ins">Although it is not unusual for species to die out naturally,</span> <span class="sb-chip sb-core-chip">主语</span><span class="sb-core">the rate</span> <span class="sb-chip sb-ins-chip">哪个速度</span><span class="sb-ins">at which this is now happening</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">is cause for concern.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the rate ... is cause for concern</em><span class="arrow">→</span>这个速度让人担忧</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>at which this is now happening</em><span class="arrow">→</span>哪个速度？灭绝现在发生的速度</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Although it is not unusual for species to die out naturally</em><span class="arrow">→</span>虽然物种自然灭绝并不稀奇</div></div></div><div class="sb-tip">💡 Although ... , 主句：先承认一点，后面才是作者真正想说的。看到 Although 开头，重点通常在逗号后面。</div></div>
+    <div class="analysis" id="analysis-9"><p>开头 Although 这半句是让步：虽然物种自然灭绝并不稀奇。真正要说的在逗号后面：the rate is cause for concern，这个速度让人担忧。</p><p>at which this is now happening 是插进来说明这是哪个速度：现在灭绝发生的速度。所以整句话的意思是：灭绝本身不稀奇，但现在灭得这么快，就让人担心了。</p></div>
+    <span class="sentence complex" data-idx="10">A 2015 <span class="tip" data-tip="study|研究｜study 你认识是「学习」，这里是名词「研究」：a 2015 study by scientists = 科学家们 2015 年做的一项研究｜do a study 做研究，a study shows that... 一项研究表明……。高考阅读里很常见">study</span> by scientists who were <span class="tip" data-tip="were based at|在……工作，总部设在……｜base 是「基地」，be based at/in = 把基地设在某处。scientists who were based at Brown University = 在布朗大学工作的科学家｜be based on 以……为基础，是另一个高考常考搭配，别混">based at</span> Brown University and Duke University in the US, looked at how quickly <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> <span class="tip" data-tip="die out|灭绝，消失｜die 是死，out 是「出去、没了」，die out = 一个物种死到一个都没有了 = 灭绝。和 extinct 是一家人的意思：die out → become extinct｜也可以说东西消失：old traditions are dying out 老传统正在消失。高考短语动词常考">die out</span> <span class="tip" data-tip="due to|由于，因为｜due to + 名词 = 因为。due to natural causes = 因为自然原因｜和 because of 近义，高考写作可以换着用，让句子不单调" data-level="选必">due to</span> natural causes, <span class="tip" data-tip="that is|也就是说，即｜that is 后面是对前面的解释，相当于「也就是」。natural causes, that is, the background extinction rate = 自然原因，也就是所说的「背景灭绝率」｜同义：in other words。高考阅读里看到它，后面往往是在给你下定义">that is</span>, the “<span class="tip" data-tip="background extinction rate|背景灭绝率｜background 是「背景」，这里指大自然「平时本来就有」的那种灭绝速度，不是人造成的。就像背景音乐一直在响。background extinction rate = 没有人类捣乱时，物种自然灭绝的正常速度｜后面说人类让速度快了 1,000 倍" data-level="选必">background extinction rate</span>”.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁做的研究</span><span class="sb-core">A 2015 study by scientists</span> <span class="sb-chip sb-ins-chip">科学家是谁</span><span class="sb-ins">who were based at Brown University and Duke University in the US,</span> <span class="sb-chip sb-core-chip">看了什么</span><span class="sb-core">looked at</span> <span class="sb-chip sb-rest-chip">灭绝有多快</span><span class="sb-rest">how quickly species die out due to natural causes,</span> <span class="sb-chip sb-rest-chip">也就是说</span><span class="sb-rest">that is, the “background extinction rate”.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>A 2015 study by scientists ... looked at</em><span class="arrow">→</span>科学家的一项 2015 年研究，看了……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how quickly species die out due to natural causes</em><span class="arrow">→</span>看什么：物种因自然原因灭绝有多快</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that is, the “background extinction rate”</em><span class="arrow">→</span>这个速度有个名字：背景灭绝率</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>who were based at Brown University and Duke University</em><span class="arrow">→</span>回头看插进来的话：这些科学家在布朗大学和杜克大学工作</div></div></div><div class="sb-tip">💡 主语后面跟 who ... 的一长段，就是在介绍这个人，先跳过，找 study / looked 这些主干词。that is 后面是对前面的解释，等于「也就是」。</div></div>
+    <div class="analysis" id="analysis-10"><p>这句话很长，主干其实只有一截：A 2015 study looked at how quickly species die out，一项 2015 年的研究，看了物种灭绝有多快。中间 who were based at Brown University and Duke University in the US 是插进来介绍的：是哪里的科学家。</p><p>最后 that is, the background extinction rate 是在解释前面的「自然原因造成的灭绝速度」，换个叫法就是：背景灭绝率。</p></div>
+    <span class="sentence" data-idx="11">They found that human activity is causing <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> to <span class="tip" data-tip="die out|灭绝，消失｜die 是死，out 是「出去、没了」，die out = 一个物种死到一个都没有了 = 灭绝。和 extinct 是一家人的意思：die out → become extinct｜也可以说东西消失：old traditions are dying out 老传统正在消失。高考短语动词常考">die out</span> <span class="tip" data-tip="1,000 times faster|快一千倍｜倍数的说法：n times + 比较级 + than = 比……快 n 倍。1,000 times faster than normal = 比正常速度快一千倍｜two times faster 快两倍。高考写作描述数据变化常用">1,000 times faster</span> than normal.</span>
+    <span class="sentence" data-idx="12">There is a long list of <span class="tip" data-tip="reasons why|……的原因｜a long list of reasons why ... = 一长串……的原因。why 后面是一整句话，说明这些原因解释的是什么事：为什么这么多物种在灭绝｜the reason why / that ... 高考常考">reasons why</span> so many <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> are dying out: air and water <span class="tip" data-tip="pollution|污染｜pollute 是「污染」（动词），pollution 是名词。air pollution 空气污染，water pollution 水污染｜pollute → pollution → polluted（被污染的）。和环保相关的作文必备词">pollution</span>, <span class="tip" data-tip="forests being destroyed|森林被毁坏｜being destroyed = 正在被毁。forests being destroyed 就是 forests that are being destroyed，是在说「森林被毁」这件事本身｜destroy 是毁坏，destruction 是名词，课文标题 Destruction 就是它" data-level="选必">forests being destroyed</span>, <span class="tip" data-tip="factory farming|工厂化养殖｜factory 是工厂，farming 是养殖、种地。factory farming = 像开工厂一样大批量养动物，一个地方挤很多只，成本低，但对环境不好｜相关：farm 农场，farmer 农民">factory farming</span> and <span class="tip" data-tip="overfishing|过度捕鱼｜fishing 是捕鱼，over- 表示「过头了」。overfishing = 捕得太多，鱼来不及长大｜同一家：over- 开头的词，overwork 工作过度，overeat 吃太多。看到 over- 就想到「太多、过头」" data-level="超纲">overfishing</span>.</span>
+    <span class="sentence" data-idx="13">It is <span class="tip" data-tip="It is clear that|很明显，……｜clear 是「清楚的」。It is clear that + 整句话 = 很明显……（It 先占位，that 后面才是内容）｜类似：It is obvious that，It is true that。作文里表达看法，开头很好用">clear</span> that human activity has <span class="tip" data-tip="negatively affected|产生了坏影响｜affect 是「影响」，negatively 是「消极地」。negatively affected = 起了坏影响，反义 positively affected 起了好影响｜negative（消极的，负面的）+ -ly 变副词。affect 是动词，effect 是名词「影响、效果」，高考常考别混" data-level="拓展">negatively affected</span> all other <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> on Earth, <span class="tip" data-tip="including|包括｜include 你要认识，including 是它的 -ing 形式，常用来举例。all other species, including animals and plants = 所有其他物种，包括动物和植物｜注意：including 举例时，例子是整体里的一部分">including</span> animals and plants.</span>
+    <div class="translation-inline">虽然物种自然灭绝并不稀奇，但现在灭绝发生的速度令人担忧。2015 年，美国布朗大学和杜克大学的科学家做了一项研究，考察了物种因自然原因灭绝的速度有多快，也就是所谓的“背景灭绝率”。他们发现，人类活动正让物种灭绝的速度比正常情况快 1000 倍。这么多物种正在灭绝，原因有长长的一串：空气和水污染、森林被破坏、工厂化养殖和过度捕捞。很明显，人类活动对地球上所有其他物种，包括动物和植物，都造成了不良影响。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">虽然 · 先跳过</span><span class="sb-ins">Although it is not unusual for species to die out naturally,</span> <span class="sb-chip sb-core-chip">主语</span><span class="sb-core">the rate</span> <span class="sb-chip sb-ins-chip">哪个速度</span><span class="sb-ins">at which this is now happening</span> <span class="sb-chip sb-core-chip">怎么样</span><span class="sb-core">is cause for concern.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the rate ... is cause for concern</em><span class="arrow">→</span>这个速度让人担忧</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>at which this is now happening</em><span class="arrow">→</span>哪个速度？灭绝现在发生的速度</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Although it is not unusual for species to die out naturally</em><span class="arrow">→</span>虽然物种自然灭绝并不稀奇</div></div></div><div class="sb-tip">💡 Although ... , 主句：先承认一点，后面才是作者真正想说的。看到 Although 开头，重点通常在逗号后面。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁做的研究</span><span class="sb-core">A 2015 study by scientists</span> <span class="sb-chip sb-ins-chip">科学家是谁</span><span class="sb-ins">who were based at Brown University and Duke University in the US,</span> <span class="sb-chip sb-core-chip">看了什么</span><span class="sb-core">looked at</span> <span class="sb-chip sb-rest-chip">灭绝有多快</span><span class="sb-rest">how quickly species die out due to natural causes,</span> <span class="sb-chip sb-rest-chip">也就是说</span><span class="sb-rest">that is, the “background extinction rate”.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>A 2015 study by scientists ... looked at</em><span class="arrow">→</span>科学家的一项 2015 年研究，看了……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how quickly species die out due to natural causes</em><span class="arrow">→</span>看什么：物种因自然原因灭绝有多快</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that is, the “background extinction rate”</em><span class="arrow">→</span>这个速度有个名字：背景灭绝率</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>who were based at Brown University and Duke University</em><span class="arrow">→</span>回头看插进来的话：这些科学家在布朗大学和杜克大学工作</div></div></div><div class="sb-tip">💡 主语后面跟 who ... 的一长段，就是在介绍这个人，先跳过，找 study / looked 这些主干词。that is 后面是对前面的解释，等于「也就是」。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence complex" data-idx="14">If a sixth <span class="tip" data-tip="mass extinction|大规模灭绝｜mass 是「大量的、成批的」。mass extinction = 一大批物种在很短时间内一起灭绝。mass production 大规模生产，mass media 大众传媒｜本文把一次大灭绝叫一次 event（事件）" data-level="选必">mass extinction</span> <span class="tip" data-tip="occurred|发生｜和 happen 差不多，书面一点。which occurred 66 million years ago = 发生在六千六百万年前的｜occur 的过去式要双写 r：occur → occurred。If a sixth extinction occurs = 如果第六次灭绝发生。高考考过 occur 和 take place 的同义替换" data-level="选必">occurs</span>, scientists who have studied the <span class="tip" data-tip="issue|问题，议题｜这里不是「发行」，而是「要讨论的重大问题」。scientists who have studied the issue = 研究过这个问题的科学家｜social issues 社会问题，environmental issues 环境问题。高考阅读和作文高频词" data-level="选必">issue</span> believe that <span class="tip" data-tip="up to|多达，最多｜up to 后面加数字，表示「最多到这个数」。up to three quarters of all species = 最多能有四分之三的物种｜还有别的意思：up to you 由你决定，be up to sb。这里只是第一个意思">up to</span> <span class="tip" data-tip="three quarters|四分之三｜quarter 是「四分之一」，three quarters = 3/4。up to three quarters = 最多达到四分之三｜half 一半，a quarter 四分之一，a third 三分之一。分数的说法，高考图表题经常用到">three quarters</span> of all <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> on Earth <span class="tip" data-tip="could die out|有可能灭绝｜could 在这里表示「有可能」，不是「过去能」。up to three quarters of all species could die out = 最多四分之三的物种有可能灭绝｜could / may / might 都表示可能，could 的把握更小一点">could die out</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">如果 · 先跳过</span><span class="sb-ins">If a sixth mass extinction occurs,</span> <span class="sb-chip sb-core-chip">谁</span><span class="sb-core">scientists</span> <span class="sb-chip sb-ins-chip">哪些科学家</span><span class="sb-ins">who have studied the issue</span> <span class="sb-chip sb-core-chip">相信</span><span class="sb-core">believe</span> <span class="sb-chip sb-rest-chip">相信什么</span><span class="sb-rest">that up to three quarters of all species on Earth could die out.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>scientists ... believe</em><span class="arrow">→</span>科学家们相信</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that up to three quarters of all species on Earth could die out</em><span class="arrow">→</span>相信什么：多达四分之三的物种可能灭绝</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who have studied the issue</em><span class="arrow">→</span>是哪些科学家：研究过这个问题的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>If a sixth mass extinction occurs</em><span class="arrow">→</span>如果第六次大灭绝发生的话</div></div></div><div class="sb-tip">💡 先找 scientists ... believe 这条线，who 那一段是介绍人的，先放一边。believe / think / say 后面的 that 一整句，就是「相信的内容」。</div></div>
+    <div class="analysis" id="analysis-14"><p>先看 If 开头的这半句：如果第六次大灭绝发生。这是一个前提，先放一边。主干是 scientists believe that...，科学家们相信……</p><p>scientists 后面的 who have studied the issue 是插进来介绍的：这些科学家是研究过这个问题的。believe 后面 that 引出的是他们相信的内容：多达四分之三的物种有可能灭绝。</p></div>
+    <span class="sentence" data-idx="15">Of course, as we humans <span class="tip" data-tip="depend on|依靠，取决于｜on 是「在……上面」，depend on = 靠在……上。we humans depend on so many species = 我们人类要靠这么多物种才活得下去｜It depends. 看情况。depend on 高考常考，同义 rely on">depend on</span> so many <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span> for our <span class="tip" data-tip="survival|生存，活下来｜survive 是「活下来」，survival 是名词。for our survival = 为了我们的生存｜同一家：survive（动词，幸存）→ survival（名词，生存）→ survivor（幸存者，-or 表示人）。the survival of the fittest 适者生存" data-level="选必">survival</span>, we would also be <span class="tip" data-tip="at risk of|有……的危险｜risk 是风险，at risk of = 处于……的风险中。at risk of dying out = 面临灭绝的危险｜at risk 有危险；take a risk 冒险；run the risk of 冒……的险。作文好用">at risk of</span> dying out.</span>
+    <span class="sentence" data-idx="16">Our world and our lives <span class="tip" data-tip="depend on|依靠，取决于｜on 是「在……上面」，depend on = 靠在……上。we humans depend on so many species = 我们人类要靠这么多物种才活得下去｜It depends. 看情况。depend on 高考常考，同义 rely on">depend on</span> the <span class="tip" data-tip="balance|平衡｜天平两边一样重就是 balance。the balance in nature between animals and plants = 大自然里动物和植物之间的平衡｜keep a balance 保持平衡，balance between work and rest 劳逸结合。作文常用 balance between study and life" data-level="选必">balance</span> in nature between animals and plants.</span>
+    <span class="sentence" data-idx="17">Without forests, we would have no air to <span class="tip" data-tip="breathe|呼吸｜动词，读音 /briːð/，名词 breath（气息）读 /breθ/，结尾不同。no air to breathe = 没有空气可以呼吸｜take a deep breath 深吸一口气，breathe in 吸气，breathe out 呼气" data-level="选必">breathe</span>, and without clean water we would be <span class="tip" data-tip="unable|不能的，没办法的｜able 是「能」，加 un- 就是不能。be unable to do sth = 没法做某事，比 cannot 书面｜同一家：able → ability（能力）→ unable → inability。would be unable to survive = 将无法活下去" data-level="选必">unable</span> to <span class="tip" data-tip="survive|活下来，生存｜这个词的家人：survive（动词）→ survival（名词）→ survivor（幸存者）。unable to survive = 活不下去｜survive 还可以说从灾难里活下来：survive the flood。高考阅读常出现，作文里写生存也能用" data-level="选必">survive</span>.</span>
+    <div class="translation-inline">如果第六次大灭绝发生，研究过这个问题的科学家认为，地球上多达四分之三的物种可能会灭绝。当然，由于我们人类要依靠这么多物种才能生存，我们自己也会面临灭绝的危险。我们的世界和我们的生活，都依赖于大自然中动物和植物之间的平衡。没有森林，我们就没有空气可以呼吸；没有干净的水，我们就无法生存。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">如果 · 先跳过</span><span class="sb-ins">If a sixth mass extinction occurs,</span> <span class="sb-chip sb-core-chip">谁</span><span class="sb-core">scientists</span> <span class="sb-chip sb-ins-chip">哪些科学家</span><span class="sb-ins">who have studied the issue</span> <span class="sb-chip sb-core-chip">相信</span><span class="sb-core">believe</span> <span class="sb-chip sb-rest-chip">相信什么</span><span class="sb-rest">that up to three quarters of all species on Earth could die out.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>scientists ... believe</em><span class="arrow">→</span>科学家们相信</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that up to three quarters of all species on Earth could die out</em><span class="arrow">→</span>相信什么：多达四分之三的物种可能灭绝</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who have studied the issue</em><span class="arrow">→</span>是哪些科学家：研究过这个问题的</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>If a sixth mass extinction occurs</em><span class="arrow">→</span>如果第六次大灭绝发生的话</div></div></div><div class="sb-tip">💡 先找 scientists ... believe 这条线，who 那一段是介绍人的，先放一边。believe / think / say 后面的 that 一整句，就是「相信的内容」。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="18">Can a sixth <span class="tip" data-tip="Extinctions|物种灭绝（名词）｜一种生物彻底没有了，一只都不剩，就是 extinction。本文的主角词，后面会反复出现｜同一家：extinct（形容词，灭绝的）→ extinction（名词，灭绝）。die out 是它的口语说法｜extinct species 已经灭绝的物种；高考环保话题阅读常见" data-level="选必">extinction</span> be <span class="tip" data-tip="avoided|避免｜avoid 是「躲开、避免」。Can a sixth extinction be avoided? = 第六次灭绝能避免吗？（be avoided 是被动：被避免）｜avoid doing sth 避免做某事（后面接 -ing，不接 to），高考常考">avoided</span>?</span>
+    <span class="sentence" data-idx="19"><span class="tip" data-tip="Experts|专家｜expert 是在某方面特别懂的人，常出现在「专家说」里。experts say that... = 专家说……｜an expert in/on sth = 某方面的专家。同义 specialist" data-level="选必">Experts</span> say that it is <span class="tip" data-tip="not yet too late|还不算太晚｜not yet = 还没有。not yet too late = 现在还来得及｜yet 在否定句里表示「到现在还（没）」：I have not finished yet. 我还没做完。高考常考 yet 在否定句和疑问句里的位置">not yet</span> too late, if we <span class="tip" data-tip="take action|采取行动｜action 是「行动」，take action = 动手去做，不光是说。if we take action now = 如果我们现在就行动｜同一家：act（行动）→ action（行动）→ active（积极的）。take action to do sth 采取行动去做某事。作文倡议很好用">take action</span> now.</span>
+    <span class="sentence" data-idx="20">This would mean we have to <span class="tip" data-tip="significantly|显著地，大大地｜significant 是「重要的、明显的」，significantly = 变化大到一眼看得出来。significantly change the way we live = 大大改变我们的生活方式｜significant（形容词）→ significantly（副词）→ significance（重要性）。作文描述变化时好用" data-level="选必">significantly</span> change the way we live.</span>
+    <span class="sentence" data-idx="21">For example, we need to <span class="tip" data-tip="take steps|采取措施｜step 是「一步」，take steps = 迈出几步，也就是动手去做办法。take steps to save endangered species = 采取措施拯救濒危物种｜take steps to do sth 高考作文很好用，比 do something 高级">take steps</span> to save <span class="tip" data-tip="endangered|濒危的｜danger 是危险，endanger 是「使处于危险中」（en- 表示「使……」），endangered = 被置于危险中的，也就是快灭绝的。endangered species = 濒危物种｜同一家：danger → dangerous → endanger → endangered">endangered</span> <span class="tip" data-tip="species|物种，种类｜一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s｜endangered species 濒危物种（后文会遇到）。高考环保文章高频词" data-level="拓展">species</span>, <span class="tip" data-tip="including|包括｜include 你要认识，including 是它的 -ing 形式，常用来举例。all other species, including animals and plants = 所有其他物种，包括动物和植物｜注意：including 举例时，例子是整体里的一部分">including</span> <span class="tip" data-tip="setting up|建立，设立｜set up 把东西「立起来」：set up a tent 搭帐篷，set up a school 办学校。setting up special areas = 划出专门的区域（自然保护区）｜set up 还可指「创办」：set up a club 成立社团。高考短语动词常考" data-level="拓展">setting up</span> special areas where plants and animals can be <span class="tip" data-tip="protected|受到保护｜protect 是「保护」，可以联想 protect your eyes。areas where plants and animals can be protected = 动植物能受到保护的地方（用被动，是说「被保护」）｜protect sb from sth 保护某人不受……伤害，protection 保护（名词）。环保作文必备">protected</span>.</span>
+    <span class="sentence" data-idx="22">We need to change how we work and travel by using cleaner, more natural <span class="tip" data-tip="sources of energy|能源，能量来源｜source 是「来源」，source of energy = 能量从哪里来。cleaner, more natural sources of energy = 更清洁、更自然的能源｜a source of information 信息来源，source of income 收入来源" data-level="选必">sources of energy</span>, such as wind and <span class="tip" data-tip="solar|太阳的｜太阳能板你见过吧，就是 solar panel。solar energy = 太阳能，wind and solar energy = 风能和太阳能｜超纲词，课文先说 wind and solar，靠上下文能猜：和 wind（风）并列的清洁能源。the solar system 太阳系" data-level="拓展">solar</span> energy.</span>
+    <span class="sentence" data-idx="23">We also need to improve our farming <span class="tip" data-tip="methods|方法｜method 是做事情的办法，farming methods = 种地、养殖的方法｜way 也是方法，method 更正式、更有系统。a method of doing sth 做某事的方法。高考常考">methods</span> to <span class="tip" data-tip="reduce|减少，降低｜re- 往回 + duce 带，把量往回带 = 减少。reduce pollution 减少污染，reduce the risk 降低风险｜reduce 和 decrease 意思近，reduce 常是人主动去减少，decrease 常是自己变少。作文好用" data-level="选必">reduce</span> water, air and land <span class="tip" data-tip="pollution|污染｜pollute 是「污染」（动词），pollution 是名词。air pollution 空气污染，water pollution 水污染｜pollute → pollution → polluted（被污染的）。和环保相关的作文必备词">pollution</span>.</span>
+    <span class="sentence" data-idx="24"><span class="tip" data-tip="In short|简而言之，总之｜short 是短，in short = 简短地说 = 总之。放在结尾，把前面说的压成一句话｜同义：in a word，in conclusion，to sum up。作文最后一段开头很好用">In short</span>, if we want to survive, we need to stop destroying the <span class="tip" data-tip="planet|行星，这里指地球｜地球是太阳系里的一个行星。protect the planet = 保护地球｜the planet that we live on = 我们生活的这颗星球。save the planet 拯救地球，是环保口号里很常见的说法">planet</span> that we live on and start to <span class="tip" data-tip="protect|保护｜保护眼睛是 protect your eyes。start to protect it = 开始保护它（它指地球）｜protect → protected（受保护的）→ protection（保护，名词）。protect A from B 保护 A 免受 B 的伤害。写环保作文第一高频动词">protect</span> it.</span>
+    <div class="translation-inline">第六次灭绝能避免吗？专家说，只要我们现在就行动，还不算太晚。这意味着我们必须大大改变自己的生活方式。例如，我们需要采取措施拯救濒危物种，包括建立特别的区域，让动植物能够受到保护。我们需要改变工作和出行的方式，使用更清洁、更自然的能源，比如风能和太阳能。我们还需要改进耕作和养殖的方法，减少水、空气和土地的污染。总之，如果我们想活下去，就必须停止破坏我们赖以生存的这颗星球，开始保护它。</div>
+  </div>
+  <div class="restaurant-name">Case Study: The Black Robin</div>
+  <div class="paragraph" id="para-case">
+    <span class="sentence" data-idx="25"><span class="tip" data-tip="Black robins|黑知更鸟｜robin 是知更鸟（书页注释已给出），这里是一种新西兰特有的小黑鸟｜这一段是个案例（Case Study），讲人类怎么救回一个濒临灭绝的物种" data-pn="1" data-level="超纲">Black robins</span> are the birds that humans saved from <span class="tip" data-tip="Extinctions|物种灭绝（名词）｜一种生物彻底没有了，一只都不剩，就是 extinction。本文的主角词，后面会反复出现｜同一家：extinct（形容词，灭绝的）→ extinction（名词，灭绝）。die out 是它的口语说法｜extinct species 已经灭绝的物种；高考环保话题阅读常见" data-level="选必">extinction</span>.</span>
+    <span class="sentence" data-idx="26">In 1980, there were only five black robins left in the world.</span>
+    <span class="sentence" data-idx="27">They all lived on a small island off the <span class="tip" data-tip="coast|海岸｜off the coast of New Zealand = 在新西兰海岸外面的海里。off 在这里是「离开……不远」，小岛就在离海岸不远的海面上｜on the coast 在海边，coastline 海岸线">coast</span> of <span class="tip" data-tip="New Zealand|新西兰｜太平洋南部的国家，由两个大岛和许多小岛组成，以美丽的自然风光和特有的鸟类闻名" data-pn="1" data-level="超纲">New Zealand</span>.</span>
+    <span class="sentence" data-idx="28">Only one of those birds, a <span class="tip" data-tip="female|雌性的，女性的｜female 是女的或雌的，反义词 male（男的或雄的）。a female called Old Blue = 一只叫 Old Blue 的雌鸟｜female 表示性别，woman 才是「女人」。高考表格题里常见 male / female" data-level="选必">female</span> called <span class="tip" data-tip="Old Blue|老蓝，一只雌黑知更鸟的名字｜保护人员给这只最重要的鸟起的名字（腿上套的环是蓝色的）" data-pn="1">Old Blue</span>, was able to <span class="tip" data-tip="lay eggs|下蛋｜lay 是「放、产」，lay eggs = 母鸟把蛋产下来。lay 的过去式是 laid，别和 lie（躺）搞混｜lay the table 摆餐具，lay a foundation 打基础。鸟类、龟类都用 lay eggs">lay eggs</span>.</span>
+    <span class="sentence" data-idx="29"><span class="tip" data-tip="Wildlife|野生动物｜wild 是「野生的」，life 是生命，wildlife = 野外的动植物，尤其指野生动物。wildlife workers = 保护野生动物的工作人员｜wildlife protection 野生动物保护，高考环保话题常见" data-level="超纲">Wildlife</span> workers began a <span class="tip" data-tip="programme|计划，项目｜英式拼写，美式是 program。a programme for raising black robin chicks = 一个饲养小黑知更鸟的项目｜这个词的意思不是电脑程序，而是有组织的计划。TV programme 电视节目">programme</span> for <span class="tip" data-tip="raising|饲养，养育｜raise 的意思是「使升高」，这里是「把小动物养大」。raising black robin chicks = 把小鸟养大｜raise a child 养孩子，raise money 筹钱。和 rise（自己升起）区别：raise 是主动举起，需要宾语">raising</span> black robin <span class="tip" data-tip="chicks|小鸟，雏鸟｜chick 是刚出壳的小鸡或小鸟，复数 chicks。raising black robin chicks = 养育小鸟｜想一想小鸡：chicken 是鸡，chick 是小鸡" data-level="超纲">chicks</span>.</span>
+    <span class="sentence" data-idx="30">They <span class="tip" data-tip="protect|保护｜保护眼睛是 protect your eyes。start to protect it = 开始保护它（它指地球）｜protect → protected（受保护的）→ protection（保护，名词）。protect A from B 保护 A 免受 B 的伤害。写环保作文第一高频动词">protected</span> Old Blue's eggs, helped them to <span class="tip" data-tip="hatch|孵出，孵化｜蛋里的小鸟破壳出来就是 hatch。helped them to hatch = 帮蛋孵出小鸟｜hatch 的小鸟叫 chick，二者常一起出现。高考不常考，认识就好" data-level="拓展">hatch</span>, and <span class="tip" data-tip="took care of|照顾｜take care of = 照顾，看护。took care of the chicks = 照顾那些小鸟｜take care of 同义 look after；Take care! 小心，保重。高考高频短语">took care of</span> the <span class="tip" data-tip="chicks|小鸟，雏鸟｜chick 是刚出壳的小鸡或小鸟，复数 chicks。raising black robin chicks = 养育小鸟｜想一想小鸡：chicken 是鸡，chick 是小鸡" data-level="超纲">chicks</span>.</span>
+    <span class="sentence" data-idx="31"><span class="tip" data-tip="Thanks to|多亏，幸亏｜thanks 是谢谢，Thanks to their efforts = 多亏了他们的努力｜thanks to 后面接名词，说明好结果的原因（通常是好事），因此不能说成坏结果的原因。作文感谢和说明原因很好用">Thanks to</span> their <span class="tip" data-tip="efforts|努力，付出｜effort 是花力气做某事，make an effort to do sth 努力去做某事。thanks to their efforts = 多亏他们的努力｜effort 常用复数 efforts。同一家：effortless 毫不费力的（-less 没有）。作文好用" data-level="选必">efforts</span>, there are now more than 250 black robins, and the <span class="tip" data-tip="population|数量，种群｜population 本来是「人口」：the population of China 中国人口。放到动物上，就是这一种动物的总数。the population is spreading = 数量在增长、扩散开来｜a large population 人口多">population</span> is <span class="tip" data-tip="spreading|扩散，增长｜spread 是「散开」：像把果酱抹开。the population is spreading = 黑知更鸟不再只挤在一个小岛上，慢慢扩散到各处，数量在增加｜spread 过去式还是 spread。spread the news 传播消息">spreading</span>.</span>
+    <span class="sentence" data-idx="32">To help them <span class="tip" data-tip="survive|活下来，生存｜这个词的家人：survive（动词）→ survival（名词）→ survivor（幸存者）。unable to survive = 活不下去｜survive 还可以说从灾难里活下来：survive the flood。高考阅读常出现，作文里写生存也能用" data-level="选必">survive</span>, people are <span class="tip" data-tip="restoring|修复，恢复｜re-（再）+ store（存），让东西回到原来的样子。restore their habitats = 把它们的栖息地修好｜restore 常指把坏掉的东西恢复到原状：restore old buildings 修复古建筑。高考阅读和作文常用" data-level="拓展">restoring</span> their <span class="tip" data-tip="habitats|栖息地｜动物生活的地方，比如鱼的家在水里、鸟的家在树林里。书页注释已给出：habitat n. 栖息地｜habitat 常见搭配：natural habitat 自然栖息地，lose habitat 失去栖息地。高考环保话题高频词" data-level="拓展">habitats</span> and <span class="tip" data-tip="removing|移走，清除｜re-（回去）+ move（移动），把东西移走。removing small animals = 把小动物（猫、老鼠）从岛上清走｜remove A from B 把 A 从 B 里移走。remove stains 除掉污渍">removing</span> small animals that <span class="tip" data-tip="hunt|捕猎，猎捕｜动物追着另一种动物吃叫 hunt。small animals that hunt them = 会捕食黑知更鸟的小动物｜hunt for 寻找（job hunting 找工作）。猎人 hunter" data-level="拓展">hunt</span> them, such as <span class="tip" data-tip="mice|老鼠（复数）｜mouse 是老鼠，复数不是 mouses，而是 mice。就像 man → men，foot → feet｜电脑鼠标也叫 mouse，复数 mice。cats and mice 猫和老鼠，这里说它们会吃鸟和蛋">mice</span> and cats from the islands where they live.</span>
+    <div class="translation-inline">黑知更鸟是被人类从灭绝边缘救回来的鸟类。1980 年，全世界只剩下五只黑知更鸟，它们全都住在新西兰海岸外的一个小岛上。这些鸟中，只有一只名叫 Old Blue 的雌鸟能下蛋。野生动物保护人员开始实施一个饲养黑知更鸟雏鸟的计划。他们保护 Old Blue 的蛋，帮助蛋孵化，并照顾雏鸟。多亏了他们的努力，现在黑知更鸟已经超过 250 只，种群数量也在扩大。为了帮助它们生存，人们正在修复它们的栖息地，并清除捕食它们的小动物，比如它们所在岛上的老鼠和猫。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（47个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="history" onclick="vocabClick(this.dataset.w)">history</span>
+          <span class="vocab-meaning">历史</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里是「地球的历史」，从地球诞生到现在这么长的时间<br>in history 在历史上，in the history of 在……的历史中。history 还是学校科目「历史课」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hitting" onclick="vocabClick(this.dataset.w)">hitting</span>
+          <span class="vocab-meaning">撞击，打中</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hit 是「打、撞」，hit 的 -ing 形式要双写 t。asteroids hitting the Earth = 正在撞向地球的小行星（说明是哪种 asteroids）<br>hit the road 上路，hit the target 命中目标</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sea levels" onclick="vocabClick(this.dataset.w)">level</span>
+          <span class="vocab-meaning">水平，高度</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">level 是「水平、高度」。sea level = 海平面，ground level 地面，the level of English 英语水平。<br>high level 高水平 &nbsp;·&nbsp; at the same level 在同一水平</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="entering" onclick="vocabClick(this.dataset.w)">entering</span>
+          <span class="vocab-meaning">进入</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">enter 是「进来」，enter the room 进房间。这里不是走进房间，而是「进入一个时期」：entering the sixth mass extinction = 正走进第六次大灭绝<br>entrance 入口</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Although" onclick="vocabClick(this.dataset.w)">Although</span>
+          <span class="vocab-meaning">虽然</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Although it is not unusual ..., the rate ... = 虽然……不稀奇，但……（速度让人担心）。注意：中文是「虽然……但是……」，英文 although 和 but 不能一起用，只用一个<br>高考写作转折好用，比 but 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="naturally" onclick="vocabClick(this.dataset.w)">naturally</span>
+          <span class="vocab-meaning">自然地，自然而然地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nature 是「大自然」，naturally = 靠大自然自己的力量，不是人为的。die out naturally = 自然灭绝<br>naturally 还可以表示「当然」：Naturally, he said yes。这里是第一个意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="study" onclick="vocabClick(this.dataset.w)">study</span>
+          <span class="vocab-meaning">研究</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">study 你认识是「学习」，这里是名词「研究」：a 2015 study by scientists = 科学家们 2015 年做的一项研究<br>do a study 做研究，a study shows that... 一项研究表明……。高考阅读里很常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pollution" onclick="vocabClick(this.dataset.w)">pollution</span>
+          <span class="vocab-meaning">污染</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">pollute 是「污染」（动词），pollution 是名词。air pollution 空气污染，water pollution 水污染<br>pollute → pollution → polluted（被污染的）。和环保相关的作文必备词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="including" onclick="vocabClick(this.dataset.w)">including</span>
+          <span class="vocab-meaning">包括</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">include 你要认识，including 是它的 -ing 形式，常用来举例。all other species, including animals and plants = 所有其他物种，包括动物和植物<br>注意：including 举例时，例子是整体里的一部分</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="avoided" onclick="vocabClick(this.dataset.w)">avoided</span>
+          <span class="vocab-meaning">避免</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">avoid 是「躲开、避免」。Can a sixth extinction be avoided? = 第六次灭绝能避免吗？（be avoided 是被动：被避免）<br>avoid doing sth 避免做某事（后面接 -ing，不接 to），高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="endangered" onclick="vocabClick(this.dataset.w)">endangered</span>
+          <span class="vocab-meaning">濒危的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">danger 是危险，endanger 是「使处于危险中」（en- 表示「使……」），endangered = 被置于危险中的，也就是快灭绝的。endangered species = 濒危物种<br>同一家：danger → dangerous → endanger → endangered</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protected" onclick="vocabClick(this.dataset.w)">protected</span>
+          <span class="vocab-meaning">受到保护</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect 是「保护」，可以联想 protect your eyes。areas where plants and animals can be protected = 动植物能受到保护的地方（用被动，是说「被保护」）<br>protect sb from sth 保护某人不受……伤害，protection 保护（名词）。环保作文必备</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="methods" onclick="vocabClick(this.dataset.w)">methods</span>
+          <span class="vocab-meaning">方法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">method 是做事情的办法，farming methods = 种地、养殖的方法<br>way 也是方法，method 更正式、更有系统。a method of doing sth 做某事的方法。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="planet" onclick="vocabClick(this.dataset.w)">planet</span>
+          <span class="vocab-meaning">行星，这里指地球</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">地球是太阳系里的一个行星。protect the planet = 保护地球<br>the planet that we live on = 我们生活的这颗星球。save the planet 拯救地球，是环保口号里很常见的说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protect" onclick="vocabClick(this.dataset.w)">protect</span>
+          <span class="vocab-meaning">保护</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">保护眼睛是 protect your eyes。start to protect it = 开始保护它（它指地球）<br>protect → protected（受保护的）→ protection（保护，名词）。protect A from B 保护 A 免受 B 的伤害。写环保作文第一高频动词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="coast" onclick="vocabClick(this.dataset.w)">coast</span>
+          <span class="vocab-meaning">海岸</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">off the coast of New Zealand = 在新西兰海岸外面的海里。off 在这里是「离开……不远」，小岛就在离海岸不远的海面上<br>on the coast 在海边，coastline 海岸线</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="programme" onclick="vocabClick(this.dataset.w)">programme</span>
+          <span class="vocab-meaning">计划，项目</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">英式拼写，美式是 program。a programme for raising black robin chicks = 一个饲养小黑知更鸟的项目<br>这个词的意思不是电脑程序，而是有组织的计划。TV programme 电视节目</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="raising" onclick="vocabClick(this.dataset.w)">raising</span>
+          <span class="vocab-meaning">饲养，养育</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">raise 的意思是「使升高」，这里是「把小动物养大」。raising black robin chicks = 把小鸟养大<br>raise a child 养孩子，raise money 筹钱。和 rise（自己升起）区别：raise 是主动举起，需要宾语</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="population" onclick="vocabClick(this.dataset.w)">population</span>
+          <span class="vocab-meaning">数量，种群</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">population 本来是「人口」：the population of China 中国人口。放到动物上，就是这一种动物的总数。the population is spreading = 数量在增长、扩散开来<br>a large population 人口多</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="spreading" onclick="vocabClick(this.dataset.w)">spreading</span>
+          <span class="vocab-meaning">扩散，增长</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">spread 是「散开」：像把果酱抹开。the population is spreading = 黑知更鸟不再只挤在一个小岛上，慢慢扩散到各处，数量在增加<br>spread 过去式还是 spread。spread the news 传播消息</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="removing" onclick="vocabClick(this.dataset.w)">removing</span>
+          <span class="vocab-meaning">移走，清除</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re-（回去）+ move（移动），把东西移走。removing small animals = 把小动物（猫、老鼠）从岛上清走<br>remove A from B 把 A 从 B 里移走。remove stains 除掉污渍</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mice" onclick="vocabClick(this.dataset.w)">mice</span>
+          <span class="vocab-meaning">老鼠（复数）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">mouse 是老鼠，复数不是 mouses，而是 mice。就像 man → men，foot → feet<br>电脑鼠标也叫 mouse，复数 mice。cats and mice 猫和老鼠，这里说它们会吃鸟和蛋</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Extinctions" onclick="vocabClick(this.dataset.w)">Extinctions</span>
+          <span class="vocab-meaning">物种灭绝（名词）</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">一种生物彻底没有了，一只都不剩，就是 extinction。本文的主角词，后面会反复出现<br>同一家：extinct（形容词，灭绝的）→ extinction（名词，灭绝）。die out 是它的口语说法<br>extinct species 已经灭绝的物种；高考环保话题阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="occurred" onclick="vocabClick(this.dataset.w)">occurred</span>
+          <span class="vocab-meaning">发生</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">和 happen 差不多，书面一点。which occurred 66 million years ago = 发生在六千六百万年前的<br>occur 的过去式要双写 r：occur → occurred。If a sixth extinction occurs = 如果第六次灭绝发生。高考考过 occur 和 take place 的同义替换</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dinosaurs" onclick="vocabClick(this.dataset.w)">dinosaurs</span>
+          <span class="vocab-meaning">恐龙</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">电影里的恐龙你肯定见过。the death of the dinosaurs = 恐龙的灭绝<br>这个词高考不常考，认识就好；和 extinct 搭配最常见：dinosaurs are extinct</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="varied" onclick="vocabClick(this.dataset.w)">varied</span>
+          <span class="vocab-meaning">各种各样的，有很多种的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">vary 是「变化、不同」，varied = 有很多不同的。The reasons are varied = 原因不止一种<br>同一家：vary（动词）→ varied（形容词）→ various（各种各样的）→ variety（多样性）。a variety of = 各种各样的，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="oxygen content" onclick="vocabClick(this.dataset.w)">content</span>
+          <span class="vocab-meaning">含量；内容</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">content 是「里面装着的东西」：oxygen content = 氧气含量；the content of the book = 书的内容。<br>content 还可读作形容词「满足的」，但这里是名词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rate" onclick="vocabClick(this.dataset.w)">rate</span>
+          <span class="vocab-meaning">速度，比率</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里是「速度」：the rate at which species die out = 物种灭绝的速度。rate 也可以是「比率」：birth rate 出生率，the crime rate 犯罪率<br>high rate 高比率。描述图表数据很常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="issue" onclick="vocabClick(this.dataset.w)">issue</span>
+          <span class="vocab-meaning">问题，议题</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里不是「发行」，而是「要讨论的重大问题」。scientists who have studied the issue = 研究过这个问题的科学家<br>social issues 社会问题，environmental issues 环境问题。高考阅读和作文高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="survival" onclick="vocabClick(this.dataset.w)">survival</span>
+          <span class="vocab-meaning">生存，活下来</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">survive 是「活下来」，survival 是名词。for our survival = 为了我们的生存<br>同一家：survive（动词，幸存）→ survival（名词，生存）→ survivor（幸存者，-or 表示人）。the survival of the fittest 适者生存</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="balance" onclick="vocabClick(this.dataset.w)">balance</span>
+          <span class="vocab-meaning">平衡</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">天平两边一样重就是 balance。the balance in nature between animals and plants = 大自然里动物和植物之间的平衡<br>keep a balance 保持平衡，balance between work and rest 劳逸结合。作文常用 balance between study and life</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="breathe" onclick="vocabClick(this.dataset.w)">breathe</span>
+          <span class="vocab-meaning">呼吸</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">动词，读音 /briːð/，名词 breath（气息）读 /breθ/，结尾不同。no air to breathe = 没有空气可以呼吸<br>take a deep breath 深吸一口气，breathe in 吸气，breathe out 呼气</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unable" onclick="vocabClick(this.dataset.w)">unable</span>
+          <span class="vocab-meaning">不能的，没办法的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">able 是「能」，加 un- 就是不能。be unable to do sth = 没法做某事，比 cannot 书面<br>同一家：able → ability（能力）→ unable → inability。would be unable to survive = 将无法活下去</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="survive" onclick="vocabClick(this.dataset.w)">survive</span>
+          <span class="vocab-meaning">活下来，生存</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这个词的家人：survive（动词）→ survival（名词）→ survivor（幸存者）。unable to survive = 活不下去<br>survive 还可以说从灾难里活下来：survive the flood。高考阅读常出现，作文里写生存也能用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Experts" onclick="vocabClick(this.dataset.w)">Experts</span>
+          <span class="vocab-meaning">专家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">expert 是在某方面特别懂的人，常出现在「专家说」里。experts say that... = 专家说……<br>an expert in/on sth = 某方面的专家。同义 specialist</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="significantly" onclick="vocabClick(this.dataset.w)">significantly</span>
+          <span class="vocab-meaning">显著地，大大地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">significant 是「重要的、明显的」，significantly = 变化大到一眼看得出来。significantly change the way we live = 大大改变我们的生活方式<br>significant（形容词）→ significantly（副词）→ significance（重要性）。作文描述变化时好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reduce" onclick="vocabClick(this.dataset.w)">reduce</span>
+          <span class="vocab-meaning">减少，降低</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re- 往回 + duce 带，把量往回带 = 减少。reduce pollution 减少污染，reduce the risk 降低风险<br>reduce 和 decrease 意思近，reduce 常是人主动去减少，decrease 常是自己变少。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="female" onclick="vocabClick(this.dataset.w)">female</span>
+          <span class="vocab-meaning">雌性的，女性的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">female 是女的或雌的，反义词 male（男的或雄的）。a female called Old Blue = 一只叫 Old Blue 的雌鸟<br>female 表示性别，woman 才是「女人」。高考表格题里常见 male / female</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="efforts" onclick="vocabClick(this.dataset.w)">efforts</span>
+          <span class="vocab-meaning">努力，付出</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effort 是花力气做某事，make an effort to do sth 努力去做某事。thanks to their efforts = 多亏他们的努力<br>effort 常用复数 efforts。同一家：effortless 毫不费力的（-less 没有）。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="species" onclick="vocabClick(this.dataset.w)">species</span>
+          <span class="vocab-meaning">物种，种类</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">一种动物或植物就是一个 species，比如大熊猫是一个 species，老虎是另一个。单数和复数长得一样：one species, two species，所以看到 species 别急着找 -s<br>endangered species 濒危物种（后文会遇到）。高考环保文章高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unusual" onclick="vocabClick(this.dataset.w)">unusual</span>
+          <span class="vocab-meaning">不寻常的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">usual 是「平常的」，加 un- 表示否定，就是不平常。as usual 照常，usually 通常<br>同一家：usual → unusual；un- 否定还有 unhappy、unable。not unusual = 并不少见（双重否定，语气比 common 软）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="decrease" onclick="vocabClick(this.dataset.w)">decrease</span>
+          <span class="vocab-meaning">减少，下降</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">de- 是「向下」，和 increase（增加）是一对反义词：increase 往上，decrease 往下。the decrease of ... = ……的减少<br>名词和动词长得一样，重音不同。作文描述图表的好词：a sharp decrease 急剧下降</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="solar" onclick="vocabClick(this.dataset.w)">solar</span>
+          <span class="vocab-meaning">太阳的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">太阳能板你见过吧，就是 solar panel。solar energy = 太阳能，wind and solar energy = 风能和太阳能<br>超纲词，课文先说 wind and solar，靠上下文能猜：和 wind（风）并列的清洁能源。the solar system 太阳系</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hatch" onclick="vocabClick(this.dataset.w)">hatch</span>
+          <span class="vocab-meaning">孵出，孵化</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">蛋里的小鸟破壳出来就是 hatch。helped them to hatch = 帮蛋孵出小鸟<br>hatch 的小鸟叫 chick，二者常一起出现。高考不常考，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="restoring" onclick="vocabClick(this.dataset.w)">restoring</span>
+          <span class="vocab-meaning">修复，恢复</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ store（存），让东西回到原来的样子。restore their habitats = 把它们的栖息地修好<br>restore 常指把坏掉的东西恢复到原状：restore old buildings 修复古建筑。高考阅读和作文常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="habitats" onclick="vocabClick(this.dataset.w)">habitats</span>
+          <span class="vocab-meaning">栖息地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">动物生活的地方，比如鱼的家在水里、鸟的家在树林里。书页注释已给出：habitat n. 栖息地<br>habitat 常见搭配：natural habitat 自然栖息地，lose habitat 失去栖息地。高考环保话题高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hunt" onclick="vocabClick(this.dataset.w)">hunt</span>
+          <span class="vocab-meaning">捕猎，猎捕</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">动物追着另一种动物吃叫 hunt。small animals that hunt them = 会捕食黑知更鸟的小动物<br>hunt for 寻找（job hunting 找工作）。猎人 hunter</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清每段在讲什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：说明文的「问题—原因—办法」怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是高考阅读里最常见的一类文章：先说一个大问题，再讲原因，最后给办法。读的时候可以跟着作者的路线走，问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 每一段在干什么？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段：灭绝以前发生过五次，现在是第六次。第 2 段：人类让灭绝快了 1000 倍。第 3 段：如果灭绝，我们自己也危险。第 4 段：怎么办。每段的第一句往往就是这一段的中心，高考主旨题就是把这些句子串起来。</p>
+    <p style="margin-bottom:6px;"><strong>② 作者怎么说服你？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">先摆事实（<em>over 90 percent ... are now extinct</em>），再引专家和研究（<em>According to scientists</em>、<em>A 2015 study</em>），最后才下判断（<em>It is clear that ...</em>）。看到 <em>According to ...</em>、<em>A study shows</em>，就知道后面有数据可以拿来当证据。</p>
+    <p style="margin-bottom:6px;"><strong>③ 举例子的地方是什么功能？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后的黑知更鸟（Case Study）是在回答：「真的还来得及吗？」从 1980 年只剩 5 只到现在 250 多只，说明只要行动，就有希望。高考里常问「作者举这个例子是为了什么」，答案就是：证明前面的观点。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">It is clear that ...</div><div class="writing-phrase-cn">很明显……</div><div class="writing-phrase-src">原句：<em>It is clear that human activity has negatively affected all other species on Earth.</em></div><div class="writing-phrase-use">作文套用：It is clear that <em>reading helps us learn English</em>. 先亮观点，再展开，作文里表达看法很稳。</div></div><div class="writing-phrase"><div class="writing-phrase-en">take steps to do sth</div><div class="writing-phrase-cn">采取措施做某事</div><div class="writing-phrase-src">原句：<em>we need to take steps to save endangered species</em></div><div class="writing-phrase-use">作文套用：We should <em>take steps to</em> reduce waste in our school. 建议信和倡议书里，比 do something 好看得多。</div></div><div class="writing-phrase"><div class="writing-phrase-en">depend on</div><div class="writing-phrase-cn">依靠，取决于</div><div class="writing-phrase-src">原句：<em>Our world and our lives depend on the balance in nature between animals and plants.</em></div><div class="writing-phrase-use">作文套用：Our health <em>depends on</em> what we eat and how we sleep. 说明「离不开」什么，很实用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Thanks to ...</div><div class="writing-phrase-cn">多亏了……</div><div class="writing-phrase-src">原句：<em>Thanks to their efforts, there are now more than 250 black robins</em></div><div class="writing-phrase-use">作文套用：<em>Thanks to</em> my teacher's help, I made great progress. 写感谢信或说明好结果的原因都能用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Although ..., ...</div><div class="writing-phrase-cn">虽然……但是……</div><div class="writing-phrase-src">原句：<em>Although it is not unusual for species to die out naturally, the rate ... is cause for concern.</em></div><div class="writing-phrase-use">作文套用：<em>Although</em> it was raining, we still went to the park. 注意只用一个连接词，别写 Although ... but。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In short, ...</div><div class="writing-phrase-cn">总之，……</div><div class="writing-phrase-src">原句：<em>In short, if we want to survive, we need to stop destroying the planet that we live on and start to protect it.</em></div><div class="writing-phrase-use">作文套用：<em>In short</em>, we should take action now. 放在结尾，把全文压成一句话。</div></div><div class="writing-phrase"><div class="writing-phrase-en">such as ...</div><div class="writing-phrase-cn">比如……</div><div class="writing-phrase-src">原句：<em>cleaner, more natural sources of energy, such as wind and solar energy</em></div><div class="writing-phrase-use">作文套用：I like outdoor activities, <em>such as</em> hiking and cycling. 举例子，让句子更具体。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">In fact</span><span class="conn-item">Although</span><span class="conn-item">According to</span><span class="conn-item">Of course</span><span class="conn-item">For example</span><span class="conn-item">In short</span><span class="conn-item">Thanks to</span><span class="conn-item">such as</span><div class="conn-note">In fact 引出更有力的事实，Of course 先承认一点，For example 举例，In short 总结。作文里用它们把意思一层一层搭起来</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Extinctions, where entire species are wiped out, are not unusual in our Earth's history.",
+  "In fact, over 90 percent of all species that ever lived are now extinct.",
+  "In the last 500 million years, there have been five times when life on Earth has almost ended.",
+  "These include the third mass extinction, known as the “Great Dying”, which killed 90% to 96% of all species.",
+  "And the fifth event, which occurred 66 million years ago, caused the death of the dinosaurs.",
+  "The reasons for extinctions are varied.",
+  "According to scientists, they include volcanic eruptions, asteroids hitting the Earth from space, changes in sea levels, the decrease of the oxygen content of the sea and global warming.",
+  "Many scientists say we are now entering the Earth's sixth mass extinction.",
+  "This time, human activity will be to blame.",
+  "Although it is not unusual for species to die out naturally, the rate at which this is now happening is cause for concern.",
+  "A 2015 study by scientists who were based at Brown University and Duke University in the US, looked at how quickly species die out due to natural causes, that is, the “background extinction rate”.",
+  "They found that human activity is causing species to die out 1,000 times faster than normal.",
+  "There is a long list of reasons why so many species are dying out: air and water pollution, forests being destroyed, factory farming and overfishing.",
+  "It is clear that human activity has negatively affected all other species on Earth, including animals and plants.",
+  "If a sixth mass extinction occurs, scientists who have studied the issue believe that up to three quarters of all species on Earth could die out.",
+  "Of course, as we humans depend on so many species for our survival, we would also be at risk of dying out.",
+  "Our world and our lives depend on the balance in nature between animals and plants.",
+  "Without forests, we would have no air to breathe, and without clean water we would be unable to survive.",
+  "Can a sixth extinction be avoided?",
+  "Experts say that it is not yet too late, if we take action now.",
+  "This would mean we have to significantly change the way we live.",
+  "For example, we need to take steps to save endangered species, including setting up special areas where plants and animals can be protected.",
+  "We need to change how we work and travel by using cleaner, more natural sources of energy, such as wind and solar energy.",
+  "We also need to improve our farming methods to reduce water, air and land pollution.",
+  "In short, if we want to survive, we need to stop destroying the planet that we live on and start to protect it.",
+  "Black robins are the birds that humans saved from extinction.",
+  "In 1980, there were only five black robins left in the world.",
+  "They all lived on a small island off the coast of New Zealand.",
+  "Only one of those birds, a female called Old Blue, was able to lay eggs.",
+  "Wildlife workers began a programme for raising black robin chicks.",
+  "They protected Old Blue's eggs, helped them to hatch, and took care of the chicks.",
+  "Thanks to their efforts, there are now more than 250 black robins, and the population is spreading.",
+  "To help them survive, people are restoring their habitats and removing small animals that hunt them, such as mice and cats from the islands where they live."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X1U3L1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi1_x1u3l1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi1_x1u3l1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi1_x1u3l1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

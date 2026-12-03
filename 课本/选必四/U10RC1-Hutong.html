@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必四 · Unit 10 · Hutong</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必四 · Unit 10 · Hutong</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第四册 · Unit 10 Connections · 拓展阅读 1</div>
+  <div class="passage-subtitle">Hutong</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">Every year thousands of tourists <span class="tip" data-tip="flock|成群结队地去｜flock 本来是「一群鸟/一群羊」。thousands of tourists flock to China = 成千上万的游客像一群鸟一样涌向中国｜flock to + 地方 = 蜂拥而至，常和 tourists, fans 搭配（作文写景点人多：Tourists flock to the Great Wall.）" data-level="超纲">flock</span> to China.</span>
+    <span class="sentence complex" data-idx="1">They come to see the <span class="tip" data-tip="grand sights|壮观的景色｜grand 是「宏大的、壮丽的」，a grand building 宏伟的建筑。sight 是「看到的东西」，sights = 景点、名胜。the grand sights of ... = ……的壮丽景观｜see the sights 观光，sightseeing 观光（sight + see）" data-level="拓展">grand sights</span> of <span class="tip" data-tip="the Great Wall|长城｜中国最有名的古代建筑之一" data-pn="1">the Great Wall</span> and <span class="tip" data-tip="the Forbidden City|紫禁城，北京故宫｜明清两代皇帝住的皇宫，在北京城中心。forbid 是「禁止」，Forbidden = 被禁止进入的" data-pn="1" data-level="超纲">the Forbidden City</span>, but often it is the hutongs that leave <span class="tip" data-tip="the strongest impression|最深的印象｜impress 是「使……印象深刻」，impression 是名词，印象。leave a strong impression on sb = 给某人留下很深的印象｜first impression 第一印象，make a good impression 给人留下好印象（面试、作文都爱用）。同一家：impress → impression → impressive 令人印象深刻的" data-level="选必">the strongest impression</span>, as they offer travellers a <span class="tip" data-tip="rare|难得的，稀少的｜很少见、不常有。a rare view = 难得一见的景象。It is rare to see snow here. 这儿难得下雪｜rare 的反面：common（常见的）。作文夸东西独特：a rare chance 难得的机会" data-level="拓展">rare</span> view into Beijing’s past.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">游客来看什么</span><span class="sb-core">They come to see the grand sights of the Great Wall and the Forbidden City,</span> <span class="sb-chip sb-core-chip">重点来了</span><span class="sb-core">but often it is the hutongs that leave the strongest impression,</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">as they offer travellers a rare view into Beijing’s past.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They come to see the grand sights of the Great Wall and the Forbidden City</em><span class="arrow">→</span>他们来看长城和紫禁城这些名胜</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but often it is the hutongs that leave the strongest impression</em><span class="arrow">→</span>but 后面才是重点：往往是胡同留给他们最深的印象</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as they offer travellers a rare view into Beijing’s past</em><span class="arrow">→</span>最后看原因：胡同让旅行者看到北京难得一见的过去</div></div></div><div class="sb-tip">💡 It is ... that ... 是把重点夹在中间强调：it is the hutongs that ... = 真正怎么样的，是胡同。看到 but，先想「作者真正要说的在 but 后面」。</div></div>
+    <div class="analysis" id="analysis-1"><p>这句话很长，但主干很简单：它们来看长城、紫禁城这些壮观的景点，可是往往是胡同留给他们最深的印象。but 前面是「游客来干什么」，but 后面才是重点。</p><p>最后 as 开头那一段是在说原因：因为胡同给旅行者们看到了北京难得一见的过去。先抓 but 前后两件事，最后再看原因。</p></div>
+    <span class="sentence complex" data-idx="2">Hutongs — the many little <span class="tip" data-tip="alleys|小巷，胡同｜street 是街，alley 就是比街更窄的小路，两边是墙或房子。后面的 hutong 就是北京的 alley｜超纲词，靠上下文猜：the many little alleys，就是很多的小巷" data-level="超纲">alleys</span> that connect the <span class="tip" data-tip="rectangular|长方形的｜rectangle 是长方形（和 square 正方形对着说），加 -ar 变形容词。rectangular courtyards = 长方形的院子｜超纲词，认识就好" data-level="超纲">rectangular</span> <span class="tip" data-tip="courtyards|庭院，院子｜court 是「院子」，yard 你认识（院子、码）。courtyard = 被房子围起来的院子，北京的四合院就是 courtyard house｜课本脚注：courtyard n. 庭院" data-level="超纲">courtyards</span> of <span class="tip" data-tip="traditional|传统的｜tradition 是「传统」，加 -al 变形容词。traditional houses = 传统房屋，traditional Chinese medicine 中医｜同一家：tradition → traditional。高考话题（传统文化）常用">traditional</span> houses — are <span class="tip" data-tip="a feature of|……的特色｜feature 是「特点」，说一个东西最有代表性的地方。be a feature of = 是……的一大特色。a feature of ancient Chinese architecture = 中国古建筑的特色｜作文好用：The main feature of ... is ..." data-level="选必">a feature of</span> <span class="tip" data-tip="ancient|古代的，古老的｜ancient China 古代中国，ancient city 古城。比 old 更古老、更有历史味｜ancient 说的是「很久很久以前」；和 modern（现代的）正好对着，课文最后一句 ancient yet modern 就用了这对反义词">ancient</span> Chinese <span class="tip" data-tip="architecture|建筑，建筑风格｜architect 是「建筑师」，architecture 是建筑这门学问，也指建筑的风格。ancient Chinese architecture = 中国古代建筑｜课本脚注：architecture n. 建筑（不用 building，building 是一栋具体的楼）" data-level="超纲">architecture</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">说的是什么</span><span class="sb-core">Hutongs</span> <span class="sb-chip sb-ins-chip">括号解释 · 先跳过</span><span class="sb-ins">— the many little alleys that connect the rectangular courtyards of traditional houses —</span> <span class="sb-chip sb-core-chip">它是什么</span><span class="sb-core">are a feature of ancient Chinese architecture.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Hutongs ... are a feature of ancient Chinese architecture</em><span class="arrow">→</span>胡同是中国古建筑的特色</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the many little alleys that connect the rectangular courtyards of traditional houses</em><span class="arrow">→</span>回头看破折号里：胡同就是连着传统房屋长方形院子的许多小巷</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that connect the rectangular courtyards</em><span class="arrow">→</span>that 后面说这些小巷的作用：把院子连起来</div></div></div><div class="sb-tip">💡 两个破折号 — — 夹着的部分，就像括号，是在解释前面那个词。读不懂的时候，先把它跳过去，找主语和谓语。</div></div>
+    <div class="analysis" id="analysis-2"><p>开头 Hutongs，后面一长串破折号之间的内容，是在解释什么是 hutongs：连着那些长方形院子的许多小巷。你可以把破折号中间想成括号，先跳过去。</p><p>跳过之后，主干就出来了：Hutongs are a feature of ancient Chinese architecture，胡同是中国古建筑的一大特色。</p></div>
+    <span class="sentence" data-idx="3"><span class="tip" data-tip="Nowadays|如今，现在｜now + a + days：如今的日子里。和过去对着说：In the past ..., but nowadays ...｜作文对比今昔常用：Nowadays, more and more people ..." data-level="选必">Nowadays</span>, the word “hutong” <span class="tip" data-tip="has come to mean|已经变成……的意思｜come to + 动词 = 渐渐变成。has come to mean = 意思渐渐变成了。词义变化用它：The word has come to mean more than just ...｜come to do sth 还有「开始（渐渐）做」：I have come to like it. 我渐渐喜欢上了">has come to mean</span> more than just the alleys that connect the <span class="tip" data-tip="courtyards|庭院，院子｜court 是「院子」，yard 你认识（院子、码）。courtyard = 被房子围起来的院子，北京的四合院就是 courtyard house｜课本脚注：courtyard n. 庭院" data-level="超纲">courtyards</span>.</span>
+    <span class="sentence" data-idx="4">It also <span class="tip" data-tip="refers to|指的是，涉及｜refer to = 指向、指的是。It also refers to the courtyards = 它也指院子本身｜refer to 还能是「参考、查阅」：refer to a dictionary 查词典（高考常考）" data-level="选必">refers to</span> the <span class="tip" data-tip="courtyards|庭院，院子｜court 是「院子」，yard 你认识（院子、码）。courtyard = 被房子围起来的院子，北京的四合院就是 courtyard house｜课本脚注：courtyard n. 庭院" data-level="超纲">courtyards</span> themselves and even to the <span class="tip" data-tip="communities|社区，群体｜词根 common（共同的）：住在一起、有共同点的人，就是 community。the communities that live there = 住在那里的人群｜同一家：common → community → communities（复数）。community 常指邻里关系">communities</span> that live there.</span>
+    <div class="translation-inline">每年都有成千上万的游客涌向中国。他们来看长城、紫禁城这样壮观的景点，但给他们留下最深印象的，往往是胡同，因为胡同让旅行者得以一窥北京难得一见的过去。胡同，就是连接传统房屋中那些长方形院子的许多小巷，是中国古代建筑的一大特色。如今，“胡同”这个词的意思已经不只是连接院子的小巷了，它也指院子本身，甚至指住在那里的社区。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">游客来看什么</span><span class="sb-core">They come to see the grand sights of the Great Wall and the Forbidden City,</span> <span class="sb-chip sb-core-chip">重点来了</span><span class="sb-core">but often it is the hutongs that leave the strongest impression,</span> <span class="sb-chip sb-rest-chip">原因</span><span class="sb-rest">as they offer travellers a rare view into Beijing’s past.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They come to see the grand sights of the Great Wall and the Forbidden City</em><span class="arrow">→</span>他们来看长城和紫禁城这些名胜</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but often it is the hutongs that leave the strongest impression</em><span class="arrow">→</span>but 后面才是重点：往往是胡同留给他们最深的印象</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as they offer travellers a rare view into Beijing’s past</em><span class="arrow">→</span>最后看原因：胡同让旅行者看到北京难得一见的过去</div></div></div><div class="sb-tip">💡 It is ... that ... 是把重点夹在中间强调：it is the hutongs that ... = 真正怎么样的，是胡同。看到 but，先想「作者真正要说的在 but 后面」。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">说的是什么</span><span class="sb-core">Hutongs</span> <span class="sb-chip sb-ins-chip">括号解释 · 先跳过</span><span class="sb-ins">— the many little alleys that connect the rectangular courtyards of traditional houses —</span> <span class="sb-chip sb-core-chip">它是什么</span><span class="sb-core">are a feature of ancient Chinese architecture.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Hutongs ... are a feature of ancient Chinese architecture</em><span class="arrow">→</span>胡同是中国古建筑的特色</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the many little alleys that connect the rectangular courtyards of traditional houses</em><span class="arrow">→</span>回头看破折号里：胡同就是连着传统房屋长方形院子的许多小巷</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that connect the rectangular courtyards</em><span class="arrow">→</span>that 后面说这些小巷的作用：把院子连起来</div></div></div><div class="sb-tip">💡 两个破折号 — — 夹着的部分，就像括号，是在解释前面那个词。读不懂的时候，先把它跳过去，找主语和谓语。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="5"><span class="tip" data-tip="The majority of|大多数……｜major 是「主要的、大的」，majority = 大的那一部分 = 多数。The majority of hutongs = 大多数胡同｜后面接复数名词，谓语用复数：The majority of students are ...（高考常考）。反义：minority 少数" data-level="选必">The majority of</span> Beijing’s hutongs were built between the 13th and 19th centuries during the <span class="tip" data-tip="Yuan, Ming and Qing Dynasties|元、明、清三个朝代｜元朝约 1271–1368 年，明朝 1368–1644 年，清朝 1644–1912 年。dynasty 是「朝代」，同一个家族接着当皇帝的一段历史" data-pn="1" data-level="超纲">Yuan, Ming and Qing Dynasties</span>.</span>
+    <span class="sentence" data-idx="6">To help them keep control over the city, the <span class="tip" data-tip="Emperors|皇帝（复数）｜emperor 是皇帝，empire 是帝国，也是一家：emperor 管 empire。The Emperor 大写，指当时的那位皇帝｜Emperors 复数：一代又一代皇帝" data-level="拓展">Emperors</span> <span class="tip" data-tip="arranged|安排，布置｜arrange 是把东西「摆好、排好」：arrange flowers 插花，arrange a meeting 安排会议。arranged areas in neat blocks = 把各个区域整整齐齐地划分成一块一块｜同一家：arrange → arrangement（安排）。作文：arrange a trip" data-level="选必">arranged</span> different areas of Beijing in <span class="tip" data-tip="neat blocks|整齐的街区｜neat 是「整齐的、干净利落的」，a neat room 整洁的房间。block 是「街区」，也是「一大块」。neat blocks of houses = 排得方方正正的一块一块房子｜blocks：two blocks away 隔两个街区" data-level="选必">neat blocks</span> of houses built around <span class="tip" data-tip="courtyards|庭院，院子｜court 是「院子」，yard 你认识（院子、码）。courtyard = 被房子围起来的院子，北京的四合院就是 courtyard house｜课本脚注：courtyard n. 庭院" data-level="超纲">courtyards</span>.</span>
+    <span class="sentence complex" data-idx="7">They were then able to place <span class="tip" data-tip="guards|卫兵，守卫｜guard 是看守的人，也是「守卫」。place guards = 安排守卫站岗。也可以是动词：guard the door 守住门｜bodyguard 保镖（body + guard）">guards</span> at the <span class="tip" data-tip="entrances|入口｜enter 是「进入」，entrance = 进去的口。entrance 反义是 exit（出口）。at the entrances of hutongs = 在胡同口｜同一家：enter → entrance。entrance exam 入学考试">entrances</span> of hutongs, which made it easier to <span class="tip" data-tip="keep an eye on|留意，看着｜把一只眼睛一直放在上面，就是盯着、照看。keep an eye on people's movements = 留意人们的行动｜Keep an eye on my bag. 帮我看一下包。高考作文好用，比 watch 更生活化">keep an eye on</span> people’s <span class="tip" data-tip="movements|行动，活动｜move 是「动」，movement 是动作、行踪。people's movements = 人们的来来去去｜movement 还可以是「运动」（一场社会运动）、「动作」（hand movements）">movements</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">能做什么</span><span class="sb-core">They were then able to place guards at the entrances of hutongs,</span> <span class="sb-chip sb-rest-chip">带来什么结果</span><span class="sb-rest">which made it easier to keep an eye on people’s movements.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They were then able to place guards at the entrances of hutongs</em><span class="arrow">→</span>皇帝们能在胡同口安排守卫</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which made it easier</em><span class="arrow">→</span>which 指前面这整件事：这件事让事情变得更容易</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to keep an eye on people’s movements</em><span class="arrow">→</span>容易什么：盯着人们的行动</div></div></div><div class="sb-tip">💡 逗号 + which，which 常常指前面「整件事」，意思是「这一点……」。made it easier to ... 里 it 先占位，真正的内容在 to 后面。</div></div>
+    <div class="analysis" id="analysis-7"><p>这句话先说皇帝们能做什么：They were then able to place guards at the entrances of hutongs，这样就能在胡同口安排守卫。逗号后面 which made it easier to keep an eye on people's movements，which 指的是前面「在胡同口安排守卫」这整件事。</p><p>意思是：这么做让他们更容易监视人们的行动。it 先占位，真正的内容是后面 to keep an eye on people's movements。</p></div>
+    <span class="sentence" data-idx="8">The Emperor’s home, <span class="tip" data-tip="the Forbidden City|紫禁城，北京故宫｜明清两代皇帝住的皇宫，在北京城中心。forbid 是「禁止」，Forbidden = 被禁止进入的" data-pn="1" data-level="超纲">the Forbidden City</span>, was in the <span class="tip" data-tip="centre|中心｜英式拼写，美式拼 center。in the centre of Beijing = 在北京中心｜centre 的同一家：central 中心的，city centre 市中心">centre</span> of Beijing and the homes of the <span class="tip" data-tip="nobles|贵族｜noble 是「高贵的」，the nobles = 贵族们。the homes of the nobles = 贵族的住宅｜noble 也能形容人品：a noble spirit 高尚的精神。超纲词，认识就好" data-level="拓展">nobles</span> and <span class="tip" data-tip="wealthy|富有的｜wealth 是「财富」，加 -y 变形容词。wealthy citizens = 有钱的市民｜和 rich 差不多，wealthy 更书面，说的是「资产多、有钱有势」。同一家：wealth → wealthy。反义词 poor" data-level="超纲">wealthy</span> <span class="tip" data-tip="citizens|市民，公民｜city（城市）+ -zen：住在城里的人。citizen = 市民，也是「公民」。ordinary citizens = 普通老百姓｜同一家：city → citizen。作文常用：a good citizen 一个好公民" data-level="拓展">citizens</span> were in the hutongs closest to <span class="tip" data-tip="the royal palace|皇宫｜palace 是宫殿，royal 是「王室的、皇家的」。the royal palace = 皇家的宫殿 = 紫禁城｜royal family 王室，Royal Palace 王宫" data-level="拓展">the royal palace</span>.</span>
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="Ordinary|普通的｜order 是「次序」，ordinary 是「按常规的」= 平平常常的。ordinary citizens = 普通市民｜反义：extraordinary 非凡的（extra = 超出）。ordinary people 普通人，作文常用" data-level="选必">Ordinary</span> <span class="tip" data-tip="citizens|市民，公民｜city（城市）+ -zen：住在城里的人。citizen = 市民，也是「公民」。ordinary citizens = 普通老百姓｜同一家：city → citizen。作文常用：a good citizen 一个好公民" data-level="拓展">citizens</span> lived in the hutongs <span class="tip" data-tip="further away|更远的地方｜far（远）的比较级 further。the hutongs further away = 更远处的胡同｜further 还可以指「进一步」：further study 深造。句子里和 closest to（离……最近）刚好成对" data-level="选必">further away</span>.</span>
+    <div class="translation-inline">北京的大多数胡同建于13世纪到19世纪之间，也就是元、明、清三个朝代。为了帮助自己控制这座城市，皇帝们把北京的不同区域划分成整齐的街区，房子都围着院子而建。这样他们就能在胡同口安排守卫，更容易留意人们的行动。皇帝的住所紫禁城位于北京中心，贵族和富有市民的住宅就在离皇宫最近的胡同里。普通市民则住在更远的胡同里。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">能做什么</span><span class="sb-core">They were then able to place guards at the entrances of hutongs,</span> <span class="sb-chip sb-rest-chip">带来什么结果</span><span class="sb-rest">which made it easier to keep an eye on people’s movements.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They were then able to place guards at the entrances of hutongs</em><span class="arrow">→</span>皇帝们能在胡同口安排守卫</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which made it easier</em><span class="arrow">→</span>which 指前面这整件事：这件事让事情变得更容易</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to keep an eye on people’s movements</em><span class="arrow">→</span>容易什么：盯着人们的行动</div></div></div><div class="sb-tip">💡 逗号 + which，which 常常指前面「整件事」，意思是「这一点……」。made it easier to ... 里 it 先占位，真正的内容在 to 后面。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="10">By connecting people’s homes, the hutongs in fact connected people’s lives, whether the lives of the rich or the lives of the <span class="tip" data-tip="Ordinary|普通的｜order 是「次序」，ordinary 是「按常规的」= 平平常常的。ordinary citizens = 普通市民｜反义：extraordinary 非凡的（extra = 超出）。ordinary people 普通人，作文常用" data-level="选必">ordinary</span> <span class="tip" data-tip="citizens|市民，公民｜city（城市）+ -zen：住在城里的人。citizen = 市民，也是「公民」。ordinary citizens = 普通老百姓｜同一家：city → citizen。作文常用：a good citizen 一个好公民" data-level="拓展">citizens</span>.</span>
+    <span class="sentence" data-idx="11">Because the houses were built facing each other around <span class="tip" data-tip="courtyards|庭院，院子｜court 是「院子」，yard 你认识（院子、码）。courtyard = 被房子围起来的院子，北京的四合院就是 courtyard house｜课本脚注：courtyard n. 庭院" data-level="超纲">courtyards</span>, the families who lived there were an important part of each other’s lives.</span>
+    <span class="sentence complex" data-idx="12">They <span class="tip" data-tip="supported each other|互相帮助｜support 平时是「支持」，这里是在有需要时伸手帮忙。support each other = 互相扶持｜each other 互相：help each other, learn from each other（作文好用）">supported each other</span> when help was needed and shared <span class="tip" data-tip="joy and sorrow|喜怒哀乐里的喜和悲｜joy 是「高兴」，sorrow 是「悲伤」。share the joy and sorrow = 同甘共苦，有高兴的事大家一起乐，有难过的事大家一起扛｜sorrow 同义 sadness，sorry 是同一个词根（对不起，难过）" data-level="拓展">the joy and sorrow</span> of everyday life, <span class="tip" data-tip="no doubt|无疑，想必｜doubt 是「怀疑」，no doubt = 没有怀疑 = 想必、肯定。They shared recipes, no doubt ... = 他们大概会分享菜谱……｜There is no doubt that ... 毫无疑问……（高考常考）">no doubt</span> sharing <span class="tip" data-tip="recipes|食谱，做菜的方法｜recipe = 一道菜怎么做的步骤。sharing recipes = 你教我做个菜，我教你做个菜｜a recipe for success 成功的秘诀（作文好用的比喻）" data-level="拓展">recipes</span>, borrowing <span class="tip" data-tip="mops|拖把｜拖地的那个东西。borrowing mops = 向邻居借拖把｜超纲词，靠上下文猜：和 sharing recipes（分享菜谱）并列，都是邻里间借东西、互相帮忙的小事" data-level="超纲">mops</span>, and <span class="tip" data-tip="burning|烧，点燃｜burn 是「烧」：burn wood 烧柴。burning fragrant incense = 点着香｜burn 还有「烧伤」：burn one's hand。这里是一缕一缕烧着的画面">burning</span> <span class="tip" data-tip="fragrant|香的，芳香的｜fragrance 是香味，加 -ant 变形容词。fragrant incense = 好闻的香｜近义：sweet-smelling。超纲词，认识就好；写花香、饭香时比 nice smell 高级" data-level="超纲">fragrant</span> <span class="tip" data-tip="incense|香（点着的香）｜课本脚注：incense n. 香。一根小棍点着后冒出香气，拜神、祭祖或让屋子好闻时用。超纲词，认识就好" data-level="超纲">incense</span> together.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">互相帮忙</span><span class="sb-core">They supported each other when help was needed</span> <span class="sb-chip sb-core-chip">一起过日子</span><span class="sb-core">and shared the joy and sorrow of everyday life,</span> <span class="sb-chip sb-rest-chip">举例：小事</span><span class="sb-rest">no doubt sharing recipes, borrowing mops, and burning fragrant incense together.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>They supported each other when help was needed</em><span class="arrow">→</span>先读第一件事：需要帮忙的时候互相帮</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and shared the joy and sorrow of everyday life</em><span class="arrow">→</span>and 后面第二件事：分享日常生活的喜与悲</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>no doubt sharing recipes, borrowing mops, and burning fragrant incense together</em><span class="arrow">→</span>最后是举例：想必是分享菜谱、借拖把、一起烧香</div></div></div><div class="sb-tip">💡 一句话里 and 连着两个动作时，先把它们并排看：supported ... and shared ...。逗号后面 -ing 一串（sharing, borrowing, burning）是在举例说明这些动作具体是什么。</div></div>
+    <div class="analysis" id="analysis-12"><p>这句话是一串动作：They supported each other，他们互相帮助；supported 和 shared 并列，shared the joy and sorrow of everyday life，一起分享日常生活里的喜和悲。</p><p>逗号后面 no doubt 开头那一段，是在举例：想必是分享菜谱、借拖把、一起烧香这样的小事。读到 no doubt，就知道后面是在「想象他们大概做些什么」。</p></div>
+    <span class="sentence" data-idx="13">Because of the hutongs, <span class="tip" data-tip="courtyards|庭院，院子｜court 是「院子」，yard 你认识（院子、码）。courtyard = 被房子围起来的院子，北京的四合院就是 courtyard house｜课本脚注：courtyard n. 庭院" data-level="超纲">courtyards</span> were <span class="tip" data-tip="joined together|连接在一起｜join 是「加入、连接」。joined together = 一个连一个地连在一起｜join in 参加，join hands 手拉手。这里说的是院子一个接一个，连成了一大片">joined together</span> for miles around creating <span class="tip" data-tip="a network of|一张……网｜net 是网，work 是工作。network = 像渔网那样互相连着的一整张网。a network of people = 一张人和人组成的关系网｜transport network 交通网，social network 社交网络" data-level="拓展">a network of</span> people working, playing and living together — a real community.</span>
+    <div class="translation-inline">通过连接人们的家，胡同其实也连接了人们的生活，不论是富人的生活，还是普通市民的生活。因为房子都围着院子相对而建，住在那里的家庭成了彼此生活中重要的一部分。需要帮助时他们互相扶持，也一同分享日常生活中的悲喜，想必也会一起分享菜谱、借拖把、点着香。因为有了胡同，方圆数英里的院子连在一起，形成了一张由人们一起工作、玩耍、生活组成的网络，一个真正的社区。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">互相帮忙</span><span class="sb-core">They supported each other when help was needed</span> <span class="sb-chip sb-core-chip">一起过日子</span><span class="sb-core">and shared the joy and sorrow of everyday life,</span> <span class="sb-chip sb-rest-chip">举例：小事</span><span class="sb-rest">no doubt sharing recipes, borrowing mops, and burning fragrant incense together.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>They supported each other when help was needed</em><span class="arrow">→</span>先读第一件事：需要帮忙的时候互相帮</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and shared the joy and sorrow of everyday life</em><span class="arrow">→</span>and 后面第二件事：分享日常生活的喜与悲</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>no doubt sharing recipes, borrowing mops, and burning fragrant incense together</em><span class="arrow">→</span>最后是举例：想必是分享菜谱、借拖把、一起烧香</div></div></div><div class="sb-tip">💡 一句话里 and 连着两个动作时，先把它们并排看：supported ... and shared ...。逗号后面 -ing 一串（sharing, borrowing, burning）是在举例说明这些动作具体是什么。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="14">Towards the end of the Qing Dynasty, the <span class="tip" data-tip="conditions|状况，条件｜condition 本来是「条件」，这里是「情况、状态」：living conditions 生活条件，weather conditions 天气情况。the conditions in hutongs = 胡同里的居住状况｜高考常考：on condition that 条件是……">conditions</span> in Beijing’s hutongs <span class="tip" data-tip="went down|下降，变差｜go down 就是往下走：价格 go down 降了，质量 go down 就变差了。the conditions went down = 状况变差了｜反义 go up 上涨、变好。作文好用：The quality of life went down.">went down</span> as the <span class="tip" data-tip="political situation|政治局势｜politics 是政治，political 是「政治上的」，situation 是「形势」。the political situation = 当时的政治局面｜同一家：politics → political → politician 政治家" data-level="拓展">political situation</span> <span class="tip" data-tip="cast a dark cloud on|给……蒙上阴影｜cast 平时是「扔、投」，cast a shadow = 投下阴影。dark cloud = 乌云。cast a dark cloud on = 让……笼罩上乌云 = 带来坏影响｜cast a cloud over 同义，常用来比喻坏事破坏了好气氛" data-level="拓展">cast a dark cloud on</span> China’s <span class="tip" data-tip="economy|经济｜economic 是「经济的」，economy 是名词。China's economy = 中国的经济｜同一家：economy → economic。作文常用：develop the economy 发展经济，the world economy 世界经济" data-level="拓展">economy</span>.</span>
+    <span class="sentence" data-idx="15">Many new hutongs were quickly built to <span class="tip" data-tip="house|给……提供住处，容纳｜house 平时是名词「房子」，这里当动词：to house the increasing population = 让增加的人口有地方住｜The new hall can house 1,000 people. 这个大厅能容纳一千人。高考的一词多义">house</span> the <span class="tip" data-tip="increasing|不断增加的｜increase 是「增加」，increasing = 一直在往上涨的。the increasing population = 越来越多的人口｜increase 名词动词同形：an increase in population 人口增加（作文常用：an increasing number of 越来越多的）">increasing</span> population but these were <span class="tip" data-tip="poorly made|做得差的，质量差｜poor 是「差的、穷的」，加 -ly 变副词，poorly made = 做得很差。these were poorly made = 这些（新胡同）建得不好｜poorly 还有「身体不好」：feel poorly。和 well made（做得好）正好相反">poorly made</span>.</span>
+    <span class="sentence" data-idx="16">The <span class="tip" data-tip="turning point|转折点｜turn 是「转」，point 是「点」：事情开始转向的那一点。The turning point came when ... = 转机出现在……的时候｜作文好用：It was a turning point in my life. 那是我人生的转折点">turning point</span> came when the People’s Republic of China <span class="tip" data-tip="was set up|成立，建立｜set up = 把一个东西「立起来」：set up a tent 搭帐篷，set up a company 开公司。was set up = 被成立了｜高考短语动词：set up a club 成立俱乐部">was set up</span>.</span>
+    <span class="sentence" data-idx="17"><span class="tip" data-tip="conditions|状况，条件｜condition 本来是「条件」，这里是「情况、状态」：living conditions 生活条件，weather conditions 天气情况。the conditions in hutongs = 胡同里的居住状况｜高考常考：on condition that 条件是……">Conditions</span> were <span class="tip" data-tip="improved|改善，改进｜improve 是「变得更好、使更好」。Conditions were improved = 条件被改善了｜improve my English 提高英语，同一家：improve → improvement 改进。作文里万能动词" data-level="选必">improved</span> <span class="tip" data-tip="a great deal|很多，大大地｜a great deal = 很多（deal 在这里是「量」）。improved a great deal = 大大改善了｜a great deal of + 不可数名词 = 大量的……：a great deal of time（作文好用，比 a lot 高级）">a great deal</span> and the government <span class="tip" data-tip="undertook|承担，着手做｜under（下面）+ take（拿）：把担子拿到自己肩上。undertake 过去式 undertook。the government undertook the preservation = 政府承担起了保护的工作｜undertake a task 承担一项任务，超纲词，认识就好">undertook</span> the <span class="tip" data-tip="preservation|保护，保存｜preserve 是「保护、保存」，preservation 是名词。the preservation of the oldest hutongs = 对最古老胡同的保护｜同一家：preserve → preservation。作文话题：the preservation of cultural heritage 文化遗产的保护" data-level="拓展">preservation</span> of many of the oldest hutongs.</span>
+    <div class="translation-inline">清朝末年，随着政治局势给中国经济蒙上一层阴影，北京胡同的状况变差了。为了给不断增加的人口提供住处，许多新胡同很快建了起来，但建得很粗糙。转折点出现在中华人民共和国成立之时。状况大大改善，政府还承担起了保护许多最古老胡同的工作。</div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="18">Hutongs are still an important part of Beijing’s life and it is not <span class="tip" data-tip="surprising|令人惊讶的｜surprise 是「使吃惊」，surprising 说的是事情令人吃惊。it is not surprising that ... = 不奇怪……，当然……｜surprising 说事，surprised 说人：I am surprised. 我很吃惊（高考常考）">surprising</span> that tourists love the hutongs.</span>
+    <span class="sentence complex" data-idx="19">They can walk up <span class="tip" data-tip="Sanmiao Street|三庙街，北京的一条老街｜课文里说它有大约九百年的历史" data-pn="1" data-level="超纲">Sanmiao Street</span>, which <span class="tip" data-tip="dates back|追溯到｜date 是「日期」，dates back 900 years = 日期往回数九百年 = 有九百年历史。date back to + 时间 = 可以追溯到……｜The temple dates back to 1200. 这座庙建于 1200 年。写历史悠久的作文好用">dates back</span> 900 years, <span class="tip" data-tip="wander down|闲逛，漫步｜没目的、慢悠悠地走，一边走一边看。wander down a street = 沿着街闲逛｜和 walk 比，wander 更悠闲、不赶路。wander around the city 在城里逛逛" data-level="拓展">wander down</span> <span class="tip" data-tip="Dongjiaominxiang|东交民巷，北京的一条胡同｜课文说它是最长的胡同" data-pn="1" data-level="超纲">Dongjiaominxiang</span> — the longest hutong at about 1.6 km, or <span class="tip" data-tip="squeeze through|挤过去｜squeeze 是「挤」：squeeze a lemon 挤柠檬。squeeze through = 从窄缝里挤过去｜画面：路窄到只能侧着身子挤过去。squeeze in 挤进去，squeeze time 挤出时间" data-level="超纲">squeeze through</span> <span class="tip" data-tip="Qianshi|钱市胡同，北京的一条胡同｜课文说它是最窄的胡同" data-pn="1" data-level="超纲">Qianshi</span> — the <span class="tip" data-tip="narrowest|最窄的｜narrow 是「窄的」，和 wide（宽）相反。narrow + est = 最窄。the narrowest at only 40 cm wide = 最窄处只有四十厘米宽｜narrow street 窄街，narrow escape 九死一生" data-level="选必">narrowest</span> at only 40 cm wide!</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">走哪条</span><span class="sb-core">They can walk up Sanmiao Street,</span> <span class="sb-chip sb-rest-chip">它的特点</span><span class="sb-rest">which dates back 900 years,</span> <span class="sb-chip sb-core-chip">或者</span><span class="sb-core">wander down Dongjiaominxiang — the longest hutong at about 1.6 km, or squeeze through Qianshi — the narrowest at only 40 cm wide!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>They can walk up Sanmiao Street, which dates back 900 years</em><span class="arrow">→</span>先读第一条路：走上三庙街，它有九百年历史</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>wander down Dongjiaominxiang — the longest hutong at about 1.6 km</em><span class="arrow">→</span>再读第二条：逛东交民巷，破折号后说它最长，大约 1.6 公里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or squeeze through Qianshi — the narrowest at only 40 cm wide</em><span class="arrow">→</span>最后第三条：挤过钱市胡同，最窄处只有 40 厘米宽</div></div></div><div class="sb-tip">💡 句子里 can 后面跟了好几个动词，用逗号和 or 连起来（walk up ..., wander down ..., or squeeze ...），其实就是几个可以选的做法。每个名字后面带的短短说明，先别管，等主干读完再回头看。</div></div>
+    <div class="analysis" id="analysis-19"><p>这句话是三个「走法」排成一队：They can walk up Sanmiao Street，walk up 走上去；wander down Dongjiaominxiang，闲逛着走下去；or squeeze through Qianshi，或者挤过去。or 把三种选择连在一起。</p><p>每个街名后面都带了一段说明：which dates back 900 years 是说三庙街有九百年历史；破折号后面说东交民巷是最长的、钱市胡同是最窄的。</p></div>
+    <span class="sentence" data-idx="20">The hutongs not only <span class="tip" data-tip="link|连接，联系｜link A with B = 把 A 和 B 连起来。hutongs link streets and communities = 胡同连着街道和社区｜名词也是 link：a link between A and B。同义：connect。书里 Unit 10 的主题就是 Connections" data-level="拓展">link</span> Beijing’s streets and communities, but also its past and present, <span class="tip" data-tip="showing that|表明，说明｜show 是「展示」，这里是「证明、表明」。showing that ... = 这说明……。放在句尾，是对前面一整件事的总结｜The result shows that ... 结果表明……（作文分析图表常用）">showing that</span> Beijing is <span class="tip" data-tip="truly|真正地，确实｜true 是「真的」，去掉 e 加 -ly 变 truly。Beijing is truly an ancient yet modern city = 北京真的是一座古老又现代的城市｜Yours truly 是书信结尾的敬语，作文里写信可用">truly</span> an <span class="tip" data-tip="ancient|古代的，古老的｜ancient China 古代中国，ancient city 古城。比 old 更古老、更有历史味｜ancient 说的是「很久很久以前」；和 modern（现代的）正好对着，课文最后一句 ancient yet modern 就用了这对反义词">ancient</span> <span class="tip" data-tip="yet|然而，可是｜这里 yet = but，连接两个对着的词：ancient yet modern = 古老却又现代。a small yet powerful machine 小而强大的机器｜yet 的另一种用法：Have you finished yet? 你做完了吗？（高考常考，两种用法）">yet</span> modern city.</span>
+    <div class="translation-inline">胡同依然是北京生活的重要部分，游客们喜欢胡同也就不足为奇。他们可以走上有900年历史的三庙街，闲逛东交民巷——最长的胡同，约1.6公里，或者挤过钱市胡同——最窄的，只有40厘米宽！胡同不仅连接着北京的街道和社区，也连接着它的过去和现在，说明北京真正是一座古老而又现代的城市。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">走哪条</span><span class="sb-core">They can walk up Sanmiao Street,</span> <span class="sb-chip sb-rest-chip">它的特点</span><span class="sb-rest">which dates back 900 years,</span> <span class="sb-chip sb-core-chip">或者</span><span class="sb-core">wander down Dongjiaominxiang — the longest hutong at about 1.6 km, or squeeze through Qianshi — the narrowest at only 40 cm wide!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>They can walk up Sanmiao Street, which dates back 900 years</em><span class="arrow">→</span>先读第一条路：走上三庙街，它有九百年历史</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>wander down Dongjiaominxiang — the longest hutong at about 1.6 km</em><span class="arrow">→</span>再读第二条：逛东交民巷，破折号后说它最长，大约 1.6 公里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or squeeze through Qianshi — the narrowest at only 40 cm wide</em><span class="arrow">→</span>最后第三条：挤过钱市胡同，最窄处只有 40 厘米宽</div></div></div><div class="sb-tip">💡 句子里 can 后面跟了好几个动词，用逗号和 or 连起来（walk up ..., wander down ..., or squeeze ...），其实就是几个可以选的做法。每个名字后面带的短短说明，先别管，等主干读完再回头看。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（30个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="traditional" onclick="vocabClick(this.dataset.w)">traditional</span>
+          <span class="vocab-meaning">传统的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">tradition 是「传统」，加 -al 变形容词。traditional houses = 传统房屋，traditional Chinese medicine 中医<br>同一家：tradition → traditional。高考话题（传统文化）常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ancient" onclick="vocabClick(this.dataset.w)">ancient</span>
+          <span class="vocab-meaning">古代的，古老的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ancient China 古代中国，ancient city 古城。比 old 更古老、更有历史味<br>ancient 说的是「很久很久以前」；和 modern（现代的）正好对着，课文最后一句 ancient yet modern 就用了这对反义词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="communities" onclick="vocabClick(this.dataset.w)">communities</span>
+          <span class="vocab-meaning">社区，群体</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">词根 common（共同的）：住在一起、有共同点的人，就是 community。the communities that live there = 住在那里的人群<br>同一家：common → community → communities（复数）。community 常指邻里关系</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="guards" onclick="vocabClick(this.dataset.w)">guards</span>
+          <span class="vocab-meaning">卫兵，守卫</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">guard 是看守的人，也是「守卫」。place guards = 安排守卫站岗。也可以是动词：guard the door 守住门<br>bodyguard 保镖（body + guard）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="entrances" onclick="vocabClick(this.dataset.w)">entrances</span>
+          <span class="vocab-meaning">入口</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">enter 是「进入」，entrance = 进去的口。entrance 反义是 exit（出口）。at the entrances of hutongs = 在胡同口<br>同一家：enter → entrance。entrance exam 入学考试</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="keep an eye on" onclick="vocabClick(this.dataset.w)">eye</span>
+          <span class="vocab-meaning">眼睛；留意</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">eye 就是眼睛。keep an eye on = 一直把眼睛放在……上 = 留意、照看。<br>catch one’s eye 吸引某人目光 &nbsp;·&nbsp; in my eyes 在我看来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="movements" onclick="vocabClick(this.dataset.w)">movements</span>
+          <span class="vocab-meaning">行动，活动</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">move 是「动」，movement 是动作、行踪。people's movements = 人们的来来去去<br>movement 还可以是「运动」（一场社会运动）、「动作」（hand movements）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="centre" onclick="vocabClick(this.dataset.w)">centre</span>
+          <span class="vocab-meaning">中心</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">英式拼写，美式拼 center。in the centre of Beijing = 在北京中心<br>centre 的同一家：central 中心的，city centre 市中心</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="burning" onclick="vocabClick(this.dataset.w)">burning</span>
+          <span class="vocab-meaning">烧，点燃</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">burn 是「烧」：burn wood 烧柴。burning fragrant incense = 点着香<br>burn 还有「烧伤」：burn one's hand。这里是一缕一缕烧着的画面</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="conditions" onclick="vocabClick(this.dataset.w)">conditions</span>
+          <span class="vocab-meaning">状况，条件</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">condition 本来是「条件」，这里是「情况、状态」：living conditions 生活条件，weather conditions 天气情况。the conditions in hutongs = 胡同里的居住状况<br>高考常考：on condition that 条件是……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="house" onclick="vocabClick(this.dataset.w)">house</span>
+          <span class="vocab-meaning">给……提供住处，容纳</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">house 平时是名词「房子」，这里当动词：to house the increasing population = 让增加的人口有地方住<br>The new hall can house 1,000 people. 这个大厅能容纳一千人。高考的一词多义</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="increasing" onclick="vocabClick(this.dataset.w)">increasing</span>
+          <span class="vocab-meaning">不断增加的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">increase 是「增加」，increasing = 一直在往上涨的。the increasing population = 越来越多的人口<br>increase 名词动词同形：an increase in population 人口增加（作文常用：an increasing number of 越来越多的）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a great deal" onclick="vocabClick(this.dataset.w)">deal</span>
+          <span class="vocab-meaning">数量；交易</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a great deal = 很多（deal 在这里是「量」）。<br>a great deal of + 不可数名词 &nbsp;·&nbsp; deal with 处理，deal 还可以是「交易」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="undertook" onclick="vocabClick(this.dataset.w)">undertook</span>
+          <span class="vocab-meaning">承担，着手做</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">under（下面）+ take（拿）：把担子拿到自己肩上。undertake 过去式 undertook。the government undertook the preservation = 政府承担起了保护的工作<br>undertake a task 承担一项任务，超纲词，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surprising" onclick="vocabClick(this.dataset.w)">surprising</span>
+          <span class="vocab-meaning">令人惊讶的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">surprise 是「使吃惊」，surprising 说的是事情令人吃惊。it is not surprising that ... = 不奇怪……，当然……<br>surprising 说事，surprised 说人：I am surprised. 我很吃惊（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="truly" onclick="vocabClick(this.dataset.w)">truly</span>
+          <span class="vocab-meaning">真正地，确实</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">true 是「真的」，去掉 e 加 -ly 变 truly。Beijing is truly an ancient yet modern city = 北京真的是一座古老又现代的城市<br>Yours truly 是书信结尾的敬语，作文里写信可用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="yet" onclick="vocabClick(this.dataset.w)">yet</span>
+          <span class="vocab-meaning">然而，可是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 yet = but，连接两个对着的词：ancient yet modern = 古老却又现代。a small yet powerful machine 小而强大的机器<br>yet 的另一种用法：Have you finished yet? 你做完了吗？（高考常考，两种用法）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Nowadays" onclick="vocabClick(this.dataset.w)">Nowadays</span>
+          <span class="vocab-meaning">如今，现在</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">now + a + days：如今的日子里。和过去对着说：In the past ..., but nowadays ...<br>作文对比今昔常用：Nowadays, more and more people ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="arranged" onclick="vocabClick(this.dataset.w)">arranged</span>
+          <span class="vocab-meaning">安排，布置</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">arrange 是把东西「摆好、排好」：arrange flowers 插花，arrange a meeting 安排会议。arranged areas in neat blocks = 把各个区域整整齐齐地划分成一块一块<br>同一家：arrange → arrangement（安排）。作文：arrange a trip</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Ordinary" onclick="vocabClick(this.dataset.w)">Ordinary</span>
+          <span class="vocab-meaning">普通的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">order 是「次序」，ordinary 是「按常规的」= 平平常常的。ordinary citizens = 普通市民<br>反义：extraordinary 非凡的（extra = 超出）。ordinary people 普通人，作文常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="improved" onclick="vocabClick(this.dataset.w)">improved</span>
+          <span class="vocab-meaning">改善，改进</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">improve 是「变得更好、使更好」。Conditions were improved = 条件被改善了<br>improve my English 提高英语，同一家：improve → improvement 改进。作文里万能动词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="narrowest" onclick="vocabClick(this.dataset.w)">narrowest</span>
+          <span class="vocab-meaning">最窄的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">narrow 是「窄的」，和 wide（宽）相反。narrow + est = 最窄。the narrowest at only 40 cm wide = 最窄处只有四十厘米宽<br>narrow street 窄街，narrow escape 九死一生</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rare" onclick="vocabClick(this.dataset.w)">rare</span>
+          <span class="vocab-meaning">难得的，稀少的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">很少见、不常有。a rare view = 难得一见的景象。It is rare to see snow here. 这儿难得下雪<br>rare 的反面：common（常见的）。作文夸东西独特：a rare chance 难得的机会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Emperors" onclick="vocabClick(this.dataset.w)">Emperors</span>
+          <span class="vocab-meaning">皇帝（复数）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">emperor 是皇帝，empire 是帝国，也是一家：emperor 管 empire。The Emperor 大写，指当时的那位皇帝<br>Emperors 复数：一代又一代皇帝</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nobles" onclick="vocabClick(this.dataset.w)">nobles</span>
+          <span class="vocab-meaning">贵族</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">noble 是「高贵的」，the nobles = 贵族们。the homes of the nobles = 贵族的住宅<br>noble 也能形容人品：a noble spirit 高尚的精神。超纲词，认识就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="citizens" onclick="vocabClick(this.dataset.w)">citizens</span>
+          <span class="vocab-meaning">市民，公民</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">city（城市）+ -zen：住在城里的人。citizen = 市民，也是「公民」。ordinary citizens = 普通老百姓<br>同一家：city → citizen。作文常用：a good citizen 一个好公民</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recipes" onclick="vocabClick(this.dataset.w)">recipes</span>
+          <span class="vocab-meaning">食谱，做菜的方法</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">recipe = 一道菜怎么做的步骤。sharing recipes = 你教我做个菜，我教你做个菜<br>a recipe for success 成功的秘诀（作文好用的比喻）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="economy" onclick="vocabClick(this.dataset.w)">economy</span>
+          <span class="vocab-meaning">经济</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">economic 是「经济的」，economy 是名词。China's economy = 中国的经济<br>同一家：economy → economic。作文常用：develop the economy 发展经济，the world economy 世界经济</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="preservation" onclick="vocabClick(this.dataset.w)">preservation</span>
+          <span class="vocab-meaning">保护，保存</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">preserve 是「保护、保存」，preservation 是名词。the preservation of the oldest hutongs = 对最古老胡同的保护<br>同一家：preserve → preservation。作文话题：the preservation of cultural heritage 文化遗产的保护</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="link" onclick="vocabClick(this.dataset.w)">link</span>
+          <span class="vocab-meaning">连接，联系</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">link A with B = 把 A 和 B 连起来。hutongs link streets and communities = 胡同连着街道和社区<br>名词也是 link：a link between A and B。同义：connect。书里 Unit 10 的主题就是 Connections</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清胡同怎么变化</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：说明文里怎么抓「变化」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇讲胡同的文章，是按时间一路讲下来的。高考阅读里的说明文常这么写，读的时候可以抓三件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 先找时间词，把文章顺一遍。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">Nowadays（如今）→ between the 13th and 19th centuries（建成）→ Towards the end of the Qing Dynasty（变差）→ when the People’s Republic of China was set up（转折）→ still（今天）。划出这几个词，文章的脉络一下就清楚了。</p>
+    <p style="margin-bottom:6px;"><strong>② 看到 but、not only ... but also，停一下。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一段 but often it is the hutongs ... 是整篇的重点；最后一句 not only link ..., but also ... 是作者的结论。出题人最爱从这两种地方出题。</p>
+    <p style="margin-bottom:6px;"><strong>③ 一个词反复换着说，就是主角。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">connect、join、link 都是「连起来」，第三段整段都在说胡同怎么把人的生活连在一起。主旨题问「作者想说什么」，答案往往就是这些反复出现的词：胡同连起了人，也连起了过去和现在。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Every year thousands of ... flock to ...</div><div class="writing-phrase-cn">每年成千上万的……涌向……</div><div class="writing-phrase-src">原句：<em>Every year thousands of tourists flock to China.</em></div><div class="writing-phrase-use">作文套用：Every summer thousands of visitors <em>flock to</em> the Summer Palace. 介绍景点、写热闹场面的开头，比 many people go to 强。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is ... that leave the strongest impression</div><div class="writing-phrase-cn">给人留下最深印象的是……</div><div class="writing-phrase-src">原句：<em>it is the hutongs that leave the strongest impression</em></div><div class="writing-phrase-use">作文套用：It is the <em>old streets</em> that left the strongest impression on me. 写游览、参观感受，用「It is ... that」把重点夹在中间强调。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., which made it easier to ...</div><div class="writing-phrase-cn">……，这使得……更容易</div><div class="writing-phrase-src">原句：<em>which made it easier to keep an eye on people’s movements</em></div><div class="writing-phrase-use">作文套用：I made a plan, <em>which made it easier to</em> finish on time. 说明做法带来的好处，一个 which 搞定。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Nowadays, ... has come to mean ...</div><div class="writing-phrase-cn">如今……的意思已经变成……</div><div class="writing-phrase-src">原句：<em>Nowadays, the word “hutong” has come to mean more than just the alleys</em></div><div class="writing-phrase-use">作文套用：<em>Nowadays</em>, “reading” has come to mean more than just books. 写今昔对比、事物变化时用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">The turning point came when ...</div><div class="writing-phrase-cn">转折点出现在……的时候</div><div class="writing-phrase-src">原句：<em>The turning point came when the People’s Republic of China was set up.</em></div><div class="writing-phrase-use">作文套用：The turning point came when <em>I joined the school club</em>. 记叙文里写「事情开始变好」的那一刻。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is not surprising that ...</div><div class="writing-phrase-cn">……并不奇怪</div><div class="writing-phrase-src">原句：<em>it is not surprising that tourists love the hutongs</em></div><div class="writing-phrase-use">作文套用：It is not surprising that <em>so many people</em> like it. 用来表示「理所当然」，书面又自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... not only ..., but also ...</div><div class="writing-phrase-cn">不仅……而且……</div><div class="writing-phrase-src">原句：<em>The hutongs not only link Beijing’s streets and communities, but also its past and present</em></div><div class="writing-phrase-use">作文套用：The activity not only <em>taught me skills</em>, but also <em>brought us closer</em>. 作文总结意义的万能句型。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">but</span><span class="conn-item">as</span><span class="conn-item">because of</span><span class="conn-item">not only ... but also</span><span class="conn-item">whether ... or</span><span class="conn-item">although</span><div class="conn-note">but 转折，as 和 because of 说原因，not only ... but also 并列加强。读说明文先看这些词，就知道作者在转、在讲理由、在总结</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Every year thousands of tourists flock to China.",
+  "They come to see the grand sights of the Great Wall and the Forbidden City, but often it is the hutongs that leave the strongest impression, as they offer travellers a rare view into Beijing’s past.",
+  "Hutongs — the many little alleys that connect the rectangular courtyards of traditional houses — are a feature of ancient Chinese architecture.",
+  "Nowadays, the word “hutong” has come to mean more than just the alleys that connect the courtyards.",
+  "It also refers to the courtyards themselves and even to the communities that live there.",
+  "The majority of Beijing’s hutongs were built between the 13th and 19th centuries during the Yuan, Ming and Qing Dynasties.",
+  "To help them keep control over the city, the Emperors arranged different areas of Beijing in neat blocks of houses built around courtyards.",
+  "They were then able to place guards at the entrances of hutongs, which made it easier to keep an eye on people’s movements.",
+  "The Emperor’s home, the Forbidden City, was in the centre of Beijing and the homes of the nobles and wealthy citizens were in the hutongs closest to the royal palace.",
+  "Ordinary citizens lived in the hutongs further away.",
+  "By connecting people’s homes, the hutongs in fact connected people’s lives, whether the lives of the rich or the lives of the ordinary citizens.",
+  "Because the houses were built facing each other around courtyards, the families who lived there were an important part of each other’s lives.",
+  "They supported each other when help was needed and shared the joy and sorrow of everyday life, no doubt sharing recipes, borrowing mops, and burning fragrant incense together.",
+  "Because of the hutongs, courtyards were joined together for miles around creating a network of people working, playing and living together — a real community.",
+  "Towards the end of the Qing Dynasty, the conditions in Beijing’s hutongs went down as the political situation cast a dark cloud on China’s economy.",
+  "Many new hutongs were quickly built to house the increasing population but these were poorly made.",
+  "The turning point came when the People’s Republic of China was set up.",
+  "Conditions were improved a great deal and the government undertook the preservation of many of the oldest hutongs.",
+  "Hutongs are still an important part of Beijing’s life and it is not surprising that tourists love the hutongs.",
+  "They can walk up Sanmiao Street, which dates back 900 years, wander down Dongjiaominxiang — the longest hutong at about 1.6 km, or squeeze through Qianshi — the narrowest at only 40 cm wide!",
+  "The hutongs not only link Beijing’s streets and communities, but also its past and present, showing that Beijing is truly an ancient yet modern city."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X4U10RC1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi4_x4u10rc1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi4_x4u10rc1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi4_x4u10rc1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

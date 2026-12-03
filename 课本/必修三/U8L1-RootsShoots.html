@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修三 · Unit 8 · Roots and Shoots</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修三 · Unit 8 · Roots and Shoots</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第三册 · Unit 8 Green Living · Lesson 1 · 阅读</div>
+  <div class="passage-subtitle">Roots and Shoots</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0">Most people <span class="tip" data-tip="suffer from|受……之苦，患有｜suffer 是「受苦」，suffer from sth = 为某事所苦、得了某种毛病：suffer from a headache 头疼。这里把「总觉得自己一个人没关系」比作一种毛病｜高考常考 suffer from" data-level="选必">suffer from</span> what is <span class="tip" data-tip="is known as|被称为，被叫做｜be known as = 以……的名字被人知道。what is known as = 所谓的｜别混：be known for 因……出名，be known to 为……所熟知，高考常考这三个">known as</span> “<span class="tip" data-tip="Just-me-ism|「反正只是我一个人」的想法｜just me = 只是我一个人而已，-ism 表示「……的想法、主义」。课文自己造的词，第一段马上就解释它｜读不懂就往后看：How can it matter if I ... 就是它的样子" data-level="超纲">Just-me-ism</span>”.</span>
+    <span class="sentence" data-idx="1">What is that?</span>
+    <span class="sentence complex" data-idx="2">Well, say you <span class="tip" data-tip="leave|让……保持（某状态）｜leave + 东西 + 状态：leave the tap running 让水龙头一直开着，leave the light on 让灯一直亮着，leave the door open 让门一直开着｜不是「离开」，是「放着不管」">leave</span> the <span class="tip" data-tip="tap|水龙头｜英式说法，美式多说 faucet。turn on / off the tap 开/关水龙头｜leave the tap running = 让水龙头一直流着" data-level="超纲">tap</span> running while you brush your teeth, <span class="tip" data-tip="leave|让……保持（某状态）｜leave + 东西 + 状态：leave the tap running 让水龙头一直开着，leave the light on 让灯一直亮着，leave the door open 让门一直开着｜不是「离开」，是「放着不管」">leave</span> a light on when you go out or you drop a piece of <span class="tip" data-tip="litter|垃圾（乱丢在地上的）｜不是垃圾桶里的 rubbish，而是被人随手扔在路上的纸、瓶子。drop litter 乱扔垃圾，No litter 禁止乱扔垃圾｜不可数名词：a piece of litter 一片垃圾">litter</span> and can’t <span class="tip" data-tip="be bothered to|愿意费事去｜bother 是「麻烦、打扰」。cannot be bothered to do = 嫌麻烦、懒得做：cannot be bothered to pick it up = 懒得捡起来｜Do not bother me! 别烦我。bother to do sth 特意费心去做" data-level="拓展">be bothered to</span> pick it up.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">开场 · 先跳过</span><span class="sb-ins">Well, say</span> <span class="sb-chip sb-core-chip">例子一</span><span class="sb-core">you leave the tap running while you brush your teeth,</span> <span class="sb-chip sb-core-chip">例子二</span><span class="sb-core">leave a light on when you go out</span> <span class="sb-chip sb-core-chip">例子三</span><span class="sb-core">or you drop a piece of litter and can’t be bothered to pick it up.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>say you leave the tap running</em><span class="arrow">→</span>假如你让水龙头一直流着</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>while you brush your teeth</em><span class="arrow">→</span>什么时候：刷牙的时候</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>leave a light on when you go out</em><span class="arrow">→</span>第二件：出门时灯开着</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>or you drop a piece of litter and can't be bothered to pick it up</em><span class="arrow">→</span>第三件：扔了垃圾，还懒得捡起来</div></div></div><div class="sb-tip">💡 一长串「你做了这个，那个，或者那个」，就是在列例子。先给每件事画一条竖线，一件件读，句子就不乱了。say you ... 是「假如你……」。</div></div>
+    <div class="analysis" id="analysis-2"><p>这句话是在举例子。Well, say you... 的意思是「这么说吧，假如你……」，后面连着三件小事：开着水龙头刷牙；出门不关灯；随手扔垃圾又懒得捡。</p><p>找主干：you leave the tap running，leave a light on，you drop a piece of litter and can't be bothered to pick it up，这三件都是「你」做的小事。一个个读，别被连在一起的 while、when、and 绕晕：while 引出刷牙，when 引出出门。</p></div>
+    <span class="sentence" data-idx="3">You know that all those things are wrong, but <span class="tip" data-tip="so what|那又怎样｜很口语，知道是错的，但满不在乎：「所以呢？」｜这句话表现的是那种无所谓的心态，作文里别用">so what</span>?</span>
+    <span class="sentence" data-idx="4">“What <span class="tip" data-tip="difference|差别，区别｜different 是「不同的」，difference 是名词。make a difference = 有影响、起作用，make no difference 没影响｜Every little bit makes a difference. 每一点努力都有用（作文好用）。同一家：different → difference">difference</span> can it <span class="tip" data-tip="possibly|究竟，到底（加强语气）｜possible 是「可能的」，possibly 放在 can 后面加强语气：What difference can it possibly make? = 这到底能有什么差别？言下之意：没什么差别｜I cannot possibly come. 我实在来不了">possibly</span> make?” you say to yourself.</span>
+    <span class="sentence" data-idx="5">“There are <span class="tip" data-tip="millions of|数百万的，成百万上千万的｜million 是一百万，millions of 言下之意是「数不清」。hundreds of 几百，thousands of 好几千｜注意：two million people（有具体数字时不加 s），millions of people（没数字时加 s 再加 of）" data-level="拓展">millions of</span> people in the world and I’m just me.</span>
+    <span class="sentence" data-idx="6">How can it <span class="tip" data-tip="matter|要紧，有关系｜这里 matter 是动词：It does not matter. 没关系，Every individual matters. 每个人都重要｜matter 还是名词「事情」：What is the matter? 怎么了？高考常考：no matter what / how">matter</span> if I <span class="tip" data-tip="leave|让……保持（某状态）｜leave + 东西 + 状态：leave the tap running 让水龙头一直开着，leave the light on 让灯一直亮着，leave the door open 让门一直开着｜不是「离开」，是「放着不管」">leave</span> one little <span class="tip" data-tip="tap|水龙头｜英式说法，美式多说 faucet。turn on / off the tap 开/关水龙头｜leave the tap running = 让水龙头一直流着" data-level="超纲">tap</span> running, one little light on or <span class="tip" data-tip="leave|让……保持（某状态）｜leave + 东西 + 状态：leave the tap running 让水龙头一直开着，leave the light on 让灯一直亮着，leave the door open 让门一直开着｜不是「离开」，是「放着不管」">leave</span> a little piece of <span class="tip" data-tip="litter|垃圾（乱丢在地上的）｜不是垃圾桶里的 rubbish，而是被人随手扔在路上的纸、瓶子。drop litter 乱扔垃圾，No litter 禁止乱扔垃圾｜不可数名词：a piece of litter 一片垃圾">litter</span> on the road?</span>
+    <span class="sentence" data-idx="7">And <span class="tip" data-tip="anyway|反正，再说｜And anyway, no one will know. = 再说了，反正没人会知道。常常用来再补一个「更有说服力」的理由｜类似 anyhow">anyway</span>, no one will know.”</span>
+    <span class="sentence" data-idx="8">Of course, it wouldn’t <span class="tip" data-tip="matter|要紧，有关系｜这里 matter 是动词：It does not matter. 没关系，Every individual matters. 每个人都重要｜matter 还是名词「事情」：What is the matter? 怎么了？高考常考：no matter what / how">matter</span> if there were just a few people in the world.</span>
+    <span class="sentence" data-idx="9">But just think of all the <span class="tip" data-tip="millions of|数百万的，成百万上千万的｜million 是一百万，millions of 言下之意是「数不清」。hundreds of 几百，thousands of 好几千｜注意：two million people（有具体数字时不加 s），millions of people（没数字时加 s 再加 of）" data-level="拓展">millions of</span> people saying to themselves: “It doesn’t <span class="tip" data-tip="matter|要紧，有关系｜这里 matter 是动词：It does not matter. 没关系，Every individual matters. 每个人都重要｜matter 还是名词「事情」：What is the matter? 怎么了？高考常考：no matter what / how">matter</span>. It’s just me. And, <span class="tip" data-tip="anyway|反正，再说｜And anyway, no one will know. = 再说了，反正没人会知道。常常用来再补一个「更有说服力」的理由｜类似 anyhow">anyway</span>, no one knows.”</span>
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="millions of|数百万的，成百万上千万的｜million 是一百万，millions of 言下之意是「数不清」。hundreds of 几百，thousands of 好几千｜注意：two million people（有具体数字时不加 s），millions of people（没数字时加 s 再加 of）" data-level="拓展">Millions of</span> <span class="tip" data-tip="gallons|加仑（量液体的单位）｜英美用来量水、油的单位，一加仑大约 4 到 4.5 升。不用记数字，只要知道 millions of gallons of water = 大量大量的水" data-level="超纲">gallons</span> of water would be <span class="tip" data-tip="wasted|被浪费｜waste 是「浪费」：waste water 浪费水，waste time 浪费时间，a waste of time 浪费时间｜waste 也是名词「废物」：food waste。写环保作文很常用">wasted</span>; <span class="tip" data-tip="millions of|数百万的，成百万上千万的｜million 是一百万，millions of 言下之意是「数不清」。hundreds of 几百，thousands of 好几千｜注意：two million people（有具体数字时不加 s），millions of people（没数字时加 s 再加 of）" data-level="拓展">millions of</span> lights would be left on; <span class="tip" data-tip="millions of|数百万的，成百万上千万的｜million 是一百万，millions of 言下之意是「数不清」。hundreds of 几百，thousands of 好几千｜注意：two million people（有具体数字时不加 s），millions of people（没数字时加 s 再加 of）" data-level="拓展">millions of</span> pieces of <span class="tip" data-tip="litter|垃圾（乱丢在地上的）｜不是垃圾桶里的 rubbish，而是被人随手扔在路上的纸、瓶子。drop litter 乱扔垃圾，No litter 禁止乱扔垃圾｜不可数名词：a piece of litter 一片垃圾">litter</span> would be dropped.</span>
+    <span class="sentence" data-idx="11">And all of this would be very <span class="tip" data-tip="harmful|有害的｜harm 是「伤害」，加 -ful（充满……的）= 充满伤害的 = 有害的。be harmful to 对……有害｜同一家：harm → harmful → harmless（-less = 没有，无害的）｜-ful 变形容词：helpful，careful">harmful</span>.</span>
+    <div class="translation-inline">大多数人都患有所谓的“只是我一个人主义”。那是什么呢？嗯，比方说，你刷牙的时候让水龙头一直流着，出门时让灯一直亮着，或者你丢了一片垃圾，却懒得捡起来。你知道所有这些事情都是错的，但那又怎样呢？“这能有什么差别呢？”你对自己说，“世界上有几百万人，而我只是我一个人。如果我让一个小小的水龙头流着，让一盏小小的灯亮着，或者在路上留下一小片垃圾，这怎么会有关系呢？再说，反正没人会知道。”当然，如果世界上只有几个人，那确实没有关系。但是想想看，如果几百万人都对自己说：“没关系，只是我一个人而已。再说，反正没人知道。”会怎么样？数百万加仑的水会被浪费掉；数百万盏灯会被一直开着；数百万片垃圾会被丢弃。而这一切都会是非常有害的。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">开场 · 先跳过</span><span class="sb-ins">Well, say</span> <span class="sb-chip sb-core-chip">例子一</span><span class="sb-core">you leave the tap running while you brush your teeth,</span> <span class="sb-chip sb-core-chip">例子二</span><span class="sb-core">leave a light on when you go out</span> <span class="sb-chip sb-core-chip">例子三</span><span class="sb-core">or you drop a piece of litter and can’t be bothered to pick it up.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>say you leave the tap running</em><span class="arrow">→</span>假如你让水龙头一直流着</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>while you brush your teeth</em><span class="arrow">→</span>什么时候：刷牙的时候</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>leave a light on when you go out</em><span class="arrow">→</span>第二件：出门时灯开着</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>or you drop a piece of litter and can't be bothered to pick it up</em><span class="arrow">→</span>第三件：扔了垃圾，还懒得捡起来</div></div></div><div class="sb-tip">💡 一长串「你做了这个，那个，或者那个」，就是在列例子。先给每件事画一条竖线，一件件读，句子就不乱了。say you ... 是「假如你……」。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence complex" data-idx="12">To <span class="tip" data-tip="inspire|激励，鼓舞｜inspire sb to do sth = 激励某人去做某事。To inspire young people to take action = 为了鼓舞年轻人行动起来｜inspiring 鼓舞人心的，inspiration 灵感，作文好用" data-level="选必">inspire</span> young people to <span class="tip" data-tip="take action|采取行动｜action 是「行动」，take action = 动手去做，而不是光说。take action for the environment 为环境行动起来｜同一家：act → action｜作文常用：take action to protect the environment">take action</span> for the <span class="tip" data-tip="environment|环境｜指自然环境，空气、水、树这些。protect the environment 保护环境｜同一家：environment → environmental（-al = ……的）｜高考话题常考">environment</span>, animals and their <span class="tip" data-tip="community|社区，群体｜住在同一个地方、或有共同点的一群人。你家小区就是一个 community，也可以是更大的群体｜后面会遇到 a community for a shared future">community</span>, <span class="tip" data-tip="Roots & Shoots|「根与芽」，一个组织的名字｜英文直译「根和芽」，后面一段会解释为什么叫这个名字" data-pn="1" data-level="拓展">Roots & Shoots</span> was <span class="tip" data-tip="was established|被建立，被创办｜establish 是「建立」。Roots & Shoots was established = 这个组织被创办起来｜后面一句 was set up 说的是同一件事｜同义：set up，found。名词 establishment 建立" data-level="选必">established</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">To inspire young people to take action for the environment, animals and their community,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">Roots &amp; Shoots was established.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Roots &amp; Shoots was established</em><span class="arrow">→</span>Roots & Shoots 被创办了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>To inspire young people to take action</em><span class="arrow">→</span>为了什么：为了鼓舞年轻人行动起来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for the environment, animals and their community</em><span class="arrow">→</span>为谁行动：环境、动物和社区</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>To inspire ... , Roots &amp; Shoots was established</em><span class="arrow">→</span>回头连起来：为了鼓舞……，才有了 Roots & Shoots</div></div></div><div class="sb-tip">💡 句子以 To do ... 开头、后面有逗号，那是在说目的：为了做什么。主干在逗号后面。</div></div>
+    <div class="analysis" id="analysis-12"><p>这句话先说目的，再说主干。开头 To inspire young people to take action for the environment, animals and their community，为了鼓励年轻人为环境、动物和社区行动起来，这是在说为什么要做。</p><p>逗号之后才是主干：Roots & Shoots was established，这个组织就此成立了。读的时候先别急着找主语，等读到逗号再找：是谁被创办？</p></div>
+    <span class="sentence" data-idx="13">This <span class="tip" data-tip="institute|机构，学会｜专门做某类事情的组织。这里 This institute 指的就是上一句的 Roots & Shoots｜research institute 研究所（认识就好）" data-level="拓展">institute</span> was <span class="tip" data-tip="was set up|被建立，被创办｜set up 你见过 set up a club 成立社团。was set up in the early 1990s = 在上世纪九十年代初创办｜同义：was established，was founded">set up</span> in the early 1990s by <span class="tip" data-tip="Dr. Jane Goodall|珍·古道尔博士，英国科学家｜长期在非洲研究野生黑猩猩，也是环保人士｜Dr. 是「博士」的缩写" data-pn="1" data-level="超纲">Dr. Jane Goodall</span>, a scientist who was the world’s best-known <span class="tip" data-tip="expert|专家｜expert on sth = 某方面的专家。the world's best-known expert on wild chimpanzees = 世界上最出名的野生黑猩猩专家｜experience 经验和它不是一家，别混" data-level="选必">expert</span> on <span class="tip" data-tip="wild|野生的，野外的｜wild animals 野生动物，wild chimpanzees = 野生黑猩猩｜保护野生动物是高考话题：protect wild animals">wild</span> <span class="tip" data-tip="chimpanzees|黑猩猩｜很像人的一种猿，聪明，会用树枝当工具。chimpanzee 的复数｜超纲词，认识就好：读到时知道是动物就行，Jane Goodall 研究的就是它们" data-level="超纲">chimpanzees</span>.</span>
+    <span class="sentence" data-idx="14"><span class="tip" data-tip="In addition to|除了……之外（还有）｜addition 是「增加」，in addition to = 在……之外又加上。后面接名词或 doing：In addition to her research = 除了研究｜和 besides 差不多。注意 to 是介词，后面接 doing（高考常考）" data-level="选必">In addition to</span> her <span class="tip" data-tip="research|研究，调查｜do research on sth 对某事做研究。注意：research 不可数，不说 researches｜In addition to her research = 除了她的研究">research</span>, she was <span class="tip" data-tip="whole-heartedly|全心全意地｜whole 是「全部」，heart 是「心」：用整颗心。whole-heartedly committed = 全心全意地投入｜作文好用：support sth whole-heartedly 全力支持" data-level="超纲">whole-heartedly</span> <span class="tip" data-tip="committed to|致力于，一心投入｜be committed to sth / doing = 把自己交给某事，一心要做好。be committed to environmental protection = 一心保护环境｜to 是介词，后面接 doing，高考常考" data-level="拓展">committed to</span> <span class="tip" data-tip="environment|环境｜指自然环境，空气、水、树这些。protect the environment 保护环境｜同一家：environment → environmental（-al = ……的）｜高考话题常考">environmental</span> <span class="tip" data-tip="protection|保护｜protect 是「保护」，protection 是名词。environmental protection 环境保护｜同一家：protect → protection → protective 保护的｜高考作文环保话题高频词">protection</span>.</span>
+    <span class="sentence complex" data-idx="15">The whole <span class="tip" data-tip="purpose|目的，宗旨｜the purpose of A is to do = A 的目的是……。on purpose 故意地｜同义 aim，goal，但更强调「为什么要做」。作文好用">purpose</span> of Roots & Shoots is to <span class="tip" data-tip="educate|教育，培养｜education 教育你认识，educate 是动词。educate young people = 教育年轻人｜同一家：educate → education → educational 有教育意义的">educate</span> young people, from <span class="tip" data-tip="pre-schoolers|学龄前儿童｜pre- 是「在……之前」（preview 预习，提前看），school 是学校：上学之前的小孩，也就是幼儿园阶段的孩子｜from pre-schoolers to university students = 从小朋友到大学生，所有年龄都包括了" data-level="超纲">pre-schoolers</span> to university students, so they can help to build a future that is <span class="tip" data-tip="secure|安全的，有保障的｜a secure future = 一个让人放心、稳稳当当的未来。比 safe 更强调「不会出问题」，a secure job 稳定的工作｜同一家：secure → security 安全" data-level="拓展">secure</span> and live together <span class="tip" data-tip="in peace with nature|与自然和平相处｜peace 是「和平」，live in peace = 和平地生活，live in peace with nature = 和大自然和睦共处｜环保话题好用，同义：live in harmony with nature">in peace with nature</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">全部目的</span><span class="sb-core">The whole purpose of Roots &amp; Shoots is to educate young people,</span> <span class="sb-chip sb-ins-chip">教育哪些人</span><span class="sb-ins">from pre-schoolers to university students,</span> <span class="sb-chip sb-rest-chip">为什么教育</span><span class="sb-rest">so they can help to build a future that is secure and live together in peace with nature.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The whole purpose of Roots &amp; Shoots is to educate young people</em><span class="arrow">→</span>目的就是教育年轻人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>from pre-schoolers to university students</em><span class="arrow">→</span>教育谁：从幼儿园的孩子到大学生</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>so they can help to build a future that is secure</em><span class="arrow">→</span>为了让他们能帮忙建设一个安全的未来</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and live together in peace with nature</em><span class="arrow">→</span>and 后面是第二件：和自然和平共处</div></div></div><div class="sb-tip">💡 A is to do ... 就是「A 的目的/任务是去做……」。so they can ... 说的是「这样他们就能……」，前面是做法，后面是目的。</div></div>
+    <div class="analysis" id="analysis-15"><p>主干是：The whole purpose of Roots & Shoots is to educate young people，Roots & Shoots 的全部目的就是教育年轻人。中间 from pre-schoolers to university students 是在补充：从幼儿园小朋友到大学生，所有年纪都包括。</p><p>后面 so they can help to build a future ... 说的是为了什么：这样他们就能帮忙建设……的未来。help to 后面连着两件事：build a future that is secure，和 live together in peace with nature。两件用 and 连在一起。</p></div>
+    <div class="translation-inline">为了鼓舞年轻人为环境、动物和他们的社区采取行动，“根与芽”成立了。这个机构是由简·古道尔博士于20世纪90年代初创办的，她是一位科学家，也是世界上最著名的野生黑猩猩专家。除了研究之外，她还全心全意地致力于环境保护。“根与芽”的全部目的，就是教育从学龄前儿童到大学生的年轻人，让他们能帮助建设一个安全的未来，并与自然和平共处。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">为了什么</span><span class="sb-rest">To inspire young people to take action for the environment, animals and their community,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">Roots &amp; Shoots was established.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Roots &amp; Shoots was established</em><span class="arrow">→</span>Roots & Shoots 被创办了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>To inspire young people to take action</em><span class="arrow">→</span>为了什么：为了鼓舞年轻人行动起来</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for the environment, animals and their community</em><span class="arrow">→</span>为谁行动：环境、动物和社区</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>To inspire ... , Roots &amp; Shoots was established</em><span class="arrow">→</span>回头连起来：为了鼓舞……，才有了 Roots & Shoots</div></div></div><div class="sb-tip">💡 句子以 To do ... 开头、后面有逗号，那是在说目的：为了做什么。主干在逗号后面。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">全部目的</span><span class="sb-core">The whole purpose of Roots &amp; Shoots is to educate young people,</span> <span class="sb-chip sb-ins-chip">教育哪些人</span><span class="sb-ins">from pre-schoolers to university students,</span> <span class="sb-chip sb-rest-chip">为什么教育</span><span class="sb-rest">so they can help to build a future that is secure and live together in peace with nature.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The whole purpose of Roots &amp; Shoots is to educate young people</em><span class="arrow">→</span>目的就是教育年轻人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>from pre-schoolers to university students</em><span class="arrow">→</span>教育谁：从幼儿园的孩子到大学生</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>so they can help to build a future that is secure</em><span class="arrow">→</span>为了让他们能帮忙建设一个安全的未来</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and live together in peace with nature</em><span class="arrow">→</span>and 后面是第二件：和自然和平共处</div></div></div><div class="sb-tip">💡 A is to do ... 就是「A 的目的/任务是去做……」。so they can ... 说的是「这样他们就能……」，前面是做法，后面是目的。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence complex" data-idx="16">The <span class="tip" data-tip="organisation|组织，机构｜organise 是「组织」，organisation 名词（英式拼写，美式 organization）= 把人组织起来做事的团体｜同一家：organise → organisation" data-level="选必">organisation</span> is called Roots & Shoots because <span class="tip" data-tip="roots|根｜树和草长在土里的部分。plant roots 植物的根｜这一整段都是比喻：根在土下默默扎稳。后面还会看到 rooted，也是同一家" data-level="拓展">roots</span> move slowly under the ground to make a <span class="tip" data-tip="firm foundation|牢固的基础｜firm 是「坚固的、稳的」，foundation 是「地基」。firm foundation = 稳稳的地基｜有牢固的基础才能长高｜同一家：found（建立）→ foundation；a firm decision 坚定的决定" data-level="拓展">firm foundation</span>, and <span class="tip" data-tip="shoots|嫩芽，嫩枝｜刚从土里冒出头的小芽，看着又小又弱，却一直向上长。Roots and Shoots = 根与芽｜shoot 还有「射击」「拍摄」，这里是嫩芽" data-level="选必">shoots</span> seem small and <span class="tip" data-tip="weak|弱的，虚弱的｜反义词 strong。shoots seem small and weak = 嫩芽看起来又小又弱｜名词 weakness 弱点">weak</span>, but they can <span class="tip" data-tip="break open|撞开，破开｜break 是「打破」，break open = 打破使打开。break open brick walls = 把砖墙顶开｜break open a door 撞开门，break open the box 砸开箱子">break open</span> <span class="tip" data-tip="brick|砖，砖头｜brick wall 砖墙，a red brick house 红砖房｜小小的嫩芽能顶开砖墙：力量不大，但一直坚持，也能做大事。这是在打比方" data-level="拓展">brick</span> walls to reach the light.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">名字</span><span class="sb-core">The organisation is called Roots &amp; Shoots</span> <span class="sb-chip sb-rest-chip">根像什么</span><span class="sb-rest">because roots move slowly under the ground to make a firm foundation,</span> <span class="sb-chip sb-rest-chip">芽像什么</span><span class="sb-rest">and shoots seem small and weak, but they can break open brick walls to reach the light.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The organisation is called Roots &amp; Shoots</em><span class="arrow">→</span>这个组织叫 Roots & Shoots</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because roots move slowly under the ground to make a firm foundation</em><span class="arrow">→</span>因为根：在地下慢慢扎，打下牢固的基础</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and shoots seem small and weak, but they can break open brick walls</em><span class="arrow">→</span>又因为芽：看着又小又弱，却能顶开砖墙</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>to reach the light</em><span class="arrow">→</span>为了什么：为了够到光</div></div></div><div class="sb-tip">💡 because 后面用 and 连着两个整句，就是在列两条理由。每条理由读成一句话，不要连起来读。</div></div>
+    <div class="analysis" id="analysis-16"><p>这句话在解释名字：为什么叫 Roots & Shoots？因为……because 后面有两件事，用 and 连着：一件是根，一件是芽。</p><p>根：roots move slowly under the ground to make a firm foundation，在地下慢慢扎，打下牢固的基础。芽：shoots seem small and weak, but they can break open brick walls to reach the light，看起来又小又弱，却能顶开砖墙，长到有光的地方。</p></div>
+    <span class="sentence" data-idx="17">The <span class="tip" data-tip="roots|根｜树和草长在土里的部分。plant roots 植物的根｜这一整段都是比喻：根在土下默默扎稳。后面还会看到 rooted，也是同一家" data-level="拓展">roots</span> and <span class="tip" data-tip="shoots|嫩芽，嫩枝｜刚从土里冒出头的小芽，看着又小又弱，却一直向上长。Roots and Shoots = 根与芽｜shoot 还有「射击」「拍摄」，这里是嫩芽" data-level="选必">shoots</span> are you, your friends and young people all around the world.</span>
+    <span class="sentence" data-idx="18"><span class="tip" data-tip="Hundreds and thousands of|成百上千的｜hundred 一百，thousand 一千，hundreds of 几百，thousands of 几千，连起来说就是「数量很多」｜和前面的 millions of 一样，表示「很多很多」">Hundreds and thousands of</span> <span class="tip" data-tip="roots|根｜树和草长在土里的部分。plant roots 植物的根｜这一整段都是比喻：根在土下默默扎稳。后面还会看到 rooted，也是同一家" data-level="拓展">roots</span> and <span class="tip" data-tip="shoots|嫩芽，嫩枝｜刚从土里冒出头的小芽，看着又小又弱，却一直向上长。Roots and Shoots = 根与芽｜shoot 还有「射击」「拍摄」，这里是嫩芽" data-level="选必">shoots</span> can <span class="tip" data-tip="solve|解决｜solve a problem 解决问题，solve a puzzle 解谜题｜同一家：solve → solution 解决办法。高考写作高频：find a solution to the problem">solve</span> the problems, change the world and make it a better place to live in.</span>
+    <div class="translation-inline">这个组织之所以叫“根与芽”，是因为根在地下缓慢移动，打下牢固的基础；而嫩芽看上去又小又弱，却能顶开砖墙，去够到光。根与芽就是你、你的朋友，以及世界各地的年轻人。成百上千的根与芽可以解决问题，改变世界，让世界成为一个更适合生活的地方。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">名字</span><span class="sb-core">The organisation is called Roots &amp; Shoots</span> <span class="sb-chip sb-rest-chip">根像什么</span><span class="sb-rest">because roots move slowly under the ground to make a firm foundation,</span> <span class="sb-chip sb-rest-chip">芽像什么</span><span class="sb-rest">and shoots seem small and weak, but they can break open brick walls to reach the light.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The organisation is called Roots &amp; Shoots</em><span class="arrow">→</span>这个组织叫 Roots & Shoots</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>because roots move slowly under the ground to make a firm foundation</em><span class="arrow">→</span>因为根：在地下慢慢扎，打下牢固的基础</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and shoots seem small and weak, but they can break open brick walls</em><span class="arrow">→</span>又因为芽：看着又小又弱，却能顶开砖墙</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>to reach the light</em><span class="arrow">→</span>为了什么：为了够到光</div></div></div><div class="sb-tip">💡 because 后面用 and 连着两个整句，就是在列两条理由。每条理由读成一句话，不要连起来读。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="19">Do you think you help to make the world a better place when you make a sad person smile, when you make a dog <span class="tip" data-tip="wag its tail|摇尾巴｜wag 是狗高兴时摇尾巴。make a dog wag its tail = 让小狗开心｜超纲词，靠上下文猜：这一句用了三个小例子，让悲伤的人笑、让狗开心、给口渴的植物浇水" data-level="超纲">wag its tail</span>, and when you <span class="tip" data-tip="water|浇水｜water 平时是名词「水」，这里是动词「浇水」。water the plants 给植物浇水，water the flowers 浇花｜记住 water 也能当动词">water</span> a <span class="tip" data-tip="thirsty|口渴的｜thirst 是口渴，加 -y 变形容词。I am thirsty. 我渴了｜a thirsty plant = 缺水的植物">thirsty</span> plant?</span>
+    <span class="sentence" data-idx="20">One <span class="tip" data-tip="cheered-up|被逗高兴的｜cheer up 是「高兴起来」：Cheer up! 别灰心！cheered-up person = 被你逗高兴起来的人｜cheer sb up 让某人振作起来｜同一家：cheer → cheer up → cheerful 开心的">cheered-up</span> person, one happy dog, one <span class="tip" data-tip="flowering|开花的｜flower 是花，flowering plant = 正在开花的植物，flower + -ing｜-ing 放在名词前，说的是「正在……的」，类似 sleeping baby 睡着的宝宝">flowering</span> plant, and you.</span>
+    <span class="sentence" data-idx="21">That’s what Roots & Shoots is all about: the <span class="tip" data-tip="value|价值，重要性｜value 作名词是「价值」，作动词是「重视」。the value of each individual = 每一个个体的价值｜valuable 有价值的｜I value friendship. 我重视友谊（作文好用）">value</span> and <span class="tip" data-tip="importance|重要性｜important 是「重要的」，importance 是名词。the importance of ... = ……的重要性｜attach importance to 重视（作文好用）｜同一家：important → importance">importance</span> of each <span class="tip" data-tip="individual|个人，个体｜单独的一个人。each individual = 每一个人、每一个生命｜individual 还可作形容词「个人的」：individual effort 个人的努力｜和 group（群体）相对" data-level="选必">individual</span> — human, animal or plant.</span>
+    <span class="sentence" data-idx="22">Dr. Jane Goodall believed that the most important thing was that: “Every <span class="tip" data-tip="individual|个人，个体｜单独的一个人。each individual = 每一个人、每一个生命｜individual 还可作形容词「个人的」：individual effort 个人的努力｜和 group（群体）相对" data-level="选必">individual</span> <span class="tip" data-tip="matter|要紧，有关系｜这里 matter 是动词：It does not matter. 没关系，Every individual matters. 每个人都重要｜matter 还是名词「事情」：What is the matter? 怎么了？高考常考：no matter what / how">matters</span>. Every <span class="tip" data-tip="individual|个人，个体｜单独的一个人。each individual = 每一个人、每一个生命｜individual 还可作形容词「个人的」：individual effort 个人的努力｜和 group（群体）相对" data-level="选必">individual</span> has a <span class="tip" data-tip="role to play|要扮演的角色，要起的作用｜role 是「角色」，也是「作用」。play a role = 起作用，play an important role in = 在……中起重要作用｜Every individual has a role to play. = 每个人都有该起的作用（高考写作常用）">role to play</span>. Every <span class="tip" data-tip="individual|个人，个体｜单独的一个人。each individual = 每一个人、每一个生命｜individual 还可作形容词「个人的」：individual effort 个人的努力｜和 group（群体）相对" data-level="选必">individual</span> makes a <span class="tip" data-tip="difference|差别，区别｜different 是「不同的」，difference 是名词。make a difference = 有影响、起作用，make no difference 没影响｜Every little bit makes a difference. 每一点努力都有用（作文好用）。同一家：different → difference">difference</span>.”</span>
+    <span class="sentence" data-idx="23">You get to choose: Do you want to use your life to make the world a better place for people, animals and the <span class="tip" data-tip="environment|环境｜指自然环境，空气、水、树这些。protect the environment 保护环境｜同一家：environment → environmental（-al = ……的）｜高考话题常考">environment</span>?</span>
+    <span class="sentence" data-idx="24">Do you want to make Roots & Shoots <span class="tip" data-tip="rooted in|扎根于｜root 是「根」（前面的 roots），rooted in = 根扎在……里。make Roots and Shoots rooted in everyone's heart = 让它的理念扎进每个人心里｜be rooted in 植根于，作文好用：be deeply rooted in people's hearts" data-level="拓展">rooted</span> in everyone’s heart?</span>
+    <span class="sentence" data-idx="25">Do you want to be a part of a <span class="tip" data-tip="community|社区，群体｜住在同一个地方、或有共同点的一群人。你家小区就是一个 community，也可以是更大的群体｜后面会遇到 a community for a shared future">community</span> for a <span class="tip" data-tip="shared future|共同的未来｜share 是「分享」，shared = 大家共有的。shared future = 大家共同拥有、一起面对的未来｜中文里常说的「命运共同体」，英文就是 a community of a shared future">shared</span> future?</span>
+    <span class="sentence" data-idx="26">You cannot be <span class="tip" data-tip="absent|缺席的，不在场的｜反义词 present（在场）。be absent from class 缺课｜名词 absence 缺席｜You cannot be absent. = 你不能缺席：这件事人人有份，不能光看着别人做" data-level="超纲">absent</span>.</span>
+    <div class="translation-inline">你认为，当你让一个悲伤的人微笑、让一条狗摇起尾巴、给一棵口渴的植物浇水时，你是在帮助世界变得更美好吗？一个被逗乐的人，一条快乐的狗，一株开花的植物，还有你。这就是“根与芽”的全部意义所在：每一个个体——无论是人、动物还是植物——的价值和重要性。简·古道尔博士相信，最重要的是：“每个个体都重要。每个个体都有该扮演的角色。每个个体都能带来改变。”你可以选择：你是否愿意用你的生命，让世界成为对人类、动物和环境更美好的地方？你是否愿意让“根与芽”扎根在每个人的心中？你是否愿意成为共同未来的社区的一分子？你不能缺席。</div>
+  </div>
+  <div class="restaurant-name">旁边的引语框</div>
+  <div class="paragraph" id="para-quote">
+    <span class="sentence complex" data-idx="27">It is by acting together, in this exciting way, that we can <span class="tip" data-tip="involve|使参与，使卷入｜involve sb in sth = 让某人参与某事。we can involve thousands of people = 我们能让成千上万的人参与进来｜be involved in 参与（高考常考）" data-level="拓展">involve</span> thousands — millions — of people, and this is what is going to change the world.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">强调：靠什么</span><span class="sb-core">It is by acting together,</span> <span class="sb-chip sb-ins-chip">怎么个行动法</span><span class="sb-ins">in this exciting way,</span> <span class="sb-chip sb-core-chip">能做到什么</span><span class="sb-core">that we can involve thousands — millions — of people,</span> <span class="sb-chip sb-rest-chip">结果</span><span class="sb-rest">and this is what is going to change the world.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is by acting together ... that we can involve thousands of people</em><span class="arrow">→</span>只有一起行动，我们才能让成千上万人参与进来</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in this exciting way</em><span class="arrow">→</span>插进来补一句：这种令人兴奋的方式（先跳过）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>thousands — millions — of people</em><span class="arrow">→</span>破折号里的 millions 是升级：不是几千，是几百万</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and this is what is going to change the world</em><span class="arrow">→</span>回头看结尾：这正是将要改变世界的</div></div></div><div class="sb-tip">💡 It is ... that ... 把中间的内容加重：It is by acting together that we can ... = 正是靠一起行动，我们才能……。读到它先看夹在中间的重点。</div></div>
+    <div class="analysis" id="analysis-27"><p>这句话开头 It is... that... 是在加重语气：只有靠一起行动，我们才能……。It is 和 that 之间夹的是强调的内容：by acting together, in this exciting way，靠一起行动，用这种令人兴奋的方式。</p><p>that 后面才是主干：we can involve thousands — millions — of people，我们能让成千上万、甚至几百万人参与进来。最后 and this is what is going to change the world，这正是将要改变世界的东西。</p></div>
+    <span class="sentence" data-idx="28">— Jane Goodall</span>
+    <div class="translation-inline">正是通过一起行动，以这种令人兴奋的方式，我们才能让成千上万——乃至数百万——的人参与进来，而这正是将要改变世界的力量。——简·古道尔</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">强调：靠什么</span><span class="sb-core">It is by acting together,</span> <span class="sb-chip sb-ins-chip">怎么个行动法</span><span class="sb-ins">in this exciting way,</span> <span class="sb-chip sb-core-chip">能做到什么</span><span class="sb-core">that we can involve thousands — millions — of people,</span> <span class="sb-chip sb-rest-chip">结果</span><span class="sb-rest">and this is what is going to change the world.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is by acting together ... that we can involve thousands of people</em><span class="arrow">→</span>只有一起行动，我们才能让成千上万人参与进来</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in this exciting way</em><span class="arrow">→</span>插进来补一句：这种令人兴奋的方式（先跳过）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>thousands — millions — of people</em><span class="arrow">→</span>破折号里的 millions 是升级：不是几千，是几百万</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and this is what is going to change the world</em><span class="arrow">→</span>回头看结尾：这正是将要改变世界的</div></div></div><div class="sb-tip">💡 It is ... that ... 把中间的内容加重：It is by acting together that we can ... = 正是靠一起行动，我们才能……。读到它先看夹在中间的重点。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（34个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="is known as" onclick="vocabClick(this.dataset.w)">known</span>
+          <span class="vocab-meaning">著名的；已知的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">be known as = 被称为；be known for = 因……而出名；be known to = 为……所熟知。<br>well-known 著名的（课文里还有 best-known）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="leave" onclick="vocabClick(this.dataset.w)">leave</span>
+          <span class="vocab-meaning">让……保持（某状态）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">leave + 东西 + 状态：leave the tap running 让水龙头一直开着，leave the light on 让灯一直亮着，leave the door open 让门一直开着<br>不是「离开」，是「放着不管」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="litter" onclick="vocabClick(this.dataset.w)">litter</span>
+          <span class="vocab-meaning">垃圾（乱丢在地上的）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">不是垃圾桶里的 rubbish，而是被人随手扔在路上的纸、瓶子。drop litter 乱扔垃圾，No litter 禁止乱扔垃圾<br>不可数名词：a piece of litter 一片垃圾</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="difference" onclick="vocabClick(this.dataset.w)">difference</span>
+          <span class="vocab-meaning">差别，区别</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">different 是「不同的」，difference 是名词。make a difference = 有影响、起作用，make no difference 没影响<br>Every little bit makes a difference. 每一点努力都有用（作文好用）。同一家：different → difference</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="possibly" onclick="vocabClick(this.dataset.w)">possibly</span>
+          <span class="vocab-meaning">究竟，到底（加强语气）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">possible 是「可能的」，possibly 放在 can 后面加强语气：What difference can it possibly make? = 这到底能有什么差别？言下之意：没什么差别<br>I cannot possibly come. 我实在来不了</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="matter" onclick="vocabClick(this.dataset.w)">matter</span>
+          <span class="vocab-meaning">要紧，有关系</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 matter 是动词：It does not matter. 没关系，Every individual matters. 每个人都重要<br>matter 还是名词「事情」：What is the matter? 怎么了？高考常考：no matter what / how</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="anyway" onclick="vocabClick(this.dataset.w)">anyway</span>
+          <span class="vocab-meaning">反正，再说</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">And anyway, no one will know. = 再说了，反正没人会知道。常常用来再补一个「更有说服力」的理由<br>类似 anyhow</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wasted" onclick="vocabClick(this.dataset.w)">wasted</span>
+          <span class="vocab-meaning">被浪费</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">waste 是「浪费」：waste water 浪费水，waste time 浪费时间，a waste of time 浪费时间<br>waste 也是名词「废物」：food waste。写环保作文很常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="harmful" onclick="vocabClick(this.dataset.w)">harmful</span>
+          <span class="vocab-meaning">有害的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">harm 是「伤害」，加 -ful（充满……的）= 充满伤害的 = 有害的。be harmful to 对……有害<br>同一家：harm → harmful → harmless（-less = 没有，无害的）<br>-ful 变形容词：helpful，careful</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="environment" onclick="vocabClick(this.dataset.w)">environment</span>
+          <span class="vocab-meaning">环境</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">指自然环境，空气、水、树这些。protect the environment 保护环境<br>同一家：environment → environmental（-al = ……的）<br>高考话题常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="community" onclick="vocabClick(this.dataset.w)">community</span>
+          <span class="vocab-meaning">社区，群体</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">住在同一个地方、或有共同点的一群人。你家小区就是一个 community，也可以是更大的群体<br>后面会遇到 a community for a shared future</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wild" onclick="vocabClick(this.dataset.w)">wild</span>
+          <span class="vocab-meaning">野生的，野外的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wild animals 野生动物，wild chimpanzees = 野生黑猩猩<br>保护野生动物是高考话题：protect wild animals</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="research" onclick="vocabClick(this.dataset.w)">research</span>
+          <span class="vocab-meaning">研究，调查</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">do research on sth 对某事做研究。注意：research 不可数，不说 researches<br>In addition to her research = 除了她的研究</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protection" onclick="vocabClick(this.dataset.w)">protection</span>
+          <span class="vocab-meaning">保护</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect 是「保护」，protection 是名词。environmental protection 环境保护<br>同一家：protect → protection → protective 保护的<br>高考作文环保话题高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="purpose" onclick="vocabClick(this.dataset.w)">purpose</span>
+          <span class="vocab-meaning">目的，宗旨</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the purpose of A is to do = A 的目的是……。on purpose 故意地<br>同义 aim，goal，但更强调「为什么要做」。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="educate" onclick="vocabClick(this.dataset.w)">educate</span>
+          <span class="vocab-meaning">教育，培养</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">education 教育你认识，educate 是动词。educate young people = 教育年轻人<br>同一家：educate → education → educational 有教育意义的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="weak" onclick="vocabClick(this.dataset.w)">weak</span>
+          <span class="vocab-meaning">弱的，虚弱的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">反义词 strong。shoots seem small and weak = 嫩芽看起来又小又弱<br>名词 weakness 弱点</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="solve" onclick="vocabClick(this.dataset.w)">solve</span>
+          <span class="vocab-meaning">解决</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">solve a problem 解决问题，solve a puzzle 解谜题<br>同一家：solve → solution 解决办法。高考写作高频：find a solution to the problem</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="water" onclick="vocabClick(this.dataset.w)">water</span>
+          <span class="vocab-meaning">浇水</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">water 平时是名词「水」，这里是动词「浇水」。water the plants 给植物浇水，water the flowers 浇花<br>记住 water 也能当动词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="thirsty" onclick="vocabClick(this.dataset.w)">thirsty</span>
+          <span class="vocab-meaning">口渴的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">thirst 是口渴，加 -y 变形容词。I am thirsty. 我渴了<br>a thirsty plant = 缺水的植物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cheered-up" onclick="vocabClick(this.dataset.w)">cheered-up</span>
+          <span class="vocab-meaning">被逗高兴的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cheer up 是「高兴起来」：Cheer up! 别灰心！cheered-up person = 被你逗高兴起来的人<br>cheer sb up 让某人振作起来<br>同一家：cheer → cheer up → cheerful 开心的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flowering" onclick="vocabClick(this.dataset.w)">flowering</span>
+          <span class="vocab-meaning">开花的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">flower 是花，flowering plant = 正在开花的植物，flower + -ing<br>-ing 放在名词前，说的是「正在……的」，类似 sleeping baby 睡着的宝宝</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="value" onclick="vocabClick(this.dataset.w)">value</span>
+          <span class="vocab-meaning">价值，重要性</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">value 作名词是「价值」，作动词是「重视」。the value of each individual = 每一个个体的价值<br>valuable 有价值的<br>I value friendship. 我重视友谊（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="importance" onclick="vocabClick(this.dataset.w)">importance</span>
+          <span class="vocab-meaning">重要性</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">important 是「重要的」，importance 是名词。the importance of ... = ……的重要性<br>attach importance to 重视（作文好用）<br>同一家：important → importance</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="inspire" onclick="vocabClick(this.dataset.w)">inspire</span>
+          <span class="vocab-meaning">激励，鼓舞</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">inspire sb to do sth = 激励某人去做某事。To inspire young people to take action = 为了鼓舞年轻人行动起来<br>inspiring 鼓舞人心的，inspiration 灵感，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="expert" onclick="vocabClick(this.dataset.w)">expert</span>
+          <span class="vocab-meaning">专家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">expert on sth = 某方面的专家。the world's best-known expert on wild chimpanzees = 世界上最出名的野生黑猩猩专家<br>experience 经验和它不是一家，别混</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="organisation" onclick="vocabClick(this.dataset.w)">organisation</span>
+          <span class="vocab-meaning">组织，机构</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">organise 是「组织」，organisation 名词（英式拼写，美式 organization）= 把人组织起来做事的团体<br>同一家：organise → organisation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shoots" onclick="vocabClick(this.dataset.w)">shoots</span>
+          <span class="vocab-meaning">嫩芽，嫩枝</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">刚从土里冒出头的小芽，看着又小又弱，却一直向上长。Roots and Shoots = 根与芽<br>shoot 还有「射击」「拍摄」，这里是嫩芽</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="individual" onclick="vocabClick(this.dataset.w)">individual</span>
+          <span class="vocab-meaning">个人，个体</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">单独的一个人。each individual = 每一个人、每一个生命<br>individual 还可作形容词「个人的」：individual effort 个人的努力<br>和 group（群体）相对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="institute" onclick="vocabClick(this.dataset.w)">institute</span>
+          <span class="vocab-meaning">机构，学会</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">专门做某类事情的组织。这里 This institute 指的就是上一句的 Roots & Shoots<br>research institute 研究所（认识就好）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="secure" onclick="vocabClick(this.dataset.w)">secure</span>
+          <span class="vocab-meaning">安全的，有保障的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">a secure future = 一个让人放心、稳稳当当的未来。比 safe 更强调「不会出问题」，a secure job 稳定的工作<br>同一家：secure → security 安全</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="roots" onclick="vocabClick(this.dataset.w)">roots</span>
+          <span class="vocab-meaning">根</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">树和草长在土里的部分。plant roots 植物的根<br>这一整段都是比喻：根在土下默默扎稳。后面还会看到 rooted，也是同一家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="brick" onclick="vocabClick(this.dataset.w)">brick</span>
+          <span class="vocab-meaning">砖，砖头</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">brick wall 砖墙，a red brick house 红砖房<br>小小的嫩芽能顶开砖墙：力量不大，但一直坚持，也能做大事。这是在打比方</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="involve" onclick="vocabClick(this.dataset.w)">involve</span>
+          <span class="vocab-meaning">使参与，使卷入</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">involve sb in sth = 让某人参与某事。we can involve thousands of people = 我们能让成千上万的人参与进来<br>be involved in 参与（高考常考）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清作者怎么论证</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：倡议类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是在劝人行动，不是讲故事。读这类文章（高考的议论类阅读也常是这个套路），抓住 3 点：</p>
+    <p style="margin-bottom:6px;"><strong>① 作者先提问，再自己回答。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">开头 <em>What is that? Well, say you ...</em>，作者自己问、自己答，用三个小例子（水龙头、灯、垃圾）把「Just-me-ism」说明白。读到这种「问句 + Well」，就知道后面是解释。</p>
+    <p style="margin-bottom:6px;"><strong>② 看「一个人」和「几百万人」怎么对比。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">作者的论证很简单：<em>it wouldn't matter if there were just a few people</em>（人少没关系），<em>But just think of all the millions of people</em>（但是想想几百万人）。<em>millions of</em> 出现了好几次，是在不断放大数量，这个转折才是全篇的核心。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一段全是问句，是在号召你。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后连着三个 <em>Do you want to ...?</em>，再加一句 <em>You cannot be absent.</em>。问句不是要你回答，是要你行动。高考写倡议书、演讲稿时，这种「连问 + 一句短话收尾」的写法很有力量。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">suffer from ...</div><div class="writing-phrase-cn">受……之苦，患有……</div><div class="writing-phrase-src">原句：<em>Most people suffer from what is known as “Just-me-ism”.</em></div><div class="writing-phrase-use">作文套用：Many students <em>suffer from</em> lack of sleep. 写问题、坏习惯时好用，比 have 更有画面。</div></div><div class="writing-phrase"><div class="writing-phrase-en">can’t be bothered to do ...</div><div class="writing-phrase-cn">懒得做……</div><div class="writing-phrase-src">原句：<em>you drop a piece of litter and can’t be bothered to pick it up</em></div><div class="writing-phrase-use">作文套用：He <em>can’t be bothered to</em> tidy his room. 写不好的习惯时用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">To do ..., ... was established / set up</div><div class="writing-phrase-cn">为了……，……成立了</div><div class="writing-phrase-src">原句：<em>To inspire young people to take action ..., Roots & Shoots was established.</em></div><div class="writing-phrase-use">作文套用：To help students relax, <em>a music club was set up</em>. 先写目的，再写做法，句子一下子高级起来。</div></div><div class="writing-phrase"><div class="writing-phrase-en">In addition to ..., ...</div><div class="writing-phrase-cn">除了……，还……</div><div class="writing-phrase-src">原句：<em>In addition to her research, she was whole-heartedly committed to environmental protection.</em></div><div class="writing-phrase-use">作文套用：<em>In addition to</em> studying, I take part in a volunteer club. 介绍自己或别人的情况时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be committed to doing ...</div><div class="writing-phrase-cn">致力于做……</div><div class="writing-phrase-src">原句：<em>she was whole-heartedly committed to environmental protection</em></div><div class="writing-phrase-use">作文套用：We should be <em>committed to protecting</em> the environment. 注意 to 后面是 doing。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Every individual matters. / makes a difference.</div><div class="writing-phrase-cn">每个人都重要 / 都能带来改变</div><div class="writing-phrase-src">原句：<em>Every individual matters. Every individual has a role to play. Every individual makes a difference.</em></div><div class="writing-phrase-use">作文套用：Every small action <em>makes a difference</em>. 写倡议书、号召大家行动时，收尾用这句很有说服力。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Do you want to ...? (连续发问)</div><div class="writing-phrase-cn">你愿意……吗？</div><div class="writing-phrase-src">原句：<em>Do you want to be a part of a community for a shared future?</em></div><div class="writing-phrase-use">作文套用：Do you want to <em>keep our city clean</em>? Do you want to <em>make a change</em>? 写倡议书时连着问两三句，再收一句短话。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">But</span><span class="conn-item">And anyway</span><span class="conn-item">Of course</span><span class="conn-item">In addition to</span><span class="conn-item">because</span><span class="conn-item">so</span><div class="conn-note">But 转折，And anyway 补一个理由，Of course 先让步再转折（Of course ... But ...）。作文里「先承认一点，再转折」就用这个套路</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Most people suffer from what is known as “Just-me-ism”.",
+  "What is that?",
+  "Well, say you leave the tap running while you brush your teeth, leave a light on when you go out or you drop a piece of litter and can’t be bothered to pick it up.",
+  "You know that all those things are wrong, but so what?",
+  "“What difference can it possibly make?” you say to yourself.",
+  "“There are millions of people in the world and I’m just me.",
+  "How can it matter if I leave one little tap running, one little light on or leave a little piece of litter on the road?",
+  "And anyway, no one will know.”",
+  "Of course, it wouldn’t matter if there were just a few people in the world.",
+  "But just think of all the millions of people saying to themselves: “It doesn’t matter. It’s just me. And, anyway, no one knows.”",
+  "Millions of gallons of water would be wasted; millions of lights would be left on; millions of pieces of litter would be dropped.",
+  "And all of this would be very harmful.",
+  "To inspire young people to take action for the environment, animals and their community, Roots & Shoots was established.",
+  "This institute was set up in the early 1990s by Dr. Jane Goodall, a scientist who was the world’s best-known expert on wild chimpanzees.",
+  "In addition to her research, she was whole-heartedly committed to environmental protection.",
+  "The whole purpose of Roots & Shoots is to educate young people, from pre-schoolers to university students, so they can help to build a future that is secure and live together in peace with nature.",
+  "The organisation is called Roots & Shoots because roots move slowly under the ground to make a firm foundation, and shoots seem small and weak, but they can break open brick walls to reach the light.",
+  "The roots and shoots are you, your friends and young people all around the world.",
+  "Hundreds and thousands of roots and shoots can solve the problems, change the world and make it a better place to live in.",
+  "Do you think you help to make the world a better place when you make a sad person smile, when you make a dog wag its tail, and when you water a thirsty plant?",
+  "One cheered-up person, one happy dog, one flowering plant, and you.",
+  "That’s what Roots & Shoots is all about: the value and importance of each individual — human, animal or plant.",
+  "Dr. Jane Goodall believed that the most important thing was that: “Every individual matters. Every individual has a role to play. Every individual makes a difference.”",
+  "You get to choose: Do you want to use your life to make the world a better place for people, animals and the environment?",
+  "Do you want to make Roots & Shoots rooted in everyone’s heart?",
+  "Do you want to be a part of a community for a shared future?",
+  "You cannot be absent.",
+  "It is by acting together, in this exciting way, that we can involve thousands — millions — of people, and this is what is going to change the world.",
+  "— Jane Goodall"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B3U8L1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu3_b3u8l1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu3_b3u8l1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu3_b3u8l1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

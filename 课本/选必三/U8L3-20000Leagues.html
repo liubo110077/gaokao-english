@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 8 · 20,000 Leagues Under the Sea</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 8 · 20,000 Leagues Under the Sea</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 8 Literature · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">20,000 Leagues Under the Sea</div>
+
+  <div class="restaurant-name">Fact File</div>
+  <div class="paragraph" id="para-fact">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Jules Verne|儒勒·凡尔纳，法国作家｜1828–1905 年在世，写了很多想象未来科技的冒险小说" data-pn="1" data-level="超纲">Jules Verne</span> (1828–1905), a French <span class="tip" data-tip="novelist|小说家｜novel 是「小说」，加 -ist 表示「干这行的人」：novelist = 写小说的人。同类：artist 画家，pianist 钢琴家｜同一家：novel → novelist" data-level="拓展">novelist</span>, was called the “Father of <span class="tip" data-tip="science fiction|科幻小说｜science 科学你认识，fiction 是「虚构的故事」（和 true story 相反）。science fiction = 编出来的、和科学有关的故事，常缩写成 sci-fi｜fiction 的反义是 non-fiction（真人真事的书）" data-level="拓展">Science Fiction</span>”.</span>
+    <span class="sentence" data-idx="1">He wrote a <span class="tip" data-tip="widely|广泛地｜wide 是「宽的」，加 -ly 变副词：宽宽地 → 广泛地。widely popular = 到处都受欢迎｜高考常见：widely used 被广泛使用，widely known 众所周知｜同一家：wide → widely → width（宽度）">widely</span> popular <span class="tip" data-tip="series|系列｜单复数一个样。a series of books = 一系列的书；a TV series 电视剧集｜高考常考：a series of 一连串的……，作文里比 many 更有味道" data-level="选必">series</span> of <span class="tip" data-tip="science fiction|科幻小说｜science 科学，fiction 虚构的故事。science fiction = 科幻小说，常缩写成 sci-fi" data-level="拓展">science fiction</span>, including <span class="tip" data-tip="Journey to the Centre of the Earth|《地心游记》｜凡尔纳的另一本书。journey 是长途旅行，centre 中心，Earth 地球：到地球中心去旅行" data-pn="1">Journey to the Centre of the Earth</span> (1864), <span class="tip" data-tip="20,000 Leagues Under the Sea|《海底两万里》｜league 是老式长度单位「里格」，一里格大约 4 公里。「两万里」说的是潜航走过的路程，不是海有多深｜这是书名，认识就好" data-pn="1" data-level="拓展">20,000 Leagues Under the Sea</span> (1870), and <span class="tip" data-tip="Around the World in Eighty Days|《八十天环游地球》｜凡尔纳的另一本书。around the world 环游世界，eighty days 八十天" data-pn="1">Around the World in Eighty Days</span> (1873).</span>
+    <div class="translation-inline">儒勒·凡尔纳（1828–1905），法国小说家，被称为“科幻小说之父”。他写了一系列广受欢迎的科幻小说，包括《地心游记》（1864）、《海底两万里》（1870）和《八十天环游地球》（1873）。</div>
+  </div>
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="2">The <span class="tip" data-tip="crash|猛烈的撞击；撞上｜汽车相撞、飞机坠毁、电脑死机都能用 crash，声音和画面都很「砰」｜a car crash 车祸，crash into 撞上｜这里是船出了事故，把人甩进水里" data-level="选必">crash</span> was so <span class="tip" data-tip="violent|猛烈的，暴力的｜violent 是「力量大得吓人」。a violent storm 猛烈的暴风雨，violent films 暴力电影｜同一家：violent → violence（名词，暴力）｜so violent that 太猛烈了，以至于……" data-level="拓展">violent</span> that I have no clear <span class="tip" data-tip="recollection|回忆，记忆｜re- 是「再」，collect 是「收集」，recollection = 把记忆再收集回来。have no recollection of = 一点都不记得了｜同义：memory，remember 的名词感觉" data-level="超纲">recollection</span> of falling from the boat.</span>
+    <span class="sentence" data-idx="3">Might I hope to be <span class="tip" data-tip="saved|获救｜save 你认识「节省、存钱」，还有「救」：save a life 救命。be saved = 被救，得救｜高考常考：save sb from ... 救某人脱离……">saved</span>?</span>
+    <span class="sentence" data-idx="4">The darkness was <span class="tip" data-tip="intense|强烈的，浓重的｜指某种东西到了「很强、很重」的程度。intense heat 酷热，intense pain 剧痛，这里 intense darkness = 黑得浓浓的，伸手不见五指｜同一家：intense → intensely（强烈地）" data-level="拓展">intense</span>.</span>
+    <span class="sentence" data-idx="5">I saw a black <span class="tip" data-tip="mass|一大团，一大块｜指一团看不清形状的东西。a mass of clouds 一大团云。这里 a black mass = 黑乎乎的一大团，是他在黑夜里远远看到的船影｜另一个常见意思：mass 大量的（mass media 大众传媒）" data-level="选必">mass</span> <span class="tip" data-tip="disappearing|消失｜appear 是「出现」，加 dis-（不、相反）就是「消失」。dis- 表示反着来：like → dislike，agree → disagree｜同一家：appear → disappear；后面还有 appeared（出现了），disappeared（消失了）｜这里 was disappearing = 正在慢慢远去">disappearing</span> in the east.</span>
+    <span class="sentence" data-idx="6">It was the boat!</span>
+    <span class="sentence" data-idx="7">I was <span class="tip" data-tip="lost|完了，没救了；迷路的｜lost 常见是「丢了、迷路」：I am lost 我迷路了。这里是更重的意思：船走了，我没救了｜选词好用：feel lost 感到迷茫">lost</span>.</span>
+    <div class="translation-inline">撞击太猛烈了，我完全不记得自己是怎么从船上掉下去的。我还有希望获救吗？四周一片漆黑。我看到一团黑影正在东边渐渐消失。那是船！我完了。</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="8">“Help, help!” I shouted, swimming towards the boat <span class="tip" data-tip="in desperation|绝望地，拼命地｜in + 名词 = 带着某种状态。in desperation = 带着绝望的心情，什么办法都顾不上，只好拼命。同类：in silence 默默地，in surprise 吃惊地｜作文描写动作和心情好用" data-level="超纲">in desperation</span>.</span>
+    <span class="sentence" data-idx="9">I was <span class="tip" data-tip="sinking|下沉｜sink 的变形：sink → sank（过去式）→ sunk（过去分词）。船会 sink，人没力气游也会 sink｜sink 的反义感觉：float 漂浮｜同一家：sinking（正在沉）→ sank（沉下去了）" data-level="拓展">sinking</span>!</span>
+    <span class="sentence" data-idx="10">I couldn't <span class="tip" data-tip="breathe|呼吸｜名词 breath（气息）读 [breθ]，动词 breathe 末尾多个 e，读 [briːð]。take a deep breath 深吸一口气｜I couldn't breathe = 喘不上气，一口水一口水地呛" data-level="选必">breathe</span>!</span>
+    <span class="sentence" data-idx="11">“Help!”</span>
+    <span class="sentence" data-idx="12">My mouth filled with water; I <span class="tip" data-tip="struggled|挣扎，奋力对抗｜想象他在水里拼命扑腾。struggle against = 和……对着干，struggle to do 费力地去做｜高考阅读常见：struggle with difficulties 与困难作斗争｜这里 struggled against being drawn down = 拼命对抗往下沉的力量" data-level="选必">struggled</span> against being <span class="tip" data-tip="drawn|拉｜draw 你知道是「画画」，还有「拉」的意思：draw-drew-drawn。drawn deeper = 被拉得更深；drawn up = 被拉上来；drew us down = 把我们拉下去｜draw 家族：draw a picture 画画，draw attention 吸引注意，draw a conclusion 得出结论">drawn</span> deeper, deeper down.</span>
+    <span class="sentence" data-idx="13">Suddenly I felt myself quickly <span class="tip" data-tip="drawn|拉｜draw 你知道是「画画」，还有「拉」的意思：draw-drew-drawn。drawn deeper = 被拉得更深；drawn up = 被拉上来；drew us down = 把我们拉下去｜draw 家族：draw a picture 画画，draw attention 吸引注意，draw a conclusion 得出结论">drawn</span> up to the <span class="tip" data-tip="surface|表面，水面｜sur- 表示「在上面」，face 是脸，surface 就是「面上那一层」。the surface of the sea 海面。高考常考：on the surface 表面上｜这里是溺水的人最想去的地方：水面">surface</span> of the sea; and I heard these words:</span>
+    <span class="sentence complex" data-idx="14">“If <span class="tip" data-tip="master|主人，老爷｜这里是旧时仆人对主人的称呼。康塞尔不说 you，而说 master，像是在说「老爷您」｜master 平时还有「精通」：master English 掌握英语，也是高考常用词｜这里认识意思就好" data-level="选必">master</span> would be <span class="tip" data-tip="so good as to|请您……，劳驾……｜be so good as to do = 好心地做……，是很客气的请求口吻，像「麻烦您……」。后面接要做的事｜现在更常说 Would you be so kind as to ...｜这里康塞尔对主人说话极有礼貌，哪怕是在救命">so good as to</span> <span class="tip" data-tip="hold onto|抓住，抓紧｜hold 是拿着，onto 是「到……上面」，hold onto = 手搭上去、抓牢不放。hold onto my shoulder = 抓住我的肩膀｜也可以说 hold on to；hold on 还有「等一下」的意思" data-level="选必">hold onto</span> my shoulder, master would swim with much greater <span class="tip" data-tip="ease|轻松，不费力｜easy 是形容词，ease 是名词，with ease = 轻松地。with great ease = 毫不费力地｜同一家：easy → easily → ease｜作文里 with ease 比 easily 更像书上的话" data-level="拓展">ease</span>.”</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">请您…… · 条件</span><span class="sb-ins">“If master would be so good as to hold onto my shoulder,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">master would swim with much greater ease.”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>master would swim with much greater ease</em><span class="arrow">→</span>您就会游得轻松得多</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If master would be so good as to ...</em><span class="arrow">→</span>if 这半句是条件：如果您肯好心……</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>hold onto my shoulder</em><span class="arrow">→</span>做什么：抓住我的肩膀</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>so good as to</em><span class="arrow">→</span>回头看客气话：be so good as to = 劳驾您……</div></div></div><div class="sb-tip">💡 if 开头的句子，主干往往在逗号后面。先找「结果」，再回来看「如果」。老式的客气话 be so good as to，意思就是 please。</div></div>
+    <div class="analysis" id="analysis-14"><p>这句话是仆人康塞尔对教授说的，客气到有点好笑：「如果老爷您肯好心抓住我的肩膀，老爷就能游得轻松得多。」</p><p>if 开头的一半是「请您怎么做」，逗号后面是「那样的结果」。be so good as to 是很客气的请求，翻成「请您……」就好。</p></div>
+    <span class="sentence" data-idx="15">I <span class="tip" data-tip="grabbed|一把抓住｜比 take 更用力、更快。grab a bag 抓起包，grab a bite 随便吃一口｜这里是溺水的人看到救星，一把抓住｜同义：seize（更书面）" data-level="拓展">grabbed</span> my <span class="tip" data-tip="faithful|忠诚的｜faith 是「信念、信任」，加 -ful 变成「充满忠诚的」。faithful friend 忠实的朋友，faithful dog 忠犬｜同一家：faith → faithful；同类：helpful, useful" data-level="拓展">faithful</span> <span class="tip" data-tip="Conseil|康塞尔，故事里的人物｜是个人名" data-pn="1" data-level="超纲">Conseil</span>'s arm with one hand.</span>
+    <div class="translation-inline">“救命，救命！”我一边喊，一边拼命朝船游去。我在往下沉！我喘不上气！“救命！”我嘴里灌满了水；我拼命挣扎，不想被拖得越来越深。突然，我觉得自己被迅速拉向海面；接着我听到这样一句话：“如果老爷肯好心抓住我的肩膀，老爷就能游得轻松得多。”我用一只手抓住了忠心的康塞尔的胳膊。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">请您…… · 条件</span><span class="sb-ins">“If master would be so good as to hold onto my shoulder,</span> <span class="sb-chip sb-core-chip">结果</span><span class="sb-core">master would swim with much greater ease.”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>master would swim with much greater ease</em><span class="arrow">→</span>您就会游得轻松得多</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If master would be so good as to ...</em><span class="arrow">→</span>if 这半句是条件：如果您肯好心……</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>hold onto my shoulder</em><span class="arrow">→</span>做什么：抓住我的肩膀</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>so good as to</em><span class="arrow">→</span>回头看客气话：be so good as to = 劳驾您……</div></div></div><div class="sb-tip">💡 if 开头的句子，主干往往在逗号后面。先找「结果」，再回来看「如果」。老式的客气话 be so good as to，意思就是 please。</div></div>
+  </div>
+  <div class="paragraph" id="para-d1">
+    <span class="sentence" data-idx="16">“Is it you?” <span class="tip" data-tip="said I|我说｜等于 I said。老小说里 said I, replied he 这种「动词放前」的写法很常见，认识就好，不用学着写">said I</span>.</span>
+    <div class="translation-inline">“是你吗？”我说。</div>
+  </div>
+  <div class="paragraph" id="para-d2">
+    <span class="sentence" data-idx="17">“<span class="tip" data-tip="Myself|是我本人｜回答 Is it you? 时说「是我自己」，比 Yes 更文绉绉。你在老电影、小说里会见到这种口吻｜I myself = 我自己亲自，myself 在这里是强调">Myself</span>,” answered Conseil.</span>
+    <div class="translation-inline">“是我。”康塞尔回答。</div>
+  </div>
+  <div class="paragraph" id="para-d3">
+    <span class="sentence" data-idx="18">“That <span class="tip" data-tip="crash|猛烈的撞击；撞上｜汽车相撞、飞机坠毁、电脑死机都能用 crash，声音和画面都很「砰」｜a car crash 车祸，crash into 撞上｜这里是船出了事故，把人甩进水里" data-level="选必">crash</span> threw you <span class="tip" data-tip="as well as|和……一样，既……又……｜A as well as B = B 也有，A 也有。That crash threw you as well as me into the sea = 那次撞击把你和我都扔进了海里｜高考常考：as well as 连接主语时，动词跟前面的那个走">as well as</span> me into the sea?”</span>
+    <div class="translation-inline">“那次撞击把你和我都扔进海里了吗？”</div>
+  </div>
+  <div class="paragraph" id="para-d4">
+    <span class="sentence" data-idx="19">“No; but, being in my <span class="tip" data-tip="master|主人，老爷｜这里是旧时仆人对主人的称呼。康塞尔不说 you，而说 master，像是在说「老爷您」｜master 平时还有「精通」：master English 掌握英语，也是高考常用词｜这里认识意思就好" data-level="选必">master</span>'s <span class="tip" data-tip="service|服侍；为……工作｜serve 是「服务」，service 是它的名词。in my master's service = 在我主人手下做事。康塞尔是教授的仆人｜高考常见：community service 社区服务，service 也指「服务」行业">service</span>, I followed him.”</span>
+    <div class="translation-inline">“没有；不过我是老爷的仆人，所以我跟着老爷跳了下来。”</div>
+  </div>
+  <div class="paragraph" id="para-p7">
+    <span class="sentence" data-idx="20">Conseil was cool and <span class="tip" data-tip="calm|冷静的，镇定的｜cool 在这里也不是「凉」，是「冷静」。cool and calm = 稳稳当当，不慌｜calm down 冷静下来，keep calm 保持冷静｜和 nervous（紧张）相反" data-level="选必">calm</span>.</span>
+    <span class="sentence" data-idx="21"><span class="tip" data-tip="Nevertheless|然而，尽管如此｜never + the + less（并不更少），整个意思是「即使这样也……」。和 however 差不多，但更书面｜作文好用的转折词：Nevertheless, we kept going." data-level="拓展">Nevertheless</span>, our <span class="tip" data-tip="situation|处境，情况｜site 是「地点」，situation 就是「你现在所处的位置和状况」。a difficult situation 困境｜高考常考：in this situation 在这种情况下">situation</span> was <span class="tip" data-tip="no less terrible|一样糟糕｜no less ... = 一点也不少，和前面一样……。our situation was no less terrible = 我们的处境同样可怕（没比刚才好）｜no less than 不少于（甚至多到）">no less terrible</span>.</span>
+    <span class="sentence" data-idx="22">Near one o'clock in the morning, I suddenly felt <span class="tip" data-tip="terribly|极其，非常｜terrible（可怕的）加 -ly 变副词。口语里常常当「特别」用：terribly sorry 非常抱歉，terribly tired 累极了｜同一家：terror → terrible → terribly">terribly</span> tired.</span>
+    <span class="sentence" data-idx="23">Conseil had to <span class="tip" data-tip="keep me up|托住我，让我浮着｜keep + 人 + up = 让某人一直在上面。这里是康塞尔托着主人，不让他沉下去｜keep up 另一个常见意思：跟上（keep up with 跟上）">keep me up</span>, and our <span class="tip" data-tip="preservation|保全，生存｜preserve 是「保存、保护」，preservation 是它的名词。our preservation = 我们能活下来｜高考常见：the preservation of nature 自然保护" data-level="拓展">preservation</span> <span class="tip" data-tip="depended on|依靠，取决于｜depend on = 靠着……，你需要它才行。depend on him alone = 就靠他一个人｜高考常考：It depends. 看情况；depend on 取决于｜同一家：depend → dependent（依赖的）→ independent（独立的）">depended on</span> him <span class="tip" data-tip="alone|仅仅，只有｜alone 常见意思是「一个人」，放在人后面就是「只有他一个」：on him alone = 只靠他一人｜别和 lonely（孤独）弄混">alone</span>.</span>
+    <span class="sentence" data-idx="24">“Leave me! Leave me!” I said to him.</span>
+    <div class="translation-inline">康塞尔冷静而镇定。可是，我们的处境一样糟糕。凌晨一点左右，我突然累得要命。康塞尔不得不托着我，我们能不能活下来，全靠他一个人。“别管我！别管我！”我对他说。</div>
+  </div>
+  <div class="paragraph" id="para-p8">
+    <span class="sentence" data-idx="25">“Never!” replied he.</span>
+    <span class="sentence" data-idx="26">“I would <span class="tip" data-tip="drown|淹死，溺水｜down 往下，drown 就是被水按下去的结局。I would drown first = 我宁可先淹死｜drown 本身就含「被淹死」，所以别说 be drowned dead｜同一家：drown → drowned" data-level="超纲">drown</span> first.”</span>
+    <div class="translation-inline">“绝不！”他回答，“我宁可先淹死。”</div>
+  </div>
+  <div class="paragraph" id="para-p9">
+    <span class="sentence" data-idx="27">“Help! Help!” cried Conseil.</span>
+    <span class="sentence" data-idx="28">It <span class="tip" data-tip="seemed as if|好像……一样｜It seems as if ... = 看起来好像……。seemed to me as if a cry answered him = 在我听来，好像有一声呼喊在回应他｜高考常考：as if 后面说的是「感觉像」，不一定是真的">seemed to me as if</span> a cry <span class="tip" data-tip="answered|回应｜answer 常见是「回答问题」，这里是一声呼喊回应了另一声呼喊，也就是回声一样的东西｜answer a call 接电话，answer the door 去开门">answered</span> him.</span>
+    <span class="sentence" data-idx="29">There was no <span class="tip" data-tip="mistake|错误，弄错｜There was no mistake = 绝对没错，不是我听错了｜make a mistake 犯错；by mistake 错误地；高考作文常用">mistake</span>!</span>
+    <span class="sentence" data-idx="30">A <span class="tip" data-tip="human|人类的｜human 是「人」，human voice = 人的声音，human being 人类，human body 人体｜别和 humane（仁慈的）弄混，这里认识 human 就行">human</span> voice <span class="tip" data-tip="responded|回应，答复｜re- 是「回」，respond 就是「回过去」。respond to 回应……。这里 A human voice responded to ours = 有人的声音回应了我们的呼喊｜同一家：respond → response（名词，回应）｜高考常考：respond to" data-level="选必">responded</span> to ours!</span>
+    <span class="sentence" data-idx="31">Then, <span class="tip" data-tip="I know not why|我不知道为什么｜等于 I do not know why。老英语里否定词放在动词后面：I know not = I do not know。现在没人这样说，认识就好">I know not why</span>, the thought of the <span class="tip" data-tip="strange|奇怪的，陌生的｜strange 是「不熟悉、说不通」。a strange noise 奇怪的声音，a strange place 陌生的地方｜同一家：stranger（陌生人）｜这里 the strange, terrible animal = 又怪又吓人的动物，是教授脑子里冒出的念头">strange</span>, <span class="tip" data-tip="terrible|可怕的，糟糕的｜terror 是「恐怖」，terrible 就是「让人害怕的」。terrible weather 糟糕的天气｜同一家：terrible → terribly（副词，很，极其，这里 terribly tired = 累极了）">terrible</span> animal <span class="tip" data-tip="came into my head|我突然想到｜come into one's head = 突然进入我的脑子。同义：occur to me｜这里 for the first time = 第一次想到这个念头">came into my head</span> for the first time!</span>
+    <span class="sentence" data-idx="32">But that voice!</span>
+    <span class="sentence" data-idx="33">I had almost no <span class="tip" data-tip="strength|力气，力量｜strong 强壮，加 -th 变名词：strength = 力气。no strength left = 一点力气都没剩下｜同一家：strong → strength → strengthen（增强）｜类似：long → length" data-level="选必">strength</span> left; my fingers could <span class="tip" data-tip="hardly|几乎不｜别以为是 hard（努力地）。hardly 是「几乎做不到」。fingers could hardly move = 手指几乎动不了｜高考常考：hardly = 几乎不，带有否定意味，所以前面别再加 not">hardly</span> move; my mouth, opening and closing, filled with <span class="tip" data-tip="salt|盐｜salt water = 咸水，就是海水｜吃饭时的盐你认识，海水就是含盐的水，所以才会又咸又苦，喝了更渴">salt</span> water.</span>
+    <span class="sentence" data-idx="34">I became <span class="tip" data-tip="colder and colder|越来越冷｜比较级 + and + 比较级 = 越来越……。warmer and warmer 越来越暖和，bigger and bigger 越来越大｜作文写变化好用：It grew darker and darker.">colder and colder</span>.</span>
+    <span class="sentence" data-idx="35">I <span class="tip" data-tip="raised|抬起，举起｜raise 是把东西往上弄。raise my head 抬起头，raise your hand 举手｜别和 rise（自己升起）混：太阳是 rise，你抬手是 raise｜同一家：raise → raised">raised</span> my head for the last time, then I <span class="tip" data-tip="sank|沉下去了｜sink（下沉）的过去式。sink → sank → sunk。I raised my head for the last time, then I sank = 最后一次抬头，然后就沉下去了，画面很绝望" data-level="拓展">sank</span>.</span>
+    <div class="translation-inline">“救命！救命！”康塞尔喊道。我觉得好像有一声呼喊在回应他。没错！是人的声音在回应我们！这时，我不知道为什么，第一次想到了那只奇怪而可怕的动物！可是，那声音！我几乎一点力气都没有了；手指几乎动不了；我的嘴一张一合，灌满了咸咸的海水。我越来越冷。我最后一次抬起头，然后就沉了下去。</div>
+  </div>
+  <div class="paragraph" id="para-p10">
+    <span class="sentence" data-idx="36">At this <span class="tip" data-tip="At this moment|就在这时｜moment 是一小会儿、一瞬间。at this moment = 就在此刻。小说里用来引出一个转折的时刻｜in a moment 一会儿，Wait a moment. 等一下｜作文写叙事好用的衔接" data-level="选必">moment</span> a hard body <span class="tip" data-tip="struck|撞上，击中｜strike 的过去式：strike → struck。a hard body struck me = 一个硬东西撞到了我｜被想法突然击中也可以用：an idea struck me = 我突然有了个主意" data-level="拓展">struck</span> me.</span>
+    <span class="sentence complex" data-idx="37">I held onto it; then I felt that I was being <span class="tip" data-tip="drawn|拉｜draw 你知道是「画画」，还有「拉」的意思：draw-drew-drawn。drawn deeper = 被拉得更深；drawn up = 被拉上来；drew us down = 把我们拉下去｜draw 家族：draw a picture 画画，draw attention 吸引注意，draw a conclusion 得出结论">drawn</span> up, that I was brought to the <span class="tip" data-tip="surface|表面，水面｜sur- 表示「在上面」，face 是脸，surface 就是「面上那一层」。the surface of the sea 海面。高考常考：on the surface 表面上｜这里是溺水的人最想去的地方：水面">surface</span> of the water, that my chest <span class="tip" data-tip="collapsed|垮掉，瘫了｜collapse = 一下子塌下去。大楼会 collapse，人到了极限，也会 collapse = 撑不住倒下。my chest collapsed = 我胸口一松，人快撑不住了｜高考阅读常见" data-level="拓展">collapsed</span> — my eyes closed, <span class="tip" data-tip="unconscious|失去知觉的，昏迷的｜conscious 是「有意识的、清醒的」，加 un-（不）就是「没有意识的」。un- 表示否定：happy → unhappy｜同一家：conscious → unconscious" data-level="超纲">unconscious</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我抓住它</span><span class="sb-core">I held onto it; then I felt</span> <span class="sb-chip sb-rest-chip">感觉到三件事</span><span class="sb-rest">that I was being drawn up, that I was brought to the surface of the water, that my chest collapsed</span> <span class="sb-chip sb-ins-chip">补充 · 状态</span><span class="sb-ins">— my eyes closed, unconscious.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I held onto it; then I felt</em><span class="arrow">→</span>我抓住它，然后我感觉到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that I was being drawn up</em><span class="arrow">→</span>第一件：我正被拉上去</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that I was brought to the surface of the water</em><span class="arrow">→</span>第二件：被带到水面。第三件 that my chest collapsed：胸口垮了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>— my eyes closed, unconscious</em><span class="arrow">→</span>回头看破折号：补一句，眼睛闭着，没有知觉</div></div></div><div class="sb-tip">💡 felt that ..., that ..., that ... 是「感觉到的几件事」排队，每个 that 后面是一件。碰到这种排比，先数有几个 that。</div></div>
+    <div class="analysis" id="analysis-37"><p>这句话一口气说了好几件事，靠分号和 that 连起来。先抓前半：I held onto it，我抓住了它；then I felt，然后我感觉到。</p><p>感觉到什么？后面三个 that 一个接一个：我正被拉上去，我被带到水面，我的胸口垮了。每个 that 后面都是一件事，数三个 that 就不会乱。最后破折号后面，是补充：眼睛闭着，昏过去了。</p></div>
+    <span class="sentence" data-idx="38">I soon woke up, and half opened my eyes.</span>
+    <span class="sentence" data-idx="39">I saw a face which I immediately <span class="tip" data-tip="recognised|认出来｜re- 是「再」，cognise 是「认识」：再次认识 = 认出。I recognised his voice = 我听出了他的声音｜英式拼写 -ise，美式是 recognized｜同一家：recognise → recognition" data-level="选必">recognised</span>.</span>
+    <span class="sentence" data-idx="40">“<span class="tip" data-tip="Ned|内德，故事里的人物｜是个人名" data-pn="1" data-level="超纲">Ned</span>!” I cried.</span>
+    <div class="translation-inline">就在这时，一个坚硬的东西撞到了我。我抓住它；接着我觉得自己正被拉上去，被带到了水面，我的胸口一松——眼睛闭着，失去了知觉。不久我醒了过来，半睁开眼睛。我看见一张脸，立刻认出来了。“内德！”我叫道。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我抓住它</span><span class="sb-core">I held onto it; then I felt</span> <span class="sb-chip sb-rest-chip">感觉到三件事</span><span class="sb-rest">that I was being drawn up, that I was brought to the surface of the water, that my chest collapsed</span> <span class="sb-chip sb-ins-chip">补充 · 状态</span><span class="sb-ins">— my eyes closed, unconscious.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I held onto it; then I felt</em><span class="arrow">→</span>我抓住它，然后我感觉到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that I was being drawn up</em><span class="arrow">→</span>第一件：我正被拉上去</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that I was brought to the surface of the water</em><span class="arrow">→</span>第二件：被带到水面。第三件 that my chest collapsed：胸口垮了</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>— my eyes closed, unconscious</em><span class="arrow">→</span>回头看破折号：补一句，眼睛闭着，没有知觉</div></div></div><div class="sb-tip">💡 felt that ..., that ..., that ... 是「感觉到的几件事」排队，每个 that 后面是一件。碰到这种排比，先数有几个 that。</div></div>
+  </div>
+  <div class="paragraph" id="para-d5">
+    <span class="sentence" data-idx="41">“<span class="tip" data-tip="The same|我也是，正是我｜教授喊出「Ned!」，内德回答：是我本人没错。省略了 It is，直接说 The same｜在老小说里常见">The same</span>, sir!” replied the <span class="tip" data-tip="Canadian|加拿大人｜Canada 加拿大，加 -ian 变成「加拿大的、加拿大人」。类似：Asia → Asian，America → American">Canadian</span>.</span>
+    <div class="translation-inline">“正是我，先生！”那位加拿大人回答。</div>
+  </div>
+  <div class="paragraph" id="para-d6">
+    <span class="sentence" data-idx="42">“Were you thrown into the sea when the boat <span class="tip" data-tip="crash|猛烈的撞击；撞上｜汽车相撞、飞机坠毁、电脑死机都能用 crash，声音和画面都很「砰」｜a car crash 车祸，crash into 撞上｜这里是船出了事故，把人甩进水里" data-level="选必">crashed</span>?”</span>
+    <div class="translation-inline">“船撞的时候，你也被扔进海里了吗？”</div>
+  </div>
+  <div class="paragraph" id="para-d7">
+    <span class="sentence complex" data-idx="43">“Yes, <span class="tip" data-tip="Professor|教授｜这里当称呼用，像叫「老师」一样，首字母大写：Yes, Professor, ...｜内德用这个词称呼教授" data-level="拓展">Professor</span>, but more <span class="tip" data-tip="fortunate|幸运的｜fortune 是「运气」，加 -ate 变形容词。more fortunate than you = 比你运气好｜反义：unfortunate；副词：fortunately 幸运的是（作文好用）｜同一家：fortune → fortunate → fortunately" data-level="选必">fortunate</span> than you, I was able to find <span class="tip" data-tip="safety|安全｜safe 加 -ty 变名词。find safety = 找到安全的地方。in safety 安全地，safety belt 安全带｜同一家：safe → safety → safely">safety</span> almost immediately <span class="tip" data-tip="upon|在……上｜upon 就是 on，更书面。upon this island = 在这座「岛」上。on arrival = upon arrival 一到就……｜小说里常用来显得文绉绉">upon</span> this <span class="tip" data-tip="island|岛｜s 不发音，读 [ˈaɪlənd]。别读成「伊斯兰」｜这里的「岛」是内德摸黑踩到的东西，原文用引号式的说法，下一句才揭晓">island</span> in the sea.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">回答</span><span class="sb-core">“Yes, Professor,</span> <span class="sb-chip sb-ins-chip">比较 · 先跳过</span><span class="sb-ins">but more fortunate than you,</span> <span class="sb-chip sb-core-chip">我找到安全</span><span class="sb-core">I was able to find safety</span> <span class="sb-chip sb-rest-chip">在哪、多快</span><span class="sb-rest">almost immediately upon this island in the sea.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Yes, Professor, ... I was able to find safety</em><span class="arrow">→</span>是的，教授，我找到了安全的地方</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>almost immediately</em><span class="arrow">→</span>几乎马上就找到了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>upon this island in the sea</em><span class="arrow">→</span>在海里这座「岛」上</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>but more fortunate than you</em><span class="arrow">→</span>回头看插话：只是我比你幸运些</div></div></div><div class="sb-tip">💡 句子中间夹着 but ... than you 这种插话，别被它带跑。先把逗号之间的部分盖住，主干 I was able to find safety 就露出来了。</div></div>
+    <div class="analysis" id="analysis-43"><p>这句话夹了一段「比较」在中间，读的时候容易迷路。先抓主干：Yes, Professor, I was able to find safety——是的教授，我找到了安全的地方。</p><p>中间 but more fortunate than you 是顺口插进来的一句：我比你幸运。后面 almost immediately upon this island in the sea 说明在哪里、多快。把插话先跳过，再回来看就顺了。</p></div>
+    <span class="sentence" data-idx="44">Or, <span class="tip" data-tip="more correctly speaking|更准确地说｜correct 是「正确的」，correctly 是「正确地」。more correctly speaking = 如果要说得更对一些。同义：strictly speaking｜作文里用来自我修正：More correctly speaking, ...">more correctly speaking</span>, on this large <span class="tip" data-tip="whale|鲸｜海里最大的哺乳动物，像一座会动的岛。blue whale 蓝鲸｜这里内德把背上踩到的东西当成了「一头大鲸」" data-level="选必">whale</span>.</span>
+    <span class="sentence" data-idx="45"><span class="tip" data-tip="Only|不过，只是｜这里 Only 放在句首，不是「只有」，而是「不过……」，像在说「可是呢，……」。Only I soon found out ... = 只是我很快就发现了……｜口语也常这样用">Only</span> I soon found out why my <span class="tip" data-tip="weapon|武器｜weapon 是「用来攻击的东西」：枪、刀、鱼叉都是。Ned 是捕鲸手，他的武器是鱼叉｜同一家：weapon → weapons" data-level="拓展">weapon</span> had not entered its skin, but <span class="tip" data-tip="bounced off|弹开｜bounce 是「弹跳」，球在地上 bounce。bounce off = 撞上去又弹回来。weapon bounced off its skin = 鱼叉撞上去，又被弹开了｜说明那层「皮」很硬" data-level="拓展">bounced off</span>.”</span>
+    <div class="translation-inline">“是的，教授。不过我比您幸运，几乎一下子就在海里这座“岛”上找到了安全的地方。或者说得更准确些，是在这头大鲸鱼身上。只是我很快就发现了为什么我的武器没有刺进它的皮，反而弹开了。”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">回答</span><span class="sb-core">“Yes, Professor,</span> <span class="sb-chip sb-ins-chip">比较 · 先跳过</span><span class="sb-ins">but more fortunate than you,</span> <span class="sb-chip sb-core-chip">我找到安全</span><span class="sb-core">I was able to find safety</span> <span class="sb-chip sb-rest-chip">在哪、多快</span><span class="sb-rest">almost immediately upon this island in the sea.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Yes, Professor, ... I was able to find safety</em><span class="arrow">→</span>是的，教授，我找到了安全的地方</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>almost immediately</em><span class="arrow">→</span>几乎马上就找到了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>upon this island in the sea</em><span class="arrow">→</span>在海里这座「岛」上</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>but more fortunate than you</em><span class="arrow">→</span>回头看插话：只是我比你幸运些</div></div></div><div class="sb-tip">💡 句子中间夹着 but ... than you 这种插话，别被它带跑。先把逗号之间的部分盖住，主干 I was able to find safety 就露出来了。</div></div>
+  </div>
+  <div class="paragraph" id="para-d8">
+    <span class="sentence" data-idx="46">“Why, Ned, why?”</span>
+    <div class="translation-inline">“为什么，内德，为什么？”</div>
+  </div>
+  <div class="paragraph" id="para-p11">
+    <span class="sentence" data-idx="47">“Because that <span class="tip" data-tip="creature|生物，动物｜create 是「创造」，creature = 被创造出来的东西，可以是鱼、鸟，也可以是怪物。sea creatures 海洋生物｜同一家：create → creature → creative" data-level="拓展">creature</span> is made of <span class="tip" data-tip="steel|钢｜钢铁的钢。a steel bridge 钢桥｜这里那「怪物」的皮是钢做的：不是动物，是东西" data-level="拓展">steel</span>.”</span>
+    <span class="sentence" data-idx="48">I moved myself quickly to the top of the <span class="tip" data-tip="being|生物，存在的东西｜being 在这里是名词，指有生命的东西。human being 人类，living being 生物｜这里是教授仍以为它是活的，才说 the being" data-level="拓展">being</span>, and <span class="tip" data-tip="kicked|踢｜kick 是用脚踢。kick a ball 踢球｜他踢一脚，是想用声音和手感判断这个「大家伙」到底是什么">kicked</span> it.</span>
+    <span class="sentence" data-idx="49">It was <span class="tip" data-tip="evidently|显然，明显地｜evident 是「明显的」，加 -ly 变副词。evidently = 一看就知道，毫无疑问｜同义：obviously，高考阅读里常出现｜同一家：evident → evidently → evidence（证据）" data-level="超纲">evidently</span> a hard, <span class="tip" data-tip="solid|坚硬的，实心的｜solid 是「实心的、硬邦邦的」，和空的、软的相反。solid wood 实木，solid ground 结实的地面｜高考常见：solid evidence 确凿的证据" data-level="拓展">solid</span> body.</span>
+    <span class="sentence" data-idx="50">The black back that <span class="tip" data-tip="supported|支撑｜support 是「从下面托着」。the black back that supported me = 托着我的那个黑色的背｜support 还有「支持」：support my idea 支持我的想法｜这里是字面意思：托着">supported</span> me was smooth, <span class="tip" data-tip="polished|光滑发亮的｜polish 是「擦亮」，鞋油 shoe polish。polished = 被擦得发亮｜这里 smooth, polished = 又滑又亮，和动物粗糙的皮完全不一样">polished</span>, nothing like an animal.</span>
+    <span class="sentence complex" data-idx="51">The <span class="tip" data-tip="blow|一击，重击｜blow 平时是「吹」：blow out candles 吹蜡烛。名词 blow 是「一下打击」，这里是他那一脚｜另一个常考：a blow to ... 对……的打击">blow</span> <span class="tip" data-tip="produced|发出，产生｜produce 是「制造、产生」。produce a sound = 发出声响。factory 里是「生产」：produce cars｜同一家：produce → product（产品）→ production（生产）">produced</span> a sound of <span class="tip" data-tip="metal|金属｜iron, steel, gold 都是 metal。metal plates 金属板，metal sound 金属声｜这里的声音「当」一声，不像动物" data-level="选必">metal</span>; and, <span class="tip" data-tip="incredible|难以置信的｜credible 是「可信的」，加 in-（不）就是「不可信的」。in- 表否定：possible → impossible｜incredible though it may be = 虽然难以置信｜同一家：credit（信用）→ credible → incredible" data-level="拓展">incredible</span> though it may be, it seemed as if it was made of <span class="tip" data-tip="metal|金属｜iron, steel, gold 都是 metal。metal plates 金属板，metal sound 金属声｜这里的声音「当」一声，不像动物" data-level="选必">metal</span> <span class="tip" data-tip="plates|金属板，板｜plate 平时是盘子，在金属世界里是「一块平平的板」。iron plate 铁板，metal plates 金属板｜这里说它是拼起来的铁板，更像船" data-level="选必">plates</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">什么声音</span><span class="sb-core">The blow produced a sound of metal;</span> <span class="sb-chip sb-ins-chip">插话 · 先跳过</span><span class="sb-ins">and, incredible though it may be,</span> <span class="sb-chip sb-core-chip">看起来像</span><span class="sb-core">it seemed as if it was made of metal plates.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The blow produced a sound of metal</em><span class="arrow">→</span>这一脚踢出了金属声</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it seemed as if it was made of metal plates</em><span class="arrow">→</span>后半句：看起来像是金属板做的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and, incredible though it may be,</em><span class="arrow">→</span>回头看插话：虽然难以置信，但就是这样</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>incredible though it may be</em><span class="arrow">→</span>形容词放前面：though 的用法，等于 though it may be incredible</div></div></div><div class="sb-tip">💡 形容词 + though + 一句话，意思是「虽然……」：Strange though it may sound = 虽然听起来奇怪。作者想说「我自己都不敢信」。</div></div>
+    <div class="analysis" id="analysis-51"><p>这句话有两半，用分号隔开前面一半：The blow produced a sound of metal，那一脚踢出了金属的声音。后面一半才是重点。</p><p>后半句里 incredible though it may be 是插进来的一句话，意思是「虽然难以置信」。把它先跳过，剩下 it seemed as if it was made of metal plates：好像是铁板做的。</p></div>
+    <span class="sentence" data-idx="52">This <span class="tip" data-tip="monster|怪物｜这里是教授先前以为的东西：一头大海怪。monster 常见于童话、电影，如 sea monster 海怪｜后面 This monster was a human construction = 原来这个「怪物」是人造出来的" data-level="超纲">monster</span> was a human <span class="tip" data-tip="construction|建造物，人造的东西｜construct 是「建造」，construction = 造出来的东西，也可以是建造这件事。under construction 在施工中｜这里 a human construction = 人造的东西，和动物相反" data-level="拓展">construction</span>.</span>
+    <span class="sentence" data-idx="53">We were lying upon the back of a sort of <span class="tip" data-tip="underwater|水下的｜under（下面）+ water（水）。underwater boat = 在水下走的船，也就是潜水艇｜underwater world 海底世界｜潜艇是 submarine，这里用的是描述的说法">underwater</span> boat.</span>
+    <span class="sentence" data-idx="54">I searched all over the outside for an <span class="tip" data-tip="opening|开口，入口｜open 是「打开」，opening 是「能开的地方」：门、洞、窗口。search for an opening 找个入口｜这里是找一个能进船里的口子">opening</span>, a hole, but found nothing.</span>
+    <span class="sentence" data-idx="55">At last this long night passed.</span>
+    <span class="sentence" data-idx="56"><span class="tip" data-tip="Daybreak|黎明，天亮｜day（白天）+ break（打破）：黑夜被打破，天亮了。同义：dawn｜at daybreak 天一亮｜小说里常用来开始新的一段" data-level="超纲">Daybreak</span> <span class="tip" data-tip="appeared|出现｜appear 是「出现」，反义是 disappear（dis- 表示反过来）。a man appeared = 突然出现了一个人｜还有「看起来」的意思：He appears tired｜同一家：appear → disappear">appeared</span>.</span>
+    <span class="sentence" data-idx="57">Suddenly a <span class="tip" data-tip="noise|噪音，声响｜noise 是「不好听的杂声」，如 loud noise 很吵的声音。make a noise 弄出声音｜同一家：noise → noiseless（无声的）→ noiselessly（无声无息地）">noise</span> came from inside the boat.</span>
+    <span class="sentence" data-idx="58">One <span class="tip" data-tip="iron|铁｜铁的，铁制的。an iron plate 一块铁板，iron bridge 铁桥｜熨衣服的「熨斗」也是 iron，因为早先是铁做的" data-level="拓展">iron</span> plate was moved, a man <span class="tip" data-tip="appeared|出现｜appear 是「出现」，反义是 disappear（dis- 表示反过来）。a man appeared = 突然出现了一个人｜还有「看起来」的意思：He appears tired｜同一家：appear → disappear">appeared</span>, <span class="tip" data-tip="uttered|发出（声音），说出｜utter a cry = 发出一声叫喊。比 say 更像「不由自主发出声」｜这里 uttered an odd cry = 喊了一声怪叫" data-level="超纲">uttered</span> an <span class="tip" data-tip="odd|奇怪的｜odd 和 strange 差不多，是「不对劲的」。an odd cry 一声怪叫，odd behaviour 古怪的行为｜还有「奇数」的意思：odd numbers，和 even（偶数）相对" data-level="选必">odd</span> cry, and disappeared immediately.</span>
+    <span class="sentence complex" data-idx="59">Some moments after, eight strong men, their faces covered, <span class="tip" data-tip="appeared|出现｜appear 是「出现」，反义是 disappear（dis- 表示反过来）。a man appeared = 突然出现了一个人｜还有「看起来」的意思：He appears tired｜同一家：appear → disappear">appeared</span> <span class="tip" data-tip="noiselessly|无声无息地｜noise 是声音，加 -less（没有）= noiseless 无声的，再加 -ly 变副词 = noiselessly。-less 表示「没有」：hopeless 没希望，helpless 无助｜同一家：noise → noiseless → noiselessly">noiselessly</span>, and <span class="tip" data-tip="drawn|拉｜draw 你知道是「画画」，还有「拉」的意思：draw-drew-drawn。drawn deeper = 被拉得更深；drawn up = 被拉上来；drew us down = 把我们拉下去｜draw 家族：draw a picture 画画，draw attention 吸引注意，draw a conclusion 得出结论">drew</span> us down into their <span class="tip" data-tip="incredible|难以置信的｜credible 是「可信的」，加 in-（不）就是「不可信的」。in- 表否定：possible → impossible｜incredible though it may be = 虽然难以置信｜同一家：credit（信用）→ credible → incredible" data-level="拓展">incredible</span> <span class="tip" data-tip="machine|机器｜这里是「潜水艇」，教授还不知道，就只好叫它「这台机器」｜washing machine 洗衣机，sewing machine 缝纫机｜同一家：machine → machinery（机械）">machine</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Some moments after,</span> <span class="sb-chip sb-core-chip">谁出现</span><span class="sb-core">eight strong men,</span> <span class="sb-chip sb-ins-chip">脸 · 先跳过</span><span class="sb-ins">their faces covered,</span> <span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">appeared noiselessly, and drew us down</span> <span class="sb-chip sb-rest-chip">拉到哪</span><span class="sb-rest">into their incredible machine.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>eight strong men ... appeared noiselessly, and drew us down</em><span class="arrow">→</span>八个壮汉无声出现，把我们拉下去</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>into their incredible machine</em><span class="arrow">→</span>拉到哪里：他们那台不可思议的机器里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>their faces covered</em><span class="arrow">→</span>补充：他们脸蒙着，看不清是谁</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Some moments after</em><span class="arrow">→</span>过了一会儿</div></div></div><div class="sb-tip">💡 逗号夹住的 their faces covered 是「补充说明」，把它盖住，主语 eight strong men 和动词 appeared 就连上了。读不顺时，先找主语，再找动词。</div></div>
+    <div class="analysis" id="analysis-59"><p>这句话里夹了两段插话，读起来像是在拆盒子。先抓主干：eight strong men appeared noiselessly, and drew us down，八个壮汉无声地出现，把我们拉了下去。</p><p>开头 Some moments after 是「过了一会儿」，交代时间。eight strong men 后面的 their faces covered 是插进来补充：他们的脸是蒙着的。最后 into their incredible machine 说拉到哪里去。</p></div>
+    <div class="translation-inline">“因为这家伙是钢做的。”我迅速爬到这个“生物”的背上，踢了它一脚。它显然是个硬邦邦的实心家伙。托着我的黑色脊背又光滑又发亮，一点也不像动物。这一击发出了金属声；难以置信的是，它好像是用金属板做的。这个“怪物”是人造的东西。我们躺在一艘水下船的背上。我在外面到处找入口，找洞口，什么也没找到。这漫长的一夜终于过去了。天亮了。突然，船里传来一阵响动。一块铁板被移开，一个人出现了，发出一声怪叫，又立刻消失了。过了一会儿，八个强壮的男人，蒙着脸，悄无声息地出现，把我们拉进了他们那台不可思议的机器里。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">什么声音</span><span class="sb-core">The blow produced a sound of metal;</span> <span class="sb-chip sb-ins-chip">插话 · 先跳过</span><span class="sb-ins">and, incredible though it may be,</span> <span class="sb-chip sb-core-chip">看起来像</span><span class="sb-core">it seemed as if it was made of metal plates.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The blow produced a sound of metal</em><span class="arrow">→</span>这一脚踢出了金属声</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it seemed as if it was made of metal plates</em><span class="arrow">→</span>后半句：看起来像是金属板做的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and, incredible though it may be,</em><span class="arrow">→</span>回头看插话：虽然难以置信，但就是这样</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>incredible though it may be</em><span class="arrow">→</span>形容词放前面：though 的用法，等于 though it may be incredible</div></div></div><div class="sb-tip">💡 形容词 + though + 一句话，意思是「虽然……」：Strange though it may sound = 虽然听起来奇怪。作者想说「我自己都不敢信」。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Some moments after,</span> <span class="sb-chip sb-core-chip">谁出现</span><span class="sb-core">eight strong men,</span> <span class="sb-chip sb-ins-chip">脸 · 先跳过</span><span class="sb-ins">their faces covered,</span> <span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">appeared noiselessly, and drew us down</span> <span class="sb-chip sb-rest-chip">拉到哪</span><span class="sb-rest">into their incredible machine.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>eight strong men ... appeared noiselessly, and drew us down</em><span class="arrow">→</span>八个壮汉无声出现，把我们拉下去</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>into their incredible machine</em><span class="arrow">→</span>拉到哪里：他们那台不可思议的机器里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>their faces covered</em><span class="arrow">→</span>补充：他们脸蒙着，看不清是谁</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Some moments after</em><span class="arrow">→</span>过了一会儿</div></div></div><div class="sb-tip">💡 逗号夹住的 their faces covered 是「补充说明」，把它盖住，主语 eight strong men 和动词 appeared 就连上了。读不顺时，先找主语，再找动词。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（73个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="widely" onclick="vocabClick(this.dataset.w)">widely</span>
+          <span class="vocab-meaning">广泛地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wide 是「宽的」，加 -ly 变副词：宽宽地 → 广泛地。widely popular = 到处都受欢迎<br>高考常见：widely used 被广泛使用，widely known 众所周知<br>同一家：wide → widely → width（宽度）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="saved" onclick="vocabClick(this.dataset.w)">saved</span>
+          <span class="vocab-meaning">获救</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">save 你认识「节省、存钱」，还有「救」：save a life 救命。be saved = 被救，得救<br>高考常考：save sb from ... 救某人脱离……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappearing" onclick="vocabClick(this.dataset.w)">disappearing</span>
+          <span class="vocab-meaning">消失</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是「出现」，加 dis-（不、相反）就是「消失」。dis- 表示反着来：like → dislike，agree → disagree<br>同一家：appear → disappear；后面还有 appeared（出现了），disappeared（消失了）<br>这里 was disappearing = 正在慢慢远去</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lost" onclick="vocabClick(this.dataset.w)">lost</span>
+          <span class="vocab-meaning">完了，没救了；迷路的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lost 常见是「丢了、迷路」：I am lost 我迷路了。这里是更重的意思：船走了，我没救了<br>选词好用：feel lost 感到迷茫</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="drawn" onclick="vocabClick(this.dataset.w)">drawn</span>
+          <span class="vocab-meaning">拉</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">draw 你知道是「画画」，还有「拉」的意思：draw-drew-drawn。drawn deeper = 被拉得更深；drawn up = 被拉上来；drew us down = 把我们拉下去<br>draw 家族：draw a picture 画画，draw attention 吸引注意，draw a conclusion 得出结论</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surface" onclick="vocabClick(this.dataset.w)">surface</span>
+          <span class="vocab-meaning">表面，水面</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">sur- 表示「在上面」，face 是脸，surface 就是「面上那一层」。the surface of the sea 海面。高考常考：on the surface 表面上<br>这里是溺水的人最想去的地方：水面</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Myself" onclick="vocabClick(this.dataset.w)">Myself</span>
+          <span class="vocab-meaning">是我本人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">回答 Is it you? 时说「是我自己」，比 Yes 更文绉绉。你在老电影、小说里会见到这种口吻<br>I myself = 我自己亲自，myself 在这里是强调</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="service" onclick="vocabClick(this.dataset.w)">service</span>
+          <span class="vocab-meaning">服侍；为……工作</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">serve 是「服务」，service 是它的名词。in my master's service = 在我主人手下做事。康塞尔是教授的仆人<br>高考常见：community service 社区服务，service 也指「服务」行业</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="situation" onclick="vocabClick(this.dataset.w)">situation</span>
+          <span class="vocab-meaning">处境，情况</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">site 是「地点」，situation 就是「你现在所处的位置和状况」。a difficult situation 困境<br>高考常考：in this situation 在这种情况下</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="terribly" onclick="vocabClick(this.dataset.w)">terribly</span>
+          <span class="vocab-meaning">极其，非常</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">terrible（可怕的）加 -ly 变副词。口语里常常当「特别」用：terribly sorry 非常抱歉，terribly tired 累极了<br>同一家：terror → terrible → terribly</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="alone" onclick="vocabClick(this.dataset.w)">alone</span>
+          <span class="vocab-meaning">仅仅，只有</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">alone 常见意思是「一个人」，放在人后面就是「只有他一个」：on him alone = 只靠他一人<br>别和 lonely（孤独）弄混</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="answered" onclick="vocabClick(this.dataset.w)">answered</span>
+          <span class="vocab-meaning">回应</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">answer 常见是「回答问题」，这里是一声呼喊回应了另一声呼喊，也就是回声一样的东西<br>answer a call 接电话，answer the door 去开门</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mistake" onclick="vocabClick(this.dataset.w)">mistake</span>
+          <span class="vocab-meaning">错误，弄错</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">There was no mistake = 绝对没错，不是我听错了<br>make a mistake 犯错；by mistake 错误地；高考作文常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="human" onclick="vocabClick(this.dataset.w)">human</span>
+          <span class="vocab-meaning">人类的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">human 是「人」，human voice = 人的声音，human being 人类，human body 人体<br>别和 humane（仁慈的）弄混，这里认识 human 就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="strange" onclick="vocabClick(this.dataset.w)">strange</span>
+          <span class="vocab-meaning">奇怪的，陌生的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">strange 是「不熟悉、说不通」。a strange noise 奇怪的声音，a strange place 陌生的地方<br>同一家：stranger（陌生人）<br>这里 the strange, terrible animal = 又怪又吓人的动物，是教授脑子里冒出的念头</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="terrible" onclick="vocabClick(this.dataset.w)">terrible</span>
+          <span class="vocab-meaning">可怕的，糟糕的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">terror 是「恐怖」，terrible 就是「让人害怕的」。terrible weather 糟糕的天气<br>同一家：terrible → terribly（副词，很，极其，这里 terribly tired = 累极了）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hardly" onclick="vocabClick(this.dataset.w)">hardly</span>
+          <span class="vocab-meaning">几乎不</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">别以为是 hard（努力地）。hardly 是「几乎做不到」。fingers could hardly move = 手指几乎动不了<br>高考常考：hardly = 几乎不，带有否定意味，所以前面别再加 not</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="salt" onclick="vocabClick(this.dataset.w)">salt</span>
+          <span class="vocab-meaning">盐</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">salt water = 咸水，就是海水<br>吃饭时的盐你认识，海水就是含盐的水，所以才会又咸又苦，喝了更渴</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="raised" onclick="vocabClick(this.dataset.w)">raised</span>
+          <span class="vocab-meaning">抬起，举起</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">raise 是把东西往上弄。raise my head 抬起头，raise your hand 举手<br>别和 rise（自己升起）混：太阳是 rise，你抬手是 raise<br>同一家：raise → raised</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Canadian" onclick="vocabClick(this.dataset.w)">Canadian</span>
+          <span class="vocab-meaning">加拿大人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Canada 加拿大，加 -ian 变成「加拿大的、加拿大人」。类似：Asia → Asian，America → American</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="safety" onclick="vocabClick(this.dataset.w)">safety</span>
+          <span class="vocab-meaning">安全</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">safe 加 -ty 变名词。find safety = 找到安全的地方。in safety 安全地，safety belt 安全带<br>同一家：safe → safety → safely</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="upon" onclick="vocabClick(this.dataset.w)">upon</span>
+          <span class="vocab-meaning">在……上</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">upon 就是 on，更书面。upon this island = 在这座「岛」上。on arrival = upon arrival 一到就……<br>小说里常用来显得文绉绉</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="island" onclick="vocabClick(this.dataset.w)">island</span>
+          <span class="vocab-meaning">岛</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">s 不发音，读 [ˈaɪlənd]。别读成「伊斯兰」<br>这里的「岛」是内德摸黑踩到的东西，原文用引号式的说法，下一句才揭晓</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="more correctly speaking" onclick="vocabClick(this.dataset.w)">correctly</span>
+          <span class="vocab-meaning">正确地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">correct 正确的，correctly 正确地。<br>correctly speaking 准确地说 &nbsp;·&nbsp; answer correctly 答对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Only" onclick="vocabClick(this.dataset.w)">Only</span>
+          <span class="vocab-meaning">不过，只是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 Only 放在句首，不是「只有」，而是「不过……」，像在说「可是呢，……」。Only I soon found out ... = 只是我很快就发现了……<br>口语也常这样用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="kicked" onclick="vocabClick(this.dataset.w)">kicked</span>
+          <span class="vocab-meaning">踢</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">kick 是用脚踢。kick a ball 踢球<br>他踢一脚，是想用声音和手感判断这个「大家伙」到底是什么</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="supported" onclick="vocabClick(this.dataset.w)">supported</span>
+          <span class="vocab-meaning">支撑</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">support 是「从下面托着」。the black back that supported me = 托着我的那个黑色的背<br>support 还有「支持」：support my idea 支持我的想法<br>这里是字面意思：托着</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="polished" onclick="vocabClick(this.dataset.w)">polished</span>
+          <span class="vocab-meaning">光滑发亮的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">polish 是「擦亮」，鞋油 shoe polish。polished = 被擦得发亮<br>这里 smooth, polished = 又滑又亮，和动物粗糙的皮完全不一样</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="blow" onclick="vocabClick(this.dataset.w)">blow</span>
+          <span class="vocab-meaning">一击，重击</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">blow 平时是「吹」：blow out candles 吹蜡烛。名词 blow 是「一下打击」，这里是他那一脚<br>另一个常考：a blow to ... 对……的打击</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="produced" onclick="vocabClick(this.dataset.w)">produced</span>
+          <span class="vocab-meaning">发出，产生</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">produce 是「制造、产生」。produce a sound = 发出声响。factory 里是「生产」：produce cars<br>同一家：produce → product（产品）→ production（生产）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="underwater" onclick="vocabClick(this.dataset.w)">underwater</span>
+          <span class="vocab-meaning">水下的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">under（下面）+ water（水）。underwater boat = 在水下走的船，也就是潜水艇<br>underwater world 海底世界<br>潜艇是 submarine，这里用的是描述的说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="opening" onclick="vocabClick(this.dataset.w)">opening</span>
+          <span class="vocab-meaning">开口，入口</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">open 是「打开」，opening 是「能开的地方」：门、洞、窗口。search for an opening 找个入口<br>这里是找一个能进船里的口子</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appeared" onclick="vocabClick(this.dataset.w)">appeared</span>
+          <span class="vocab-meaning">出现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是「出现」，反义是 disappear（dis- 表示反过来）。a man appeared = 突然出现了一个人<br>还有「看起来」的意思：He appears tired<br>同一家：appear → disappear</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="noise" onclick="vocabClick(this.dataset.w)">noise</span>
+          <span class="vocab-meaning">噪音，声响</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">noise 是「不好听的杂声」，如 loud noise 很吵的声音。make a noise 弄出声音<br>同一家：noise → noiseless（无声的）→ noiselessly（无声无息地）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="noiselessly" onclick="vocabClick(this.dataset.w)">noiselessly</span>
+          <span class="vocab-meaning">无声无息地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">noise 是声音，加 -less（没有）= noiseless 无声的，再加 -ly 变副词 = noiselessly。-less 表示「没有」：hopeless 没希望，helpless 无助<br>同一家：noise → noiseless → noiselessly</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="machine" onclick="vocabClick(this.dataset.w)">machine</span>
+          <span class="vocab-meaning">机器</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里是「潜水艇」，教授还不知道，就只好叫它「这台机器」<br>washing machine 洗衣机，sewing machine 缝纫机<br>同一家：machine → machinery（机械）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="series" onclick="vocabClick(this.dataset.w)">series</span>
+          <span class="vocab-meaning">系列</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">单复数一个样。a series of books = 一系列的书；a TV series 电视剧集<br>高考常考：a series of 一连串的……，作文里比 many 更有味道</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crash" onclick="vocabClick(this.dataset.w)">crash</span>
+          <span class="vocab-meaning">猛烈的撞击；撞上</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">汽车相撞、飞机坠毁、电脑死机都能用 crash，声音和画面都很「砰」<br>a car crash 车祸，crash into 撞上<br>这里是船出了事故，把人甩进水里</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mass" onclick="vocabClick(this.dataset.w)">mass</span>
+          <span class="vocab-meaning">一大团，一大块</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">指一团看不清形状的东西。a mass of clouds 一大团云。这里 a black mass = 黑乎乎的一大团，是他在黑夜里远远看到的船影<br>另一个常见意思：mass 大量的（mass media 大众传媒）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="breathe" onclick="vocabClick(this.dataset.w)">breathe</span>
+          <span class="vocab-meaning">呼吸</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">名词 breath（气息）读 [breθ]，动词 breathe 末尾多个 e，读 [briːð]。take a deep breath 深吸一口气<br>I couldn't breathe = 喘不上气，一口水一口水地呛</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="struggled" onclick="vocabClick(this.dataset.w)">struggled</span>
+          <span class="vocab-meaning">挣扎，奋力对抗</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">想象他在水里拼命扑腾。struggle against = 和……对着干，struggle to do 费力地去做<br>高考阅读常见：struggle with difficulties 与困难作斗争<br>这里 struggled against being drawn down = 拼命对抗往下沉的力量</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="master" onclick="vocabClick(this.dataset.w)">master</span>
+          <span class="vocab-meaning">主人，老爷</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里是旧时仆人对主人的称呼。康塞尔不说 you，而说 master，像是在说「老爷您」<br>master 平时还有「精通」：master English 掌握英语，也是高考常用词<br>这里认识意思就好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="calm" onclick="vocabClick(this.dataset.w)">calm</span>
+          <span class="vocab-meaning">冷静的，镇定的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">cool 在这里也不是「凉」，是「冷静」。cool and calm = 稳稳当当，不慌<br>calm down 冷静下来，keep calm 保持冷静<br>和 nervous（紧张）相反</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="responded" onclick="vocabClick(this.dataset.w)">responded</span>
+          <span class="vocab-meaning">回应，答复</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re- 是「回」，respond 就是「回过去」。respond to 回应……。这里 A human voice responded to ours = 有人的声音回应了我们的呼喊<br>同一家：respond → response（名词，回应）<br>高考常考：respond to</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="strength" onclick="vocabClick(this.dataset.w)">strength</span>
+          <span class="vocab-meaning">力气，力量</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">strong 强壮，加 -th 变名词：strength = 力气。no strength left = 一点力气都没剩下<br>同一家：strong → strength → strengthen（增强）<br>类似：long → length</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recognised" onclick="vocabClick(this.dataset.w)">recognised</span>
+          <span class="vocab-meaning">认出来</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re- 是「再」，cognise 是「认识」：再次认识 = 认出。I recognised his voice = 我听出了他的声音<br>英式拼写 -ise，美式是 recognized<br>同一家：recognise → recognition</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fortunate" onclick="vocabClick(this.dataset.w)">fortunate</span>
+          <span class="vocab-meaning">幸运的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">fortune 是「运气」，加 -ate 变形容词。more fortunate than you = 比你运气好<br>反义：unfortunate；副词：fortunately 幸运的是（作文好用）<br>同一家：fortune → fortunate → fortunately</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="whale" onclick="vocabClick(this.dataset.w)">whale</span>
+          <span class="vocab-meaning">鲸</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">海里最大的哺乳动物，像一座会动的岛。blue whale 蓝鲸<br>这里内德把背上踩到的东西当成了「一头大鲸」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="metal" onclick="vocabClick(this.dataset.w)">metal</span>
+          <span class="vocab-meaning">金属</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">iron, steel, gold 都是 metal。metal plates 金属板，metal sound 金属声<br>这里的声音「当」一声，不像动物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="plates" onclick="vocabClick(this.dataset.w)">plates</span>
+          <span class="vocab-meaning">金属板，板</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">plate 平时是盘子，在金属世界里是「一块平平的板」。iron plate 铁板，metal plates 金属板<br>这里说它是拼起来的铁板，更像船</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="odd" onclick="vocabClick(this.dataset.w)">odd</span>
+          <span class="vocab-meaning">奇怪的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">odd 和 strange 差不多，是「不对劲的」。an odd cry 一声怪叫，odd behaviour 古怪的行为<br>还有「奇数」的意思：odd numbers，和 even（偶数）相对</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="novelist" onclick="vocabClick(this.dataset.w)">novelist</span>
+          <span class="vocab-meaning">小说家</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">novel 是「小说」，加 -ist 表示「干这行的人」：novelist = 写小说的人。同类：artist 画家，pianist 钢琴家<br>同一家：novel → novelist</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="science fiction" onclick="vocabClick(this.dataset.w)">fiction</span>
+          <span class="vocab-meaning">虚构的故事，小说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">fiction 是「编出来的故事」。science fiction 科幻小说。<br>non-fiction 非虚构（真人真事） &nbsp;·&nbsp; fiction 反义：fact 事实</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="violent" onclick="vocabClick(this.dataset.w)">violent</span>
+          <span class="vocab-meaning">猛烈的，暴力的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">violent 是「力量大得吓人」。a violent storm 猛烈的暴风雨，violent films 暴力电影<br>同一家：violent → violence（名词，暴力）<br>so violent that 太猛烈了，以至于……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="intense" onclick="vocabClick(this.dataset.w)">intense</span>
+          <span class="vocab-meaning">强烈的，浓重的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">指某种东西到了「很强、很重」的程度。intense heat 酷热，intense pain 剧痛，这里 intense darkness = 黑得浓浓的，伸手不见五指<br>同一家：intense → intensely（强烈地）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sinking" onclick="vocabClick(this.dataset.w)">sinking</span>
+          <span class="vocab-meaning">下沉</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">sink 的变形：sink → sank（过去式）→ sunk（过去分词）。船会 sink，人没力气游也会 sink<br>sink 的反义感觉：float 漂浮<br>同一家：sinking（正在沉）→ sank（沉下去了）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ease" onclick="vocabClick(this.dataset.w)">ease</span>
+          <span class="vocab-meaning">轻松，不费力</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">easy 是形容词，ease 是名词，with ease = 轻松地。with great ease = 毫不费力地<br>同一家：easy → easily → ease<br>作文里 with ease 比 easily 更像书上的话</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="grabbed" onclick="vocabClick(this.dataset.w)">grabbed</span>
+          <span class="vocab-meaning">一把抓住</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">比 take 更用力、更快。grab a bag 抓起包，grab a bite 随便吃一口<br>这里是溺水的人看到救星，一把抓住<br>同义：seize（更书面）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="faithful" onclick="vocabClick(this.dataset.w)">faithful</span>
+          <span class="vocab-meaning">忠诚的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">faith 是「信念、信任」，加 -ful 变成「充满忠诚的」。faithful friend 忠实的朋友，faithful dog 忠犬<br>同一家：faith → faithful；同类：helpful, useful</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Nevertheless" onclick="vocabClick(this.dataset.w)">Nevertheless</span>
+          <span class="vocab-meaning">然而，尽管如此</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">never + the + less（并不更少），整个意思是「即使这样也……」。和 however 差不多，但更书面<br>作文好用的转折词：Nevertheless, we kept going.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="preservation" onclick="vocabClick(this.dataset.w)">preservation</span>
+          <span class="vocab-meaning">保全，生存</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">preserve 是「保存、保护」，preservation 是它的名词。our preservation = 我们能活下来<br>高考常见：the preservation of nature 自然保护</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sank" onclick="vocabClick(this.dataset.w)">sank</span>
+          <span class="vocab-meaning">沉下去了</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">sink（下沉）的过去式。sink → sank → sunk。I raised my head for the last time, then I sank = 最后一次抬头，然后就沉下去了，画面很绝望</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="struck" onclick="vocabClick(this.dataset.w)">struck</span>
+          <span class="vocab-meaning">撞上，击中</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">strike 的过去式：strike → struck。a hard body struck me = 一个硬东西撞到了我<br>被想法突然击中也可以用：an idea struck me = 我突然有了个主意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="collapsed" onclick="vocabClick(this.dataset.w)">collapsed</span>
+          <span class="vocab-meaning">垮掉，瘫了</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">collapse = 一下子塌下去。大楼会 collapse，人到了极限，也会 collapse = 撑不住倒下。my chest collapsed = 我胸口一松，人快撑不住了<br>高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Professor" onclick="vocabClick(this.dataset.w)">Professor</span>
+          <span class="vocab-meaning">教授</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">这里当称呼用，像叫「老师」一样，首字母大写：Yes, Professor, ...<br>内德用这个词称呼教授</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="weapon" onclick="vocabClick(this.dataset.w)">weapon</span>
+          <span class="vocab-meaning">武器</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">weapon 是「用来攻击的东西」：枪、刀、鱼叉都是。Ned 是捕鲸手，他的武器是鱼叉<br>同一家：weapon → weapons</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="creature" onclick="vocabClick(this.dataset.w)">creature</span>
+          <span class="vocab-meaning">生物，动物</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">create 是「创造」，creature = 被创造出来的东西，可以是鱼、鸟，也可以是怪物。sea creatures 海洋生物<br>同一家：create → creature → creative</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="steel" onclick="vocabClick(this.dataset.w)">steel</span>
+          <span class="vocab-meaning">钢</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">钢铁的钢。a steel bridge 钢桥<br>这里那「怪物」的皮是钢做的：不是动物，是东西</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="being" onclick="vocabClick(this.dataset.w)">being</span>
+          <span class="vocab-meaning">生物，存在的东西</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">being 在这里是名词，指有生命的东西。human being 人类，living being 生物<br>这里是教授仍以为它是活的，才说 the being</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="solid" onclick="vocabClick(this.dataset.w)">solid</span>
+          <span class="vocab-meaning">坚硬的，实心的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">solid 是「实心的、硬邦邦的」，和空的、软的相反。solid wood 实木，solid ground 结实的地面<br>高考常见：solid evidence 确凿的证据</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="incredible" onclick="vocabClick(this.dataset.w)">incredible</span>
+          <span class="vocab-meaning">难以置信的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">credible 是「可信的」，加 in-（不）就是「不可信的」。in- 表否定：possible → impossible<br>incredible though it may be = 虽然难以置信<br>同一家：credit（信用）→ credible → incredible</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="construction" onclick="vocabClick(this.dataset.w)">construction</span>
+          <span class="vocab-meaning">建造物，人造的东西</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">construct 是「建造」，construction = 造出来的东西，也可以是建造这件事。under construction 在施工中<br>这里 a human construction = 人造的东西，和动物相反</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="iron" onclick="vocabClick(this.dataset.w)">iron</span>
+          <span class="vocab-meaning">铁</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">铁的，铁制的。an iron plate 一块铁板，iron bridge 铁桥<br>熨衣服的「熨斗」也是 iron，因为早先是铁做的</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清谁是谁</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：小说选段怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是 1870 年代的老小说，有些说法现在不用了（<em>said I</em>、<em>I know not why</em>）。不用被这些吓住。高考阅读里的小说、记叙文，读的是人物和情节，有三招：</p>
+    <p style="margin-bottom:6px;"><strong>① 先分清谁在说话。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这段里一共三个人：我（教授）、Conseil（仆人）、Ned（捕鲸手）。看 <em>said I</em>、<em>answered Conseil</em>、<em>replied the Canadian</em>，谁说的就清楚了。对话没有说话人的时候，就看称呼：Conseil 叫教授 <em>master</em>，Ned 叫他 <em>Professor</em>。</p>
+    <p style="margin-bottom:6px;"><strong>② 抓时间线，情节就不会乱。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">把这几个词圈出来：<em>Suddenly</em> 突然被拉起来 → <em>Near one o'clock</em> 累得要沉 → <em>At this moment</em> 被硬东西撞上 → <em>At last this long night passed</em> → <em>Daybreak appeared</em> → <em>Some moments after</em> 被拉进机器。事件排序题，这样排就行。</p>
+    <p style="margin-bottom:6px;"><strong>③ 看动作和感觉，读懂人物。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">Conseil 说 <em>Never!</em>、<em>I would drown first</em>，一句话就看出他忠心。作者的紧张感是用短句堆出来的：<em>I was sinking! I couldn't breathe!</em> 记叙文里，短句和感叹号一起出现，常常就是人物最危险、最激动的时候。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">I was able to ...</div><div class="writing-phrase-cn">我得以……</div><div class="writing-phrase-src">原句：<em>I was able to find safety almost immediately upon this island in the sea.</em></div><div class="writing-phrase-use">作文套用：I was able to <em>find my way home</em> after asking a policeman. 用来写「终于做到了」，比 I could 更像一次具体的成功，续写里写人物脱险很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., swimming towards ... in desperation</div><div class="writing-phrase-cn">……，绝望地朝……游去</div><div class="writing-phrase-src">原句：<em>“Help, help!” I shouted, swimming towards the boat in desperation.</em></div><div class="writing-phrase-use">作文套用：She ran towards the door <em>in surprise</em>. 先写话，再用「动词-ing + in + 名词」补动作和心情，一句话两个信息。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I became colder and colder.</div><div class="writing-phrase-cn">我越来越冷。</div><div class="writing-phrase-src">原句：<em>I became colder and colder.</em></div><div class="writing-phrase-use">作文套用：The sky grew <em>darker and darker</em>. 比较级 + and + 比较级写变化，续写里写天气、心情、体力都用得上。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Suddenly ... / At this moment, ...</div><div class="writing-phrase-cn">突然……；就在这时……</div><div class="writing-phrase-src">原句：<em>Suddenly a noise came from inside the boat. / At this moment a hard body struck me.</em></div><div class="writing-phrase-use">作文套用：<em>Suddenly</em>, the door opened. 写转折和意外的万能开头。<em>At this moment</em> 把时间点钉住，读者一下就跟上了。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It seemed as if ...</div><div class="writing-phrase-cn">好像……</div><div class="writing-phrase-src">原句：<em>It seemed to me as if a cry answered him.</em></div><div class="writing-phrase-use">作文套用：It seemed <em>as if the whole world stopped</em>. 写人物当时的感觉，比直接说 I was shocked 更生动。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., their faces covered, ...</div><div class="writing-phrase-cn">……，（某人）蒙着脸……</div><div class="writing-phrase-src">原句：<em>eight strong men, their faces covered, appeared noiselessly</em></div><div class="writing-phrase-use">作文套用：The boy walked in, <em>his hands shaking</em>. 在人物后面补一段「他的样子」，不用多写一句，画面就出来了。</div></div><div class="writing-phrase"><div class="writing-phrase-en">At last ... / Some moments after, ...</div><div class="writing-phrase-cn">终于……；过了一会儿……</div><div class="writing-phrase-src">原句：<em>At last this long night passed. / Some moments after, eight strong men ... appeared</em></div><div class="writing-phrase-use">作文套用：<em>At last</em>, the rain stopped. 衔接时间顺序的词，不要一直用 then。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Suddenly</span><span class="conn-item">Then</span><span class="conn-item">Nevertheless</span><span class="conn-item">At this moment</span><span class="conn-item">At last</span><span class="conn-item">Some moments after</span><div class="conn-note">Suddenly 写意外，At this moment 钉住时间点，Nevertheless 表示转折，At last 说终于，Some moments after 说过了一会儿。记叙文里换着用，别总是 then</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Jules Verne (1828–1905), a French novelist, was called the “Father of Science Fiction”.",
+  "He wrote a widely popular series of science fiction, including Journey to the Centre of the Earth (1864), 20,000 Leagues Under the Sea (1870), and Around the World in Eighty Days (1873).",
+  "The crash was so violent that I have no clear recollection of falling from the boat.",
+  "Might I hope to be saved?",
+  "The darkness was intense.",
+  "I saw a black mass disappearing in the east.",
+  "It was the boat!",
+  "I was lost.",
+  "“Help, help!” I shouted, swimming towards the boat in desperation.",
+  "I was sinking!",
+  "I couldn't breathe!",
+  "“Help!”",
+  "My mouth filled with water; I struggled against being drawn deeper, deeper down.",
+  "Suddenly I felt myself quickly drawn up to the surface of the sea; and I heard these words:",
+  "“If master would be so good as to hold onto my shoulder, master would swim with much greater ease.”",
+  "I grabbed my faithful Conseil's arm with one hand.",
+  "“Is it you?” said I.",
+  "“Myself,” answered Conseil.",
+  "“That crash threw you as well as me into the sea?”",
+  "“No; but, being in my master's service, I followed him.”",
+  "Conseil was cool and calm.",
+  "Nevertheless, our situation was no less terrible.",
+  "Near one o'clock in the morning, I suddenly felt terribly tired.",
+  "Conseil had to keep me up, and our preservation depended on him alone.",
+  "“Leave me! Leave me!” I said to him.",
+  "“Never!” replied he.",
+  "“I would drown first.”",
+  "“Help! Help!” cried Conseil.",
+  "It seemed to me as if a cry answered him.",
+  "There was no mistake!",
+  "A human voice responded to ours!",
+  "Then, I know not why, the thought of the strange, terrible animal came into my head for the first time!",
+  "But that voice!",
+  "I had almost no strength left; my fingers could hardly move; my mouth, opening and closing, filled with salt water.",
+  "I became colder and colder.",
+  "I raised my head for the last time, then I sank.",
+  "At this moment a hard body struck me.",
+  "I held onto it; then I felt that I was being drawn up, that I was brought to the surface of the water, that my chest collapsed — my eyes closed, unconscious.",
+  "I soon woke up, and half opened my eyes.",
+  "I saw a face which I immediately recognised.",
+  "“Ned!” I cried.",
+  "“The same, sir!” replied the Canadian.",
+  "“Were you thrown into the sea when the boat crashed?”",
+  "“Yes, Professor, but more fortunate than you, I was able to find safety almost immediately upon this island in the sea.",
+  "Or, more correctly speaking, on this large whale.",
+  "Only I soon found out why my weapon had not entered its skin, but bounced off.”",
+  "“Why, Ned, why?”",
+  "“Because that creature is made of steel.”",
+  "I moved myself quickly to the top of the being, and kicked it.",
+  "It was evidently a hard, solid body.",
+  "The black back that supported me was smooth, polished, nothing like an animal.",
+  "The blow produced a sound of metal; and, incredible though it may be, it seemed as if it was made of metal plates.",
+  "This monster was a human construction.",
+  "We were lying upon the back of a sort of underwater boat.",
+  "I searched all over the outside for an opening, a hole, but found nothing.",
+  "At last this long night passed.",
+  "Daybreak appeared.",
+  "Suddenly a noise came from inside the boat.",
+  "One iron plate was moved, a man appeared, uttered an odd cry, and disappeared immediately.",
+  "Some moments after, eight strong men, their faces covered, appeared noiselessly, and drew us down into their incredible machine."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U8L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u8l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u8l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u8l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必一 · Unit 1 · So Close, Yet So Far</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必一 · Unit 1 · So Close, Yet So Far</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第一册 · Unit 1 Relationships · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">So Close, Yet So Far</div>
+
+  <div class="paragraph" id="para-m0">
+    <span class="sentence" data-idx="0">Mark never stops <span class="tip" data-tip="socialising|社交，和人交往｜social 是「社交的」，social + -ise（做……）= socialise 「和人交往」，现在分词 socialising。socialising with his friends online = 在网上和朋友们交往｜英式拼写，美式是 socializing。同一家：society 社会 → social 社交的 → socialise 交往 → social media 社交媒体">socialising</span> with his friends <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span>.</span>
+    <span class="sentence" data-idx="1">But he's also never felt more alone.</span>
+    <div class="translation-inline">Mark 在网上不停地和朋友交往。可他也从来没有这么孤单过。</div>
+  </div>
+  <div class="paragraph" id="para-m1">
+    <span class="sentence" data-idx="2">Where am I?</span>
+    <span class="sentence" data-idx="3">What am I doing?</span>
+    <span class="sentence" data-idx="4">If you're one of my 500 friends <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span>, you'll always be the first to know.</span>
+    <span class="sentence complex" data-idx="5">My phone and laptop are never out of <span class="tip" data-tip="touching distance|伸手就够得着的距离｜touch 是「摸」，touching distance = 伸手就能摸到的距离。never out of touching distance = 手机电脑永远在手边｜画面感很强：一伸手就拿得到，所以随时在刷" data-level="选必">touching distance</span>, so I'm <span class="tip" data-tip="constantly|不断地，总是｜constant 是「不变的、持续的」，加 -ly 变副词。constantly posting = 一直在发｜同义：always，all the time。作文里 always 的高级替换" data-level="拓展">constantly</span> <span class="tip" data-tip="posting updates|发布最新动态｜post 在这里是「把东西发到网上」，post a photo 发照片。update 是「更新」，手机提示「更新系统」就是它。posting updates = 发最新动态｜post 名词是「帖子」（下面出现的 posts）。同一家：post → posting → posts" data-level="选必">posting updates</span> on social media — <span class="tip" data-tip="whether|不管……还是……｜whether I'm having coffee, on my way, ... = 不管我是在喝咖啡、在路上、还是在看电视，都发动态｜whether ... or ... = 不管……还是……，也可以表示「是否」，高考常考">whether</span> I'm having a coffee, on my way to school, watching TV ... even when I'm in the <span class="tip" data-tip="shower|淋浴｜take a shower 洗澡。in the shower = 在洗澡｜shower 还有「阵雨」的意思：a heavy shower 一阵大雨">shower</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">原因</span><span class="sb-core">My phone and laptop are never out of touching distance,</span> <span class="sb-chip sb-core-chip">所以</span><span class="sb-core">so I'm constantly posting updates on social media</span> <span class="sb-chip sb-rest-chip">不管什么时候</span><span class="sb-rest">— whether I'm having a coffee, on my way to school, watching TV ... even when I'm in the shower.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>My phone and laptop are never out of touching distance</em><span class="arrow">→</span>先读前半：手机电脑永远在手边</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>so I'm constantly posting updates on social media</em><span class="arrow">→</span>so 后面是结果：所以不停地发动态</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>whether I'm having a coffee, ... in the shower</em><span class="arrow">→</span>破折号后面是补充：不管喝咖啡、赶路、看电视，甚至洗澡</div></div></div><div class="sb-tip">💡 so 前面是原因，后面是结果。破折号 — 后面常常是在补充细节。whether ... 一串并列的，就是「不管什么情况」。</div></div>
+    <div class="analysis" id="analysis-5"><p>前半句：My phone and laptop are never out of touching distance，我的手机和电脑从来不离开伸手可及的地方。后半句 so I'm constantly posting updates on social media，所以我不停地在社交媒体上发动态。so 前面是原因，后面是结果。</p><p>破折号后面 whether I'm having a coffee, on my way to school, watching TV, even when I'm in the shower，是在说「不管什么时候」：喝咖啡、在路上、看电视，甚至洗澡的时候，都在发。</p></div>
+    <span class="sentence" data-idx="6">As soon as I open my eyes in the morning, I <span class="tip" data-tip="check through|逐个查看一遍｜check 是「检查、看」，through 是「从头到尾」，check through = 从头到尾翻看一遍。check through all my apps = 把我所有的软件挨个刷一遍">check through</span> all my social networking <span class="tip" data-tip="apps|手机软件｜app 是 application 的缩写，手机里一个个小程序。social networking apps = 社交软件（微信、微博这类）｜download an app 下载软件" data-level="超纲">apps</span>, read my emails and answer text messages.</span>
+    <span class="sentence" data-idx="7">I do the same thing <span class="tip" data-tip="all over again|再来一遍，重新｜do the same thing all over again = 把同样的事从头再做一遍。强调「又来了」，没完没了｜例：Let's start all over again. 我们重新开始">all over again</span> while I'm having breakfast.</span>
+    <div class="translation-inline">我在哪？我在做什么？如果你是我在网上的 500 个朋友之一，你永远会是第一个知道的。我的手机和电脑从来不会离开伸手可及的地方，所以我不停地在社交媒体上发动态——不管是我在喝咖啡、在去学校的路上、在看电视……甚至是在洗澡的时候。早上一睁眼，我就把所有的社交软件挨个看一遍，读邮件，回短信。我吃早饭的时候，又把同样的事情再做一遍。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">原因</span><span class="sb-core">My phone and laptop are never out of touching distance,</span> <span class="sb-chip sb-core-chip">所以</span><span class="sb-core">so I'm constantly posting updates on social media</span> <span class="sb-chip sb-rest-chip">不管什么时候</span><span class="sb-rest">— whether I'm having a coffee, on my way to school, watching TV ... even when I'm in the shower.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>My phone and laptop are never out of touching distance</em><span class="arrow">→</span>先读前半：手机电脑永远在手边</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>so I'm constantly posting updates on social media</em><span class="arrow">→</span>so 后面是结果：所以不停地发动态</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>whether I'm having a coffee, ... in the shower</em><span class="arrow">→</span>破折号后面是补充：不管喝咖啡、赶路、看电视，甚至洗澡</div></div></div><div class="sb-tip">💡 so 前面是原因，后面是结果。破折号 — 后面常常是在补充细节。whether ... 一串并列的，就是「不管什么情况」。</div></div>
+  </div>
+  <div class="paragraph" id="para-m2">
+    <span class="sentence" data-idx="8">I live in a <span class="tip" data-tip="dorm|宿舍｜dormitory 的缩写，大学生住的宿舍。live in a dorm = 住宿舍｜dorm 口语常说，roommate = 同宿舍的人" data-level="超纲">dorm</span> with a couple of great <span class="tip" data-tip="roommates|室友｜room（房间）+ mate（伙伴），住同一个房间的人 = 室友。mate 也是「朋友」：schoolmate 同校同学，classmate 同班同学｜下面还有 oldest mates = 最老的朋友" data-level="超纲">roommates</span>.</span>
+    <span class="sentence complex" data-idx="9">I have a <span class="tip" data-tip="never-ending|没完没了的｜never（永不）+ ending（结束）= 永远不会结束的。a never-ending flow = 源源不断的一大堆｜类似：never-ending story 没完没了的故事">never-ending</span> <span class="tip" data-tip="flow|涌来的一大股，流｜flow 本来是水流。a flow of messages = 像水一样不停涌来的消息｜traffic flow 车流，go with the flow 随大流" data-level="拓展">flow</span> of messages and updates from all the people I <span class="tip" data-tip="associate with|和……交往，联系｜associate with sb = 和某人交往、有联系。all the people I associate with online = 所有我在网上有来往的人｜名词 association 协会、联系。高考常考：associate A with B 把 A 和 B 联系起来" data-level="超纲">associate with</span> <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我有什么</span><span class="sb-core">I have a never-ending flow of messages and updates</span> <span class="sb-chip sb-rest-chip">来自哪些人</span><span class="sb-rest">from all the people</span> <span class="sb-chip sb-ins-chip">我联系的 · 先跳过</span><span class="sb-ins">I associate with online.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I have a never-ending flow of messages and updates</em><span class="arrow">→</span>我有源源不断的消息和动态</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>from all the people</em><span class="arrow">→</span>从哪来：来自所有那些人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>I associate with online</em><span class="arrow">→</span>是哪些人：我在网上有来往的人</div></div></div><div class="sb-tip">💡 名词后面直接跟「I + 动词」，中间省略了 that，是在告诉你「哪些」：the people I associate with = 我有来往的那些人。</div></div>
+    <div class="analysis" id="analysis-9"><p>先抓主干：I have a never-ending flow of messages and updates，我有源源不断的一大堆消息和动态。from all the people 说这些消息从哪来：来自所有那些人。</p><p>I associate with online 是插进来介绍 people 的，people 和 I 之间省略了 that：the people I associate with online = 我在网上有联系的那些人。</p></div>
+    <span class="sentence" data-idx="10">Yet <span class="tip" data-tip="the truth of the matter|事情的真相｜truth 是真相，matter 是事情，the truth of the matter = 事实是这样。后面的冒号就是真相的内容：I feel lonely｜同义：the fact is ...">the truth of the matter</span> is: I feel <span class="tip" data-tip="lonely|孤独的｜lone 是「单独的」，lonely = 一个人、感到孤单。feel lonely 感到孤独｜别和 alone 混：alone 只说「独自」，不一定难过；lonely 一定带着「孤单难过」的感觉。高考常考">lonely</span>.</span>
+    <div class="translation-inline">我住在大学宿舍里，有几个很棒的室友。我每天都有源源不断的消息和动态，来自我在网上有来往的所有人。可事实是：我觉得孤独。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我有什么</span><span class="sb-core">I have a never-ending flow of messages and updates</span> <span class="sb-chip sb-rest-chip">来自哪些人</span><span class="sb-rest">from all the people</span> <span class="sb-chip sb-ins-chip">我联系的 · 先跳过</span><span class="sb-ins">I associate with online.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I have a never-ending flow of messages and updates</em><span class="arrow">→</span>我有源源不断的消息和动态</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>from all the people</em><span class="arrow">→</span>从哪来：来自所有那些人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>I associate with online</em><span class="arrow">→</span>是哪些人：我在网上有来往的人</div></div></div><div class="sb-tip">💡 名词后面直接跟「I + 动词」，中间省略了 that，是在告诉你「哪些」：the people I associate with = 我有来往的那些人。</div></div>
+  </div>
+  <div class="paragraph" id="para-m3">
+    <span class="sentence" data-idx="11">I'm <span class="tip" data-tip="barely|几乎不，勉强｜barely = 几乎没有。I barely know him. 我几乎不认识他｜这句 I'm barely the only person who feels this way 要靠后面的 According to research 来理解：很多人都有同样的感觉，他不是唯一的一个" data-level="拓展">barely</span> the only person who feels this way.</span>
+    <span class="sentence complex" data-idx="12">According to <span class="tip" data-tip="research|研究，调查｜According to research = 据研究表明。后面常跟数据，作文引用数据常用：According to research, ...｜research 不可数，不能说 researches（高考常考）">research</span>, over <span class="tip" data-tip="two-thirds|三分之二｜two-thirds = 2/3。one-third 三分之一，three-fourths 四分之三｜over two-thirds of young people = 超过三分之二的年轻人">two-thirds</span> of young people find it easier to make friends <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span> than it is “in real life”.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">信息来源 · 先跳过</span><span class="sb-ins">According to research,</span> <span class="sb-chip sb-core-chip">多数年轻人觉得</span><span class="sb-core">over two-thirds of young people find it easier</span> <span class="sb-chip sb-rest-chip">做什么</span><span class="sb-rest">to make friends online</span> <span class="sb-chip sb-rest-chip">比较</span><span class="sb-rest">than it is “in real life”.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>over two-thirds of young people find it easier</em><span class="arrow">→</span>超过三分之二的年轻人觉得更容易</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to make friends online</em><span class="arrow">→</span>更容易做什么：在网上交朋友（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>than it is “in real life”</em><span class="arrow">→</span>比什么：比现实生活中更容易</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>According to research</em><span class="arrow">→</span>这是研究得出的结论</div></div></div><div class="sb-tip">💡 find it easier to do ... 里的 it 先占位，真正的事在 to 后面。than 后面是被比较的另一边。According to ... 引出的是信息来源，作文里引用数据常用。</div></div>
+    <div class="analysis" id="analysis-12"><p>According to research 是说「据研究」，是在交代信息来源。主干是：over two-thirds of young people find it easier to make friends online，超过三分之二的年轻人觉得在网上更容易交朋友。</p><p>find it easier to make friends 里，it 先占位，真正的事是后面的 to make friends online。最后 than it is “in real life” 是在比较：比现实生活中更容易。</p></div>
+    <span class="sentence" data-idx="13">I'm <span class="tip" data-tip="way beyond|远远不是｜beyond 是「超出」，way 在口语里是「远远地」。I'm way beyond a shy person = 我远远不是一个害羞的人（我一点也不害羞）｜beyond 常见搭配：beyond belief 难以置信" data-level="选必">way beyond</span> a <span class="tip" data-tip="shy|害羞的，腼腆的｜shy 说的是不爱和人接触、容易紧张。a shy boy 腼腆的男孩｜反义：outgoing 外向的">shy</span> or <span class="tip" data-tip="reserved|矜持的，不爱表露的｜reserve 是「保留」，reserved = 把情绪、话都保留着不说 = 内向、含蓄。a reserved person = 内向少言的人｜和 shy 差不多，但 reserved 更像是「保留」。酒店 reserve a room 是「预订」，本来都是「留着」" data-level="拓展">reserved</span> person, but I'm <span class="tip" data-tip="wired up|一直连着网，高度紧张兴奋｜wire 是电线，wired up = 被线连着。这里指天天挂在网上、神经绷着，停不下来｜这个用法比较少见，靠上下文猜：后面说 like most of my friends = 大多数朋友也这样" data-level="拓展">wired up</span> every day, like most of my friends.</span>
+    <span class="sentence" data-idx="14"><span class="tip" data-tip="On the surface|从表面看｜surface 是「表面」，on the surface = 在表面上，言下之意：实际不是。后面果然接着说：but I'm always distracted｜同义：at first sight。高考阅读常见转折信号">On the surface</span>, I have an <span class="tip" data-tip="active|活跃的，积极的｜这家人你认识：act（行动）→ action → active = 爱动的、很活跃的。an active social life = 活跃的社交生活（天天忙着见人）｜同一家：act → action → active → activity 活动 → actively 积极地；反义 inactive（in- = 不）">active</span> social life.</span>
+    <span class="sentence" data-idx="15">I <span class="tip" data-tip="attend|参加，出席｜attend a party = 参加聚会。attend class 上课，attend a meeting 开会｜attention 注意力和 attend 是一家：「把心放在上面」。高考常考：attend 后面直接接名词，不加 to">attend</span> parties and play sports but I'm always <span class="tip" data-tip="distracted|分心的，心不在焉的｜distract 是「使分心」，distracted = 注意力被拉走了。I'm always distracted = 我总是心不在焉｜名词 distraction 让人分心的东西，手机就是。高考常考：distract sb from sth" data-level="超纲">distracted</span>.</span>
+    <span class="sentence" data-idx="16">They say that phones bring people closer together but <span class="tip" data-tip="in reality|实际上，现实中｜real 是「真的」，reality = 现实、真实情况。They say ... but in reality ... = 他们说……可实际上……｜in reality 和前面的 They say 配成「说的」和「实际的」对比，高考阅读转折信号" data-level="拓展">in reality</span>, my mind is always <span class="tip" data-tip="a million miles away|远在天边（心不在焉）｜mile 是英里，a million miles away = 离这里一百万英里远。意思是人在这里，心在很远的地方，根本没在听｜夸张说法，画面感强：人坐着，心早就飞走了" data-level="拓展">a million miles away</span>.</span>
+    <span class="sentence" data-idx="17">I <span class="tip" data-tip="obsess over|着了迷似的老想着｜obsess over sth = 对某事念念不忘，一直盯着。I obsess over how many followers I have = 我老盯着自己有多少粉丝｜形容词 obsessed 痴迷的。比 care about 强烈得多" data-level="超纲">obsess over</span> exactly how many <span class="tip" data-tip="followers|关注者，粉丝｜follow 是「跟着」，followers = 跟着你的人 = 粉丝。on social media, followers 就是关注你账号的人｜动词 follow 在这里还有「关注」的意思：follow sb on Weibo">followers</span> I have on my <span class="tip" data-tip="account|账号，账户｜在网站、软件上的个人账号。my account = 我的账号｜bank account 银行账户。account 还有「说明」的意思，这里只是账号" data-level="选必">account</span>, but I can't remember the birthdays of some of my oldest <span class="tip" data-tip="mates|朋友，伙伴｜mate 是口语里的「朋友」（英式）。some of my oldest mates = 我的一些最老的朋友｜roommate 室友，classmate 同班同学：-mate 都是「同伴」" data-level="超纲">mates</span>.</span>
+    <div class="translation-inline">我并不是唯一有这种感觉的人。据研究，超过三分之二的年轻人觉得在网上交朋友，比在“现实生活”中更容易。我远远不是一个害羞或内向的人，可我和大多数朋友一样，天天都挂在网上。表面上看，我的社交生活很活跃。我参加聚会，也做运动，但我总是心不在焉。他们说手机让人们走得更近，可实际上，我的心总是在一百万英里之外。我老是盯着自己账号上到底有多少粉丝，却记不住一些最老朋友的生日。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">信息来源 · 先跳过</span><span class="sb-ins">According to research,</span> <span class="sb-chip sb-core-chip">多数年轻人觉得</span><span class="sb-core">over two-thirds of young people find it easier</span> <span class="sb-chip sb-rest-chip">做什么</span><span class="sb-rest">to make friends online</span> <span class="sb-chip sb-rest-chip">比较</span><span class="sb-rest">than it is “in real life”.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>over two-thirds of young people find it easier</em><span class="arrow">→</span>超过三分之二的年轻人觉得更容易</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>to make friends online</em><span class="arrow">→</span>更容易做什么：在网上交朋友（it 先占位）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>than it is “in real life”</em><span class="arrow">→</span>比什么：比现实生活中更容易</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>According to research</em><span class="arrow">→</span>这是研究得出的结论</div></div></div><div class="sb-tip">💡 find it easier to do ... 里的 it 先占位，真正的事在 to 后面。than 后面是被比较的另一边。According to ... 引出的是信息来源，作文里引用数据常用。</div></div>
+  </div>
+  <div class="paragraph" id="para-m4">
+    <span class="sentence" data-idx="18">Social networking <span class="tip" data-tip="dominates|支配，占据主导｜dominate 是「在……里占主导」。Social networking dominates my life = 社交网络占据了我的生活，什么都围着它转｜名词 domination，形容词 dominant 占主导的。作文好用" data-level="拓展">dominates</span> my life in so many ways.</span>
+    <span class="sentence" data-idx="19">Sometimes I set <span class="tip" data-tip="deadlines|最后期限｜dead 是「死」，line 是「线」，过了就死 = 最后期限。set deadlines for myself = 给自己定个完成时间｜meet the deadline 按时完成，miss the deadline 错过期限。高考常见" data-level="拓展">deadlines</span> for myself: I will start doing my homework at 8 pm, and <span class="tip" data-tip="aim to|打算，力求｜aim to do sth = 打算做某事。aim to finish in two hours = 争取两小时完成｜aim 名词是「目标」：My aim is to ... 我的目标是……，作文好用" data-level="选必">aim to</span> finish in two hours.</span>
+    <span class="sentence" data-idx="20">At 7.50 pm, I'm still <span class="tip" data-tip="scrolling through|一路往下刷｜scroll 是手指上下滑屏幕。scrolling through posts = 一路往下翻着看帖子，一刷就停不下来｜scroll down 往下滑，scroll up 往上滑" data-level="超纲">scrolling through</span> my friends' <span class="tip" data-tip="silly|傻乎乎的，无聊的｜silly 是「傻的」，silly posts = 无聊的、没意思的帖子。他自己也觉得不值得看，却还是在刷｜a silly mistake 愚蠢的错误">silly</span> <span class="tip" data-tip="posts|帖子，动态｜post 作名词是网上发出来的帖子或动态（上面 posting 讲过）。friends' silly posts = 朋友们那些无聊的动态｜同一家：post → posting → posts">posts</span> and photos.</span>
+    <span class="sentence" data-idx="21"><span class="tip" data-tip="Before I know it|不知不觉，一转眼｜before I know it = 我还没反应过来，就已经……。Before I know it, it's 9.30 pm = 一眨眼就九点半了｜写时间过得飞快的好句子，作文可用">Before I know it</span>, it's 9.30 pm and I still haven't moved <span class="tip" data-tip="an inch|一英寸（很小的距离）｜inch 是英寸，一点点。haven't moved an inch = 一动没动，连一寸都没挪｜every inch 每一寸。夸张说法：他一直瘫在沙发上" data-level="拓展">an inch</span> from the sofa.</span>
+    <span class="sentence" data-idx="22">I <span class="tip" data-tip="download|下载｜down（往下）+ load（装载）= 从网上装到自己手机里。download song after song = 一首接一首地下载｜反义 upload 上传。X after X = 一个接一个：video after video" data-level="选必">download</span> song after song, video after video, but I'm not really <span class="tip" data-tip="paying attention|集中注意力｜pay attention to = 注意。not really paying attention = 没有真正在听、在看，心不在焉｜高考常考：pay attention to 后面接名词或 doing">paying attention</span>.</span>
+    <span class="sentence complex" data-idx="23">The <span class="tip" data-tip="stimulation|刺激，兴奋｜stimulate 是「刺激」，stimulation 是名词。这里指那种「下一个更好玩」的兴奋感｜这句说：真正让他停不下来的是追着下一首，不是享受这一首。超纲词，靠后面 rather than truly enjoying it 猜" data-level="拓展">stimulation</span> is in <span class="tip" data-tip="chasing after|追着跑｜chase 是「追」，chase after sth = 追着某物。chasing after the next song = 追着下一首歌跑｜例：chase after a bus 追公交" data-level="超纲">chasing after</span> the next song rather than truly enjoying it.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">兴奋感来自</span><span class="sb-core">The stimulation is in chasing after the next song</span> <span class="sb-chip sb-rest-chip">而不是</span><span class="sb-rest">rather than truly enjoying it.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The stimulation is in chasing after the next song</em><span class="arrow">→</span>兴奋感来自追着下一首</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>rather than truly enjoying it</em><span class="arrow">→</span>rather than = 而不是：不是真正享受它</div></div></div><div class="sb-tip">💡 A rather than B = 是 A 而不是 B，重点永远在 A（前面）。这一句：他在乎的是追，不是享受。</div></div>
+    <div class="analysis" id="analysis-23"><p>主干很短：The stimulation is in chasing after the next song，那种兴奋感就在于追着下一首歌跑。rather than truly enjoying it 是在对比：而不是真正地享受它。</p><p>rather than 就是「而不是」：前面是真正的原因（追下一首），后面是被否定的（享受这一首）。</p></div>
+    <span class="sentence complex" data-idx="24">My friends try to <span class="tip" data-tip="drag|拖，拽｜drag me away from my phone = 把我从手机旁硬拉走。画面：人被拽着走，眼睛还盯着手机｜drag sb away from sth 把某人从某物旁拉开" data-level="拓展">drag</span> me away from my phone, but as soon as I'm alone again, I'm <span class="tip" data-tip="desperate|迫不及待的，绝望的｜desperate 本来是「绝望的」，这里 desperate to get back = 急得不行，非常想回去。画面感：一个人没手机就坐立不安｜be desperate to do sth 非常渴望做某事（高考常考）" data-level="拓展">desperate</span> to get back to the <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span> world and the <span class="tip" data-tip="intense|强烈的，紧张刺激的｜intense activity = 强烈刺激的活动，指网上那种不停的、很兴奋的东西｜intensive 是「密集的」，别混。intense heat 酷热，intense pressure 巨大压力" data-level="拓展">intense</span> activity that it provides.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">朋友们做的</span><span class="sb-core">My friends try to drag me away from my phone,</span> <span class="sb-chip sb-core-chip">但是 · 一单独就</span><span class="sb-core">but as soon as I'm alone again,</span> <span class="sb-chip sb-core-chip">我急着回去</span><span class="sb-core">I'm desperate to get back to the online world</span> <span class="sb-chip sb-rest-chip">还有刺激的活动</span><span class="sb-rest">and the intense activity that it provides.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>My friends try to drag me away from my phone</em><span class="arrow">→</span>先读前半：朋友们想把我从手机旁拉开</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but as soon as I'm alone again</em><span class="arrow">→</span>but 转折：可我一又单独一人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>I'm desperate to get back to the online world</em><span class="arrow">→</span>主干：我就迫不及待想回网上</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and the intense activity that it provides</em><span class="arrow">→</span>补充：还有网络给我的刺激</div></div></div><div class="sb-tip">💡 but 前后是对比：朋友想拉他走，他一个人就想回去。as soon as 后面是条件，逗号后面才是主干。</div></div>
+    <div class="analysis" id="analysis-24"><p>这句分两半，用 but 连着。前半：My friends try to drag me away from my phone，朋友们试着把我从手机旁拉走。后半：as soon as I'm alone again, I'm desperate to get back to the online world，一旦我又一个人了，我就迫不及待想回到网络世界。</p><p>最后 and the intense activity that it provides 是接着 world 往后补：还有网络提供的那些刺激的活动。that it provides 是介绍 activity 的，意思是「它提供的」。</p></div>
+    <div class="translation-inline">社交网络在很多方面支配着我的生活。有时我给自己定个期限：晚上 8 点开始写作业，争取两小时完成。7 点 50 分，我还在翻朋友们那些无聊的帖子和照片。一转眼就 9 点半了，我还是一动没动地待在沙发上。我一首接一首地下歌，一个接一个地下视频，却没真正在看。那种兴奋感，在于追着下一首歌跑，而不是真正地享受它。朋友们想把我从手机旁拉开，可我一旦又是一个人，就迫不及待想回到网络世界，回到它给我的那些强烈刺激里。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">兴奋感来自</span><span class="sb-core">The stimulation is in chasing after the next song</span> <span class="sb-chip sb-rest-chip">而不是</span><span class="sb-rest">rather than truly enjoying it.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The stimulation is in chasing after the next song</em><span class="arrow">→</span>兴奋感来自追着下一首</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>rather than truly enjoying it</em><span class="arrow">→</span>rather than = 而不是：不是真正享受它</div></div></div><div class="sb-tip">💡 A rather than B = 是 A 而不是 B，重点永远在 A（前面）。这一句：他在乎的是追，不是享受。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">朋友们做的</span><span class="sb-core">My friends try to drag me away from my phone,</span> <span class="sb-chip sb-core-chip">但是 · 一单独就</span><span class="sb-core">but as soon as I'm alone again,</span> <span class="sb-chip sb-core-chip">我急着回去</span><span class="sb-core">I'm desperate to get back to the online world</span> <span class="sb-chip sb-rest-chip">还有刺激的活动</span><span class="sb-rest">and the intense activity that it provides.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>My friends try to drag me away from my phone</em><span class="arrow">→</span>先读前半：朋友们想把我从手机旁拉开</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but as soon as I'm alone again</em><span class="arrow">→</span>but 转折：可我一又单独一人</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>I'm desperate to get back to the online world</em><span class="arrow">→</span>主干：我就迫不及待想回网上</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and the intense activity that it provides</em><span class="arrow">→</span>补充：还有网络给我的刺激</div></div></div><div class="sb-tip">💡 but 前后是对比：朋友想拉他走，他一个人就想回去。as soon as 后面是条件，逗号后面才是主干。</div></div>
+  </div>
+  <div class="paragraph" id="para-m5">
+    <span class="sentence" data-idx="25">I constantly feel <span class="tip" data-tip="depressed|沮丧的，情绪低落的｜depress 是「使人低落」，depressed = 心情很低落。feel depressed 感到沮丧｜名词 depression 抑郁。高考话题：teenagers feel depressed" data-level="拓展">depressed</span>, <span class="tip" data-tip="dissatisfied|不满意的｜satisfied 是「满意的」，前面加 dis-（不、没有）= dissatisfied 不满意。dis- 是常见的否定前缀：dislike 不喜欢，disagree 不同意｜名词 dissatisfaction">dissatisfied</span> and alone.</span>
+    <span class="sentence complex" data-idx="26"><span class="tip" data-tip="Since|既然，因为｜since 这里不是「自从」，而是「既然、由于」。Since I spend so much time online, I keep delaying ... = 因为我花了太多时间在网上，我总是推迟……｜高考常考：since 既表时间也表原因，看后面的意思">Since</span> I spend so much time <span class="tip" data-tip="socialising|社交，和人交往｜social 是「社交的」，socialise 是「和人交往」，socialising online = 在网上交往。和上面一样：society → social → socialise｜英式拼写，美式是 socializing">socialising</span> <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span>, I keep <span class="tip" data-tip="delaying|推迟，拖延｜delay 是「推迟」。keep delaying things = 总是把事情往后拖。delay doing sth 推迟做某事（后面接 doing）｜The flight was delayed. 航班延误了。作文：don't delay" data-level="拓展">delaying</span> things that are important in my real life: homework, tasks, <span class="tip" data-tip="connecting with|和……联系，沟通感情｜connect 是「连接」，connecting with friends = 和朋友保持联系、有交流。名词 connection｜同一家：connect → disconnect（dis- = 不）→ disconnected。作文常用：stay connected 保持联系">connecting with</span> my friends and family members in a <span class="tip" data-tip="meaningful|有意义的｜meaning 是意义，加 -ful（充满）= 充满意义的。in a meaningful way = 用有意义的方式｜同一家：meaning → meaningful → meaningless 无意义的（-less 是没有）。作文好用：meaningful life">meaningful</span> way.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">Since I spend so much time socialising online,</span> <span class="sb-chip sb-core-chip">我总是推迟</span><span class="sb-core">I keep delaying things</span> <span class="sb-chip sb-ins-chip">哪些事 · 先跳过</span><span class="sb-ins">that are important in my real life:</span> <span class="sb-chip sb-rest-chip">具体有</span><span class="sb-rest">homework, tasks, connecting with my friends and family members in a meaningful way.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I keep delaying things</em><span class="arrow">→</span>我总是推迟一些事</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that are important in my real life</em><span class="arrow">→</span>是哪些事：现实生活里重要的事</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>homework, tasks, connecting with ...</em><span class="arrow">→</span>冒号后面是例子：作业、任务、和亲友联系</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Since I spend so much time socialising online</em><span class="arrow">→</span>原因是我花太多时间在网上</div></div></div><div class="sb-tip">💡 Since 开头的一般是原因，先放一边，找逗号后的主干。冒号 : 后面常是举例，把具体内容列出来。</div></div>
+    <div class="analysis" id="analysis-26"><p>开头 Since I spend so much time socialising online 是在说原因：因为我花了太多时间在网上交往。逗号后面是主干：I keep delaying things that are important in my real life，我总是推迟现实生活里重要的事。</p><p>that are important in my real life 是插进来介绍 things 的。冒号后面列举：homework, tasks, connecting with ...：作业、任务、和朋友家人有意义地联系。</p></div>
+    <span class="sentence" data-idx="27">It's funny that my friends and I <span class="tip" data-tip="chatter away|叽叽喳喳聊个不停｜chatter 是「闲聊」，away 表示「一直、不停」。chatter away online = 在网上聊个没完｜chat（聊天）的加强版，更吵、更碎" data-level="超纲">chatter away</span> <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span> so much, but we <span class="tip" data-tip="end up having|最后落得……｜end up doing sth = 到头来、结果是……。we end up having nothing to say = 到头来，见面时竟没话说｜高考常考：end up doing / end up in（最后落到某地）">end up having</span> nothing to say when we meet.</span>
+    <div class="translation-inline">我常常觉得沮丧、不满，而且孤单。因为我把太多时间花在网上交往上，我总是推迟现实生活中重要的事情：作业、任务、有意义地和朋友及家人联系。有趣的是，我和朋友们在网上聊个没完，可见面时却无话可说。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">Since I spend so much time socialising online,</span> <span class="sb-chip sb-core-chip">我总是推迟</span><span class="sb-core">I keep delaying things</span> <span class="sb-chip sb-ins-chip">哪些事 · 先跳过</span><span class="sb-ins">that are important in my real life:</span> <span class="sb-chip sb-rest-chip">具体有</span><span class="sb-rest">homework, tasks, connecting with my friends and family members in a meaningful way.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I keep delaying things</em><span class="arrow">→</span>我总是推迟一些事</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that are important in my real life</em><span class="arrow">→</span>是哪些事：现实生活里重要的事</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>homework, tasks, connecting with ...</em><span class="arrow">→</span>冒号后面是例子：作业、任务、和亲友联系</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>Since I spend so much time socialising online</em><span class="arrow">→</span>原因是我花太多时间在网上</div></div></div><div class="sb-tip">💡 Since 开头的一般是原因，先放一边，找逗号后的主干。冒号 : 后面常是举例，把具体内容列出来。</div></div>
+  </div>
+  <div class="paragraph" id="para-m6">
+    <span class="sentence" data-idx="28">A few days ago, I went out for a dinner <span class="tip" data-tip="get-together|聚会｜get together 是「聚在一起」，get-together 作名词 = 小聚会。a dinner get-together = 一顿聚餐｜比 party 更随意">get-together</span> with some friends.</span>
+    <span class="sentence" data-idx="29">My best friend left the table for 30 minutes because he had to take a call.</span>
+    <span class="sentence" data-idx="30">Some spent the dinner <span class="tip" data-tip="bending over|弯着腰低头看｜bend 是「弯」，bending over their phones = 弯着腰低着头盯着手机。画面：一桌子人都低着头｜bend over 俯身，bend down 弯下腰" data-level="拓展">bending over</span> their phones, <span class="tip" data-tip="texting|发短信，发消息｜text 本来是「文字」，作动词是「发短信」。texting friends = 给朋友发消息｜text message 短信。注意他在饭桌上低头发消息，却不理会对面的人">texting</span> friends <span class="tip" data-tip="online|在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline">online</span> but <span class="tip" data-tip="ignoring|忽视，不理睬｜ignore 是「装作没看见」。ignoring the ones who sat right in front of them = 不理会就坐在他们对面的人｜高考常考：ignore sb / sth；ignorant 是「无知的」，别混" data-level="选必">ignoring</span> the ones who sat right in front of them.</span>
+    <span class="sentence" data-idx="31">And the <span class="tip" data-tip="extraordinary|非同寻常的，奇怪的｜ordinary 是「普通的」，extra- 是「超出」，extraordinary = 超出普通 = 特别的。the extraordinary thing is ... = 奇怪的是……｜同一家：ordinary 普通的 → extraordinary 非凡的" data-level="拓展">extraordinary</span> thing is nobody thought this was <span class="tip" data-tip="rude|不礼貌的，粗鲁的｜rude = 没礼貌。It's rude to do sth 做某事不礼貌｜反义：polite 有礼貌的。作文常见：it is rude to look at your phone at dinner" data-level="拓展">rude</span>; it's just how life is <span class="tip" data-tip="nowadays|如今，现在｜now + a + days，如今的日子里。it's just how life is nowadays = 如今生活就是这样｜同义：these days。高考常用来写现象：Nowadays, more and more people ..." data-level="选必">nowadays</span>.</span>
+    <span class="sentence" data-idx="32">On a family holiday last summer, my sister spent all her time <span class="tip" data-tip="complaining|抱怨｜complain 是「抱怨」。complain about sth 抱怨某事。spent all her time complaining that she needed to charge her phone = 一直在抱怨要给手机充电｜名词 complaint 抱怨，高考常考 complain about" data-level="拓展">complaining</span> that she needed to <span class="tip" data-tip="charge|充电｜charge your phone 给手机充电。charged = 电充好了｜charge 还能是「收费」：free of charge 免费，in charge of 负责。三个意思高考都考" data-level="选必">charge</span> her phone.</span>
+    <span class="sentence complex" data-idx="33">When it was charged, she just spent hours reading about her favourite <span class="tip" data-tip="popstar|流行歌手｜pop 是流行音乐，star 是明星，popstar = 流行音乐明星。reading about her favourite popstar = 读她最喜欢的歌星的消息" data-level="超纲">popstar</span>; <span class="tip" data-tip="not once did she lift her head|她一次都没抬头｜not once = 一次也没有。把 not once 放在句首时，后面要倒装：not once did she lift ... （did 提前），意思是「她从来没有抬头去看窗外的景色」｜高考语法常考：否定词放句首要倒装">not once did she lift her head</span> to enjoy the <span class="tip" data-tip="view|景色，风景｜enjoy the view = 欣赏风景。the view outside her window = 窗外的景色｜view 还有「观点」的意思：in my view 在我看来" data-level="选必">view</span> outside her window.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">手机充好电后</span><span class="sb-ins">When it was charged,</span> <span class="sb-chip sb-core-chip">她花了几小时</span><span class="sb-core">she just spent hours reading about her favourite popstar;</span> <span class="sb-chip sb-core-chip">一次也没有</span><span class="sb-core">not once did she lift her head</span> <span class="sb-chip sb-rest-chip">去做什么</span><span class="sb-rest">to enjoy the view outside her window.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>she just spent hours reading about her favourite popstar</em><span class="arrow">→</span>她花几个小时读歌星的消息</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>not once did she lift her head</em><span class="arrow">→</span>分号后：她一次也没抬头</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to enjoy the view outside her window</em><span class="arrow">→</span>抬头为了什么：欣赏窗外的景色</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>When it was charged</em><span class="arrow">→</span>手机充好电之后</div></div></div><div class="sb-tip">💡 not once / never / hardly 放句首，后面的 did she 要倒过来，这是在加强语气。意思就是：一次也没有。</div></div>
+    <div class="analysis" id="analysis-33"><p>先读前半：When it was charged, she just spent hours reading about her favourite popstar，手机充好电，她就花几个小时读她最喜欢的歌星的消息。</p><p>分号后面是重点：not once did she lift her head to enjoy the view outside her window，她一次也没抬过头，看看窗外的景色。not once 放到句首，did 就提前，这是英语里「强调」的写法，意思就是「从来没有」。</p></div>
+    <div class="translation-inline">几天前，我和几个朋友出去聚餐。我最好的朋友因为要接电话，离开饭桌 30 分钟。有些人整顿饭都低着头摆弄手机，给网上的朋友发消息，却不理会就坐在他们面前的人。奇怪的是，没人觉得这样不礼貌；如今的生活就是这样。去年夏天，在一次家庭度假中，我妹妹一直在抱怨她需要给手机充电。手机一充好电，她就花了几个小时读她最喜欢的歌星的消息；她一次也没抬过头，去欣赏窗外的景色。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">手机充好电后</span><span class="sb-ins">When it was charged,</span> <span class="sb-chip sb-core-chip">她花了几小时</span><span class="sb-core">she just spent hours reading about her favourite popstar;</span> <span class="sb-chip sb-core-chip">一次也没有</span><span class="sb-core">not once did she lift her head</span> <span class="sb-chip sb-rest-chip">去做什么</span><span class="sb-rest">to enjoy the view outside her window.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>she just spent hours reading about her favourite popstar</em><span class="arrow">→</span>她花几个小时读歌星的消息</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>not once did she lift her head</em><span class="arrow">→</span>分号后：她一次也没抬头</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to enjoy the view outside her window</em><span class="arrow">→</span>抬头为了什么：欣赏窗外的景色</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>When it was charged</em><span class="arrow">→</span>手机充好电之后</div></div></div><div class="sb-tip">💡 not once / never / hardly 放句首，后面的 did she 要倒过来，这是在加强语气。意思就是：一次也没有。</div></div>
+  </div>
+  <div class="paragraph" id="para-m7">
+    <span class="sentence complex" data-idx="34">What is really worrying is that no one I know, including myself, could <span class="tip" data-tip="go cold turkey|一下子彻底戒掉｜cold turkey 本来是一个习惯用法：想戒掉某种瘾，一下子全停，不慢慢减。go cold turkey = 突然彻底戒断｜超纲词，靠上下文猜：后面说 no one could go cold turkey，又说连一周不用都无法想象，所以是「彻底停掉」">go cold turkey</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">真正担心的是</span><span class="sb-core">What is really worrying is</span> <span class="sb-chip sb-core-chip">内容</span><span class="sb-core">that no one I know,</span> <span class="sb-chip sb-ins-chip">包括我 · 先跳过</span><span class="sb-ins">including myself,</span> <span class="sb-chip sb-rest-chip">能彻底戒掉</span><span class="sb-rest">could go cold turkey.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>What is really worrying is that ...</em><span class="arrow">→</span>真正让人担心的是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>no one I know ... could go cold turkey</em><span class="arrow">→</span>内容：我认识的人没有一个能彻底戒掉</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>including myself</em><span class="arrow">→</span>插进来：包括我自己</div></div></div><div class="sb-tip">💡 What is ... is that ... 里，is that 后面是重点。no one I know = 我认识的没有一个人，I know 在介绍 no one。</div></div>
+    <div class="analysis" id="analysis-34"><p>主干：What is really worrying is that ...，真正让人担心的是……。is that 后面才是内容：no one I know, including myself, could go cold turkey，我认识的人里，包括我自己，没有一个能彻底戒掉。</p><p>no one I know 里省略了 that：no one (that) I know = 我认识的没有一个人。including myself 是插进来的：包括我自己。</p></div>
+    <span class="sentence" data-idx="35">I can't even <span class="tip" data-tip="imagine|想象｜imagine doing sth = 想象做某事（后面接 doing）。I can't even imagine going without ... = 我甚至无法想象没有……的日子｜名词 imagination 想象力。高考常考：imagine + doing">imagine</span> <span class="tip" data-tip="going without|没有……也过下去｜go without sth = 在没有某物的情况下过日子。going without social networking for a week = 一周不用社交网络｜例：go without food 不吃饭">going without</span> social networking for a week — think of all the important <span class="tip" data-tip="appointments|约会，预约｜appointment 是约好要去的时间，比如 doctor appointment 看医生的预约。important appointments = 重要的约定｜make an appointment 预约，keep an appointment 守约" data-level="拓展">appointments</span>, <span class="tip" data-tip="invitations|邀请｜invite 是「邀请」，invitation 是名词。receive an invitation 收到邀请｜invite sb to + 地点/事。一家：invite → invitation → invitations">invitations</span> and news updates you would miss!</span>
+    <span class="sentence" data-idx="36"><span class="tip" data-tip="Alcoholics|酒精成瘾者，酗酒的人｜alcohol 是「酒精」，alcoholic = 离不开酒的人。who want to quit drinking = 想戒酒的｜超纲词：作者拿酗酒的人来对比手机上瘾。一家：alcohol 酒精 → alcoholic 酒精的 / 酗酒者" data-level="超纲">Alcoholics</span> who want to <span class="tip" data-tip="quit|戒掉，放弃｜quit doing sth = 停止做某事，特别是戒掉。quit drinking 戒酒，quit smoking 戒烟｜quit 过去式也是 quit。高考常考：quit + doing" data-level="选必">quit</span> drinking can avoid <span class="tip" data-tip="booze|酒（口语）｜booze 是酒的口语说法，超纲词，认识就好。后面 alcoholics 帮你猜：酒｜别和 soft drinks（软饮料）混，booze 是含酒精的" data-level="超纲">booze</span>, but how do we <span class="tip" data-tip="give up|放弃，戒掉｜give up doing sth = 放弃做某事。how do we give up our phones? = 我们怎么才能戒掉手机？｜高考常考：give up + doing，give up 常和 quit 同义">give up</span> our phones?</span>
+    <span class="sentence" data-idx="37"><span class="tip" data-tip="After all|毕竟，别忘了｜after all 引出一个理由：「毕竟……」。After all, I need it for my studies = 毕竟，我学习要用它｜注意：after all 也能表示「终究」，本句是「毕竟」，是在为自己辩解">After all</span>, I need it for my studies because my teachers and classmates need to <span class="tip" data-tip="contact|联系｜contact sb = 联系某人，直接加宾语，不加 to。teachers need to contact me at any time = 老师们随时需要联系我｜名词 contact 联系：keep in contact with 保持联系" data-level="选必">contact</span> me at any time.</span>
+    <div class="translation-inline">真正让人担心的是，我认识的人里，包括我自己，没有一个能彻底戒掉。我甚至无法想象一周不用社交网络——想想你会错过多少重要的约定、邀请和新闻动态！想戒酒的酒鬼可以避开酒，可我们怎么才能放下手机呢？毕竟，我学习要用它，因为我的老师和同学随时需要联系我。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">真正担心的是</span><span class="sb-core">What is really worrying is</span> <span class="sb-chip sb-core-chip">内容</span><span class="sb-core">that no one I know,</span> <span class="sb-chip sb-ins-chip">包括我 · 先跳过</span><span class="sb-ins">including myself,</span> <span class="sb-chip sb-rest-chip">能彻底戒掉</span><span class="sb-rest">could go cold turkey.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>What is really worrying is that ...</em><span class="arrow">→</span>真正让人担心的是……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>no one I know ... could go cold turkey</em><span class="arrow">→</span>内容：我认识的人没有一个能彻底戒掉</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>including myself</em><span class="arrow">→</span>插进来：包括我自己</div></div></div><div class="sb-tip">💡 What is ... is that ... 里，is that 后面是重点。no one I know = 我认识的没有一个人，I know 在介绍 no one。</div></div>
+  </div>
+  <div class="paragraph" id="para-m8">
+    <span class="sentence" data-idx="38">So, that's the problem with social networking.</span>
+    <span class="sentence" data-idx="39">We're <span class="tip" data-tip="hard-wired|天生就连着的，刻在里面的｜hard 是硬，wire 是电线，hard-wired = 线路焊死了。be hard-wired in = 我们像被「焊」在网络里，离不开｜这里是比喻：我们像被焊死在网络里，离不开。意思上接近「天生就离不开」，后面 but 转折：连得越紧，反而越疏远" data-level="拓展">hard-wired</span> in, but we're more <span class="tip" data-tip="disconnected|断开联系的，孤立的｜connect 是「连接」，前面加 dis-（不）= disconnected 断了联系。we are more disconnected than ever = 我们比以往任何时候都更疏远｜一家：connect → connecting → disconnected。作文常用：stay connected">disconnected</span> than ever.</span>
+    <div class="translation-inline">所以，这就是社交网络的问题。我们被牢牢“焊”在网上，却比以往任何时候都更疏远。</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（47个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="socialising" onclick="vocabClick(this.dataset.w)">socialising</span>
+          <span class="vocab-meaning">社交，和人交往</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">social 是「社交的」，social + -ise（做……）= socialise 「和人交往」，现在分词 socialising。socialising with his friends online = 在网上和朋友们交往<br>英式拼写，美式是 socializing。同一家：society 社会 → social 社交的 → socialise 交往 → social media 社交媒体</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="online" onclick="vocabClick(this.dataset.w)">online</span>
+          <span class="vocab-meaning">在网上，在线</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友<br>反义：offline</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="whether" onclick="vocabClick(this.dataset.w)">whether</span>
+          <span class="vocab-meaning">不管……还是……</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">whether I'm having coffee, on my way, ... = 不管我是在喝咖啡、在路上、还是在看电视，都发动态<br>whether ... or ... = 不管……还是……，也可以表示「是否」，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shower" onclick="vocabClick(this.dataset.w)">shower</span>
+          <span class="vocab-meaning">淋浴</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">take a shower 洗澡。in the shower = 在洗澡<br>shower 还有「阵雨」的意思：a heavy shower 一阵大雨</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="never-ending" onclick="vocabClick(this.dataset.w)">never-ending</span>
+          <span class="vocab-meaning">没完没了的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">never（永不）+ ending（结束）= 永远不会结束的。a never-ending flow = 源源不断的一大堆<br>类似：never-ending story 没完没了的故事</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lonely" onclick="vocabClick(this.dataset.w)">lonely</span>
+          <span class="vocab-meaning">孤独的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">lone 是「单独的」，lonely = 一个人、感到孤单。feel lonely 感到孤独<br>别和 alone 混：alone 只说「独自」，不一定难过；lonely 一定带着「孤单难过」的感觉。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="research" onclick="vocabClick(this.dataset.w)">research</span>
+          <span class="vocab-meaning">研究，调查</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">According to research = 据研究表明。后面常跟数据，作文引用数据常用：According to research, ...<br>research 不可数，不能说 researches（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="two-thirds" onclick="vocabClick(this.dataset.w)">two-thirds</span>
+          <span class="vocab-meaning">三分之二</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">two-thirds = 2/3。one-third 三分之一，three-fourths 四分之三<br>over two-thirds of young people = 超过三分之二的年轻人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shy" onclick="vocabClick(this.dataset.w)">shy</span>
+          <span class="vocab-meaning">害羞的，腼腆的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">shy 说的是不爱和人接触、容易紧张。a shy boy 腼腆的男孩<br>反义：outgoing 外向的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="active" onclick="vocabClick(this.dataset.w)">active</span>
+          <span class="vocab-meaning">活跃的，积极的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这家人你认识：act（行动）→ action → active = 爱动的、很活跃的。an active social life = 活跃的社交生活（天天忙着见人）<br>同一家：act → action → active → activity 活动 → actively 积极地；反义 inactive（in- = 不）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attend" onclick="vocabClick(this.dataset.w)">attend</span>
+          <span class="vocab-meaning">参加，出席</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">attend a party = 参加聚会。attend class 上课，attend a meeting 开会<br>attention 注意力和 attend 是一家：「把心放在上面」。高考常考：attend 后面直接接名词，不加 to</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="followers" onclick="vocabClick(this.dataset.w)">followers</span>
+          <span class="vocab-meaning">关注者，粉丝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">follow 是「跟着」，followers = 跟着你的人 = 粉丝。on social media, followers 就是关注你账号的人<br>动词 follow 在这里还有「关注」的意思：follow sb on Weibo</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="silly" onclick="vocabClick(this.dataset.w)">silly</span>
+          <span class="vocab-meaning">傻乎乎的，无聊的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">silly 是「傻的」，silly posts = 无聊的、没意思的帖子。他自己也觉得不值得看，却还是在刷<br>a silly mistake 愚蠢的错误</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="posts" onclick="vocabClick(this.dataset.w)">posts</span>
+          <span class="vocab-meaning">帖子，动态</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">post 作名词是网上发出来的帖子或动态（上面 posting 讲过）。friends' silly posts = 朋友们那些无聊的动态<br>同一家：post → posting → posts</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dissatisfied" onclick="vocabClick(this.dataset.w)">dissatisfied</span>
+          <span class="vocab-meaning">不满意的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">satisfied 是「满意的」，前面加 dis-（不、没有）= dissatisfied 不满意。dis- 是常见的否定前缀：dislike 不喜欢，disagree 不同意<br>名词 dissatisfaction</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Since" onclick="vocabClick(this.dataset.w)">Since</span>
+          <span class="vocab-meaning">既然，因为</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">since 这里不是「自从」，而是「既然、由于」。Since I spend so much time online, I keep delaying ... = 因为我花了太多时间在网上，我总是推迟……<br>高考常考：since 既表时间也表原因，看后面的意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="meaningful" onclick="vocabClick(this.dataset.w)">meaningful</span>
+          <span class="vocab-meaning">有意义的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">meaning 是意义，加 -ful（充满）= 充满意义的。in a meaningful way = 用有意义的方式<br>同一家：meaning → meaningful → meaningless 无意义的（-less 是没有）。作文好用：meaningful life</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="get-together" onclick="vocabClick(this.dataset.w)">get-together</span>
+          <span class="vocab-meaning">聚会</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">get together 是「聚在一起」，get-together 作名词 = 小聚会。a dinner get-together = 一顿聚餐<br>比 party 更随意</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="texting" onclick="vocabClick(this.dataset.w)">texting</span>
+          <span class="vocab-meaning">发短信，发消息</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">text 本来是「文字」，作动词是「发短信」。texting friends = 给朋友发消息<br>text message 短信。注意他在饭桌上低头发消息，却不理会对面的人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="imagine" onclick="vocabClick(this.dataset.w)">imagine</span>
+          <span class="vocab-meaning">想象</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">imagine doing sth = 想象做某事（后面接 doing）。I can't even imagine going without ... = 我甚至无法想象没有……的日子<br>名词 imagination 想象力。高考常考：imagine + doing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="invitations" onclick="vocabClick(this.dataset.w)">invitations</span>
+          <span class="vocab-meaning">邀请</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">invite 是「邀请」，invitation 是名词。receive an invitation 收到邀请<br>invite sb to + 地点/事。一家：invite → invitation → invitations</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disconnected" onclick="vocabClick(this.dataset.w)">disconnected</span>
+          <span class="vocab-meaning">断开联系的，孤立的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">connect 是「连接」，前面加 dis-（不）= disconnected 断了联系。we are more disconnected than ever = 我们比以往任何时候都更疏远<br>一家：connect → connecting → disconnected。作文常用：stay connected</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="account" onclick="vocabClick(this.dataset.w)">account</span>
+          <span class="vocab-meaning">账号，账户</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">在网站、软件上的个人账号。my account = 我的账号<br>bank account 银行账户。account 还有「说明」的意思，这里只是账号</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="download" onclick="vocabClick(this.dataset.w)">download</span>
+          <span class="vocab-meaning">下载</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">down（往下）+ load（装载）= 从网上装到自己手机里。download song after song = 一首接一首地下载<br>反义 upload 上传。X after X = 一个接一个：video after video</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ignoring" onclick="vocabClick(this.dataset.w)">ignoring</span>
+          <span class="vocab-meaning">忽视，不理睬</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">ignore 是「装作没看见」。ignoring the ones who sat right in front of them = 不理会就坐在他们对面的人<br>高考常考：ignore sb / sth；ignorant 是「无知的」，别混</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="nowadays" onclick="vocabClick(this.dataset.w)">nowadays</span>
+          <span class="vocab-meaning">如今，现在</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">now + a + days，如今的日子里。it's just how life is nowadays = 如今生活就是这样<br>同义：these days。高考常用来写现象：Nowadays, more and more people ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="charge" onclick="vocabClick(this.dataset.w)">charge</span>
+          <span class="vocab-meaning">充电</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">charge your phone 给手机充电。charged = 电充好了<br>charge 还能是「收费」：free of charge 免费，in charge of 负责。三个意思高考都考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="view" onclick="vocabClick(this.dataset.w)">view</span>
+          <span class="vocab-meaning">景色，风景</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">enjoy the view = 欣赏风景。the view outside her window = 窗外的景色<br>view 还有「观点」的意思：in my view 在我看来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="quit" onclick="vocabClick(this.dataset.w)">quit</span>
+          <span class="vocab-meaning">戒掉，放弃</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">quit doing sth = 停止做某事，特别是戒掉。quit drinking 戒酒，quit smoking 戒烟<br>quit 过去式也是 quit。高考常考：quit + doing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="contact" onclick="vocabClick(this.dataset.w)">contact</span>
+          <span class="vocab-meaning">联系</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">contact sb = 联系某人，直接加宾语，不加 to。teachers need to contact me at any time = 老师们随时需要联系我<br>名词 contact 联系：keep in contact with 保持联系</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="constantly" onclick="vocabClick(this.dataset.w)">constantly</span>
+          <span class="vocab-meaning">不断地，总是</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">constant 是「不变的、持续的」，加 -ly 变副词。constantly posting = 一直在发<br>同义：always，all the time。作文里 always 的高级替换</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flow" onclick="vocabClick(this.dataset.w)">flow</span>
+          <span class="vocab-meaning">涌来的一大股，流</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">flow 本来是水流。a flow of messages = 像水一样不停涌来的消息<br>traffic flow 车流，go with the flow 随大流</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="barely" onclick="vocabClick(this.dataset.w)">barely</span>
+          <span class="vocab-meaning">几乎不，勉强</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">barely = 几乎没有。I barely know him. 我几乎不认识他<br>这句 I'm barely the only person who feels this way 要靠后面的 According to research 来理解：很多人都有同样的感觉，他不是唯一的一个</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reserved" onclick="vocabClick(this.dataset.w)">reserved</span>
+          <span class="vocab-meaning">矜持的，不爱表露的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">reserve 是「保留」，reserved = 把情绪、话都保留着不说 = 内向、含蓄。a reserved person = 内向少言的人<br>和 shy 差不多，但 reserved 更像是「保留」。酒店 reserve a room 是「预订」，本来都是「留着」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="dominates" onclick="vocabClick(this.dataset.w)">dominates</span>
+          <span class="vocab-meaning">支配，占据主导</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">dominate 是「在……里占主导」。Social networking dominates my life = 社交网络占据了我的生活，什么都围着它转<br>名词 domination，形容词 dominant 占主导的。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="deadlines" onclick="vocabClick(this.dataset.w)">deadlines</span>
+          <span class="vocab-meaning">最后期限</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">dead 是「死」，line 是「线」，过了就死 = 最后期限。set deadlines for myself = 给自己定个完成时间<br>meet the deadline 按时完成，miss the deadline 错过期限。高考常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stimulation" onclick="vocabClick(this.dataset.w)">stimulation</span>
+          <span class="vocab-meaning">刺激，兴奋</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">stimulate 是「刺激」，stimulation 是名词。这里指那种「下一个更好玩」的兴奋感<br>这句说：真正让他停不下来的是追着下一首，不是享受这一首。超纲词，靠后面 rather than truly enjoying it 猜</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="drag" onclick="vocabClick(this.dataset.w)">drag</span>
+          <span class="vocab-meaning">拖，拽</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">drag me away from my phone = 把我从手机旁硬拉走。画面：人被拽着走，眼睛还盯着手机<br>drag sb away from sth 把某人从某物旁拉开</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="desperate" onclick="vocabClick(this.dataset.w)">desperate</span>
+          <span class="vocab-meaning">迫不及待的，绝望的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">desperate 本来是「绝望的」，这里 desperate to get back = 急得不行，非常想回去。画面感：一个人没手机就坐立不安<br>be desperate to do sth 非常渴望做某事（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="intense" onclick="vocabClick(this.dataset.w)">intense</span>
+          <span class="vocab-meaning">强烈的，紧张刺激的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">intense activity = 强烈刺激的活动，指网上那种不停的、很兴奋的东西<br>intensive 是「密集的」，别混。intense heat 酷热，intense pressure 巨大压力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="depressed" onclick="vocabClick(this.dataset.w)">depressed</span>
+          <span class="vocab-meaning">沮丧的，情绪低落的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">depress 是「使人低落」，depressed = 心情很低落。feel depressed 感到沮丧<br>名词 depression 抑郁。高考话题：teenagers feel depressed</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="delaying" onclick="vocabClick(this.dataset.w)">delaying</span>
+          <span class="vocab-meaning">推迟，拖延</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">delay 是「推迟」。keep delaying things = 总是把事情往后拖。delay doing sth 推迟做某事（后面接 doing）<br>The flight was delayed. 航班延误了。作文：don't delay</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extraordinary" onclick="vocabClick(this.dataset.w)">extraordinary</span>
+          <span class="vocab-meaning">非同寻常的，奇怪的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">ordinary 是「普通的」，extra- 是「超出」，extraordinary = 超出普通 = 特别的。the extraordinary thing is ... = 奇怪的是……<br>同一家：ordinary 普通的 → extraordinary 非凡的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rude" onclick="vocabClick(this.dataset.w)">rude</span>
+          <span class="vocab-meaning">不礼貌的，粗鲁的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">rude = 没礼貌。It's rude to do sth 做某事不礼貌<br>反义：polite 有礼貌的。作文常见：it is rude to look at your phone at dinner</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="complaining" onclick="vocabClick(this.dataset.w)">complaining</span>
+          <span class="vocab-meaning">抱怨</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">complain 是「抱怨」。complain about sth 抱怨某事。spent all her time complaining that she needed to charge her phone = 一直在抱怨要给手机充电<br>名词 complaint 抱怨，高考常考 complain about</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appointments" onclick="vocabClick(this.dataset.w)">appointments</span>
+          <span class="vocab-meaning">约会，预约</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">appointment 是约好要去的时间，比如 doctor appointment 看医生的预约。important appointments = 重要的约定<br>make an appointment 预约，keep an appointment 守约</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="hard-wired" onclick="vocabClick(this.dataset.w)">hard-wired</span>
+          <span class="vocab-meaning">天生就连着的，刻在里面的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">hard 是硬，wire 是电线，hard-wired = 线路焊死了。be hard-wired in = 我们像被「焊」在网络里，离不开<br>这里是比喻：我们像被焊死在网络里，离不开。意思上接近「天生就离不开」，后面 but 转折：连得越紧，反而越疏远</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出 Mark 为什么孤独</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：生词太多时，怎么靠上下文猜<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇有 go cold turkey、booze、hard-wired、wired up 这类课本都要你「猜」的词。高考阅读里遇到不认识的词，也是同样的办法：</p>
+    <p style="margin-bottom:6px;"><strong>① 先看前后一句，判断词性。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;"><em>Alcoholics who want to quit drinking can avoid booze</em>：booze 前面有 avoid（避开），后面接 but how do we give up our phones，所以 booze 是「让人想戒的东西」，一个名词；再看前面的 drinking 和 alcoholics，一下就猜到是酒。</p>
+    <p style="margin-bottom:6px;"><strong>② 看转折和对比词。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;"><em>On the surface, I have an active social life ... but I'm always distracted.</em> On the surface 是「表面上」，后面一定有个 but 来翻转。<em>They say ... but in reality ...</em> 也是一样：「他们说的」和「实际的」不是一回事。读到这些词，就知道作者的真话在后面。</p>
+    <p style="margin-bottom:6px;"><strong>③ 看全文的主线：标题和第一句。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">标题 <em>So Close, Yet So Far</em> 和开头一句 <em>never stops socialising ... never felt more alone</em>，已经把全文的矛盾说完了：联系越多，人越孤独。整篇都是在用例子证明这一点：刷手机、聚餐、度假，每个例子都是同一个意思。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">As soon as ..., I ...</div><div class="writing-phrase-cn">一……就……</div><div class="writing-phrase-src">原句：<em>As soon as I open my eyes in the morning, I check through all my social networking apps ...</em></div><div class="writing-phrase-use">作文套用：As soon as I get home, I do my homework. 写每天的习惯、紧凑的动作，节奏很快。</div></div><div class="writing-phrase"><div class="writing-phrase-en">According to research, ...</div><div class="writing-phrase-cn">据研究表明……</div><div class="writing-phrase-src">原句：<em>According to research, over two-thirds of young people find it easier to make friends online ...</em></div><div class="writing-phrase-use">作文套用：According to research, <em>most teenagers</em> sleep less than eight hours. 作文里引用数据，让观点更有说服力。</div></div><div class="writing-phrase"><div class="writing-phrase-en">On the surface, ... but ...</div><div class="writing-phrase-cn">表面上……但实际上……</div><div class="writing-phrase-src">原句：<em>On the surface, I have an active social life. ... but I'm always distracted.</em></div><div class="writing-phrase-use">作文套用：On the surface, the plan looks easy, but it takes a lot of time. 写「表里不一」的好句型。</div></div><div class="writing-phrase"><div class="writing-phrase-en">They say that ... but in reality, ...</div><div class="writing-phrase-cn">他们说……但实际上……</div><div class="writing-phrase-src">原句：<em>They say that phones bring people closer together but in reality, my mind is always a million miles away.</em></div><div class="writing-phrase-use">作文套用：They say that <em>online learning is easy</em>, but in reality, it needs more self-control. 议论文里「先承认再反驳」很有用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">keep doing / keep delaying ...</div><div class="writing-phrase-cn">总是（不停地）做……</div><div class="writing-phrase-src">原句：<em>I keep delaying things that are important in my real life</em></div><div class="writing-phrase-use">作文套用：I keep <em>forgetting to bring my umbrella</em>. 写自己的习惯或缺点，真实又自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">end up doing</div><div class="writing-phrase-cn">到头来……</div><div class="writing-phrase-src">原句：<em>we end up having nothing to say when we meet</em></div><div class="writing-phrase-use">作文套用：We ended up <em>staying at home</em> because of the rain. 记叙文里写「最后的结果」，比 finally 好。</div></div><div class="writing-phrase"><div class="writing-phrase-en">not once did sb do ...</div><div class="writing-phrase-cn">从来没有……（强调）</div><div class="writing-phrase-src">原句：<em>not once did she lift her head to enjoy the view outside her window</em></div><div class="writing-phrase-use">作文套用：<em>Not once did he</em> give up his dream. 作文结尾想加强语气时，倒装一次就能加分，但别滥用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Yet</span><span class="conn-item">According to</span><span class="conn-item">On the surface</span><span class="conn-item">in reality</span><span class="conn-item">After all</span><span class="conn-item">So</span><span class="conn-item">But</span><div class="conn-note">Yet / But 转折，On the surface ... in reality 说「表面上……实际上」，After all 说「毕竟」，So 引出总结。作文里把 and / but 换成它们，句子更有层次</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Mark never stops socialising with his friends online.",
+  "But he's also never felt more alone.",
+  "Where am I?",
+  "What am I doing?",
+  "If you're one of my 500 friends online, you'll always be the first to know.",
+  "My phone and laptop are never out of touching distance, so I'm constantly posting updates on social media — whether I'm having a coffee, on my way to school, watching TV ... even when I'm in the shower.",
+  "As soon as I open my eyes in the morning, I check through all my social networking apps, read my emails and answer text messages.",
+  "I do the same thing all over again while I'm having breakfast.",
+  "I live in a dorm with a couple of great roommates.",
+  "I have a never-ending flow of messages and updates from all the people I associate with online.",
+  "Yet the truth of the matter is: I feel lonely.",
+  "I'm barely the only person who feels this way.",
+  "According to research, over two-thirds of young people find it easier to make friends online than it is “in real life”.",
+  "I'm way beyond a shy or reserved person, but I'm wired up every day, like most of my friends.",
+  "On the surface, I have an active social life.",
+  "I attend parties and play sports but I'm always distracted.",
+  "They say that phones bring people closer together but in reality, my mind is always a million miles away.",
+  "I obsess over exactly how many followers I have on my account, but I can't remember the birthdays of some of my oldest mates.",
+  "Social networking dominates my life in so many ways.",
+  "Sometimes I set deadlines for myself: I will start doing my homework at 8 pm, and aim to finish in two hours.",
+  "At 7.50 pm, I'm still scrolling through my friends' silly posts and photos.",
+  "Before I know it, it's 9.30 pm and I still haven't moved an inch from the sofa.",
+  "I download song after song, video after video, but I'm not really paying attention.",
+  "The stimulation is in chasing after the next song rather than truly enjoying it.",
+  "My friends try to drag me away from my phone, but as soon as I'm alone again, I'm desperate to get back to the online world and the intense activity that it provides.",
+  "I constantly feel depressed, dissatisfied and alone.",
+  "Since I spend so much time socialising online, I keep delaying things that are important in my real life: homework, tasks, connecting with my friends and family members in a meaningful way.",
+  "It's funny that my friends and I chatter away online so much, but we end up having nothing to say when we meet.",
+  "A few days ago, I went out for a dinner get-together with some friends.",
+  "My best friend left the table for 30 minutes because he had to take a call.",
+  "Some spent the dinner bending over their phones, texting friends online but ignoring the ones who sat right in front of them.",
+  "And the extraordinary thing is nobody thought this was rude; it's just how life is nowadays.",
+  "On a family holiday last summer, my sister spent all her time complaining that she needed to charge her phone.",
+  "When it was charged, she just spent hours reading about her favourite popstar; not once did she lift her head to enjoy the view outside her window.",
+  "What is really worrying is that no one I know, including myself, could go cold turkey.",
+  "I can't even imagine going without social networking for a week — think of all the important appointments, invitations and news updates you would miss!",
+  "Alcoholics who want to quit drinking can avoid booze, but how do we give up our phones?",
+  "After all, I need it for my studies because my teachers and classmates need to contact me at any time.",
+  "So, that's the problem with social networking.",
+  "We're hard-wired in, but we're more disconnected than ever."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X1U1L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi1_x1u1l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi1_x1u1l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi1_x1u1l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

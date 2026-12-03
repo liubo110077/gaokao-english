@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修一 · Unit 1 · City or Country?</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修一 · Unit 1 · City or Country?</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第一册 · Unit 1 Life Choices · 拓展阅读 2</div>
+  <div class="passage-subtitle">City or Country?</div>
+
+  <div class="restaurant-name">London</div>
+  <div class="paragraph" id="para-ld-1">
+    <span class="sentence" data-idx="0">I've been moving <span class="tip" data-tip="from one city to the next|从一个城市到下一个城市｜the next 在这里是「下一个」，省略了 city。from one city to the next = 一个城市接一个城市地换。I have been moving = 我一直在搬家，说明搬了好几次｜类似：from one place to another 从一个地方到另一个地方">from one city to the next</span> because of my dad's job.</span>
+    <span class="sentence" data-idx="1">We started in <span class="tip" data-tip="Hong Kong|香港｜中国南方沿海的一座大城市" data-pn="1" data-level="超纲">Hong Kong</span>, then moved to Beijing, then <span class="tip" data-tip="Singapore|新加坡｜东南亚的一个城市国家" data-pn="1">Singapore</span>, and then <span class="tip" data-tip="San Francisco|旧金山，三藩市｜美国西海岸加利福尼亚州的一座城市" data-pn="1" data-level="超纲">San Francisco</span>.</span>
+    <span class="sentence" data-idx="2">Now we live in <span class="tip" data-tip="London|伦敦，英国首都｜这个女孩现在住的地方" data-pn="1">London</span>.</span>
+    <span class="sentence" data-idx="3">I love city life because it's full of <span class="tip" data-tip="opportunities|机会｜opportunity 是「机会」，常指对你有好处的机会，复数 opportunities。city life is full of opportunities = 城市里机会多｜搭配：have an opportunity to do sth 有机会做某事，take the opportunity 抓住机会。高考作文高频词，同义 chance" data-level="选必">opportunities</span> for <span class="tip" data-tip="culture|文化｜culture 是一个地方的人长期形成的生活方式和艺术：博物馆、音乐、戏剧、传统。opportunities for culture = 接触文化的机会｜形容词 cultural 文化的，Chinese culture 中国文化">culture</span>, <span class="tip" data-tip="recreation|娱乐，休闲活动｜re-（再）+ create（创造）：玩一玩，让自己重新有精神。recreation = 放松身体的休闲活动，比如运动、公园玩耍｜同一家：create 创造 → recreation。高考超纲词，靠前后并列的 culture、education 猜，就是「玩的东西」" data-level="拓展">recreation</span>, <span class="tip" data-tip="education|教育｜educate 是「教育」，education 是名词。school education 学校教育，a good education 良好的教育｜高考作文高频词。这里 opportunities for education = 学习、上学的机会">education</span> and <span class="tip" data-tip="entertainment|娱乐，消遣｜entertain 是「使快乐」，entertainment 就是看电影、听音乐、玩游戏这些让人开心的事。TV entertainment 电视娱乐｜和 recreation 一起出现，都是「玩」。高考阅读常见：the entertainment industry 娱乐业" data-level="拓展">entertainment</span>.</span>
+    <div class="translation-inline">因为爸爸的工作，我一直在一个城市接一个城市地搬家。我们先在香港，然后搬到北京，再到新加坡，然后是旧金山。现在我们住在伦敦。我喜欢城市生活，因为城市里充满了接触文化、休闲、教育和娱乐的机会。</div>
+  </div>
+  <div class="paragraph" id="para-ld-2">
+    <span class="sentence" data-idx="4">In London, my home is very close to museums, the zoo, cinemas and <span class="tip" data-tip="community centres|社区活动中心｜community 是「社区」，就是你家小区周围一带的人；centre 是中心。community centre = 社区里供大家上课、活动、玩的地方｜centre 英国拼写，美国拼 center。cinemas 电影院，community 高考常考：the local community 当地社区">community centres</span>, so I have lots to do in my <span class="tip" data-tip="free time|空闲时间｜free 在这里不是「免费」，是「有空的」。in my free time = 在我有空的时候｜同义 spare time，leisure time。作文里写业余爱好必用：In my free time, I like...">free time</span>.</span>
+    <span class="sentence" data-idx="5">Also, as I live close to <span class="tip" data-tip="public libraries|公共图书馆｜public 是「公共的」，人人都能进去用，libraries 是 library（图书馆）的复数。public library = 公共图书馆｜public 反义 private 私人的。public transport 公共交通，public places 公共场所">public libraries</span> and bookshops, I always have a good book to read.</span>
+    <span class="sentence" data-idx="6">And if I'm ever <span class="tip" data-tip="bored|无聊的，厌烦的｜be bored = 觉得没意思。bore 是动词「使厌烦」，boring 是「让人觉得无聊的」，bored 是「自己觉得无聊」：The film is boring. I am bored.｜高考常考这三个词的区别：boring 修饰事物，bored 修饰人。同一家：bore → boring → bored">bored</span>, I can easily find a <span class="tip" data-tip="stable|稳定的｜stable 是不晃、不断、不变。a stable Internet connection = 一个稳定、不会断线的网络连接｜stable job 稳定的工作，stable price 稳定的价格。高考写作常用" data-level="超纲">stable</span> Internet <span class="tip" data-tip="connection|连接，联系｜connect 是「连接」，connection = 连起来的状态。Internet connection = 网络连接｜同一家：connect → connection → connecting。高考常考：connect A with B，in connection with 与……有关">connection</span>.</span>
+    <div class="translation-inline">在伦敦，我家离博物馆、动物园、电影院和社区活动中心都很近，所以空闲时间我有很多事可做。另外，因为我住得离公共图书馆和书店很近，总有一本好书可读。而且如果我无聊了，很容易就能找到稳定的网络连接。</div>
+  </div>
+  <div class="paragraph" id="para-ld-3">
+    <span class="sentence complex" data-idx="7">People who live in the country say that city life is <span class="tip" data-tip="stressful|压力大的，紧张的｜stress 是压力，加 -ful（充满……的）= stressful 充满压力的。a stressful job = 压力很大的工作。stressed 是「人感到有压力」，stressful 是「事物让人有压力」｜同一家：stress → stressful → stressed。高考话题：stress and pressure 压力" data-level="选必">stressful</span> because of all the <span class="tip" data-tip="noise|噪音，嘈杂声｜你不想听的、吵人的声音。city noise 城市噪音，make a noise 发出响声｜形容词 noisy 吵闹的，反义 quiet 安静的。高考话题：noise pollution 噪音污染">noise</span> and <span class="tip" data-tip="traffic|交通，车流｜路上来来往往的车。heavy traffic 交通繁忙，a traffic jam 堵车｜traffic 不可数，没有 traffics。traffic lights 红绿灯，traffic rules 交通规则，高考作文常见">traffic</span>, but I like being <span class="tip" data-tip="in the middle of things|处在事情的中心，身处热闹之中｜in the middle of 是「在……中间」，things 是各种事情。in the middle of things = 身处各种热闹和事情的中心，一点不冷清｜in the middle of the night 在半夜，in the middle of a meeting 开会开到一半">in the middle of things</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁说</span><span class="sb-core">People</span> <span class="sb-chip sb-ins-chip">哪些人 · 先跳过</span><span class="sb-ins">who live in the country</span> <span class="sb-chip sb-core-chip">说什么</span><span class="sb-core">say that city life is stressful because of all the noise and traffic,</span> <span class="sb-chip sb-core-chip">我的看法</span><span class="sb-core">but I like being in the middle of things.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>People ... say that city life is stressful</em><span class="arrow">→</span>人们说城市生活压力大（中间那段先跳过）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who live in the country</em><span class="arrow">→</span>回头补上：这些人是住在乡下的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because of all the noise and traffic</em><span class="arrow">→</span>为什么压力大：因为噪音和交通</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>but I like being in the middle of things</em><span class="arrow">→</span>最后看转折：可我喜欢身处热闹之中</div></div></div><div class="sb-tip">💡 who 插进来介绍前面的名词，中间的内容先跳过，主干就清楚了。看到 but 就想：作者要说和别人不一样的想法了。</div></div>
+    <div class="analysis" id="analysis-7"><p>先抓主干：People say that city life is stressful，人们说城市生活压力大。中间 who live in the country 是插进来介绍是哪些人：住在乡下的人。先跳过它，读到 say 再接上。</p><p>because of all the noise and traffic 是原因：因为吵、因为车多。逗号后面 but I like being in the middle of things，转折：可我喜欢身处热闹中间。整句话是「别人这样说，但我不这样想」。</p></div>
+    <span class="sentence" data-idx="8"><span class="tip" data-tip="Besides|此外，而且｜Besides 放在句首，是「除此之外，还有……」，用来再加一个理由。前面说「我喜欢热闹」，Besides 后面再补一个好处｜别和 except 混：except 是「除了……（不包括）」。作文连接词，比 and 好看，也可以放在句首当「而且」" data-level="超纲">Besides</span>, you can always find some <span class="tip" data-tip="peace and calm|安宁平静｜peace 是「和平」，也是「安宁」。calm 是「平静的」，peace and calm 两个词连着说，加强「很安静很放松」的感觉｜calm down 冷静下来。作文好用：find peace and calm" data-level="选必">peace and calm</span> because most cities have <span class="tip" data-tip="lovely|可爱的，美好的｜love 是爱，加 -ly 变成形容词 lovely = 让人喜爱的。lovely parks = 惹人喜欢的公园｜lovely weather 好天气，a lovely day 美好的一天。英国人很爱用 lovely 夸东西">lovely</span>, <span class="tip" data-tip="peaceful|宁静的，平和的｜peace 是「安宁」，加 -ful（充满……的）= peaceful 充满安宁的。peaceful parks = 安安静静的公园｜同一家：peace → peaceful → peacefully。peaceful 和 peace and calm 呼应：公园里没人吵，只有平静">peaceful</span> parks.</span>
+    <div class="translation-inline">住在乡下的人说，城市生活压力大，因为到处是噪音和车流，但我喜欢身处热闹的中心。再说，你总能找到一些安宁和平静，因为大多数城市都有可爱、宁静的公园。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁说</span><span class="sb-core">People</span> <span class="sb-chip sb-ins-chip">哪些人 · 先跳过</span><span class="sb-ins">who live in the country</span> <span class="sb-chip sb-core-chip">说什么</span><span class="sb-core">say that city life is stressful because of all the noise and traffic,</span> <span class="sb-chip sb-core-chip">我的看法</span><span class="sb-core">but I like being in the middle of things.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>People ... say that city life is stressful</em><span class="arrow">→</span>人们说城市生活压力大（中间那段先跳过）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>who live in the country</em><span class="arrow">→</span>回头补上：这些人是住在乡下的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because of all the noise and traffic</em><span class="arrow">→</span>为什么压力大：因为噪音和交通</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>but I like being in the middle of things</em><span class="arrow">→</span>最后看转折：可我喜欢身处热闹之中</div></div></div><div class="sb-tip">💡 who 插进来介绍前面的名词，中间的内容先跳过，主干就清楚了。看到 but 就想：作者要说和别人不一样的想法了。</div></div>
+  </div>
+  <div class="restaurant-name">The Isle of Wight</div>
+  <div class="paragraph" id="para-iw-1">
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="City folk|城里人｜folk 是「人们」，比较口语、亲切。city folk = 城里的人们，country folk = 乡下人｜folk music 民间音乐、民谣" data-level="拓展">City folk</span> think life in the country must be <span class="tip" data-tip="boring|无聊的，没意思的｜bore 是「使厌烦」，boring = 让人觉得无聊的。life in the country must be boring = 乡下生活肯定很无聊（城里人的想法）｜boring 修饰事物，bored 修饰人：The film is boring. I am bored.">boring</span> but this isn't true.</span>
+    <span class="sentence" data-idx="10">I learnt this when my family spent a week on the <span class="tip" data-tip="Isle of Wight|怀特岛｜英国南面海里的一个岛，不大，有海滩和乡村，很多英国人去那里度假。isle 是 island 的书面说法，意思是「小岛」" data-pn="1" data-level="超纲">Isle of Wight</span> (an island <span class="tip" data-tip="off the coast of|离……海岸不远的海上｜coast 是海岸，off 在这里是「离开（陆地）有一段距离」。an island off the coast of England = 在英格兰海岸外的一个岛｜on the coast 在海边，along the coast 沿着海岸">off the coast of</span> England).</span>
+    <span class="sentence" data-idx="11">We went on nature walks, had <span class="tip" data-tip="picnics|野餐｜带着食物到户外，坐在草地上或沙滩上吃。have a picnic = 野餐一次，复数 picnics。picnic on the beach 在沙滩上野餐｜作文里写周末活动好用：have a picnic with friends">picnics</span> on beautiful <span class="tip" data-tip="beaches|海滩，沙滩｜beach 是海边有沙子的地方，复数加 -es：beaches。on the beach 在沙滩上，go to the beach 去海边｜画面：蓝天、海浪、黄沙，课本图片里就是这样">beaches</span> and drank hot chocolate under the stars.</span>
+    <div class="translation-inline">城里人觉得乡下生活一定很无聊，但事实并非如此。我是在全家去怀特岛（英格兰海岸外的一座岛）住了一个星期时明白这一点的。我们去自然步道散步，在美丽的海滩上野餐，在星空下喝热巧克力。</div>
+  </div>
+  <div class="paragraph" id="para-iw-2">
+    <span class="sentence" data-idx="12">By the end of the week, I loved living in a <span class="tip" data-tip="rural|农村的，乡村的｜rural area = 农村地区，相对 urban area 城市地区。rural life 乡村生活｜rural 一般指整个地区，country 更口语。高考阅读常考 rural / urban 这一对：rural = 乡村，urban = 城市" data-level="拓展">rural</span> area.</span>
+    <span class="sentence" data-idx="13">You don't need to visit zoos when there are animals all around you.</span>
+    <span class="sentence" data-idx="14">I <span class="tip" data-tip="fed|喂（动物）｜feed 是「喂」，过去式 fed。I fed cows, goats and chickens = 我喂了牛、羊和鸡。feed 的变化：feed - fed - fed｜feed the baby 喂孩子，feed the dog 喂狗，名词 food 食物，同一家：feed 和 food 都是「吃的」">fed</span> <span class="tip" data-tip="cows|奶牛，母牛｜cow 复数 cows。cows 给我们牛奶。fed cows = 喂牛｜goats 山羊，chickens 鸡，这三种都是农场里常见的动物：cow 牛，goat 山羊，chicken 鸡">cows</span>, <span class="tip" data-tip="goats|山羊｜goat 复数 goats。农场里的山羊，吃草，爬坡，会咩咩叫｜和 cows、chickens 排在一起，都是乡下常见的动物" data-level="拓展">goats</span> and chickens, and even learnt to ride a horse.</span>
+    <span class="sentence" data-idx="15">You don't need to visit museums, cinemas or <span class="tip" data-tip="community centres|社区活动中心｜community 是「社区」，就是你家小区周围一带的人；centre 是中心。community centre = 社区里供大家上课、活动、玩的地方｜centre 英国拼写，美国拼 center。cinemas 电影院，community 高考常考：the local community 当地社区">community centres</span> because you can <span class="tip" data-tip="explore|探索，探险，去看看｜ex-（向外）+ plore（呼喊，古词）。想象你到一个没去过的地方走走看看，explore = 一边走一边发现。explore forests, caves and beaches = 去森林、洞穴和海滩里探索｜explorer 探险家，exploration 探索。高考作文好用：explore the world" data-level="选必">explore</span> <span class="tip" data-tip="forests|森林｜forest 是大片的树林，比 wood 大。forests 复数｜rainforest 雨林，forest park 森林公园。作文话题：protect forests 保护森林">forests</span>, <span class="tip" data-tip="caves|洞穴，山洞｜cave 是山里或石头里的大洞。explore caves = 去山洞里探险｜画面：拿着手电筒进洞。同一家词汇：forest 森林、beach 海滩、cave 山洞，都是大自然里的地方" data-level="拓展">caves</span> and <span class="tip" data-tip="beaches|海滩，沙滩｜beach 是海边有沙子的地方，复数加 -es：beaches。on the beach 在沙滩上，go to the beach 去海边｜画面：蓝天、海浪、黄沙，课本图片里就是这样">beaches</span>.</span>
+    <span class="sentence" data-idx="16">I didn't <span class="tip" data-tip="miss|想念，怀念｜miss 有好几个意思，这里是「因为没有而觉得想念」。I didn't miss going online = 我没怀念上网（因为没有它也不难受）｜I miss you. 我想你。miss 还能是「错过」：miss the bus 错过公交车。高考常考">miss</span> going online because I was too busy <span class="tip" data-tip="connecting with nature|亲近大自然｜connect 是「连接」，connect with = 和……建立联系。connecting with nature = 让自己和大自然「连上」，亲近自然｜同一家：connect → connection。I was too busy connecting with nature = 我忙着亲近大自然，没空上网">connecting with nature</span>!</span>
+    <div class="translation-inline">到那周结束时，我已经爱上了住在农村。周围到处都是动物，你根本不用去动物园。我喂过奶牛、山羊和鸡，甚至学会了骑马。你不需要去博物馆、电影院或社区活动中心，因为你可以去探索森林、洞穴和海滩。我一点也没想念上网，因为我忙着亲近大自然，没空！</div>
+  </div>
+  <div class="restaurant-name">City Life Can Be Lonely</div>
+  <div class="paragraph" id="para-lonely">
+    <span class="sentence" data-idx="17">Some city people think country life is <span class="tip" data-tip="lonely|孤独的，寂寞的｜一个人没有朋友在身边，心里觉得孤单。feel lonely = 觉得孤独｜lonely 说的是心里的感觉，alone 说的是一个人待着（不一定难过）：I live alone but I'm not lonely。高考话题常见：lonely old people 孤独的老人">lonely</span> because you're <span class="tip" data-tip="cut off from|与……隔绝｜cut 是切，off 是离开，切下来离开了：被切断了联系。be cut off from the outside world = 和外面的世界断了联系｜cut off 还能是「切断」：cut off the electricity 断电。高考常考 be cut off from">cut off from</span> the outside world.</span>
+    <span class="sentence complex" data-idx="18">They don't know how <span class="tip" data-tip="peaceful|宁静的，平和的｜peace 是「安宁」，加 -ful（充满……的）= peaceful 充满安宁的。peaceful parks = 安安静静的公园｜同一家：peace → peaceful → peacefully。peaceful 和 peace and calm 呼应：公园里没人吵，只有平静">peaceful</span> it is to be <span class="tip" data-tip="away from|远离｜away 是「离开」，away from = 离……远。to be away from crowded streets = 远离拥挤的街道｜stay away from 远离，far away from 离……很远。作文好用：stay away from danger">away from</span> <span class="tip" data-tip="crowded|拥挤的｜crowd 是「人群」，加 -ed = crowded，人挤人的。crowded streets = 挤满人的街道｜a crowded bus 挤满人的公交车。反义 empty 空的。同一家：crowd 人群 → crowded 拥挤的" data-level="选必">crowded</span> streets and busy shopping centres.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他们不知道</span><span class="sb-core">They don't know</span> <span class="sb-chip sb-core-chip">不知道什么</span><span class="sb-core">how peaceful it is</span> <span class="sb-chip sb-rest-chip">安静从哪来</span><span class="sb-rest">to be away from crowded streets and busy shopping centres.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They don't know</em><span class="arrow">→</span>他们不知道</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how peaceful it is</em><span class="arrow">→</span>不知道什么：有多安静</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to be away from crowded streets and busy shopping centres</em><span class="arrow">→</span>安静从哪来：远离拥挤的街道和热闹的商场</div></div></div><div class="sb-tip">💡 don't know how + 形容词 + it is：他们不知道它有多……。这个 it 先占位，真正的内容在 to 后面，和 It is important to ... 是同一个套路。</div></div>
+    <div class="analysis" id="analysis-18"><p>主干很短：They don't know，他们不知道。不知道什么？看 how 后面：how peaceful it is，那有多安静。这里 it 先占个位置，真正的内容在后面 to be away from crowded streets and busy shopping centres：远离拥挤的街道和热闹的商场。</p><p>合起来：他们不知道，远离拥挤街道和热闹商场，那种感觉有多安静。这是在为乡村生活说话。</p></div>
+    <span class="sentence" data-idx="19">They also don't know how <span class="tip" data-tip="friendly|友好的，亲切的｜friend 加 -ly 变成形容词：像朋友一样的 = 友好的。friendly people = 友善的人｜注意 -ly 在这里不是副词，是形容词结尾。be friendly to sb 对某人友好，同一家：friend → friendly → friendship">friendly</span> people in country towns and <span class="tip" data-tip="villages|村庄，村子｜village 是比 town 更小的居民点。country towns and villages = 乡下的小镇和小村庄｜villager 村民。高考常考：village life 乡村生活">villages</span> can be.</span>
+    <span class="sentence" data-idx="20"><span class="tip" data-tip="If anything|倒不如说，如果非要说的话｜用在你想纠正别人想法的时候：不是你想的那样，要说有什么区别，反而是……。If anything, people are more likely to be lonely in a big city = 倒是大城市里的人更容易孤独｜口语里常用，认识就好">If anything</span>, people are <span class="tip" data-tip="more likely to|更可能……｜likely 是「可能的」，more likely to do = 更有可能做。people are more likely to be lonely = 人们更容易孤独｜be likely to do 很可能做，反义 unlikely 不可能的。高考作文好用：Teenagers are more likely to..." data-level="选必">more likely to</span> be <span class="tip" data-tip="lonely|孤独的，寂寞的｜一个人没有朋友在身边，心里觉得孤单。feel lonely = 觉得孤独｜lonely 说的是心里的感觉，alone 说的是一个人待着（不一定难过）：I live alone but I'm not lonely。高考话题常见：lonely old people 孤独的老人">lonely</span> in a big city.</span>
+    <span class="sentence complex" data-idx="21">I made more friends in a week in the country than I made during my first three months in London!</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">乡下交了更多</span><span class="sb-core">I made more friends in a week in the country</span> <span class="sb-chip sb-rest-chip">比什么</span><span class="sb-rest">than I made during my first three months in London!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I made more friends in a week in the country</em><span class="arrow">→</span>我在乡下一周交了更多朋友</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>than I made during my first three months in London</em><span class="arrow">→</span>than 后面拿来比：比我在伦敦头三个月交的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>a week ... three months</em><span class="arrow">→</span>对比：时间那么短，朋友却更多，说明乡下人很友好</div></div></div><div class="sb-tip">💡 more ... than ... 里 than 后面常常省略或重复前面的动词，就是「拿什么来比」。看到比较句，先找两边各是什么：这里是一周对三个月。</div></div>
+    <div class="analysis" id="analysis-21"><p>这句话是比较两段时间里交了多少朋友。前半句：I made more friends in a week in the country，我在乡下一周就交了更多朋友。</p><p>than 后面是拿来比的：than I made during my first three months in London，比我在伦敦头三个月交的还多。意思是：乡下一个星期交的朋友，比伦敦三个月还多。这也是在反驳「乡下孤独」。</p></div>
+    <div class="translation-inline">有些城里人觉得乡下生活很孤独，因为你与外面的世界隔绝了。他们不知道远离拥挤的街道和热闹的商场有多安静。他们也不知道乡下小镇和村子里的人可以多么友好。倒不如说，在大城市里人们更容易孤独。我在乡下一个星期交的朋友，比我在伦敦头三个月交的还多！</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他们不知道</span><span class="sb-core">They don't know</span> <span class="sb-chip sb-core-chip">不知道什么</span><span class="sb-core">how peaceful it is</span> <span class="sb-chip sb-rest-chip">安静从哪来</span><span class="sb-rest">to be away from crowded streets and busy shopping centres.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>They don't know</em><span class="arrow">→</span>他们不知道</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how peaceful it is</em><span class="arrow">→</span>不知道什么：有多安静</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to be away from crowded streets and busy shopping centres</em><span class="arrow">→</span>安静从哪来：远离拥挤的街道和热闹的商场</div></div></div><div class="sb-tip">💡 don't know how + 形容词 + it is：他们不知道它有多……。这个 it 先占位，真正的内容在 to 后面，和 It is important to ... 是同一个套路。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">乡下交了更多</span><span class="sb-core">I made more friends in a week in the country</span> <span class="sb-chip sb-rest-chip">比什么</span><span class="sb-rest">than I made during my first three months in London!</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I made more friends in a week in the country</em><span class="arrow">→</span>我在乡下一周交了更多朋友</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>than I made during my first three months in London</em><span class="arrow">→</span>than 后面拿来比：比我在伦敦头三个月交的</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>a week ... three months</em><span class="arrow">→</span>对比：时间那么短，朋友却更多，说明乡下人很友好</div></div></div><div class="sb-tip">💡 more ... than ... 里 than 后面常常省略或重复前面的动词，就是「拿什么来比」。看到比较句，先找两边各是什么：这里是一周对三个月。</div></div>
+  </div>
+  <div class="paragraph" id="para-which">
+    <span class="sentence" data-idx="22">So which is better — the city or the country?</span>
+    <span class="sentence" data-idx="23">It's hard to say.</span>
+    <span class="sentence complex" data-idx="24">I think it isn't about where you live — it's about how you live.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我觉得</span><span class="sb-core">I think</span> <span class="sb-chip sb-core-chip">不在于什么</span><span class="sb-core">it isn't about where you live —</span> <span class="sb-chip sb-core-chip">而在于什么</span><span class="sb-core">it's about how you live.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I think</em><span class="arrow">→</span>我认为（I think 后面省略了 that）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it isn't about where you live</em><span class="arrow">→</span>不在于你住哪里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>it's about how you live</em><span class="arrow">→</span>而在于你怎么生活</div></div></div><div class="sb-tip">💡 not A — B 的句型：不是 A，而是 B。破折号前后的 where 和 how 一对比，答案就在后面那半句。</div></div>
+    <div class="analysis" id="analysis-24"><p>这句话在作者看来是整篇的结论。I think 是「我觉得」，后面整句话是想法：it isn't about where you live，不在于你住在哪里。</p><p>破折号后面接着说 it's about how you live，而在于你怎么生活。where 是「在哪里」，how 是「怎么样」，一个地点，一个方式。不论城市还是乡村，过得好不好，在于你怎么过。</p></div>
+    <span class="sentence complex" data-idx="25">I live in a city for now, but <span class="tip" data-tip="thanks to|多亏，由于｜thanks 是谢谢，to 后面接原因：因为有了它，所以才……。thanks to our island holiday = 多亏了我们那次海岛度假｜thanks to 带着「谢谢这个原因」的味道，一般是好事。作文好用：Thanks to your help, I passed the exam.">thanks to</span> our island <span class="tip" data-tip="holiday|假期，度假｜英国英语里 holiday 是「度假」，美国人多用 vacation。island holiday = 去海岛度假｜on holiday 在度假，summer holiday 暑假。注意：holiday 也是节日，看句子判断。这里是度假">holiday</span>, I'm sure I could be <span class="tip" data-tip="just as happy|一样开心｜as + 形容词 + as = 和……一样，just 加强语气 = 完全一样。just as happy living in the country = 住在乡下也一样开心（省略了 as I am in the city）｜高考常考：同级比较 as ... as">just as happy</span> living in the country.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">眼下的情况</span><span class="sb-rest">I live in a city for now,</span> <span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">but thanks to our island holiday,</span> <span class="sb-chip sb-core-chip">我确定</span><span class="sb-core">I'm sure</span> <span class="sb-chip sb-core-chip">确定什么</span><span class="sb-core">I could be just as happy living in the country.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I'm sure I could be just as happy living in the country</em><span class="arrow">→</span>我确信，住在乡下我也能一样快乐</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>thanks to our island holiday</em><span class="arrow">→</span>原因：多亏了海岛度假</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>I live in a city for now</em><span class="arrow">→</span>我现在住城里，but 后面转弯</div></div></div><div class="sb-tip">💡 I'm sure / I know / I think 后面常常直接跟一整句话（中间没有 that），那就是内容。thanks to 后面是原因，通常是好事。</div></div>
+    <div class="analysis" id="analysis-25"><p>这句话主干是 I'm sure，我确定。确定什么？后面整句话：I could be just as happy living in the country，我在乡下也能一样快乐。I'm sure 后面没有 that，意思一样，后面就是内容。</p><p>开头 I live in a city for now，我现在住在城市，but 转折。thanks to our island holiday 是原因：多亏了海岛度假。意思是：虽然我眼下住城里，但那次度假让我相信，住乡下我也一样开心。</p></div>
+    <div class="translation-inline">那么哪个更好——城市还是乡村？这很难说。我觉得不在于你住在哪里，而在于你怎么生活。我现在住在城市，但多亏了那次海岛度假，我相信自己住在乡下也能一样开心。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我觉得</span><span class="sb-core">I think</span> <span class="sb-chip sb-core-chip">不在于什么</span><span class="sb-core">it isn't about where you live —</span> <span class="sb-chip sb-core-chip">而在于什么</span><span class="sb-core">it's about how you live.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I think</em><span class="arrow">→</span>我认为（I think 后面省略了 that）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>it isn't about where you live</em><span class="arrow">→</span>不在于你住哪里</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>it's about how you live</em><span class="arrow">→</span>而在于你怎么生活</div></div></div><div class="sb-tip">💡 not A — B 的句型：不是 A，而是 B。破折号前后的 where 和 how 一对比，答案就在后面那半句。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">眼下的情况</span><span class="sb-rest">I live in a city for now,</span> <span class="sb-chip sb-ins-chip">原因 · 先跳过</span><span class="sb-ins">but thanks to our island holiday,</span> <span class="sb-chip sb-core-chip">我确定</span><span class="sb-core">I'm sure</span> <span class="sb-chip sb-core-chip">确定什么</span><span class="sb-core">I could be just as happy living in the country.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I'm sure I could be just as happy living in the country</em><span class="arrow">→</span>我确信，住在乡下我也能一样快乐</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>thanks to our island holiday</em><span class="arrow">→</span>原因：多亏了海岛度假</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>I live in a city for now</em><span class="arrow">→</span>我现在住城里，but 后面转弯</div></div></div><div class="sb-tip">💡 I'm sure / I know / I think 后面常常直接跟一整句话（中间没有 that），那就是内容。thanks to 后面是原因，通常是好事。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（28个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="culture" onclick="vocabClick(this.dataset.w)">culture</span>
+          <span class="vocab-meaning">文化</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">culture 是一个地方的人长期形成的生活方式和艺术：博物馆、音乐、戏剧、传统。opportunities for culture = 接触文化的机会<br>形容词 cultural 文化的，Chinese culture 中国文化</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="education" onclick="vocabClick(this.dataset.w)">education</span>
+          <span class="vocab-meaning">教育</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">educate 是「教育」，education 是名词。school education 学校教育，a good education 良好的教育<br>高考作文高频词。这里 opportunities for education = 学习、上学的机会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bored" onclick="vocabClick(this.dataset.w)">bored</span>
+          <span class="vocab-meaning">无聊的，厌烦的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">be bored = 觉得没意思。bore 是动词「使厌烦」，boring 是「让人觉得无聊的」，bored 是「自己觉得无聊」：The film is boring. I am bored.<br>高考常考这三个词的区别：boring 修饰事物，bored 修饰人。同一家：bore → boring → bored</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="connection" onclick="vocabClick(this.dataset.w)">connection</span>
+          <span class="vocab-meaning">连接，联系</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">connect 是「连接」，connection = 连起来的状态。Internet connection = 网络连接<br>同一家：connect → connection → connecting。高考常考：connect A with B，in connection with 与……有关</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="noise" onclick="vocabClick(this.dataset.w)">noise</span>
+          <span class="vocab-meaning">噪音，嘈杂声</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">你不想听的、吵人的声音。city noise 城市噪音，make a noise 发出响声<br>形容词 noisy 吵闹的，反义 quiet 安静的。高考话题：noise pollution 噪音污染</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="traffic" onclick="vocabClick(this.dataset.w)">traffic</span>
+          <span class="vocab-meaning">交通，车流</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">路上来来往往的车。heavy traffic 交通繁忙，a traffic jam 堵车<br>traffic 不可数，没有 traffics。traffic lights 红绿灯，traffic rules 交通规则，高考作文常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lovely" onclick="vocabClick(this.dataset.w)">lovely</span>
+          <span class="vocab-meaning">可爱的，美好的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">love 是爱，加 -ly 变成形容词 lovely = 让人喜爱的。lovely parks = 惹人喜欢的公园<br>lovely weather 好天气，a lovely day 美好的一天。英国人很爱用 lovely 夸东西</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="peaceful" onclick="vocabClick(this.dataset.w)">peaceful</span>
+          <span class="vocab-meaning">宁静的，平和的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">peace 是「安宁」，加 -ful（充满……的）= peaceful 充满安宁的。peaceful parks = 安安静静的公园<br>同一家：peace → peaceful → peacefully。peaceful 和 peace and calm 呼应：公园里没人吵，只有平静</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="boring" onclick="vocabClick(this.dataset.w)">boring</span>
+          <span class="vocab-meaning">无聊的，没意思的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">bore 是「使厌烦」，boring = 让人觉得无聊的。life in the country must be boring = 乡下生活肯定很无聊（城里人的想法）<br>boring 修饰事物，bored 修饰人：The film is boring. I am bored.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="picnics" onclick="vocabClick(this.dataset.w)">picnics</span>
+          <span class="vocab-meaning">野餐</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">带着食物到户外，坐在草地上或沙滩上吃。have a picnic = 野餐一次，复数 picnics。picnic on the beach 在沙滩上野餐<br>作文里写周末活动好用：have a picnic with friends</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="beaches" onclick="vocabClick(this.dataset.w)">beaches</span>
+          <span class="vocab-meaning">海滩，沙滩</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">beach 是海边有沙子的地方，复数加 -es：beaches。on the beach 在沙滩上，go to the beach 去海边<br>画面：蓝天、海浪、黄沙，课本图片里就是这样</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fed" onclick="vocabClick(this.dataset.w)">fed</span>
+          <span class="vocab-meaning">喂（动物）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">feed 是「喂」，过去式 fed。I fed cows, goats and chickens = 我喂了牛、羊和鸡。feed 的变化：feed - fed - fed<br>feed the baby 喂孩子，feed the dog 喂狗，名词 food 食物，同一家：feed 和 food 都是「吃的」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cows" onclick="vocabClick(this.dataset.w)">cows</span>
+          <span class="vocab-meaning">奶牛，母牛</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cow 复数 cows。cows 给我们牛奶。fed cows = 喂牛<br>goats 山羊，chickens 鸡，这三种都是农场里常见的动物：cow 牛，goat 山羊，chicken 鸡</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="forests" onclick="vocabClick(this.dataset.w)">forests</span>
+          <span class="vocab-meaning">森林</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">forest 是大片的树林，比 wood 大。forests 复数<br>rainforest 雨林，forest park 森林公园。作文话题：protect forests 保护森林</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="miss" onclick="vocabClick(this.dataset.w)">miss</span>
+          <span class="vocab-meaning">想念，怀念</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">miss 有好几个意思，这里是「因为没有而觉得想念」。I didn't miss going online = 我没怀念上网（因为没有它也不难受）<br>I miss you. 我想你。miss 还能是「错过」：miss the bus 错过公交车。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="lonely" onclick="vocabClick(this.dataset.w)">lonely</span>
+          <span class="vocab-meaning">孤独的，寂寞的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">一个人没有朋友在身边，心里觉得孤单。feel lonely = 觉得孤独<br>lonely 说的是心里的感觉，alone 说的是一个人待着（不一定难过）：I live alone but I'm not lonely。高考话题常见：lonely old people 孤独的老人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="friendly" onclick="vocabClick(this.dataset.w)">friendly</span>
+          <span class="vocab-meaning">友好的，亲切的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">friend 加 -ly 变成形容词：像朋友一样的 = 友好的。friendly people = 友善的人<br>注意 -ly 在这里不是副词，是形容词结尾。be friendly to sb 对某人友好，同一家：friend → friendly → friendship</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="villages" onclick="vocabClick(this.dataset.w)">villages</span>
+          <span class="vocab-meaning">村庄，村子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">village 是比 town 更小的居民点。country towns and villages = 乡下的小镇和小村庄<br>villager 村民。高考常考：village life 乡村生活</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="holiday" onclick="vocabClick(this.dataset.w)">holiday</span>
+          <span class="vocab-meaning">假期，度假</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">英国英语里 holiday 是「度假」，美国人多用 vacation。island holiday = 去海岛度假<br>on holiday 在度假，summer holiday 暑假。注意：holiday 也是节日，看句子判断。这里是度假</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="opportunities" onclick="vocabClick(this.dataset.w)">opportunities</span>
+          <span class="vocab-meaning">机会</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">opportunity 是「机会」，常指对你有好处的机会，复数 opportunities。city life is full of opportunities = 城市里机会多<br>搭配：have an opportunity to do sth 有机会做某事，take the opportunity 抓住机会。高考作文高频词，同义 chance</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stressful" onclick="vocabClick(this.dataset.w)">stressful</span>
+          <span class="vocab-meaning">压力大的，紧张的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">stress 是压力，加 -ful（充满……的）= stressful 充满压力的。a stressful job = 压力很大的工作。stressed 是「人感到有压力」，stressful 是「事物让人有压力」<br>同一家：stress → stressful → stressed。高考话题：stress and pressure 压力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="explore" onclick="vocabClick(this.dataset.w)">explore</span>
+          <span class="vocab-meaning">探索，探险，去看看</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">ex-（向外）+ plore（呼喊，古词）。想象你到一个没去过的地方走走看看，explore = 一边走一边发现。explore forests, caves and beaches = 去森林、洞穴和海滩里探索<br>explorer 探险家，exploration 探索。高考作文好用：explore the world</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crowded" onclick="vocabClick(this.dataset.w)">crowded</span>
+          <span class="vocab-meaning">拥挤的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">crowd 是「人群」，加 -ed = crowded，人挤人的。crowded streets = 挤满人的街道<br>a crowded bus 挤满人的公交车。反义 empty 空的。同一家：crowd 人群 → crowded 拥挤的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recreation" onclick="vocabClick(this.dataset.w)">recreation</span>
+          <span class="vocab-meaning">娱乐，休闲活动</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ create（创造）：玩一玩，让自己重新有精神。recreation = 放松身体的休闲活动，比如运动、公园玩耍<br>同一家：create 创造 → recreation。高考超纲词，靠前后并列的 culture、education 猜，就是「玩的东西」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="entertainment" onclick="vocabClick(this.dataset.w)">entertainment</span>
+          <span class="vocab-meaning">娱乐，消遣</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">entertain 是「使快乐」，entertainment 就是看电影、听音乐、玩游戏这些让人开心的事。TV entertainment 电视娱乐<br>和 recreation 一起出现，都是「玩」。高考阅读常见：the entertainment industry 娱乐业</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="rural" onclick="vocabClick(this.dataset.w)">rural</span>
+          <span class="vocab-meaning">农村的，乡村的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">rural area = 农村地区，相对 urban area 城市地区。rural life 乡村生活<br>rural 一般指整个地区，country 更口语。高考阅读常考 rural / urban 这一对：rural = 乡村，urban = 城市</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="goats" onclick="vocabClick(this.dataset.w)">goats</span>
+          <span class="vocab-meaning">山羊</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">goat 复数 goats。农场里的山羊，吃草，爬坡，会咩咩叫<br>和 cows、chickens 排在一起，都是乡下常见的动物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="caves" onclick="vocabClick(this.dataset.w)">caves</span>
+          <span class="vocab-meaning">洞穴，山洞</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">cave 是山里或石头里的大洞。explore caves = 去山洞里探险<br>画面：拿着手电筒进洞。同一家词汇：forest 森林、beach 海滩、cave 山洞，都是大自然里的地方</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清作者最后的观点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：观点类博客怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是一个女孩的博客，用自己的经历谈「城市还是乡村」。高考阅读里常有这类观点文章，可以问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 她先说了什么，别人怎么说，她怎么回？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">文章里一直有「别人怎么想」：<em>People who live in the country say...</em>、<em>City folk think...</em>、<em>Some city people think...</em>，每次后面都有 <em>but</em> 或者 <em>this isn't true</em>，是她的反驳。找到这些「别人说 → 我说」的地方，作者的观点就清楚了。</p>
+    <p style="margin-bottom:6px;"><strong>② 每个观点后面，有没有具体的例子？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">说乡下不无聊：她喂了牛羊鸡、学骑马、探索森林和洞穴。说乡下不孤独：一周交的朋友比伦敦三个月还多。高考细节题常问「作者用什么例子说明……」，把例子对应到观点上，找答案就快。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一段，结论是什么？</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后她说 <em>it isn't about where you live — it's about how you live</em>：不在于住哪，在于怎么过。作者不选边，而是给出一个更高一层的看法。高考「写作目的」「作者态度」题，答案常常就在最后一段这样的总结句里。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">be full of opportunities for ...</div><div class="writing-phrase-cn">充满……的机会</div><div class="writing-phrase-src">原句：<em>it's full of opportunities for culture, recreation, education and entertainment</em></div><div class="writing-phrase-use">作文套用：Our school is <em>full of opportunities for</em> students to try new things. 介绍学校或城市的好处，一句话就够。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., so I have lots to do in my free time</div><div class="writing-phrase-cn">……，所以我空闲时有很多事可做</div><div class="writing-phrase-src">原句：<em>so I have lots to do in my free time</em></div><div class="writing-phrase-use">作文套用：My home is close to the park, <em>so I have lots to do in my free time</em>. 先说条件，再说结果，so 把两句连起来。</div></div><div class="writing-phrase"><div class="writing-phrase-en">thanks to ...</div><div class="writing-phrase-cn">多亏……，由于……</div><div class="writing-phrase-src">原句：<em>but thanks to our island holiday, I'm sure ...</em></div><div class="writing-phrase-use">作文套用：<em>Thanks to</em> your advice, I passed the exam. 写感谢信、说收获时很自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It isn't about A — it's about B</div><div class="writing-phrase-cn">重点不在 A，而在 B</div><div class="writing-phrase-src">原句：<em>I think it isn't about where you live — it's about how you live.</em></div><div class="writing-phrase-use">作文套用：It isn't about <em>how much you study</em> — it's about <em>how you study</em>. 建议信或议论文里一句话亮出观点。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A is more likely to ...</div><div class="writing-phrase-cn">A 更有可能……</div><div class="writing-phrase-src">原句：<em>people are more likely to be lonely in a big city</em></div><div class="writing-phrase-use">作文套用：Students <em>are more likely to</em> succeed if they work hard. 说可能性，比 will 更稳妥。</div></div><div class="writing-phrase"><div class="writing-phrase-en">If anything, ...</div><div class="writing-phrase-cn">倒不如说，如果非要说的话……</div><div class="writing-phrase-src">原句：<em>If anything, people are more likely to be lonely in a big city.</em></div><div class="writing-phrase-use">作文套用：People say it is easy. <em>If anything</em>, it is harder than I thought. 反驳别人的看法时用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., but this isn't true.</div><div class="writing-phrase-cn">……，但事实并非如此</div><div class="writing-phrase-src">原句：<em>City folk think life in the country must be boring but this isn't true.</em></div><div class="writing-phrase-use">作文套用：Some people think English is hard, <em>but this isn't true</em>. 先说别人的想法，再用这一句否定，议论文很常用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Also</span><span class="conn-item">Besides</span><span class="conn-item">And</span><span class="conn-item">but</span><span class="conn-item">If anything</span><span class="conn-item">So</span><div class="conn-note">Also、Besides 再加一个理由，but 转折，If anything 反驳，So 引出结论。作文里把 and / but 换成它们，层次一下清楚</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "I've been moving from one city to the next because of my dad's job.",
+  "We started in Hong Kong, then moved to Beijing, then Singapore, and then San Francisco.",
+  "Now we live in London.",
+  "I love city life because it's full of opportunities for culture, recreation, education and entertainment.",
+  "In London, my home is very close to museums, the zoo, cinemas and community centres, so I have lots to do in my free time.",
+  "Also, as I live close to public libraries and bookshops, I always have a good book to read.",
+  "And if I'm ever bored, I can easily find a stable Internet connection.",
+  "People who live in the country say that city life is stressful because of all the noise and traffic, but I like being in the middle of things.",
+  "Besides, you can always find some peace and calm because most cities have lovely, peaceful parks.",
+  "City folk think life in the country must be boring but this isn't true.",
+  "I learnt this when my family spent a week on the Isle of Wight (an island off the coast of England).",
+  "We went on nature walks, had picnics on beautiful beaches and drank hot chocolate under the stars.",
+  "By the end of the week, I loved living in a rural area.",
+  "You don't need to visit zoos when there are animals all around you.",
+  "I fed cows, goats and chickens, and even learnt to ride a horse.",
+  "You don't need to visit museums, cinemas or community centres because you can explore forests, caves and beaches.",
+  "I didn't miss going online because I was too busy connecting with nature!",
+  "Some city people think country life is lonely because you're cut off from the outside world.",
+  "They don't know how peaceful it is to be away from crowded streets and busy shopping centres.",
+  "They also don't know how friendly people in country towns and villages can be.",
+  "If anything, people are more likely to be lonely in a big city.",
+  "I made more friends in a week in the country than I made during my first three months in London!",
+  "So which is better — the city or the country?",
+  "It's hard to say.",
+  "I think it isn't about where you live — it's about how you live.",
+  "I live in a city for now, but thanks to our island holiday, I'm sure I could be just as happy living in the country."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/U1RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu1_u1rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu1_u1rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu1_u1rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

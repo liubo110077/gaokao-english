@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 9 · Traditional Chinese Medicine</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 9 · Traditional Chinese Medicine</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 9 Human Biology · 拓展阅读 1</div>
+  <div class="passage-subtitle">Traditional Chinese Medicine</div>
+
+  <div class="restaurant-name">History</div>
+  <div class="paragraph" id="para-h1">
+    <span class="sentence complex" data-idx="0"><span class="tip" data-tip="Traditional Chinese Medicine|中医｜traditional 是「传统的」，Chinese 中国的，medicine 是「药；医学」。合起来 = 中国传统医学，简称 TCM（三个单词的首字母）｜高考话题阅读、作文常碰到传统文化和医学" data-pn="1">Traditional Chinese Medicine</span> (TCM) is a system of <span class="tip" data-tip="medical care|医疗，医疗服务｜medical 是「医学的」（medicine 的形容词），care 是「照顾」：medical care = 给人看病、照顾身体的那一套 = 医疗｜medical care system 医疗体系，provide medical care 提供医疗服务。作文好用">medical care</span> which <span class="tip" data-tip="originated in|起源于｜origin 是「起源」，originate 是它的动词，originate in + 地点 = 起源于某地。originated in ancient China = 起源于古代中国｜同一家：origin 起源，original 原来的、最初的，originally 起初。高考常考 originate from / in" data-level="选必">originated in</span> <span class="tip" data-tip="ancient|古代的，古老的｜ancient China 古代中国，ancient Egypt 古埃及，an ancient city 古城｜和 old 区别：ancient 是指很久很久以前的。高考阅读常见。反义词 modern 现代的">ancient</span> China and has <span class="tip" data-tip="evolved|逐步发展，演变｜课本下面的注释写了：逐步发展。一点点地变，不是突然变｜evolution 是「演变、进化」，大家说的「进化论」就是 the theory of evolution。has evolved over thousands of years = 经过几千年慢慢发展而来" data-level="超纲">evolved</span> over thousands of years.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">中医是什么</span><span class="sb-core">Traditional Chinese Medicine (TCM) is a system of medical care</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">which originated in ancient China and has evolved over thousands of years.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Traditional Chinese Medicine (TCM) is a system of medical care</em><span class="arrow">→</span>中医是一套医疗体系</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which originated in ancient China</em><span class="arrow">→</span>插进来介绍：它起源于古代中国</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and has evolved over thousands of years</em><span class="arrow">→</span>and 后面还有一件事：几千年来一直在发展</div></div></div><div class="sb-tip">💡 which 后面如果有 and 连着两个动作（originated ... and has evolved ...），就是同一个东西做了两件事。主干读通，再回头看。</div></div>
+    <div class="analysis" id="analysis-0"><p>主干很短：TCM is a system of medical care，中医是一套医疗体系。后面 which originated in ancient China and has evolved over thousands of years，插进来介绍这套体系：起源于古代中国，经过几千年慢慢发展而来。</p><p>括号里的 TCM 只是简称，三个单词的首字母，先别管它。which 指的就是前面的 a system of medical care。</p></div>
+    <span class="sentence complex" data-idx="1">It has developed a <span class="tip" data-tip="unique|独特的，独一无二的｜uni 是「一」，unique = 只有一个、没有第二个。a unique combination = 独一无二的组合｜高考作文好用：a unique culture 独特的文化，a unique experience 独特的经历。unique 本身就是「独一无二」，一般不说 more unique" data-level="选必">unique</span> <span class="tip" data-tip="combination|结合，组合｜combine 是「结合」，combination 是名词。combine A with B 把 A 和 B 结合起来｜同一家：combine → combination。a unique combination of treatments = 一套独特的、多种疗法放在一起的组合" data-level="拓展">combination</span> of <span class="tip" data-tip="treatment|治疗，疗法｜treat 是「治疗」，treatment 是名词。the treatment of diseases 疾病的治疗｜TCM treatments = 中医的各种治疗方法。同一家：treat → treatment。作文好用：effective treatment 有效的治疗" data-level="选必">treatments</span> <span class="tip" data-tip="related to|与……有关｜relate 是「联系」，be related to = 和……有关系。treatments related to helping well-being = 跟「帮助人保持健康」有关的疗法｜relation 关系，relative 亲戚；be related to 作文常用">related to</span> helping <span class="tip" data-tip="well-being|健康幸福，安康｜well（好）+ being（存在状态）= 好好地活着的状态，指身体好、心情好、过得好。mental well-being 心理健康｜well-being 高考话题常见（关注身心健康），写作文可以用">well-being</span> and the <span class="tip" data-tip="prevention|预防｜prevent 是「预防，阻止」，prevention 是名词。the prevention and treatment of diseases = 疾病的预防和治疗｜prevent sb from doing 阻止某人做某事，prevention is better than cure 预防胜于治疗（作文名言）" data-level="选必">prevention</span> and <span class="tip" data-tip="treatment|治疗，疗法｜treat 是「治疗」，treatment 是名词。the treatment of diseases 疾病的治疗｜TCM treatments = 中医的各种治疗方法。同一家：treat → treatment。作文好用：effective treatment 有效的治疗" data-level="选必">treatment</span> of <span class="tip" data-tip="diseases|疾病｜disease 是「病」，常指比较严重的病。heart disease 心脏病，infectious disease 传染病｜和 illness 一样，disease 更偏医学，illness 更口语（见下面的 illness or disease）" data-level="选必">diseases</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">发展出什么</span><span class="sb-core">It has developed a unique combination of treatments</span> <span class="sb-chip sb-rest-chip">跟什么有关</span><span class="sb-rest">related to helping well-being and the prevention and treatment of diseases.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It has developed a unique combination of treatments</em><span class="arrow">→</span>它发展出了一套独特的疗法组合</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>related to helping well-being</em><span class="arrow">→</span>这些疗法和什么有关：帮助人保持健康</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and the prevention and treatment of diseases</em><span class="arrow">→</span>还和疾病的预防、治疗有关</div></div></div><div class="sb-tip">💡 名词后面带 related to ...，是在说明「和什么有关的那些东西」。像 a unique combination of treatments related to ...，一环套一环，一小段一小段读。</div></div>
+    <div class="analysis" id="analysis-1"><p>主干：It has developed a unique combination of treatments，中医发展出了一套独特的疗法组合。后面 related to ... 是在说这些疗法跟什么有关。</p><p>related to helping well-being and the prevention and treatment of diseases，跟「帮助人保持健康」以及「预防和治疗疾病」有关。两个 and 里，prevention 和 treatment 是并排的：预防和治疗。</p></div>
+    <div class="translation-inline">中医（TCM）是一套起源于古代中国、并在几千年间不断发展的医疗体系。它发展出了一套独特的疗法组合，与帮助人们保持健康以及预防和治疗疾病有关。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">中医是什么</span><span class="sb-core">Traditional Chinese Medicine (TCM) is a system of medical care</span> <span class="sb-chip sb-ins-chip">插进来介绍</span><span class="sb-ins">which originated in ancient China and has evolved over thousands of years.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Traditional Chinese Medicine (TCM) is a system of medical care</em><span class="arrow">→</span>中医是一套医疗体系</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>which originated in ancient China</em><span class="arrow">→</span>插进来介绍：它起源于古代中国</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and has evolved over thousands of years</em><span class="arrow">→</span>and 后面还有一件事：几千年来一直在发展</div></div></div><div class="sb-tip">💡 which 后面如果有 and 连着两个动作（originated ... and has evolved ...），就是同一个东西做了两件事。主干读通，再回头看。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">发展出什么</span><span class="sb-core">It has developed a unique combination of treatments</span> <span class="sb-chip sb-rest-chip">跟什么有关</span><span class="sb-rest">related to helping well-being and the prevention and treatment of diseases.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It has developed a unique combination of treatments</em><span class="arrow">→</span>它发展出了一套独特的疗法组合</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>related to helping well-being</em><span class="arrow">→</span>这些疗法和什么有关：帮助人保持健康</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and the prevention and treatment of diseases</em><span class="arrow">→</span>还和疾病的预防、治疗有关</div></div></div><div class="sb-tip">💡 名词后面带 related to ...，是在说明「和什么有关的那些东西」。像 a unique combination of treatments related to ...，一环套一环，一小段一小段读。</div></div>
+  </div>
+  <div class="restaurant-name">Belief</div>
+  <div class="paragraph" id="para-b1">
+    <span class="sentence" data-idx="2"><span class="tip" data-tip="Practitioners|从业者，行医的人｜课本注释写的：从业者（尤指医生或律师）。practise 是「练习；从事」，practitioner = 做这一行的人。practitioners of TCM = 干中医这一行的人，也就是中医师｜practise 加 -er 类似的写法：teacher，researcher">Practitioners</span> of TCM believe there is no <span class="tip" data-tip="separation|分离，分开｜separate 是「分开」，separation 是名词。no separation between body and mind = 身体和心灵之间没有分开｜separate 作形容词读 /ˈseprət/，作动词读 /ˈsepəreɪt/。同一家：separate → separation">separation</span> between body and <span class="tip" data-tip="mind|心灵，思想，头脑｜body and mind = 身体和心灵。这里 mind 不是「介意」，是名词「心」｜同一个词还有 Do you mind...? 你介意吗？，change your mind 改变主意。看上下文区分">mind</span>.</span>
+    <span class="sentence" data-idx="3">They look at the <span class="tip" data-tip="interactions|相互作用，互相影响｜inter-（之间）+ action（动作）= 彼此之间的作用。the interactions between mind, body and environment = 心、身体、环境之间互相影响｜interact 动词，interaction 名词。inter- 还出现在 international（国与国之间）、Internet（网络间）" data-level="超纲">interactions</span> between <span class="tip" data-tip="mind|心灵，思想，头脑｜body and mind = 身体和心灵。这里 mind 不是「介意」，是名词「心」｜同一个词还有 Do you mind...? 你介意吗？，change your mind 改变主意。看上下文区分">mind</span>, body and <span class="tip" data-tip="environment|环境，自然环境｜environment 在高考里是超级常见的话题词：protect the environment 保护环境｜这里指人周围的环境（天气、季节、住的地方），中医认为这些会影响身体">environment</span>.</span>
+    <span class="sentence" data-idx="4">The <span class="tip" data-tip="ancient|古代的，古老的｜ancient China 古代中国，ancient Egypt 古埃及，an ancient city 古城｜和 old 区别：ancient 是指很久很久以前的。高考阅读常见。反义词 modern 现代的">ancient</span> beliefs <span class="tip" data-tip="include|包括，包含｜The ancient beliefs include the following: = 古代的观念包括以下几点：｜include 后面列出来的只是其中一部分，不一定全部。反义词 exclude 排除。the following 就是「下面这些」，后面接着列出来">include</span> the following:</span>
+    <div class="translation-inline">中医师认为，身体和心灵之间没有分隔。他们看的是心灵、身体和环境之间的相互作用。古老的观念包括以下几点：</div>
+  </div>
+  <div class="paragraph" id="para-b2">
+    <span class="sentence" data-idx="5">The human body is a <span class="tip" data-tip="miniature|微型的，很小的｜课本注释写了：很小的，微型的。a miniature version = 缩小版｜画面感：把大东西缩成一个小模型，比如摆在桌上的迷你汽车。the human body is a miniature version of the universe = 人体是整个宇宙的缩小版" data-level="超纲">miniature</span> version of the larger, <span class="tip" data-tip="surrounding|周围的，环绕的｜surround 是「包围」，surrounding 形容「围在身边的」。the larger, surrounding universe = 把人围在中间的那个更大的宇宙｜surroundings 名词复数 = 周围环境。作文好用" data-level="拓展">surrounding</span> <span class="tip" data-tip="universe|宇宙｜uni 是「一」，verse 是「转」，整个转在一起的就是宇宙｜the universe 宇宙，space 太空。在中医看来，人体和整个宇宙是对应的，人是个小宇宙" data-level="拓展">universe</span>.</span>
+    <div class="translation-inline">人体是更大的、环绕着人的宇宙的缩小版。</div>
+  </div>
+  <div class="paragraph" id="para-b3">
+    <span class="sentence complex" data-idx="6"><span class="tip" data-tip="Harmony|和谐，协调｜in harmony with nature 与自然和谐相处。音乐里也有 harmony（和声）｜形容词 harmonious 和谐的。作文好用：live in harmony with nature。高考话题常见" data-level="拓展">Harmony</span> between two <span class="tip" data-tip="opposing|相反的，对立的｜oppose 是「反对」，opposing forces = 方向相反、对着干的两种力量｜反义词 supporting。oppose → opposite（对面的，相反的）→ opposing，同一家">opposing</span> <span class="tip" data-tip="yet|然而，但是｜这里的 yet 不是「还没」，是「却」，相当于 but：opposing yet complementary = 对立但又互补。like a simple but useful tool 简单却有用｜记住 yet 当 but 用，高考阅读里出现过">yet</span> <span class="tip" data-tip="complementary|互补的｜complement 是「补充」，complementary = 互相补足对方不足的。complementary colours 互补色｜注意不是 complimentary（称赞的）。画面：拼图的两块，各有缺口，合在一起才完整" data-level="超纲">complementary</span> <span class="tip" data-tip="forces|力量，作用力｜这里 forces 不是「军队」，是「力量」。two opposing yet complementary forces = 两种对立又互补的力量｜force 还是「迫使」：force sb to do sth。看上下文">forces</span>, called <span class="tip" data-tip="yin and yang|阴和阳｜中国古代哲学的概念：阴阳两种力量互相对立又互相依存，像太极图里的黑白两半。课文说这两股力量平衡，人就健康" data-pn="1" data-level="超纲">yin and yang</span>, <span class="tip" data-tip="supports|支持，维持｜support 平时是「支持」，这里是「维持、支撑」：Harmony supports health = 平衡让健康得以维持｜support sb 支持某人，support a family 养家。作文好用">supports</span> health, and <span class="tip" data-tip="diseases|疾病｜disease 是「病」，常指比较严重的病。heart disease 心脏病，infectious disease 传染病｜和 illness 一样，disease 更偏医学，illness 更口语（见下面的 illness or disease）" data-level="选必">disease</span> <span class="tip" data-tip="results from|由……造成，起因于｜result in 导致（后面是结果），result from 由……引起（后面是原因）：disease results from an imbalance = 疾病是由不平衡造成的｜in 和 from 别搞反：result in 是「造成」，result from 是「由……造成」，高考常考">results from</span> an <span class="tip" data-tip="imbalance|失衡，不平衡｜balance 是「平衡」，前面加 im-（不）= imbalance，失去平衡｜im-、in-、un- 都表否定：impossible 不可能的，inactive 不活跃的，unhappy 不开心的" data-level="超纲">imbalance</span> between these <span class="tip" data-tip="forces|力量，作用力｜这里 forces 不是「军队」，是「力量」。two opposing yet complementary forces = 两种对立又互补的力量｜force 还是「迫使」：force sb to do sth。看上下文">forces</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先说平衡</span><span class="sb-core">Harmony</span> <span class="sb-chip sb-ins-chip">哪两种力量</span><span class="sb-ins">between two opposing yet complementary forces, called yin and yang,</span> <span class="sb-chip sb-core-chip">平衡带来</span><span class="sb-core">supports health,</span> <span class="sb-chip sb-core-chip">再说失衡</span><span class="sb-core">and disease results from an imbalance between these forces.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Harmony supports health</em><span class="arrow">→</span>平衡维持健康</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>between two opposing yet complementary forces, called yin and yang</em><span class="arrow">→</span>中间插进来：哪两种力量？叫阴和阳的，对立又互补</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and disease results from an imbalance between these forces</em><span class="arrow">→</span>and 后面是另一件事：疾病是这两种力量失衡造成的</div></div></div><div class="sb-tip">💡 主语和动词隔得很远时，中间那一段（between ..., called ...,）可以先跳过。找到 supports，再回头把它补进来。</div></div>
+    <div class="analysis" id="analysis-6"><p>这句是两件事用 and 连起来。前一件：Harmony ... supports health，平衡维持健康。中间 between two opposing yet complementary forces, called yin and yang 说的是，这是哪两种力量之间的平衡：叫阴和阳的、对立又互补的两种力量。</p><p>后一件：disease results from an imbalance between these forces，疾病是由这两种力量的失衡造成的。</p></div>
+    <div class="translation-inline">两种相互对立又相互补充的力量之间的和谐，称为阴和阳，它维持着健康；而疾病则源于这两种力量之间的失衡。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">先说平衡</span><span class="sb-core">Harmony</span> <span class="sb-chip sb-ins-chip">哪两种力量</span><span class="sb-ins">between two opposing yet complementary forces, called yin and yang,</span> <span class="sb-chip sb-core-chip">平衡带来</span><span class="sb-core">supports health,</span> <span class="sb-chip sb-core-chip">再说失衡</span><span class="sb-core">and disease results from an imbalance between these forces.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Harmony supports health</em><span class="arrow">→</span>平衡维持健康</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>between two opposing yet complementary forces, called yin and yang</em><span class="arrow">→</span>中间插进来：哪两种力量？叫阴和阳的，对立又互补</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and disease results from an imbalance between these forces</em><span class="arrow">→</span>and 后面是另一件事：疾病是这两种力量失衡造成的</div></div></div><div class="sb-tip">💡 主语和动词隔得很远时，中间那一段（between ..., called ...,）可以先跳过。找到 supports，再回头把它补进来。</div></div>
+  </div>
+  <div class="paragraph" id="para-b4">
+    <span class="sentence complex" data-idx="7">Five <span class="tip" data-tip="elements|元素，要素｜five elements = 五行，指金、木、水、火、土。metal 金属，wood 木头，water 水，fire 火，earth 土｜element 在化学里是「元素」，一般指「组成部分」。注意这里不是化学元素" data-level="选必">elements</span>—<span class="tip" data-tip="metal|金属｜iron 铁、gold 金子都是 metal｜这里指五行里的「金」" data-level="选必">metal</span>, wood, water, fire and <span class="tip" data-tip="earth|土，土壤｜earth 平时是「地球」，在五行里指「土」。earth, wood, water 都是构成世界的基础｜这里要看上下文：和 metal, wood, water, fire 并列，就是五种物质">earth</span> —<span class="tip" data-tip="symbolically|象征性地，用符号来表示｜symbol 是「符号、象征」，symbolic 是形容词，symbolically 副词。symbolically represent = 用象征的方式代表｜国旗是国家的 symbol。同一家：symbol → symbolic → symbolically" data-level="拓展">symbolically</span> <span class="tip" data-tip="represent|代表，象征｜re-（再）+ present（呈现）= 把东西再呈现出来 = 代表。Five elements represent all phenomena = 五行代表了所有的现象｜representative 代表（人）。高考常考：The red colour represents luck. 红色代表好运" data-level="选必">represent</span> all <span class="tip" data-tip="phenomena|现象｜phenomenon 的复数（单数 phenomenon）。all phenomena = 所有的现象｜natural phenomenon 自然现象。高考阅读、作文里常见：social phenomenon 社会现象，注意复数形式很特别" data-level="拓展">phenomena</span>, including the <span class="tip" data-tip="stages|阶段｜stage 本来是「舞台」，也指事情发展中的一步。the stages of human life = 人生的各个阶段（儿童、青年、老年）｜at an early stage 在早期。作文好用" data-level="选必">stages</span> of human life, and explain the <span class="tip" data-tip="functioning|运作，功能｜function 是「功能；起作用」，functioning = 运作的方式。the functioning of the body = 身体的运转｜同一家：function → functioning。高考常考：function 作名词也是「功能」" data-level="选必">functioning</span> of the body and how it changes during an <span class="tip" data-tip="illness|疾病，生病｜ill 是「生病的」，illness 是名词。during an illness = 生病期间｜同一家：ill → illness。illness 偏口语，disease 偏医学，常放在一起：an illness or disease">illness</span> or <span class="tip" data-tip="diseases|疾病｜disease 是「病」，常指比较严重的病。heart disease 心脏病，infectious disease 传染病｜和 illness 一样，disease 更偏医学，illness 更口语（见下面的 illness or disease）" data-level="选必">disease</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">五行是什么</span><span class="sb-core">Five elements</span> <span class="sb-chip sb-ins-chip">哪五种</span><span class="sb-ins">—metal, wood, water, fire and earth —</span> <span class="sb-chip sb-core-chip">代表什么</span><span class="sb-core">symbolically represent all phenomena,</span> <span class="sb-chip sb-rest-chip">举例</span><span class="sb-rest">including the stages of human life,</span> <span class="sb-chip sb-core-chip">还能解释</span><span class="sb-core">and explain the functioning of the body and how it changes during an illness or disease.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Five elements symbolically represent all phenomena</em><span class="arrow">→</span>五行象征性地代表所有现象（破折号里的先跳过）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>metal, wood, water, fire and earth</em><span class="arrow">→</span>回头看破折号：是金、木、水、火、土</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>including the stages of human life</em><span class="arrow">→</span>including 后面是举例：包括人生各阶段</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and explain the functioning of the body and how it changes</em><span class="arrow">→</span>and 后面还有一件事：解释身体怎么运转，生病时又怎么变</div></div></div><div class="sb-tip">💡 两个长横线（—…—）夹住的内容，是在补充说明，拿掉也不影响主干。and 连着两个动词（represent ... and explain ...），主语都是前面的 Five elements。</div></div>
+    <div class="analysis" id="analysis-7"><p>先抓主干：Five elements ... represent all phenomena，五行代表所有的现象。中间破折号里 metal, wood, water, fire and earth 是在列举这五种是什么。</p><p>后面有两件事，用 and 连着：一是 including the stages of human life，包括人生的各个阶段，是举例；二是 explain the functioning of the body，解释身体怎么运转，以及生病时身体怎么变化。</p></div>
+    <div class="translation-inline">五行——金、木、水、火、土——象征性地代表所有现象，包括人生的各个阶段，并解释身体如何运转，以及在生病时身体如何变化。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">五行是什么</span><span class="sb-core">Five elements</span> <span class="sb-chip sb-ins-chip">哪五种</span><span class="sb-ins">—metal, wood, water, fire and earth —</span> <span class="sb-chip sb-core-chip">代表什么</span><span class="sb-core">symbolically represent all phenomena,</span> <span class="sb-chip sb-rest-chip">举例</span><span class="sb-rest">including the stages of human life,</span> <span class="sb-chip sb-core-chip">还能解释</span><span class="sb-core">and explain the functioning of the body and how it changes during an illness or disease.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Five elements symbolically represent all phenomena</em><span class="arrow">→</span>五行象征性地代表所有现象（破折号里的先跳过）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>metal, wood, water, fire and earth</em><span class="arrow">→</span>回头看破折号：是金、木、水、火、土</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>including the stages of human life</em><span class="arrow">→</span>including 后面是举例：包括人生各阶段</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>and explain the functioning of the body and how it changes</em><span class="arrow">→</span>and 后面还有一件事：解释身体怎么运转，生病时又怎么变</div></div></div><div class="sb-tip">💡 两个长横线（—…—）夹住的内容，是在补充说明，拿掉也不影响主干。and 连着两个动词（represent ... and explain ...），主语都是前面的 Five elements。</div></div>
+  </div>
+  <div class="paragraph" id="para-b5">
+    <span class="sentence" data-idx="8"><span class="tip" data-tip="Qi|气（中医说的「气」）｜英语里直接用拼音 qi 来表示，指身体里流动的生命能量｜后面马上解释：a vital energy that flows through the body" data-pn="1">Qi</span>, a <span class="tip" data-tip="vital|至关重要的，生命的｜vital 和 life 有关，是「维持生命必须有的」。a vital energy = 生命必不可少的能量｜高考阅读常见：play a vital role 起关键作用，be vital to 对……至关重要" data-level="拓展">vital</span> energy that <span class="tip" data-tip="flows|流动｜flow 是「流」，河水、血液、电都能 flow。flows through the body = 在身体里流动｜the flow of air 气流，go with the flow 随大流。作文好用：a flow of ideas" data-level="拓展">flows</span> through the body, performs <span class="tip" data-tip="multiple|多种的，多个的｜multi- 表示「多」：multiple functions = 好几种作用｜同一家：multiply 乘，multimedia 多媒体。multi- 看到就想「多」" data-level="拓展">multiple</span> functions in <span class="tip" data-tip="maintaining|维持，保持｜maintain 是「保持」，maintaining health = 保持健康。maintain a balance 保持平衡｜名词 maintenance 保养。作文好用：maintain a healthy lifestyle" data-level="选必">maintaining</span> health.</span>
+    <div class="translation-inline">气是一种在体内流动的至关重要的能量，在维持健康方面发挥着多种作用。</div>
+  </div>
+  <div class="restaurant-name">Treatments</div>
+  <div class="paragraph" id="para-t1">
+    <span class="sentence" data-idx="9">TCM <span class="tip" data-tip="treatment|治疗，疗法｜treat 是「治疗」，treatment 是名词。the treatment of diseases 疾病的治疗｜TCM treatments = 中医的各种治疗方法。同一家：treat → treatment。作文好用：effective treatment 有效的治疗" data-level="选必">treatments</span> <span class="tip" data-tip="aim to|目的是……，旨在｜aim to do sth = 打算做某事。TCM treatments aim to cure problems = 中医疗法的目的是治好问题｜aim at 瞄准，my aim is to ... 我的目标是……（作文好用）" data-level="选必">aim to</span> <span class="tip" data-tip="cure|治愈，治好｜cure a disease = 把病治好。和 treat 区别：treat 是「治疗」（过程），cure 是「治好」（结果）。名词也是 cure：a cure for cancer 癌症的疗法｜高考作文好用：find a cure" data-level="选必">cure</span> problems by <span class="tip" data-tip="restoring|恢复，使回到原来的状态｜restore 是「恢复」，re-（再）+ store（存放）：让东西重新回到应有的状态。restoring the balance = 让平衡恢复｜restore health 恢复健康，restore an old building 修复古建筑" data-level="拓展">restoring</span> the <span class="tip" data-tip="balance|平衡｜restoring the balance of energies = 让身体里的各种能量重新平衡。keep a balance 保持平衡｜balance 还是「天平」。高考话题：a balanced diet 均衡的饮食" data-level="选必">balance</span> of energies.</span>
+    <span class="sentence" data-idx="10"><span class="tip" data-tip="Herbal medicine|草药，中草药｜herb 是「药草、香草」，加 -al 变形容词：herbal = 草药的。herbal tea 凉茶、草本茶｜注意 herb 的 h 在美式英语里不发音。herbal medicine = 用草药做的药" data-level="拓展">Herbal medicine</span> and <span class="tip" data-tip="acupuncture|针灸，针刺｜课本注释写了：针刺（疗法）。acu 是「针」，puncture 是「扎」。课文后面马上解释了做法：把很细的针插进皮肤｜超纲词，靠后面的解释来理解，认识就好" data-level="超纲">acupuncture</span> are the most <span class="tip" data-tip="popular|受欢迎的，流行的｜the most popular treatments = 最受欢迎的疗法。be popular with 受……欢迎｜popularity 受欢迎的程度。高考写作常用：popular among teenagers 在青少年中很流行">popular</span> <span class="tip" data-tip="treatment|治疗，疗法｜treat 是「治疗」，treatment 是名词。the treatment of diseases 疾病的治疗｜TCM treatments = 中医的各种治疗方法。同一家：treat → treatment。作文好用：effective treatment 有效的治疗" data-level="选必">treatments</span>.</span>
+    <span class="sentence" data-idx="11">There are over 10,000 <span class="tip" data-tip="ingredients|成分，原料｜做菜时的原料（鸡蛋、面粉）就叫 ingredient。这里指中药的原料：10,000 种｜ingredient 不一定是食物，药、化妆品的成分也是。the ingredients of a recipe 菜谱里的原料" data-level="超纲">ingredients</span> used in <span class="tip" data-tip="Chinese herbal medicine|中草药｜herb 是草药，herbal 是形容词，Chinese herbal medicine = 中国的草药医学｜同一家：herb → herbal。和前面 Herbal medicine 是同一个东西" data-pn="1" data-level="拓展">Chinese herbal medicine</span>.</span>
+    <span class="sentence" data-idx="12">Different parts of plants and their <span class="tip" data-tip="extracts|提取物，提炼出来的东西｜extract 作名词，是从植物里提炼出来的精华。plants and their extracts = 植物以及从植物中提炼出的东西｜extract 作动词读 /ɪkˈstrækt/，意思是「提取」。ex-（出来）+ tract（拉）= 拉出来" data-level="超纲">extracts</span> are the most <span class="tip" data-tip="commonly|通常，普遍地｜common 是「常见的」，加 -ly 变副词 commonly = 常见地。the most commonly used ingredients = 最常用的原料｜同一家：common → commonly。作文好用：commonly used">commonly</span> used <span class="tip" data-tip="ingredients|成分，原料｜做菜时的原料（鸡蛋、面粉）就叫 ingredient。这里指中药的原料：10,000 种｜ingredient 不一定是食物，药、化妆品的成分也是。the ingredients of a recipe 菜谱里的原料" data-level="超纲">ingredients</span>, <span class="tip" data-tip="although|虽然，尽管｜although 引出一句让步：虽然也用动物和矿物，但最常用的还是植物｜although 和 but 不能同时用：Although it is cold, I go out. 别写成 Although..., but...。高考常考">although</span> some animal and <span class="tip" data-tip="mineral|矿物，矿物质｜mineral 是从地里挖出来的天然东西，比如矿石、盐。mineral water 矿泉水（含有矿物质的水）｜这里 mineral ingredients = 矿物类的药材" data-level="拓展">mineral</span> <span class="tip" data-tip="ingredients|成分，原料｜做菜时的原料（鸡蛋、面粉）就叫 ingredient。这里指中药的原料：10,000 种｜ingredient 不一定是食物，药、化妆品的成分也是。the ingredients of a recipe 菜谱里的原料" data-level="超纲">ingredients</span> are also used.</span>
+    <div class="translation-inline">中医治疗的目的是通过恢复能量的平衡来治愈各种问题。草药和针灸是最受欢迎的疗法。中草药使用的原料超过一万种。植物的不同部分及其提取物是最常用的原料，不过也会用到一些动物和矿物原料。</div>
+  </div>
+  <div class="paragraph" id="para-t2">
+    <span class="sentence complex" data-idx="13"><span class="tip" data-tip="acupuncture|针灸，针刺｜课本注释写了：针刺（疗法）。acu 是「针」，puncture 是「扎」。课文后面马上解释了做法：把很细的针插进皮肤｜超纲词，靠后面的解释来理解，认识就好" data-level="超纲">Acupuncture</span> is a <span class="tip" data-tip="treatment|治疗，疗法｜treat 是「治疗」，treatment 是名词。the treatment of diseases 疾病的治疗｜TCM treatments = 中医的各种治疗方法。同一家：treat → treatment。作文好用：effective treatment 有效的治疗" data-level="选必">treatment</span> that <span class="tip" data-tip="stimulates|刺激，促进｜stimulate 是「刺激」，针灸是用针去刺激身体上的特定点。stimulate interest 激发兴趣，stimulate growth 促进生长｜名词 stimulus 刺激物。作文好用：stimulate students interest in learning" data-level="拓展">stimulates</span> <span class="tip" data-tip="specific|特定的，具体的｜specific points on the body = 身体上特定的几个点，不是随便哪里。a specific time 具体的时间｜反义词：general 一般的。高考阅读常见：specific information 具体信息" data-level="选必">specific</span> points on the body by <span class="tip" data-tip="inserting|插入，放进｜in（里面）+ sert（放）：放到里面去。inserting thin needles into the skin = 把很细的针插进皮肤里｜insert a coin 投硬币，insert a card 插卡。需要用针一样细长的东西往里放" data-level="超纲">inserting</span> <span class="tip" data-tip="extremely|极其，非常｜extreme 是「极端的」，extremely = 到了极端的程度。extremely thin needles = 特别特别细的针｜比 very 强：extremely important 极其重要。作文好用" data-level="选必">extremely</span> thin <span class="tip" data-tip="needles|针｜needle 是缝衣服的针，也是打针、针灸用的针。thin needles = 很细的针｜a needle in a haystack 大海捞针（比喻很难找）" data-level="拓展">needles</span> into the <span class="tip" data-tip="skin|皮肤｜人体最外面那一层。into the skin = 扎进皮肤里｜skin 也指水果的皮：banana skin 香蕉皮，皮肤颜色 skin colour" data-level="选必">skin</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">针灸是什么</span><span class="sb-core">Acupuncture is a treatment</span> <span class="sb-chip sb-rest-chip">做什么</span><span class="sb-rest">that stimulates specific points on the body</span> <span class="sb-chip sb-rest-chip">怎么做</span><span class="sb-rest">by inserting extremely thin needles into the skin.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Acupuncture is a treatment</em><span class="arrow">→</span>针灸是一种疗法</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that stimulates specific points on the body</em><span class="arrow">→</span>这种疗法做什么：刺激身体上特定的点</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>by inserting extremely thin needles into the skin</em><span class="arrow">→</span>靠什么办法：把特别细的针插进皮肤</div></div></div><div class="sb-tip">💡 by + 动词-ing = 靠……的办法。读到 by doing，就想：它是怎么做到的？答案就在后面。</div></div>
+    <div class="analysis" id="analysis-13"><p>主干：Acupuncture is a treatment，针灸是一种疗法。后面 that stimulates specific points on the body，是在说这种疗法做什么：刺激身体上特定的点。</p><p>最后 by inserting extremely thin needles into the skin，说的是怎么刺激：把特别细的针插进皮肤。by + doing 就是「靠……的办法」。</p></div>
+    <span class="sentence" data-idx="14">It is often used to provide <span class="tip" data-tip="pain relief|缓解疼痛，止痛｜relief 是「缓解、减轻」，relieve 是动词「缓解」。provide pain relief = 提供止痛的效果。感到松了一口气也叫 relief：What a relief! 总算松了口气｜同一家：relieve → relief。作文好用：relieve stress 缓解压力" data-level="选必">pain relief</span> for <span class="tip" data-tip="conditions|病症，健康状况｜condition 平时是「条件；状况」，在医学里指身体的毛病：medical condition 健康问题。conditions like lower back pain = 像下背痛这样的毛病｜高考常考 condition 多义：in good condition 状况良好，on condition that 如果">conditions</span> like lower back pain, shoulder <span class="tip" data-tip="stiffness|僵硬，僵直｜课本注释写了：僵直，酸痛。stiff 是「僵硬的」，加 -ness 变名词 = 僵硬。shoulder stiffness = 肩膀僵硬、不灵活｜stiff neck 落枕。-ness 变名词：kind → kindness，sad → sadness" data-level="超纲">stiffness</span>, and knee <span class="tip" data-tip="soreness|酸痛｜sore 是「酸痛的」（sore throat 嗓子疼），加 -ness 变名词 soreness = 酸痛。knee soreness = 膝盖酸痛｜knee 膝盖，膝盖到小腿。-ness 变名词：kind → kindness" data-level="超纲">soreness</span>.</span>
+    <span class="sentence" data-idx="15">Other <span class="tip" data-tip="practices|做法，疗法｜practice 平时是「练习」，这里是「具体做法、实践的方法」。other practices = 其他的做法（除了草药和针灸）｜practise 作动词，practice 作名词；美式拼写动词也用 practice">practices</span> include <span class="tip" data-tip="breathing|呼吸｜breathe 是动词「呼吸」，breathing 是名词。breathing exercises = 呼吸练习，比如深呼吸｜注意拼写区别：breath（名词，气息）、breathe（动词，呼吸）。take a deep breath 深吸一口气" data-level="选必">breathing</span> and movement exercises, <span class="tip" data-tip="massage therapy|按摩疗法｜massage 是按摩，therapy 是「治疗法」，massage therapy = 靠按摩来治疗。therapy 也是治疗的意思｜超纲词，认识就好：massage 在生活中很常见，a foot massage 足部按摩" data-level="超纲">massage therapy</span>, and <span class="tip" data-tip="diet|饮食，饮食调理｜diet 平时是「减肥餐」，这里是「日常饮食」。a healthy diet 健康饮食，a balanced diet 均衡饮食｜high-school 作文话题常见：keep a balanced diet" data-level="选必">diet</span>.</span>
+    <div class="translation-inline">针灸是一种疗法，通过把极细的针插入皮肤来刺激身体上的特定穴位。它常被用来缓解下背痛、肩部僵硬和膝盖酸痛等病症。其他疗法还包括呼吸和运动练习、按摩疗法以及饮食调理。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">针灸是什么</span><span class="sb-core">Acupuncture is a treatment</span> <span class="sb-chip sb-rest-chip">做什么</span><span class="sb-rest">that stimulates specific points on the body</span> <span class="sb-chip sb-rest-chip">怎么做</span><span class="sb-rest">by inserting extremely thin needles into the skin.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Acupuncture is a treatment</em><span class="arrow">→</span>针灸是一种疗法</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that stimulates specific points on the body</em><span class="arrow">→</span>这种疗法做什么：刺激身体上特定的点</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>by inserting extremely thin needles into the skin</em><span class="arrow">→</span>靠什么办法：把特别细的针插进皮肤</div></div></div><div class="sb-tip">💡 by + 动词-ing = 靠……的办法。读到 by doing，就想：它是怎么做到的？答案就在后面。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（50个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ancient" onclick="vocabClick(this.dataset.w)">ancient</span>
+          <span class="vocab-meaning">古代的，古老的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ancient China 古代中国，ancient Egypt 古埃及，an ancient city 古城<br>和 old 区别：ancient 是指很久很久以前的。高考阅读常见。反义词 modern 现代的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="well-being" onclick="vocabClick(this.dataset.w)">well-being</span>
+          <span class="vocab-meaning">健康幸福，安康</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">well（好）+ being（存在状态）= 好好地活着的状态，指身体好、心情好、过得好。mental well-being 心理健康<br>well-being 高考话题常见（关注身心健康），写作文可以用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Practitioners" onclick="vocabClick(this.dataset.w)">Practitioners</span>
+          <span class="vocab-meaning">从业者，行医的人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">课本注释写的：从业者（尤指医生或律师）。practise 是「练习；从事」，practitioner = 做这一行的人。practitioners of TCM = 干中医这一行的人，也就是中医师<br>practise 加 -er 类似的写法：teacher，researcher</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="separation" onclick="vocabClick(this.dataset.w)">separation</span>
+          <span class="vocab-meaning">分离，分开</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">separate 是「分开」，separation 是名词。no separation between body and mind = 身体和心灵之间没有分开<br>separate 作形容词读 /ˈseprət/，作动词读 /ˈsepəreɪt/。同一家：separate → separation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mind" onclick="vocabClick(this.dataset.w)">mind</span>
+          <span class="vocab-meaning">心灵，思想，头脑</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">body and mind = 身体和心灵。这里 mind 不是「介意」，是名词「心」<br>同一个词还有 Do you mind...? 你介意吗？，change your mind 改变主意。看上下文区分</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="environment" onclick="vocabClick(this.dataset.w)">environment</span>
+          <span class="vocab-meaning">环境，自然环境</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">environment 在高考里是超级常见的话题词：protect the environment 保护环境<br>这里指人周围的环境（天气、季节、住的地方），中医认为这些会影响身体</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="include" onclick="vocabClick(this.dataset.w)">include</span>
+          <span class="vocab-meaning">包括，包含</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">The ancient beliefs include the following: = 古代的观念包括以下几点：<br>include 后面列出来的只是其中一部分，不一定全部。反义词 exclude 排除。the following 就是「下面这些」，后面接着列出来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="opposing" onclick="vocabClick(this.dataset.w)">opposing</span>
+          <span class="vocab-meaning">相反的，对立的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">oppose 是「反对」，opposing forces = 方向相反、对着干的两种力量<br>反义词 supporting。oppose → opposite（对面的，相反的）→ opposing，同一家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="yet" onclick="vocabClick(this.dataset.w)">yet</span>
+          <span class="vocab-meaning">然而，但是</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里的 yet 不是「还没」，是「却」，相当于 but：opposing yet complementary = 对立但又互补。like a simple but useful tool 简单却有用<br>记住 yet 当 but 用，高考阅读里出现过</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="forces" onclick="vocabClick(this.dataset.w)">forces</span>
+          <span class="vocab-meaning">力量，作用力</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里 forces 不是「军队」，是「力量」。two opposing yet complementary forces = 两种对立又互补的力量<br>force 还是「迫使」：force sb to do sth。看上下文</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="supports" onclick="vocabClick(this.dataset.w)">supports</span>
+          <span class="vocab-meaning">支持，维持</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">support 平时是「支持」，这里是「维持、支撑」：Harmony supports health = 平衡让健康得以维持<br>support sb 支持某人，support a family 养家。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="earth" onclick="vocabClick(this.dataset.w)">earth</span>
+          <span class="vocab-meaning">土，土壤</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">earth 平时是「地球」，在五行里指「土」。earth, wood, water 都是构成世界的基础<br>这里要看上下文：和 metal, wood, water, fire 并列，就是五种物质</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="illness" onclick="vocabClick(this.dataset.w)">illness</span>
+          <span class="vocab-meaning">疾病，生病</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ill 是「生病的」，illness 是名词。during an illness = 生病期间<br>同一家：ill → illness。illness 偏口语，disease 偏医学，常放在一起：an illness or disease</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="popular" onclick="vocabClick(this.dataset.w)">popular</span>
+          <span class="vocab-meaning">受欢迎的，流行的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the most popular treatments = 最受欢迎的疗法。be popular with 受……欢迎<br>popularity 受欢迎的程度。高考写作常用：popular among teenagers 在青少年中很流行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="commonly" onclick="vocabClick(this.dataset.w)">commonly</span>
+          <span class="vocab-meaning">通常，普遍地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">common 是「常见的」，加 -ly 变副词 commonly = 常见地。the most commonly used ingredients = 最常用的原料<br>同一家：common → commonly。作文好用：commonly used</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="although" onclick="vocabClick(this.dataset.w)">although</span>
+          <span class="vocab-meaning">虽然，尽管</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">although 引出一句让步：虽然也用动物和矿物，但最常用的还是植物<br>although 和 but 不能同时用：Although it is cold, I go out. 别写成 Although..., but...。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="conditions" onclick="vocabClick(this.dataset.w)">conditions</span>
+          <span class="vocab-meaning">病症，健康状况</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">condition 平时是「条件；状况」，在医学里指身体的毛病：medical condition 健康问题。conditions like lower back pain = 像下背痛这样的毛病<br>高考常考 condition 多义：in good condition 状况良好，on condition that 如果</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="practices" onclick="vocabClick(this.dataset.w)">practices</span>
+          <span class="vocab-meaning">做法，疗法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">practice 平时是「练习」，这里是「具体做法、实践的方法」。other practices = 其他的做法（除了草药和针灸）<br>practise 作动词，practice 作名词；美式拼写动词也用 practice</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unique" onclick="vocabClick(this.dataset.w)">unique</span>
+          <span class="vocab-meaning">独特的，独一无二的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">uni 是「一」，unique = 只有一个、没有第二个。a unique combination = 独一无二的组合<br>高考作文好用：a unique culture 独特的文化，a unique experience 独特的经历。unique 本身就是「独一无二」，一般不说 more unique</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="treatment" onclick="vocabClick(this.dataset.w)">treatment</span>
+          <span class="vocab-meaning">治疗，疗法</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">treat 是「治疗」，treatment 是名词。the treatment of diseases 疾病的治疗<br>TCM treatments = 中医的各种治疗方法。同一家：treat → treatment。作文好用：effective treatment 有效的治疗</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prevention" onclick="vocabClick(this.dataset.w)">prevention</span>
+          <span class="vocab-meaning">预防</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">prevent 是「预防，阻止」，prevention 是名词。the prevention and treatment of diseases = 疾病的预防和治疗<br>prevent sb from doing 阻止某人做某事，prevention is better than cure 预防胜于治疗（作文名言）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="diseases" onclick="vocabClick(this.dataset.w)">diseases</span>
+          <span class="vocab-meaning">疾病</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">disease 是「病」，常指比较严重的病。heart disease 心脏病，infectious disease 传染病<br>和 illness 一样，disease 更偏医学，illness 更口语（见下面的 illness or disease）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="elements" onclick="vocabClick(this.dataset.w)">elements</span>
+          <span class="vocab-meaning">元素，要素</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">five elements = 五行，指金、木、水、火、土。metal 金属，wood 木头，water 水，fire 火，earth 土<br>element 在化学里是「元素」，一般指「组成部分」。注意这里不是化学元素</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="metal" onclick="vocabClick(this.dataset.w)">metal</span>
+          <span class="vocab-meaning">金属</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">iron 铁、gold 金子都是 metal<br>这里指五行里的「金」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="represent" onclick="vocabClick(this.dataset.w)">represent</span>
+          <span class="vocab-meaning">代表，象征</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ present（呈现）= 把东西再呈现出来 = 代表。Five elements represent all phenomena = 五行代表了所有的现象<br>representative 代表（人）。高考常考：The red colour represents luck. 红色代表好运</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stages" onclick="vocabClick(this.dataset.w)">stages</span>
+          <span class="vocab-meaning">阶段</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">stage 本来是「舞台」，也指事情发展中的一步。the stages of human life = 人生的各个阶段（儿童、青年、老年）<br>at an early stage 在早期。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="functioning" onclick="vocabClick(this.dataset.w)">functioning</span>
+          <span class="vocab-meaning">运作，功能</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">function 是「功能；起作用」，functioning = 运作的方式。the functioning of the body = 身体的运转<br>同一家：function → functioning。高考常考：function 作名词也是「功能」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="maintaining" onclick="vocabClick(this.dataset.w)">maintaining</span>
+          <span class="vocab-meaning">维持，保持</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">maintain 是「保持」，maintaining health = 保持健康。maintain a balance 保持平衡<br>名词 maintenance 保养。作文好用：maintain a healthy lifestyle</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cure" onclick="vocabClick(this.dataset.w)">cure</span>
+          <span class="vocab-meaning">治愈，治好</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">cure a disease = 把病治好。和 treat 区别：treat 是「治疗」（过程），cure 是「治好」（结果）。名词也是 cure：a cure for cancer 癌症的疗法<br>高考作文好用：find a cure</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="balance" onclick="vocabClick(this.dataset.w)">balance</span>
+          <span class="vocab-meaning">平衡</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">restoring the balance of energies = 让身体里的各种能量重新平衡。keep a balance 保持平衡<br>balance 还是「天平」。高考话题：a balanced diet 均衡的饮食</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="specific" onclick="vocabClick(this.dataset.w)">specific</span>
+          <span class="vocab-meaning">特定的，具体的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">specific points on the body = 身体上特定的几个点，不是随便哪里。a specific time 具体的时间<br>反义词：general 一般的。高考阅读常见：specific information 具体信息</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="extremely" onclick="vocabClick(this.dataset.w)">extremely</span>
+          <span class="vocab-meaning">极其，非常</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">extreme 是「极端的」，extremely = 到了极端的程度。extremely thin needles = 特别特别细的针<br>比 very 强：extremely important 极其重要。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="skin" onclick="vocabClick(this.dataset.w)">skin</span>
+          <span class="vocab-meaning">皮肤</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">人体最外面那一层。into the skin = 扎进皮肤里<br>skin 也指水果的皮：banana skin 香蕉皮，皮肤颜色 skin colour</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pain relief" onclick="vocabClick(this.dataset.w)">relief</span>
+          <span class="vocab-meaning">缓解，减轻</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">relieve 是动词「缓解」，relief 是名词。<br>relieve stress 缓解压力 &nbsp;·&nbsp; What a relief! 松了一口气</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="breathing" onclick="vocabClick(this.dataset.w)">breathing</span>
+          <span class="vocab-meaning">呼吸</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">breathe 是动词「呼吸」，breathing 是名词。breathing exercises = 呼吸练习，比如深呼吸<br>注意拼写区别：breath（名词，气息）、breathe（动词，呼吸）。take a deep breath 深吸一口气</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="diet" onclick="vocabClick(this.dataset.w)">diet</span>
+          <span class="vocab-meaning">饮食，饮食调理</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">diet 平时是「减肥餐」，这里是「日常饮食」。a healthy diet 健康饮食，a balanced diet 均衡饮食<br>high-school 作文话题常见：keep a balanced diet</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="combination" onclick="vocabClick(this.dataset.w)">combination</span>
+          <span class="vocab-meaning">结合，组合</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">combine 是「结合」，combination 是名词。combine A with B 把 A 和 B 结合起来<br>同一家：combine → combination。a unique combination of treatments = 一套独特的、多种疗法放在一起的组合</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surrounding" onclick="vocabClick(this.dataset.w)">surrounding</span>
+          <span class="vocab-meaning">周围的，环绕的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">surround 是「包围」，surrounding 形容「围在身边的」。the larger, surrounding universe = 把人围在中间的那个更大的宇宙<br>surroundings 名词复数 = 周围环境。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="universe" onclick="vocabClick(this.dataset.w)">universe</span>
+          <span class="vocab-meaning">宇宙</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">uni 是「一」，verse 是「转」，整个转在一起的就是宇宙<br>the universe 宇宙，space 太空。在中医看来，人体和整个宇宙是对应的，人是个小宇宙</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Harmony" onclick="vocabClick(this.dataset.w)">Harmony</span>
+          <span class="vocab-meaning">和谐，协调</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">in harmony with nature 与自然和谐相处。音乐里也有 harmony（和声）<br>形容词 harmonious 和谐的。作文好用：live in harmony with nature。高考话题常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="symbolically" onclick="vocabClick(this.dataset.w)">symbolically</span>
+          <span class="vocab-meaning">象征性地，用符号来表示</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">symbol 是「符号、象征」，symbolic 是形容词，symbolically 副词。symbolically represent = 用象征的方式代表<br>国旗是国家的 symbol。同一家：symbol → symbolic → symbolically</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="phenomena" onclick="vocabClick(this.dataset.w)">phenomena</span>
+          <span class="vocab-meaning">现象</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">phenomenon 的复数（单数 phenomenon）。all phenomena = 所有的现象<br>natural phenomenon 自然现象。高考阅读、作文里常见：social phenomenon 社会现象，注意复数形式很特别</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="vital" onclick="vocabClick(this.dataset.w)">vital</span>
+          <span class="vocab-meaning">至关重要的，生命的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">vital 和 life 有关，是「维持生命必须有的」。a vital energy = 生命必不可少的能量<br>高考阅读常见：play a vital role 起关键作用，be vital to 对……至关重要</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="flows" onclick="vocabClick(this.dataset.w)">flows</span>
+          <span class="vocab-meaning">流动</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">flow 是「流」，河水、血液、电都能 flow。flows through the body = 在身体里流动<br>the flow of air 气流，go with the flow 随大流。作文好用：a flow of ideas</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="multiple" onclick="vocabClick(this.dataset.w)">multiple</span>
+          <span class="vocab-meaning">多种的，多个的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">multi- 表示「多」：multiple functions = 好几种作用<br>同一家：multiply 乘，multimedia 多媒体。multi- 看到就想「多」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="restoring" onclick="vocabClick(this.dataset.w)">restoring</span>
+          <span class="vocab-meaning">恢复，使回到原来的状态</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">restore 是「恢复」，re-（再）+ store（存放）：让东西重新回到应有的状态。restoring the balance = 让平衡恢复<br>restore health 恢复健康，restore an old building 修复古建筑</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Herbal medicine" onclick="vocabClick(this.dataset.w)">herbal</span>
+          <span class="vocab-meaning">草药的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">herb 是药草、香草，加 -al 变形容词。<br>herbal tea 草本茶 &nbsp;·&nbsp; herbal medicine 草药</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mineral" onclick="vocabClick(this.dataset.w)">mineral</span>
+          <span class="vocab-meaning">矿物，矿物质</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">mineral 是从地里挖出来的天然东西，比如矿石、盐。mineral water 矿泉水（含有矿物质的水）<br>这里 mineral ingredients = 矿物类的药材</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stimulates" onclick="vocabClick(this.dataset.w)">stimulates</span>
+          <span class="vocab-meaning">刺激，促进</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">stimulate 是「刺激」，针灸是用针去刺激身体上的特定点。stimulate interest 激发兴趣，stimulate growth 促进生长<br>名词 stimulus 刺激物。作文好用：stimulate students interest in learning</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="needles" onclick="vocabClick(this.dataset.w)">needles</span>
+          <span class="vocab-meaning">针</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">needle 是缝衣服的针，也是打针、针灸用的针。thin needles = 很细的针<br>a needle in a haystack 大海捞针（比喻很难找）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出三个小标题讲什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：先看小标题，再读句子<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是介绍性的说明文，有三个小标题：<em>History</em>、<em>Belief</em>、<em>Treatments</em>。高考阅读遇到这类文章，可以这样读：</p>
+    <p style="margin-bottom:6px;"><strong>① 小标题就是地图</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">历史（从哪来）、观念（怎么想）、疗法（怎么治）。每段只回答一个问题，题目问「中医怎么看身体」，直接翻到 Belief 那段找，不用从头读到尾。</p>
+    <p style="margin-bottom:6px;"><strong>② 破折号和逗号里的内容，常常是在解释</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">比如 <em>called yin and yang</em> 给那两种力量起了名字，<em>Five elements—metal, wood, water, fire and earth</em> 把五行一个个列出来，<em>Qi, a vital energy that flows through the body</em> 是在告诉你气是什么。遇到不认识的词，先看它前后有没有这样的解释。</p>
+    <p style="margin-bottom:6px;"><strong>③ 超纲词靠上下文猜</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;"><em>acupuncture</em> 看起来很难，但下一句就告诉你：<em>inserting extremely thin needles into the skin</em>，把很细的针插进皮肤。这就是高考阅读里「猜词义」的标准做法：生词后面常常跟着一句解释。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">X originated in ... and has evolved over ...</div><div class="writing-phrase-cn">X 起源于……，并经过……发展</div><div class="writing-phrase-src">原句：<em>a system of medical care which originated in ancient China and has evolved over thousands of years</em></div><div class="writing-phrase-use">作文套用：Paper-cutting <em>originated in ancient China and has developed over</em> two thousand years. 介绍传统文化的万能开头，应用文介绍中国文化时很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">a unique combination of ...</div><div class="writing-phrase-cn">……的独特结合</div><div class="writing-phrase-src">原句：<em>It has developed a unique combination of treatments</em></div><div class="writing-phrase-use">作文套用：Our school offers <em>a unique combination of</em> sports and art. 夸一个活动、一门课，比 very special 好得多。</div></div><div class="writing-phrase"><div class="writing-phrase-en">X results from Y</div><div class="writing-phrase-cn">X 是由 Y 造成的</div><div class="writing-phrase-src">原句：<em>disease results from an imbalance between these forces</em></div><div class="writing-phrase-use">作文套用：Failure often <em>results from</em> a lack of effort. 说原因时用，注意 results in 是「导致」，results from 是「由……引起」。</div></div><div class="writing-phrase"><div class="writing-phrase-en">X aim to ...</div><div class="writing-phrase-cn">X 的目的是……</div><div class="writing-phrase-src">原句：<em>TCM treatments aim to cure problems by restoring the balance of energies.</em></div><div class="writing-phrase-use">作文套用：The club <em>aims to</em> improve students speaking skills. 介绍活动的目的，写通知、倡议书常用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A is a ... that ... by doing ...</div><div class="writing-phrase-cn">A 是一种……，靠……来……</div><div class="writing-phrase-src">原句：<em>Acupuncture is a treatment that stimulates specific points on the body by inserting extremely thin needles into the skin.</em></div><div class="writing-phrase-use">作文套用：Paper-cutting is an art that tells stories <em>by cutting</em> paper into patterns. 先说是什么，再说怎么做，一句话讲清一件事。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Other practices include ..., ..., and ...</div><div class="writing-phrase-cn">其他的做法包括……</div><div class="writing-phrase-src">原句：<em>Other practices include breathing and movement exercises, massage therapy, and diet.</em></div><div class="writing-phrase-use">作文套用：Other activities <em>include</em> a speech contest, a book fair and a film show. 列举活动的时候，include 后面连列三项，作文立刻丰满。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">although</span><span class="conn-item">including</span><span class="conn-item">Other practices include</span><div class="conn-note">although 让一步（虽然也用动物、矿物，但最常用的是植物），including 引出举例，include 引出列举。作文里用它们，比光用 and 清楚</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Traditional Chinese Medicine (TCM) is a system of medical care which originated in ancient China and has evolved over thousands of years.",
+  "It has developed a unique combination of treatments related to helping well-being and the prevention and treatment of diseases.",
+  "Practitioners of TCM believe there is no separation between body and mind.",
+  "They look at the interactions between mind, body and environment.",
+  "The ancient beliefs include the following:",
+  "The human body is a miniature version of the larger, surrounding universe.",
+  "Harmony between two opposing yet complementary forces, called yin and yang, supports health, and disease results from an imbalance between these forces.",
+  "Five elements—metal, wood, water, fire and earth —symbolically represent all phenomena, including the stages of human life, and explain the functioning of the body and how it changes during an illness or disease.",
+  "Qi, a vital energy that flows through the body, performs multiple functions in maintaining health.",
+  "TCM treatments aim to cure problems by restoring the balance of energies.",
+  "Herbal medicine and acupuncture are the most popular treatments.",
+  "There are over 10,000 ingredients used in Chinese herbal medicine.",
+  "Different parts of plants and their extracts are the most commonly used ingredients, although some animal and mineral ingredients are also used.",
+  "Acupuncture is a treatment that stimulates specific points on the body by inserting extremely thin needles into the skin.",
+  "It is often used to provide pain relief for conditions like lower back pain, shoulder stiffness, and knee soreness.",
+  "Other practices include breathing and movement exercises, massage therapy, and diet."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U9RC1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u9rc1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u9rc1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u9rc1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

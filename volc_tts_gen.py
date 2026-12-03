@@ -30,6 +30,7 @@ PASSAGE_MAP = {
     "B": ("2023-甲卷-B-DIY.html",      "audio/2023-甲卷-B"),
     "C": ("2023-甲卷-C-Socrates.html", "audio/2023-甲卷-C"),
     "D": ("北京卷-D-Friends.html",     "audio/北京卷-D"),
+    "E": ("课本/必修一/U1L1-Lifestyles.html", "课本/必修一/audio/U1L1"),
 }
 
 def _resolve_passage():

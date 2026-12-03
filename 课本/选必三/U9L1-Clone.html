@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必三 · Unit 9 · To Clone or Not to Clone?</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必三 · Unit 9 · To Clone or Not to Clone?</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第三册 · Unit 9 Human Biology · Lesson 1 · 阅读</div>
+  <div class="passage-subtitle">To Clone or Not to Clone?</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">Cloning</span> is the <span class="tip" data-tip="process|过程，步骤｜the process of making = 制造的整个过程。process 是「一步接一步走下来」｜the process of learning 学习的过程，in the process of 在……的过程中（作文好用）" data-level="选必">process</span> of making an <span class="tip" data-tip="exact copy|一模一样的复制品｜exact 是「精确的，完全一样的」，copy 你认识。an exact copy = 一点不差的副本。克隆的核心意思就在这儿｜the exact time 准确的时间，exactly 正是，确切地" data-level="超纲">exact copy</span> of a plant or animal and developing it either <span class="tip" data-tip="naturally|自然地｜nature 是大自然，natural 是「自然的」，加 -ly 变 naturally = 自己就发生的，不用人帮忙。natural cloning = 大自然里本来就有的克隆｜同一家：nature → natural → naturally，反义：artificial → artificially（人造的）｜naturally 还能表示「当然」：Naturally, he said yes.">naturally</span> or <span class="tip" data-tip="artificially|人工地，人为地｜natural 是「自然的」，artificial 是「人造的」，两个是反义词，加 -ly 变副词。artificially = 靠人动手弄出来的，不是自然发生的｜同一家：nature → natural → naturally；art 手艺 → artificial → artificially｜artificial flower 假花，artificial intelligence 人工智能（常考）" data-level="拓展">artificially</span>.</span>
+    <span class="sentence" data-idx="1"><span class="tip" data-tip="Natural|自然的，天然的｜nature 是大自然，加 -al 变形容词。Natural cloning = 不用人动手、自然界里自己发生的克隆｜同一家：nature → natural → naturally；反义：artificial 人造的">Natural</span> <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> has been going on for <span class="tip" data-tip="generations|世代，几代人｜generation 是「一代人」：你、你爸妈、你爷爷奶奶，就是三代。for generations = 好几代人以来，说明这事很久很久了｜the young generation 年轻一代，generation gap 代沟（作文常见）" data-level="选必">generations</span>.</span>
+    <span class="sentence" data-idx="2">For example, <span class="tip" data-tip="gardeners|园丁，花匠｜garden 花园，加 -er 表示做这件事的人，gardener = 摆弄花园的人。同样的套路：teach → teacher，work → worker｜同一家：garden → gardener → gardening 园艺">gardeners</span> have been using <span class="tip" data-tip="a form of|一种……｜form 本来是「形状，形式」，a form of = 一种形式的……。a form of cloning = 克隆的一种形式（做法）｜a form of exercise 一种锻炼方式。写作文想说「一种……」，可以用它">a form of</span> <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> when they take a <span class="tip" data-tip="cutting|插枝，剪下来的枝条｜cut 是剪，cutting 在这里是名词：从植物上剪下来的一小段。把枝条插进土里，它会长成一棵一模一样的新植物，这就是克隆｜take a cutting 剪一段枝条">cutting</span> from a plant and place it in a <span class="tip" data-tip="suitable|合适的｜suit 是「适合」，加 -able（能……的）变形容词：能适合的 = 合适的。a suitable medium = 合适的环境｜be suitable for 适合……：a book suitable for children 适合孩子读的书（高考常考）。反义：unsuitable" data-level="拓展">suitable</span> <span class="tip" data-tip="medium|介质，培养的环境｜medium 平时是「中等的」（medium size 中号）。这里是生物里的意思：让枝条生长的东西，后面 such as soil 已经告诉你了，就是土｜靠 such as 后面的举例就能猜出来" data-level="选必">medium</span>, such as <span class="tip" data-tip="soil|土壤，泥土｜花草长在里面的土。good soil 肥沃的土，in the soil 在土里｜近义 earth，ground。高考环保、农业话题常见" data-level="拓展">soil</span>.</span>
+    <span class="sentence" data-idx="3">Another example of <span class="tip" data-tip="Natural|自然的，天然的｜nature 是大自然，加 -al 变形容词。Natural cloning = 不用人动手、自然界里自己发生的克隆｜同一家：nature → natural → naturally；反义：artificial 人造的">natural</span> <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> is <span class="tip" data-tip="identical twins|同卵双胞胎｜twin 是双胞胎，identical 是「一模一样的」。identical twins = 长得一模一样的双胞胎，他们来自同一个受精卵，所以是天然的克隆｜be identical to 和……一模一样；twins 双胞胎，twin brother 孪生兄弟" data-level="拓展">identical twins</span>, who are produced from the same egg.</span>
+    <div class="translation-inline">克隆，就是复制出一株植物或一只动物的一模一样的副本，再让它自然地或人工地长大的过程。自然克隆已经持续了许多代。比如，园丁们一直在用一种克隆的方法：从植物上剪下一段枝条，放进合适的介质里，比如土壤。自然克隆的另一个例子是同卵双胞胎，他们来自同一个卵。</div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="4">For years, there had been <span class="tip" data-tip="attempts|尝试，企图｜attempt = try 的书面说法，名词。attempts to clone animals = 想克隆动物的各种尝试｜make an attempt to do sth 尝试做某事，at the first attempt 第一次尝试时。作文里比 try 正式" data-level="选必">attempts</span> to clone animals <span class="tip" data-tip="artificially|人工地，人为地｜natural 是「自然的」，artificial 是「人造的」，两个是反义词，加 -ly 变副词。artificially = 靠人动手弄出来的，不是自然发生的｜同一家：nature → natural → naturally；art 手艺 → artificial → artificially｜artificial flower 假花，artificial intelligence 人工智能（常考）" data-level="拓展">artificially</span>.</span>
+    <span class="sentence" data-idx="5">The first <span class="tip" data-tip="successfully|成功地｜success 成功 → successful 成功的 → successfully 成功地。the first successfully cloned animal = 第一只被成功克隆出来的动物｜同一家：succeed 动词，success 名词，successful 形容词，successfully 副词（高考考词性转换）">successfully</span> cloned animal was a sheep named <span class="tip" data-tip="Dolly|多莉，一只羊的名字｜1996 年诞生在英国，是世界上第一只用成年动物的细胞克隆出来的哺乳动物。Dolly 是人给它起的名字" data-pn="1" data-level="超纲">Dolly</span> in 1996.</span>
+    <span class="sentence" data-idx="6">At first, <span class="tip" data-tip="Dolly|多莉，一只羊的名字｜1996 年诞生在英国，是世界上第一只用成年动物的细胞克隆出来的哺乳动物。Dolly 是人给它起的名字" data-pn="1" data-level="超纲">Dolly</span> grew normally, but later she <span class="tip" data-tip="developed|患上，（逐渐）出现｜develop 平时是「发展」，这里是「慢慢出现、得上」：develop an illness = 患上一种病。develop a cold 感冒了，develop a habit 养成习惯｜develop 还能指「开发，发展」：develop the economy 发展经济（高考常考）">developed</span> an <span class="tip" data-tip="illness|疾病，病｜ill 是「生病的」，加 -ness 变名词 = 生病这件事。a serious illness 重病｜同一家：ill → illness。disease 也是「病」，更常指具体的某种病（如 heart disease）">illness</span> that is more normally found in much older animals.</span>
+    <span class="sentence complex" data-idx="7">She lived for six and a half years, only half the life of <span class="tip" data-tip="the sheep from which she was cloned|被克隆的那只羊（她的「原版」）｜from which she was cloned = 她是从它那里克隆出来的。把句子倒过来读：she was cloned from the sheep = 她是照着那只羊克隆出来的。克隆羊只活了一半的寿命，所以 only half the life" data-level="拓展">the sheep from which she was cloned</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">活了多久</span><span class="sb-core">She lived for six and a half years,</span> <span class="sb-chip sb-rest-chip">和正常比</span><span class="sb-rest">only half the life of the sheep</span> <span class="sb-chip sb-ins-chip">哪只羊 · 倒过来读</span><span class="sb-ins">from which she was cloned.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She lived for six and a half years</em><span class="arrow">→</span>她活了六年半</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>only half the life of the sheep</em><span class="arrow">→</span>这是正常羊寿命的一半</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from which she was cloned</em><span class="arrow">→</span>哪只羊？就是她的原版：she was cloned from the sheep</div></div></div><div class="sb-tip">💡 介词 + which（from which / in which）是在介绍前面那个名词，倒过来读最简单：the sheep from which she was cloned = she was cloned from the sheep。</div></div>
+    <div class="analysis" id="analysis-7"><p>先抓主干：She lived for six and a half years，她活了六年半。后面 only half the life of the sheep 在补充：这只有那只羊寿命的一半。</p><p>最后 from which she was cloned 是插进来介绍那只羊的：她就是从那只羊克隆出来的。你可以把它倒过来读：she was cloned from the sheep，她是照着那只羊克隆的。这样整句就顺了：多莉只活了正常羊寿命的一半。</p></div>
+    <span class="sentence" data-idx="8">After <span class="tip" data-tip="Dolly|多莉，一只羊的名字｜1996 年诞生在英国，是世界上第一只用成年动物的细胞克隆出来的哺乳动物。Dolly 是人给它起的名字" data-pn="1" data-level="超纲">Dolly</span>, scientists have cloned more than 20 <span class="tip" data-tip="mammal|哺乳动物｜靠喝奶长大的动物：猫、狗、牛、羊、猴子，还有人，都是 mammal。鸟、鱼不是｜这个词高考不一定要背，但科普阅读常见，记住「喝奶的动物」就行" data-level="超纲">mammal</span> <span class="tip" data-tip="species|物种，种类｜species 单数复数一模一样。mammal species = 哺乳动物的种类。cloned more than 20 species = 克隆了 20 多种动物｜endangered species 濒危物种（环保话题高频）" data-level="拓展">species</span>, including <span class="tip" data-tip="camels|骆驼｜沙漠里驮东西的那种。desert 沙漠，camel 就是沙漠之舟｜这里只要知道是一种动物就行" data-level="拓展">camels</span>, <span class="tip" data-tip="cattle|牛（总称）｜cattle 是一群牛的统称，自带复数，不加 s。a herd of cattle 一群牛｜单头的牛是 cow（母牛）或 ox（公牛）" data-level="选必">cattle</span>, <span class="tip" data-tip="deer|鹿｜deer 单数复数一样，a deer 一只鹿，two deer 两只鹿。和 cattle 一样，认识就行" data-level="选必">deer</span>, dogs, <span class="tip" data-tip="goats|山羊｜和 sheep（绵羊）不一样，goat 是山羊，爱爬山、爱吃草。羊的两种：sheep 绵羊，goat 山羊" data-level="拓展">goats</span> and <span class="tip" data-tip="mice|老鼠（复数）｜mouse 的复数是 mice，不是 mouses。电脑鼠标也是 mouse，复数是 mice 或 mouses。同样不规则的：man → men，child → children">mice</span>.</span>
+    <span class="sentence" data-idx="9">However, they have found a similar <span class="tip" data-tip="pattern|模式，规律｜pattern 是一遍遍重复出现的样子。a similar pattern of health problems = 类似的、反复出现的健康问题｜衣服上的花纹也叫 pattern：a pattern of flowers。作文：behavior pattern 行为模式" data-level="选必">pattern</span> of health problems with these other <span class="tip" data-tip="species|物种，种类｜species 单数复数一模一样。mammal species = 哺乳动物的种类。cloned more than 20 species = 克隆了 20 多种动物｜endangered species 濒危物种（环保话题高频）" data-level="拓展">species</span> as well.</span>
+    <span class="sentence" data-idx="10">This has led to questions such as, “Will this be a <span class="tip" data-tip="major|主要的，重大的｜major issue = 重大问题，major 是 important 的书面说法。反义词 minor 次要的｜major 还指大学的「专业」：my major is biology（高考常考，也常考 a major city 大城市）" data-level="选必">major</span> <span class="tip" data-tip="issue|问题，议题｜issue 常指「大家都在讨论、需要解决的问题」。a major issue 重大问题，environmental issues 环境问题｜issue 比 problem 更像「社会话题」，高考作文好用。issue 还可以是「发行」：issue a notice" data-level="选必">issue</span> for all cloned animals?” “Will it continue to happen forever?”.</span>
+    <div class="translation-inline">多年来，人们一直在尝试人工克隆动物。1996 年，第一只被成功克隆的动物诞生了，是一只名叫多莉的羊。起初，多莉长得很正常，但后来它得了一种通常多见于老得多的动物身上的病。它活了六年半，只有被克隆的那只羊寿命的一半。在多莉之后，科学家已经克隆了 20 多种哺乳动物，包括骆驼、牛、鹿、狗、山羊和老鼠。然而，他们发现这些动物也出现了类似的健康问题。由此引出了一些疑问：“这会是所有克隆动物都面临的重大问题吗？”“它会永远这样发生下去吗？”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">活了多久</span><span class="sb-core">She lived for six and a half years,</span> <span class="sb-chip sb-rest-chip">和正常比</span><span class="sb-rest">only half the life of the sheep</span> <span class="sb-chip sb-ins-chip">哪只羊 · 倒过来读</span><span class="sb-ins">from which she was cloned.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>She lived for six and a half years</em><span class="arrow">→</span>她活了六年半</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>only half the life of the sheep</em><span class="arrow">→</span>这是正常羊寿命的一半</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>from which she was cloned</em><span class="arrow">→</span>哪只羊？就是她的原版：she was cloned from the sheep</div></div></div><div class="sb-tip">💡 介词 + which（from which / in which）是在介绍前面那个名词，倒过来读最简单：the sheep from which she was cloned = she was cloned from the sheep。</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="11">In January 2018, the <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> of two <span class="tip" data-tip="long-tailed monkeys|长尾猴｜long-tailed = long + tail（尾巴），长着长尾巴的。这样的词可以拆开猜：long-haired 长头发的，short-tailed 短尾巴的｜Zhong Zhong 和 Hua Hua 是两只猴子的名字">long-tailed monkeys</span>, <span class="tip" data-tip="Zhong Zhong and Hua Hua|中中和华华｜2017 年底在中国诞生的两只克隆猴，名字合起来是「中华」" data-pn="1" data-level="超纲">Zhong Zhong and Hua Hua</span>, was <span class="tip" data-tip="announced|宣布，公布｜announce 是把消息大声告诉大家。was announced by Chinese scientists = 被中国科学家公布了｜announcement 公告，make an announcement 发布通知（学校广播里就是 announcement）" data-level="选必">announced</span> by Chinese scientists.</span>
+    <span class="sentence" data-idx="12">They were the <span class="tip" data-tip="first-ever|有史以来第一次的｜first 第一，ever 曾经，first-ever = 从来没人做到过的第一个。the first-ever flight 首次飞行｜强调「历史上头一回」">first-ever</span> <span class="tip" data-tip="primates|灵长类动物｜后面括号已经解释了：包括 apes（猿）、monkeys（猴）、humans（人）的那一大类。所以猴子是人的「近亲」，这也是实验会引出争议的原因｜括号里的话就是在给生词下定义，这种地方高考阅读最爱考猜词" data-level="超纲">primates</span> (the <span class="tip" data-tip="order|（生物分类的）目｜order 你认识是「命令，顺序」，这里是生物分类里的一个层级。the order of mammals 就是哺乳动物里的一个大类｜超纲义项，认识这篇里的意思就行">order</span> of mammals which include <span class="tip" data-tip="apes|猿，类人猿｜大猩猩、黑猩猩都是 ape。和 monkey（猴）的区别：ape 没有尾巴，个头更大，更像人。认识就行" data-level="超纲">apes</span>, monkeys, and humans) to have been cloned!</span>
+    <span class="sentence complex" data-idx="13"><span class="tip" data-tip="In comparison with|和……相比｜compare 比较你认识，comparison 是名词。in comparison with A = 拿 A 来对比｜同义：compared with，作文里写对比很好用：In comparison with the past, life is much better now." data-level="拓展">In comparison with</span> other <span class="tip" data-tip="species|物种，种类｜species 单数复数一模一样。mammal species = 哺乳动物的种类。cloned more than 20 species = 克隆了 20 多种动物｜endangered species 濒危物种（环保话题高频）" data-level="拓展">species</span>, <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> primates has <span class="tip" data-tip="proved to be|结果证明是……｜prove 平时是「证明」，prove to be = 事实证明是、结果是。cloning primates has proved to be much harder = 事实证明克隆灵长类动物难多了｜prove 变形：proof 证据，prove 动词。高考常考：prove to be + 形容词" data-level="选必">proved to be</span> “much harder”, and doing so with <span class="tip" data-tip="non-reproductive cells|非生殖细胞｜non- 表示「不」，reproductive 是「生殖的」，cell 是细胞。non-reproductive cells = 不是精子卵子的、身体其他部位的普通细胞。用这种细胞克隆比用生殖细胞更难｜non- 开头的词好猜：non-stop 不停的，non-smoking 禁烟的" data-level="超纲">non-reproductive cells</span> was even more <span class="tip" data-tip="complicated|复杂的，难弄的｜complicate 是动词「使复杂」，complicated = 弯弯绕绕、不好搞定的。even more complicated = 更复杂｜近义 difficult，反义 simple。a complicated problem 复杂的问题（作文好用）" data-level="拓展">complicated</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">拿谁对比 · 先跳过</span><span class="sb-ins">In comparison with other species,</span> <span class="sb-chip sb-core-chip">第一件事</span><span class="sb-core">cloning primates has proved to be “much harder”,</span> <span class="sb-chip sb-core-chip">第二件事</span><span class="sb-core">and doing so with non-reproductive cells was even more complicated.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>cloning primates has proved to be “much harder”</em><span class="arrow">→</span>克隆灵长类动物事实证明难多了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and doing so with non-reproductive cells was even more complicated</em><span class="arrow">→</span>and 后面：这样做（doing so 指克隆灵长类），用非生殖细胞更复杂</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>In comparison with other species</em><span class="arrow">→</span>是和别的动物比出来的</div></div></div><div class="sb-tip">💡 doing so = 前面刚说过的那件事（这里是 cloning primates），看到 so 就往前找一找，别当成新东西。</div></div>
+    <div class="analysis" id="analysis-13"><p>开头 In comparison with other species，是在拿别的动物来对比。读到逗号之后才是主语：cloning primates，克隆灵长类动物。</p><p>主干有两段，用 and 连起来：克隆灵长类动物事实证明「难多了」；而且用非生殖细胞来做，更加复杂。doing so 就是指 cloning primates，不用再去找新东西。</p></div>
+    <span class="sentence" data-idx="14"><span class="tip" data-tip="Dr. Sun Qiang|孙强博士，中国的神经科学家｜文中研究团队的负责人，后面是他讲的话" data-pn="1" data-level="超纲">Dr. Sun Qiang</span>, <span class="tip" data-tip="director|负责人，主任｜direct 是「指挥，指导」，加 -or 表示做这件事的人，director = 带头指挥的人。电影里是「导演」，research 团队里就是团队负责人｜direct → director → direction（方向，指导）">director</span> of the <span class="tip" data-tip="research|研究，调查｜research 是认真钻研、查资料做实验。do research on 对……做研究。the research team 研究团队｜research 不可数，不加 s，高考常考：a piece of research">research</span> team, said they had been <span class="tip" data-tip="wholly devoted to|全心全意投入到……｜wholly 是「完全地」（whole 整个的 + -ly），devoted to = 把自己交给某件事。be devoted to doing sth = 一心扑在做某事上｜这里的 to 是介词，后面接名词或 doing：devoted to the research｜高考常考：be devoted to" data-level="拓展">wholly devoted to</span> the <span class="tip" data-tip="research|研究，调查｜research 是认真钻研、查资料做实验。do research on 对……做研究。the research team 研究团队｜research 不可数，不加 s，高考常考：a piece of research">research</span> and had been <span class="tip" data-tip="taking care of|照顾，照料｜take care of = 照顾（看管、喂养）。had been taking care of more than 1,000 monkeys = 一直在照看 1000 多只猴子｜take care of 你认识，take good care of yourself 照顾好自己，look after 同义">taking care of</span> more than 1,000 monkeys 24 hours a day, 7 days a week for more than 5 years.</span>
+    <span class="sentence" data-idx="15">There had been <span class="tip" data-tip="a number of|一些，许多｜a number of + 复数 = 好几个、不少。a number of failures = 好几次失败｜注意区别：a number of 后面用复数动词；the number of（……的数量）后面用单数动词（高考常考）">a number of</span> <span class="tip" data-tip="failures|失败｜fail 是「失败」，failure 是名词，failures 是失败的次数。success 的反义词｜Failure is the mother of success. 失败是成功之母（作文可用）">failures</span> before they <span class="tip" data-tip="eventually|最终，终于｜经过很长时间、很多波折，最后才发生。There had been a number of failures before they eventually found a way = 失败了好多次，他们最终才找到办法｜近义 finally，in the end。eventually 更强调「等了很久」" data-level="选必">eventually</span> found a way to <span class="tip" data-tip="successfully|成功地｜success 成功 → successful 成功的 → successfully 成功地。the first successfully cloned animal = 第一只被成功克隆出来的动物｜同一家：succeed 动词，success 名词，successful 形容词，successfully 副词（高考考词性转换）">successfully</span> clone a monkey.</span>
+    <span class="sentence complex" data-idx="16">The reason they worked so hard to break this <span class="tip" data-tip="technical barrier|技术障碍，技术难关｜barrier 是挡在路上的栏杆、墙。break this technical barrier = 打破这堵技术上的墙，也就是攻克这个技术难题｜language barrier 语言障碍（作文常用），break the barrier 打破障碍" data-level="拓展">technical barrier</span> was to get animals with <span class="tip" data-tip="edited genes|经过修改的基因｜gene 是基因，决定一个生命长什么样、有什么特点的「说明书」。edit 是「编辑，修改」（电脑上的 edit 键）。edited genes = 被人改过的基因｜gene → genetic 基因的；editor 编辑" data-level="超纲">edited genes</span> and produce <span class="tip" data-tip="animal models|实验动物模型｜model 平时是「模型，模特」。animal models = 用来代替人做试验的动物，让科学家能看到某种病是怎么回事。读的时候知道是「实验用动物」就够了｜后面 helpful for medical research 说的就是它的用处">animal models</span> that are helpful for <span class="tip" data-tip="medical|医学的，医疗的｜medicine 是药和医学，加 -al 变形容词。medical research 医学研究，medical care 医疗服务，medical staff 医护人员｜同一家：medicine → medical，doctor → medical（都和看病有关）。高考话题阅读高频词">medical</span> <span class="tip" data-tip="research|研究，调查｜research 是认真钻研、查资料做实验。do research on 对……做研究。the research team 研究团队｜research 不可数，不加 s，高考常考：a piece of research">research</span> and human health.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">原因</span><span class="sb-core">The reason</span> <span class="sb-chip sb-ins-chip">什么原因 · 先跳过</span><span class="sb-ins">they worked so hard to break this technical barrier</span> <span class="sb-chip sb-core-chip">是为了</span><span class="sb-core">was to get animals with edited genes and produce animal models</span> <span class="sb-chip sb-rest-chip">模型有什么用</span><span class="sb-rest">that are helpful for medical research and human health.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The reason ... was to get animals ... and produce animal models</em><span class="arrow">→</span>原因是要得到动物、制造动物模型（跳过中间插入的部分）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they worked so hard to break this technical barrier</em><span class="arrow">→</span>回来看插进去的：他们这么拼命，是想攻克技术难关</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that are helpful for medical research and human health</em><span class="arrow">→</span>最后看模型的用处：对医学研究和人类健康有帮助</div></div></div><div class="sb-tip">💡 The reason ... was to ... 里，reason 和 was 之间常插一段「哪个原因」，先跳过它，直接找 was 后面的内容，就是答案。</div></div>
+    <div class="analysis" id="analysis-16"><p>这句看着长，主干其实就是：The reason ... was to get animals ... and produce animal models。原因是要得到……并制造出……。</p><p>中间 they worked so hard to break this technical barrier 是插在 reason 后面的：说的是「他们这么拼命、想攻克技术难关」。最后 that are helpful for ... 又在介绍 animal models：对医学研究和人类健康有帮助的动物模型。</p></div>
+    <div class="translation-inline">2018 年 1 月，中国科学家宣布，两只长尾猴“中中”和“华华”克隆成功。它们是有史以来第一批被克隆出来的灵长类动物（灵长类是哺乳动物中的一个目，包括猿、猴和人类）！与其他物种相比，克隆灵长类动物被证明“难得多”，而用非生殖细胞来克隆则更加复杂。研究团队负责人孙强博士说，他们全身心投入这项研究，五年多来每天 24 小时、每周 7 天照料着 1000 多只猴子。在最终找到成功克隆猴子的办法之前，他们经历了许多次失败。他们这么拼命去攻克这个技术难关，是为了得到基因经过编辑的动物，培育出对医学研究和人类健康有帮助的动物模型。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">拿谁对比 · 先跳过</span><span class="sb-ins">In comparison with other species,</span> <span class="sb-chip sb-core-chip">第一件事</span><span class="sb-core">cloning primates has proved to be “much harder”,</span> <span class="sb-chip sb-core-chip">第二件事</span><span class="sb-core">and doing so with non-reproductive cells was even more complicated.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>cloning primates has proved to be “much harder”</em><span class="arrow">→</span>克隆灵长类动物事实证明难多了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and doing so with non-reproductive cells was even more complicated</em><span class="arrow">→</span>and 后面：这样做（doing so 指克隆灵长类），用非生殖细胞更复杂</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>In comparison with other species</em><span class="arrow">→</span>是和别的动物比出来的</div></div></div><div class="sb-tip">💡 doing so = 前面刚说过的那件事（这里是 cloning primates），看到 so 就往前找一找，别当成新东西。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">原因</span><span class="sb-core">The reason</span> <span class="sb-chip sb-ins-chip">什么原因 · 先跳过</span><span class="sb-ins">they worked so hard to break this technical barrier</span> <span class="sb-chip sb-core-chip">是为了</span><span class="sb-core">was to get animals with edited genes and produce animal models</span> <span class="sb-chip sb-rest-chip">模型有什么用</span><span class="sb-rest">that are helpful for medical research and human health.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The reason ... was to get animals ... and produce animal models</em><span class="arrow">→</span>原因是要得到动物、制造动物模型（跳过中间插入的部分）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they worked so hard to break this technical barrier</em><span class="arrow">→</span>回来看插进去的：他们这么拼命，是想攻克技术难关</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that are helpful for medical research and human health</em><span class="arrow">→</span>最后看模型的用处：对医学研究和人类健康有帮助</div></div></div><div class="sb-tip">💡 The reason ... was to ... 里，reason 和 was 之间常插一段「哪个原因」，先跳过它，直接找 was 后面的内容，就是答案。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence complex" data-idx="17">The successful <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> of <span class="tip" data-tip="primates|灵长类动物｜后面括号已经解释了：包括 apes（猿）、monkeys（猴）、humans（人）的那一大类。所以猴子是人的「近亲」，这也是实验会引出争议的原因｜括号里的话就是在给生词下定义，这种地方高考阅读最爱考猜词" data-level="超纲">primates</span> has led to <span class="tip" data-tip="worldwide|全世界的，遍及全球的｜world 世界 + wide 宽广的，worldwide = 世界那么宽都传遍了。worldwide praise 全球范围的赞扬｜同义 global，作文：a worldwide problem 全球性问题">worldwide</span> <span class="tip" data-tip="praise|称赞，表扬｜praise 是说别人好话。worldwide praise = 全世界的称赞｜praise sb for sth 因某事表扬某人。动词名词同形，高考写作夸人好用">praise</span> as a huge <span class="tip" data-tip="breakthrough|重大突破｜break 打破 + through 穿过，breakthrough = 突破了障碍冲过去。a major breakthrough 重大突破｜make a breakthrough in 在……上取得突破（科技话题作文好用），动词短语是 break through" data-level="超纲">breakthrough</span> that might lead to <span class="tip" data-tip="cures|治疗方法，疗法｜cure 是「治好」，也是名词「药方，疗法」。cures for various diseases = 各种病的治疗方法｜cure sb of sth 治好某人的病，a cure for cancer 癌症的疗法（高考常考 cure for）" data-level="选必">cures</span> for <span class="tip" data-tip="various|各种各样的｜various diseases = 各种各样的疾病，后面接复数。vary 动词（变化）→ various（有各种变化的）→ variety 名词（多样性）｜同义 different，all kinds of。作文好用，比 many 高级" data-level="选必">various</span> <span class="tip" data-tip="diseases|疾病｜disease 是比较具体的某种病：heart disease 心脏病，a rare disease 罕见病。ill 生病 → illness 生病这件事 → disease 具体的病｜高考健康话题常考，和这篇的主题直接相关" data-level="选必">diseases</span> and may also offer <span class="tip" data-tip="clues|线索，提示｜clue 是侦探找凶手时找的那种「线索」。offer clues on how to... = 提供线索让人明白怎么……｜a clue to the mystery 解开谜团的线索；作文：give someone a clue 给某人提示" data-level="拓展">clues</span> on how to <span class="tip" data-tip="prevent|预防，防止｜pre- 是「提前」，prevent = 提前拦住。prevent sb from doing sth = 阻止某人做某事，prevent the disease 预防疾病｜prevention 预防（名词）。高考常考：prevent ... from doing" data-level="选必">prevent</span> the <span class="tip" data-tip="aging process|衰老过程｜age 是「年龄」，aging 是「变老」。the aging process = 人一天天变老的过程。anti-aging 抗衰老｜进一步：aged 年老的，an aging society 老龄化社会（高考话题阅读常见）" data-level="选必">aging process</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">引来称赞</span><span class="sb-core">The successful cloning of primates has led to worldwide praise</span> <span class="sb-chip sb-rest-chip">为什么称赞</span><span class="sb-rest">as a huge breakthrough</span> <span class="sb-chip sb-ins-chip">突破能带来什么</span><span class="sb-ins">that might lead to cures for various diseases and may also offer clues on how to prevent the aging process.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The successful cloning of primates has led to worldwide praise</em><span class="arrow">→</span>成功克隆灵长类，引来全世界称赞</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as a huge breakthrough</em><span class="arrow">→</span>因为被看作一次大突破</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that might lead to cures ... and may also offer clues ...</em><span class="arrow">→</span>那么这个突破能带来什么：疾病疗法 + 延缓衰老的线索</div></div></div><div class="sb-tip">💡 名词（breakthrough）后面跟 that，是在说「这个东西能干什么」。看到 and 连着两个动词（lead to ... and may offer ...），说明它有两个作用。</div></div>
+    <div class="analysis" id="analysis-17"><p>主干：The successful cloning of primates has led to worldwide praise，成功克隆灵长类动物，引来了全世界的称赞。as a huge breakthrough 是说：因为这是一个大突破。</p><p>后面 that might lead to cures ... and may also offer clues ... 是在介绍这个突破：它也许能带来各种疾病的疗法，还可能提供线索，让我们知道怎样延缓衰老。注意 that 后面有两件事，用 and 连着。</p></div>
+    <span class="sentence" data-idx="18">With this technology, we have <span class="tip" data-tip="the potential to|（做成某事的）潜力，可能性｜have the potential to do sth = 有可能做成某事。we have the potential to raise a large number of monkeys = 我们有能力在短时间里养出一大批｜potential 也是形容词「潜在的」：potential danger 潜在危险。作文：have great potential 很有潜力" data-level="拓展">the potential to</span> raise a large number of monkeys with <span class="tip" data-tip="identical genes|一模一样的基因｜identical 是「完全相同的」（identical twins 刚学过），genes 是基因。monkeys with identical genes = 基因完全相同的一批猴子，做实验时变量少，结果更准确｜be identical to 与……相同" data-level="超纲">identical genes</span> in a short amount of time, and we can even change their genes to <span class="tip" data-tip="suit|适合，满足（需要）｜suit 最常见的是「西装」，这里是动词：适合。change their genes to suit research needs = 改变它们的基因，让它们适合研究的需要｜suit sb 适合某人：The red dress suits you. 红裙子很适合你；suitable 是它的形容词" data-level="拓展">suit</span> <span class="tip" data-tip="research|研究，调查｜research 是认真钻研、查资料做实验。do research on 对……做研究。the research team 研究团队｜research 不可数，不加 s，高考常考：a piece of research">research</span> needs.</span>
+    <span class="sentence" data-idx="19">This could help save <span class="tip" data-tip="research|研究，调查｜research 是认真钻研、查资料做实验。do research on 对……做研究。the research team 研究团队｜research 不可数，不加 s，高考常考：a piece of research">research</span> time, <span class="tip" data-tip="reduce|减少，降低｜re- 往回 + duce 带，把数量往回带 = 减少。reduce the number of animals = 减少动物的数量｜reduce stress 缓解压力，reduce pollution 减少污染（作文高频）；反义 increase" data-level="选必">reduce</span> the number of animals <span class="tip" data-tip="required|需要的，必须的｜require 是「需要」（比 need 更正式）。the number of animals required for testing = 做测试所需要的动物数量｜be required to do sth 被要求做某事（高考常考）；requirement 要求">required</span> for testing, produce more <span class="tip" data-tip="accurate|准确的，精确的｜accurate results = 准确的结果。和 exact 差不多：exact 是「分毫不差」，accurate 是「没有错误」｜反义 inaccurate；名词 accuracy。作文：accurate information 准确的信息" data-level="拓展">accurate</span> results, and lead to more <span class="tip" data-tip="effective|有效的，起作用的｜effect 是「效果」，加 -ive 变形容词：有效果的。effective treatments = 真能治好病的疗法｜同一家：effect → effective → effectively（有效地）；反义 ineffective。高考话题常考" data-level="选必">effective</span> <span class="tip" data-tip="treatments|治疗，疗法｜treat 平时是「对待」，在医院里 treat 就是「治疗」。treatment 是名词：treatment for cancer 癌症的治疗｜注意：treat 的另一个意思是「款待」：treat sb to dinner 请某人吃饭">treatments</span>.</span>
+    <div class="translation-inline">灵长类动物克隆成功，被全世界誉为一项巨大的突破：它也许能带来各种疾病的疗法，还可能为如何延缓衰老提供线索。有了这项技术，我们就有可能在短时间内培育出大量基因完全相同的猴子，甚至可以改变它们的基因来满足研究的需要。这有助于节省研究时间，减少测试所需的动物数量，得出更准确的结果，并带来更有效的治疗方法。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">引来称赞</span><span class="sb-core">The successful cloning of primates has led to worldwide praise</span> <span class="sb-chip sb-rest-chip">为什么称赞</span><span class="sb-rest">as a huge breakthrough</span> <span class="sb-chip sb-ins-chip">突破能带来什么</span><span class="sb-ins">that might lead to cures for various diseases and may also offer clues on how to prevent the aging process.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The successful cloning of primates has led to worldwide praise</em><span class="arrow">→</span>成功克隆灵长类，引来全世界称赞</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as a huge breakthrough</em><span class="arrow">→</span>因为被看作一次大突破</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that might lead to cures ... and may also offer clues ...</em><span class="arrow">→</span>那么这个突破能带来什么：疾病疗法 + 延缓衰老的线索</div></div></div><div class="sb-tip">💡 名词（breakthrough）后面跟 that，是在说「这个东西能干什么」。看到 and 连着两个动词（lead to ... and may offer ...），说明它有两个作用。</div></div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence complex" data-idx="20"><span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">Cloning</span>, however, continues to be an <span class="tip" data-tip="issue|问题，议题｜issue 常指「大家都在讨论、需要解决的问题」。a major issue 重大问题，environmental issues 环境问题｜issue 比 problem 更像「社会话题」，高考作文好用。issue 还可以是「发行」：issue a notice" data-level="选必">issue</span> that causes <span class="tip" data-tip="a great deal of|大量的，很多｜a great deal of + 不可数名词 = 很多。a great deal of disagreement = 很多分歧｜和 a lot of 一样，但更书面；a number of 接可数复数，a great deal of 接不可数。作文好用">a great deal of</span> <span class="tip" data-tip="disagreement|分歧，意见不合｜agree 同意 → disagree 不同意（dis- = 不）→ disagreement 分歧（-ment 变名词）。a great deal of disagreement = 大量分歧｜同一家：agree → agreement → disagreement，反义 agreement 一致意见">disagreement</span> and <span class="tip" data-tip="provokes|引起，激起｜provoke 是「点燃」某种强烈反应（愤怒、争论、笑声）。provokes strong emotions = 激起强烈的情绪｜provoke sb to do sth 激怒某人去做某事。书面词，认识就行" data-level="超纲">provokes</span> strong emotions.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">克隆仍然是</span><span class="sb-core">Cloning, however, continues to be an issue</span> <span class="sb-chip sb-rest-chip">怎样的问题</span><span class="sb-rest">that causes a great deal of disagreement and provokes strong emotions.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Cloning continues to be an issue</em><span class="arrow">→</span>克隆仍然是个议题（however 是转折）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that causes a great deal of disagreement</em><span class="arrow">→</span>这个议题引起很多分歧</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and provokes strong emotions</em><span class="arrow">→</span>还激起强烈的情绪</div></div></div><div class="sb-tip">💡 However 夹在句子中间（逗号包着）时，不影响主干，读的时候直接跳过它，只记住「这里要转折了」。</div></div>
+    <div class="analysis" id="analysis-20"><p>主干：Cloning continues to be an issue，克隆仍然是一个问题。however 只是转个弯：前面说了好处，这里开始讲不同意见。</p><p>that 后面是在说明这个 issue 是什么样的：引起很多分歧，也激起强烈情绪。所以 issue 就是「大家吵来吵去的话题」。这句也是第五段的总起句：后面全是在展开各种不同意见。</p></div>
+    <span class="sentence" data-idx="21">While some people believe it is <span class="tip" data-tip="crucial|至关重要的｜crucial 比 important 更强：缺了它就不行。It is crucial for scientific advancement = 对科学进步至关重要｜be crucial to / for sth 对……很关键，crucial 同义 vital，key。高考作文常用" data-level="拓展">crucial</span> for scientific <span class="tip" data-tip="advancement|进步，发展｜advance 是「前进」，advancement 是前进的结果 = 进步。scientific advancement 科学进步｜advance in technology 技术进步，in advance 提前。后面 be further explored and advanced 里 advanced 是动词的过去分词：被推进" data-level="选必">advancement</span>, others raise <span class="tip" data-tip="moral concerns|道德上的担忧｜moral 是「道德的」，说的是对错好坏。concern 是「担心」（这个词你也会常见）。moral concerns = 觉得这样做不对而产生的担忧｜同一家：moral → morality 道德；a moral issue 道德问题" data-level="拓展">moral concerns</span>.</span>
+    <span class="sentence" data-idx="22">They believe it is <span class="tip" data-tip="bound to|一定会，必然｜be bound to do sth = 肯定会做某事，说话人很有把握。They believe it is bound to lead to cloning of other species = 他们认为这必定会导致克隆别的物种｜= be sure to / certain to。高考完形填空常考 be bound to" data-level="拓展">bound to</span> lead to <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> of other <span class="tip" data-tip="species|物种，种类｜species 单数复数一模一样。mammal species = 哺乳动物的种类。cloned more than 20 species = 克隆了 20 多种动物｜endangered species 濒危物种（环保话题高频）" data-level="拓展">species</span>, and they worry about the <span class="tip" data-tip="ethical questions|伦理问题｜ethical 和 moral 差不多，指「对错好坏的规则」。ethical questions = 该不该这样做的问题｜同一家：ethics 伦理学，ethical 伦理的，反义 unethical（un- = 不）。高考科技话题常考" data-level="超纲">ethical questions</span> this <span class="tip" data-tip="raises|引出，提出｜raise 平时是「举起、养大」，这里是「引起（问题）」：raise questions = 引出疑问。ethical questions this raises = 这件事引出的伦理问题｜raise a problem 提出问题，raise concerns 引起担忧。作文好用">raises</span>.</span>
+    <span class="sentence" data-idx="23">For example, they <span class="tip" data-tip="wonder if|想知道是否……｜wonder 是「心里琢磨」。they wonder if clones should be treated... = 他们在想：克隆体该不该被当作……｜I wonder if ... 我想知道……（礼貌地问）。wonder 还能是名词：奇迹">wonder if</span> clones should be treated as <span class="tip" data-tip="objects|物品，东西｜object 是没有生命的「东西」，这里和 individuals（有生命的个人）相对。treated as objects = 被当成东西对待｜object 还有动词「反对」，读音不同：object to doing sth 反对做某事（高考常考）">objects</span> or as <span class="tip" data-tip="individuals|个人，个体｜individual 是「单独的一个人」。as individuals with their own identity = 作为有自己身份的独立个体｜individual 还是形容词：individual differences 个体差异。作文：respect individuals 尊重个人" data-level="选必">individuals</span> with their own <span class="tip" data-tip="identity|身份，独特性｜identical 一模一样 → identity：你是谁、和别人有什么不同。克隆体和原版基因一样，所以有人担心它没有自己的「身份」｜national identity 民族身份，identity card 身份证（ID card）" data-level="选必">identity</span>.</span>
+    <span class="sentence" data-idx="24"><span class="tip" data-tip="Furthermore|此外，而且｜further 更远 + more 更多 = 在此之外还有。用来在前面的观点上再加一条｜同义 besides，what is more，in addition。作文里连接各条理由很加分，比 and 好看" data-level="超纲">Furthermore</span>, clones may be viewed as <span class="tip" data-tip="mere|仅仅的，不过是｜mere copies = 只不过是复制品，带点瞧不起的意思。a mere child 不过是个孩子｜merely 仅仅。mere 只放在名词前面，不能说 The copies are mere" data-level="超纲">mere</span> copies of originals thus being seen as <span class="tip" data-tip="inferior|低一等的，较差的｜in- 往下，inferior = 往下的 = 比别的差。seen as inferior = 被看成低人一等｜be inferior to 比……差（注意用 to，不用 than）；反义 superior 更好的（superior to）。高考常考 inferior to" data-level="超纲">inferior</span>.</span>
+    <span class="sentence" data-idx="25">Finally, they worry that some <span class="tip" data-tip="organisations|组织，机构｜organise 组织，organisation 是「有组织的团体」，如公司、学校、公益机构。some organisations = 某些机构｜英式拼写 organisation，美式是 organization；同一家：organise → organisation" data-level="选必">organisations</span> may <span class="tip" data-tip="abuse|滥用，虐待｜abuse the technology = 乱用这项技术，用它做不该做的事。名词读 /əˈbjuːs/，动词读 /əˈbjuːz/｜child abuse 虐待儿童，drug abuse 滥用药物（高考话题常见）" data-level="超纲">abuse</span> the technology for <span class="tip" data-tip="unethical purposes|不道德的目的｜un- 表示「不」，ethical 是「合乎伦理的」，unethical = 违反伦理的。purposes = 目的｜un- 变反义：unhappy，unfair，unable。作文表达「做坏事」可以用 unethical" data-level="超纲">unethical purposes</span>.</span>
+    <div class="translation-inline">然而，克隆仍然是一个引发大量分歧、激起强烈情绪的话题。一些人认为它对科学进步至关重要，另一些人则提出了道德上的担忧。他们认为这必然会导致其他物种也被克隆，并担心由此引出的伦理问题。比如，他们想知道克隆体应该被当作物品，还是当作有自己身份的独立个体。此外，克隆体可能被看作只是原版的复制品，因而被视为低人一等。最后，他们担心某些机构会把这项技术滥用于不道德的目的。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">克隆仍然是</span><span class="sb-core">Cloning, however, continues to be an issue</span> <span class="sb-chip sb-rest-chip">怎样的问题</span><span class="sb-rest">that causes a great deal of disagreement and provokes strong emotions.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Cloning continues to be an issue</em><span class="arrow">→</span>克隆仍然是个议题（however 是转折）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that causes a great deal of disagreement</em><span class="arrow">→</span>这个议题引起很多分歧</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and provokes strong emotions</em><span class="arrow">→</span>还激起强烈的情绪</div></div></div><div class="sb-tip">💡 However 夹在句子中间（逗号包着）时，不影响主干，读的时候直接跳过它，只记住「这里要转折了」。</div></div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="26"><span class="tip" data-tip="So far|到目前为止｜so far = 到现在为止，从过去到现在。So far, it is still unknown... = 到现在为止，还不知道……｜so far 常和现在完成时连用：So far I have read three books. 到目前为止我读了三本书（高考常考）">So far</span>, it is still <span class="tip" data-tip="unknown|未知的，不知道的｜un- 不 + known 被知道的 = 没人知道。it is still unknown what will happen = 还没人知道会发生什么｜un- 加在 known 上变反义；an unknown number 不知道的数字">unknown</span> what will happen to <span class="tip" data-tip="Zhong Zhong and Hua Hua|中中和华华｜2017 年底在中国诞生的两只克隆猴，名字合起来是「中华」" data-pn="1" data-level="超纲">Zhong Zhong and Hua Hua</span> as they grow up.</span>
+    <span class="sentence" data-idx="27">Researchers <span class="tip" data-tip="insist|坚持认为，坚决要求｜insist that + 句子 = 坚持说……。Researchers insist that the science of cloning should be further explored = 研究者坚持认为克隆技术应该进一步研究｜insist on doing sth 坚持做某事（高考常考）。注意：insist 后面 should 常省略成动词原形" data-level="拓展">insist</span> that the science of <span class="tip" data-tip="cloning|克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行" data-level="拓展">cloning</span> should be further <span class="tip" data-tip="explored|探索，研究｜explore 是去没去过的地方看看，也可以是研究新事物。explore the science = 把这门科学继续往深处研究｜explorer 探险家，explore the world 探索世界。作文好用" data-level="选必">explored</span> and <span class="tip" data-tip="advancement|进步，发展｜advance 是「前进」，advancement 是前进的结果 = 进步。scientific advancement 科学进步｜advance in technology 技术进步，in advance 提前。后面 be further explored and advanced 里 advanced 是动词的过去分词：被推进" data-level="选必">advanced</span>.</span>
+    <span class="sentence" data-idx="28">As <span class="tip" data-tip="Einstein|爱因斯坦｜20 世纪最著名的物理学家，提出了相对论。文章最后引用了他的话" data-pn="1" data-level="超纲">Einstein</span> said, “Science is a powerful <span class="tip" data-tip="instrument|工具，手段｜instrument 平时是「乐器」（musical instrument），这里是「工具」：a powerful instrument = 一件威力很大的工具。后面 A knife 就是这个工具的比方：刀本身没有好坏，看谁用｜近义 tool">instrument</span>.</span>
+    <span class="sentence" data-idx="29">How it is used, whether it is <span class="tip" data-tip="a blessing|福音，幸事｜bless 是「祝福」，blessing 是「带来好处的事」。a blessing or a curse = 是福还是祸｜blessing in disguise 因祸得福（高考常考）。blessing 和 curse 正好相反" data-level="拓展">a blessing</span> or <span class="tip" data-tip="a curse|祸害，灾难｜curse 本来是「诅咒」，这里指「带来坏处的东西」。a blessing or a curse to mankind = 对人类是福还是祸｜blessing 的反义词。看到 or，就知道两个词意思相反" data-level="超纲">a curse</span> to <span class="tip" data-tip="mankind|人类｜man 人 + kind 种类 = 人这个物种，全人类。the future of mankind 人类的未来｜同义：humankind，human beings。作文写「造福人类」：benefit mankind" data-level="拓展">mankind</span>, <span class="tip" data-tip="depends on|取决于，由……决定｜depend on = 靠……来决定。How it is used depends on mankind = 怎么用，取决于人类｜depend on 还能是「依靠」：depend on your parents。高考常考：It depends on ... 看情况">depends on</span> <span class="tip" data-tip="mankind|人类｜man 人 + kind 种类 = 人这个物种，全人类。the future of mankind 人类的未来｜同义：humankind，human beings。作文写「造福人类」：benefit mankind" data-level="拓展">mankind</span> and not on the <span class="tip" data-tip="instrument|工具，手段｜instrument 平时是「乐器」（musical instrument），这里是「工具」：a powerful instrument = 一件威力很大的工具。后面 A knife 就是这个工具的比方：刀本身没有好坏，看谁用｜近义 tool">instrument</span>.</span>
+    <span class="sentence" data-idx="30">A knife is useful, but it can also kill.”</span>
+    <div class="translation-inline">到目前为止，中中和华华长大后会怎样，仍然不得而知。研究人员坚持认为，克隆科学应该得到进一步探索和发展。正如爱因斯坦所说：“科学是一件威力强大的工具。它怎样被使用，是福是祸，取决于人类，而不取决于工具。刀是有用的，但它也能杀人。”</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（61个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="naturally" onclick="vocabClick(this.dataset.w)">naturally</span>
+          <span class="vocab-meaning">自然地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nature 是大自然，natural 是「自然的」，加 -ly 变 naturally = 自己就发生的，不用人帮忙。natural cloning = 大自然里本来就有的克隆<br>同一家：nature → natural → naturally，反义：artificial → artificially（人造的）<br>naturally 还能表示「当然」：Naturally, he said yes.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Natural" onclick="vocabClick(this.dataset.w)">Natural</span>
+          <span class="vocab-meaning">自然的，天然的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nature 是大自然，加 -al 变形容词。Natural cloning = 不用人动手、自然界里自己发生的克隆<br>同一家：nature → natural → naturally；反义：artificial 人造的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="gardeners" onclick="vocabClick(this.dataset.w)">gardeners</span>
+          <span class="vocab-meaning">园丁，花匠</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">garden 花园，加 -er 表示做这件事的人，gardener = 摆弄花园的人。同样的套路：teach → teacher，work → worker<br>同一家：garden → gardener → gardening 园艺</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cutting" onclick="vocabClick(this.dataset.w)">cutting</span>
+          <span class="vocab-meaning">插枝，剪下来的枝条</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cut 是剪，cutting 在这里是名词：从植物上剪下来的一小段。把枝条插进土里，它会长成一棵一模一样的新植物，这就是克隆<br>take a cutting 剪一段枝条</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="successfully" onclick="vocabClick(this.dataset.w)">successfully</span>
+          <span class="vocab-meaning">成功地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">success 成功 → successful 成功的 → successfully 成功地。the first successfully cloned animal = 第一只被成功克隆出来的动物<br>同一家：succeed 动词，success 名词，successful 形容词，successfully 副词（高考考词性转换）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="developed" onclick="vocabClick(this.dataset.w)">developed</span>
+          <span class="vocab-meaning">患上，（逐渐）出现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">develop 平时是「发展」，这里是「慢慢出现、得上」：develop an illness = 患上一种病。develop a cold 感冒了，develop a habit 养成习惯<br>develop 还能指「开发，发展」：develop the economy 发展经济（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="illness" onclick="vocabClick(this.dataset.w)">illness</span>
+          <span class="vocab-meaning">疾病，病</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ill 是「生病的」，加 -ness 变名词 = 生病这件事。a serious illness 重病<br>同一家：ill → illness。disease 也是「病」，更常指具体的某种病（如 heart disease）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mice" onclick="vocabClick(this.dataset.w)">mice</span>
+          <span class="vocab-meaning">老鼠（复数）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">mouse 的复数是 mice，不是 mouses。电脑鼠标也是 mouse，复数是 mice 或 mouses。同样不规则的：man → men，child → children</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="first-ever" onclick="vocabClick(this.dataset.w)">first-ever</span>
+          <span class="vocab-meaning">有史以来第一次的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">first 第一，ever 曾经，first-ever = 从来没人做到过的第一个。the first-ever flight 首次飞行<br>强调「历史上头一回」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="order" onclick="vocabClick(this.dataset.w)">order</span>
+          <span class="vocab-meaning">（生物分类的）目</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">order 你认识是「命令，顺序」，这里是生物分类里的一个层级。the order of mammals 就是哺乳动物里的一个大类<br>超纲义项，认识这篇里的意思就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="director" onclick="vocabClick(this.dataset.w)">director</span>
+          <span class="vocab-meaning">负责人，主任</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">direct 是「指挥，指导」，加 -or 表示做这件事的人，director = 带头指挥的人。电影里是「导演」，research 团队里就是团队负责人<br>direct → director → direction（方向，指导）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="research" onclick="vocabClick(this.dataset.w)">research</span>
+          <span class="vocab-meaning">研究，调查</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">research 是认真钻研、查资料做实验。do research on 对……做研究。the research team 研究团队<br>research 不可数，不加 s，高考常考：a piece of research</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="failures" onclick="vocabClick(this.dataset.w)">failures</span>
+          <span class="vocab-meaning">失败</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fail 是「失败」，failure 是名词，failures 是失败的次数。success 的反义词<br>Failure is the mother of success. 失败是成功之母（作文可用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="medical" onclick="vocabClick(this.dataset.w)">medical</span>
+          <span class="vocab-meaning">医学的，医疗的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">medicine 是药和医学，加 -al 变形容词。medical research 医学研究，medical care 医疗服务，medical staff 医护人员<br>同一家：medicine → medical，doctor → medical（都和看病有关）。高考话题阅读高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="worldwide" onclick="vocabClick(this.dataset.w)">worldwide</span>
+          <span class="vocab-meaning">全世界的，遍及全球的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">world 世界 + wide 宽广的，worldwide = 世界那么宽都传遍了。worldwide praise 全球范围的赞扬<br>同义 global，作文：a worldwide problem 全球性问题</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="praise" onclick="vocabClick(this.dataset.w)">praise</span>
+          <span class="vocab-meaning">称赞，表扬</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">praise 是说别人好话。worldwide praise = 全世界的称赞<br>praise sb for sth 因某事表扬某人。动词名词同形，高考写作夸人好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="required" onclick="vocabClick(this.dataset.w)">required</span>
+          <span class="vocab-meaning">需要的，必须的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">require 是「需要」（比 need 更正式）。the number of animals required for testing = 做测试所需要的动物数量<br>be required to do sth 被要求做某事（高考常考）；requirement 要求</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="treatments" onclick="vocabClick(this.dataset.w)">treatments</span>
+          <span class="vocab-meaning">治疗，疗法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">treat 平时是「对待」，在医院里 treat 就是「治疗」。treatment 是名词：treatment for cancer 癌症的治疗<br>注意：treat 的另一个意思是「款待」：treat sb to dinner 请某人吃饭</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="a great deal of" onclick="vocabClick(this.dataset.w)">deal</span>
+          <span class="vocab-meaning">量；交易</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">a great deal of + 不可数名词 = 大量的。<br>a good deal of 同义 &nbsp;·&nbsp; deal with 处理</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disagreement" onclick="vocabClick(this.dataset.w)">disagreement</span>
+          <span class="vocab-meaning">分歧，意见不合</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">agree 同意 → disagree 不同意（dis- = 不）→ disagreement 分歧（-ment 变名词）。a great deal of disagreement = 大量分歧<br>同一家：agree → agreement → disagreement，反义 agreement 一致意见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="raises" onclick="vocabClick(this.dataset.w)">raises</span>
+          <span class="vocab-meaning">引出，提出</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">raise 平时是「举起、养大」，这里是「引起（问题）」：raise questions = 引出疑问。ethical questions this raises = 这件事引出的伦理问题<br>raise a problem 提出问题，raise concerns 引起担忧。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="objects" onclick="vocabClick(this.dataset.w)">objects</span>
+          <span class="vocab-meaning">物品，东西</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">object 是没有生命的「东西」，这里和 individuals（有生命的个人）相对。treated as objects = 被当成东西对待<br>object 还有动词「反对」，读音不同：object to doing sth 反对做某事（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unknown" onclick="vocabClick(this.dataset.w)">unknown</span>
+          <span class="vocab-meaning">未知的，不知道的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">un- 不 + known 被知道的 = 没人知道。it is still unknown what will happen = 还没人知道会发生什么<br>un- 加在 known 上变反义；an unknown number 不知道的数字</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="instrument" onclick="vocabClick(this.dataset.w)">instrument</span>
+          <span class="vocab-meaning">工具，手段</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">instrument 平时是「乐器」（musical instrument），这里是「工具」：a powerful instrument = 一件威力很大的工具。后面 A knife 就是这个工具的比方：刀本身没有好坏，看谁用<br>近义 tool</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="process" onclick="vocabClick(this.dataset.w)">process</span>
+          <span class="vocab-meaning">过程，步骤</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">the process of making = 制造的整个过程。process 是「一步接一步走下来」<br>the process of learning 学习的过程，in the process of 在……的过程中（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="generations" onclick="vocabClick(this.dataset.w)">generations</span>
+          <span class="vocab-meaning">世代，几代人</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">generation 是「一代人」：你、你爸妈、你爷爷奶奶，就是三代。for generations = 好几代人以来，说明这事很久很久了<br>the young generation 年轻一代，generation gap 代沟（作文常见）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="medium" onclick="vocabClick(this.dataset.w)">medium</span>
+          <span class="vocab-meaning">介质，培养的环境</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">medium 平时是「中等的」（medium size 中号）。这里是生物里的意思：让枝条生长的东西，后面 such as soil 已经告诉你了，就是土<br>靠 such as 后面的举例就能猜出来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attempts" onclick="vocabClick(this.dataset.w)">attempts</span>
+          <span class="vocab-meaning">尝试，企图</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">attempt = try 的书面说法，名词。attempts to clone animals = 想克隆动物的各种尝试<br>make an attempt to do sth 尝试做某事，at the first attempt 第一次尝试时。作文里比 try 正式</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cattle" onclick="vocabClick(this.dataset.w)">cattle</span>
+          <span class="vocab-meaning">牛（总称）</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">cattle 是一群牛的统称，自带复数，不加 s。a herd of cattle 一群牛<br>单头的牛是 cow（母牛）或 ox（公牛）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="deer" onclick="vocabClick(this.dataset.w)">deer</span>
+          <span class="vocab-meaning">鹿</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">deer 单数复数一样，a deer 一只鹿，two deer 两只鹿。和 cattle 一样，认识就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="pattern" onclick="vocabClick(this.dataset.w)">pattern</span>
+          <span class="vocab-meaning">模式，规律</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">pattern 是一遍遍重复出现的样子。a similar pattern of health problems = 类似的、反复出现的健康问题<br>衣服上的花纹也叫 pattern：a pattern of flowers。作文：behavior pattern 行为模式</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="major" onclick="vocabClick(this.dataset.w)">major</span>
+          <span class="vocab-meaning">主要的，重大的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">major issue = 重大问题，major 是 important 的书面说法。反义词 minor 次要的<br>major 还指大学的「专业」：my major is biology（高考常考，也常考 a major city 大城市）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="issue" onclick="vocabClick(this.dataset.w)">issue</span>
+          <span class="vocab-meaning">问题，议题</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">issue 常指「大家都在讨论、需要解决的问题」。a major issue 重大问题，environmental issues 环境问题<br>issue 比 problem 更像「社会话题」，高考作文好用。issue 还可以是「发行」：issue a notice</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="announced" onclick="vocabClick(this.dataset.w)">announced</span>
+          <span class="vocab-meaning">宣布，公布</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">announce 是把消息大声告诉大家。was announced by Chinese scientists = 被中国科学家公布了<br>announcement 公告，make an announcement 发布通知（学校广播里就是 announcement）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="eventually" onclick="vocabClick(this.dataset.w)">eventually</span>
+          <span class="vocab-meaning">最终，终于</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">经过很长时间、很多波折，最后才发生。There had been a number of failures before they eventually found a way = 失败了好多次，他们最终才找到办法<br>近义 finally，in the end。eventually 更强调「等了很久」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cures" onclick="vocabClick(this.dataset.w)">cures</span>
+          <span class="vocab-meaning">治疗方法，疗法</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">cure 是「治好」，也是名词「药方，疗法」。cures for various diseases = 各种病的治疗方法<br>cure sb of sth 治好某人的病，a cure for cancer 癌症的疗法（高考常考 cure for）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="various" onclick="vocabClick(this.dataset.w)">various</span>
+          <span class="vocab-meaning">各种各样的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">various diseases = 各种各样的疾病，后面接复数。vary 动词（变化）→ various（有各种变化的）→ variety 名词（多样性）<br>同义 different，all kinds of。作文好用，比 many 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="diseases" onclick="vocabClick(this.dataset.w)">diseases</span>
+          <span class="vocab-meaning">疾病</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">disease 是比较具体的某种病：heart disease 心脏病，a rare disease 罕见病。ill 生病 → illness 生病这件事 → disease 具体的病<br>高考健康话题常考，和这篇的主题直接相关</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prevent" onclick="vocabClick(this.dataset.w)">prevent</span>
+          <span class="vocab-meaning">预防，防止</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">pre- 是「提前」，prevent = 提前拦住。prevent sb from doing sth = 阻止某人做某事，prevent the disease 预防疾病<br>prevention 预防（名词）。高考常考：prevent ... from doing</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="reduce" onclick="vocabClick(this.dataset.w)">reduce</span>
+          <span class="vocab-meaning">减少，降低</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">re- 往回 + duce 带，把数量往回带 = 减少。reduce the number of animals = 减少动物的数量<br>reduce stress 缓解压力，reduce pollution 减少污染（作文高频）；反义 increase</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="effective" onclick="vocabClick(this.dataset.w)">effective</span>
+          <span class="vocab-meaning">有效的，起作用的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effect 是「效果」，加 -ive 变形容词：有效果的。effective treatments = 真能治好病的疗法<br>同一家：effect → effective → effectively（有效地）；反义 ineffective。高考话题常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="advancement" onclick="vocabClick(this.dataset.w)">advancement</span>
+          <span class="vocab-meaning">进步，发展</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">advance 是「前进」，advancement 是前进的结果 = 进步。scientific advancement 科学进步<br>advance in technology 技术进步，in advance 提前。后面 be further explored and advanced 里 advanced 是动词的过去分词：被推进</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="individuals" onclick="vocabClick(this.dataset.w)">individuals</span>
+          <span class="vocab-meaning">个人，个体</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">individual 是「单独的一个人」。as individuals with their own identity = 作为有自己身份的独立个体<br>individual 还是形容词：individual differences 个体差异。作文：respect individuals 尊重个人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="identity" onclick="vocabClick(this.dataset.w)">identity</span>
+          <span class="vocab-meaning">身份，独特性</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">identical 一模一样 → identity：你是谁、和别人有什么不同。克隆体和原版基因一样，所以有人担心它没有自己的「身份」<br>national identity 民族身份，identity card 身份证（ID card）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="organisations" onclick="vocabClick(this.dataset.w)">organisations</span>
+          <span class="vocab-meaning">组织，机构</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">organise 组织，organisation 是「有组织的团体」，如公司、学校、公益机构。some organisations = 某些机构<br>英式拼写 organisation，美式是 organization；同一家：organise → organisation</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="explored" onclick="vocabClick(this.dataset.w)">explored</span>
+          <span class="vocab-meaning">探索，研究</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">explore 是去没去过的地方看看，也可以是研究新事物。explore the science = 把这门科学继续往深处研究<br>explorer 探险家，explore the world 探索世界。作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cloning" onclick="vocabClick(this.dataset.w)">cloning</span>
+          <span class="vocab-meaning">克隆</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家<br>高考科技话题阅读常见，记住 clone 就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="artificially" onclick="vocabClick(this.dataset.w)">artificially</span>
+          <span class="vocab-meaning">人工地，人为地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">natural 是「自然的」，artificial 是「人造的」，两个是反义词，加 -ly 变副词。artificially = 靠人动手弄出来的，不是自然发生的<br>同一家：nature → natural → naturally；art 手艺 → artificial → artificially<br>artificial flower 假花，artificial intelligence 人工智能（常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suitable" onclick="vocabClick(this.dataset.w)">suitable</span>
+          <span class="vocab-meaning">合适的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">suit 是「适合」，加 -able（能……的）变形容词：能适合的 = 合适的。a suitable medium = 合适的环境<br>be suitable for 适合……：a book suitable for children 适合孩子读的书（高考常考）。反义：unsuitable</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="soil" onclick="vocabClick(this.dataset.w)">soil</span>
+          <span class="vocab-meaning">土壤，泥土</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">花草长在里面的土。good soil 肥沃的土，in the soil 在土里<br>近义 earth，ground。高考环保、农业话题常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="species" onclick="vocabClick(this.dataset.w)">species</span>
+          <span class="vocab-meaning">物种，种类</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">species 单数复数一模一样。mammal species = 哺乳动物的种类。cloned more than 20 species = 克隆了 20 多种动物<br>endangered species 濒危物种（环保话题高频）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="camels" onclick="vocabClick(this.dataset.w)">camels</span>
+          <span class="vocab-meaning">骆驼</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">沙漠里驮东西的那种。desert 沙漠，camel 就是沙漠之舟<br>这里只要知道是一种动物就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="goats" onclick="vocabClick(this.dataset.w)">goats</span>
+          <span class="vocab-meaning">山羊</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">和 sheep（绵羊）不一样，goat 是山羊，爱爬山、爱吃草。羊的两种：sheep 绵羊，goat 山羊</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="complicated" onclick="vocabClick(this.dataset.w)">complicated</span>
+          <span class="vocab-meaning">复杂的，难弄的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">complicate 是动词「使复杂」，complicated = 弯弯绕绕、不好搞定的。even more complicated = 更复杂<br>近义 difficult，反义 simple。a complicated problem 复杂的问题（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wholly devoted to" onclick="vocabClick(this.dataset.w)">devoted</span>
+          <span class="vocab-meaning">专注的，全心投入的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">be devoted to sth = 把心思都放在某事上。<br>be devoted to doing sth 一心做某事 &nbsp;·&nbsp; devote A to B 把 A 献给 B</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="clues" onclick="vocabClick(this.dataset.w)">clues</span>
+          <span class="vocab-meaning">线索，提示</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">clue 是侦探找凶手时找的那种「线索」。offer clues on how to... = 提供线索让人明白怎么……<br>a clue to the mystery 解开谜团的线索；作文：give someone a clue 给某人提示</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="suit" onclick="vocabClick(this.dataset.w)">suit</span>
+          <span class="vocab-meaning">适合，满足（需要）</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">suit 最常见的是「西装」，这里是动词：适合。change their genes to suit research needs = 改变它们的基因，让它们适合研究的需要<br>suit sb 适合某人：The red dress suits you. 红裙子很适合你；suitable 是它的形容词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accurate" onclick="vocabClick(this.dataset.w)">accurate</span>
+          <span class="vocab-meaning">准确的，精确的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">accurate results = 准确的结果。和 exact 差不多：exact 是「分毫不差」，accurate 是「没有错误」<br>反义 inaccurate；名词 accuracy。作文：accurate information 准确的信息</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crucial" onclick="vocabClick(this.dataset.w)">crucial</span>
+          <span class="vocab-meaning">至关重要的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">crucial 比 important 更强：缺了它就不行。It is crucial for scientific advancement = 对科学进步至关重要<br>be crucial to / for sth 对……很关键，crucial 同义 vital，key。高考作文常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="insist" onclick="vocabClick(this.dataset.w)">insist</span>
+          <span class="vocab-meaning">坚持认为，坚决要求</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">insist that + 句子 = 坚持说……。Researchers insist that the science of cloning should be further explored = 研究者坚持认为克隆技术应该进一步研究<br>insist on doing sth 坚持做某事（高考常考）。注意：insist 后面 should 常省略成动词原形</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mankind" onclick="vocabClick(this.dataset.w)">mankind</span>
+          <span class="vocab-meaning">人类</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">man 人 + kind 种类 = 人这个物种，全人类。the future of mankind 人类的未来<br>同义：humankind，human beings。作文写「造福人类」：benefit mankind</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清各段在讲什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：科技争议类文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是「科技 + 争议」的文章，高考阅读里很常见，题目爱问「作者态度」「某个观点是谁的」「某个例子是为了说明什么」。精读时可以问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 每段第一句在干什么？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段 <em>Cloning is the process of ...</em> 下定义；第 2 段 <em>For years, there had been attempts ...</em> 讲历史；第 4 段 <em>The successful cloning ... has led to worldwide praise</em> 讲好处；第 5 段 <em>Cloning, however, continues to be an issue</em> 讲争议。每段第一句连起来，就是整篇文章的骨架。</p>
+    <p style="margin-bottom:6px;"><strong>② 找转折词，看观点怎么变。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 2 段的 <em>However</em>（动物也出现健康问题）、第 5 段的 <em>however</em> 和 <em>While some ..., others ...</em>，都是在从好处转到担忧。<em>While A, B</em> 的意思是「有人认为 A，另一些人认为 B」，题目问「持不同看法的人」时，就回到这里找。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一段，看作者有没有表态。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后一段没有直接说「克隆好」或「不好」，而是引用爱因斯坦：<em>A knife is useful, but it can also kill.</em> 意思是：技术本身没有对错，关键看人怎么用。这是一种「不站队，但提醒要谨慎」的态度，也是出题人爱问的地方。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">In comparison with ..., ...</div><div class="writing-phrase-cn">和……相比，……</div><div class="writing-phrase-src">原句：<em>In comparison with other species, cloning primates has proved to be “much harder”</em></div><div class="writing-phrase-use">作文套用：In comparison with <em>the past</em>, people today have more ways to learn English. 写今昔对比、两件事对比时，开头用它，比 but 更像成熟的作文。</div></div><div class="writing-phrase"><div class="writing-phrase-en">have the potential to ...</div><div class="writing-phrase-cn">有……的潜力</div><div class="writing-phrase-src">原句：<em>we have the potential to raise a large number of monkeys</em></div><div class="writing-phrase-use">作文套用：Short videos <em>have the potential to</em> help students learn. 写「某事可能带来好处」，比 can 更高级。</div></div><div class="writing-phrase"><div class="writing-phrase-en">While some people believe ..., others ...</div><div class="writing-phrase-cn">有人认为……，另一些人认为……</div><div class="writing-phrase-src">原句：<em>While some people believe it is crucial for scientific advancement, others raise moral concerns.</em></div><div class="writing-phrase-use">作文套用：While some people think <em>homework is useful</em>, others think <em>it takes too much time</em>. 议论文里一句话摆出两种看法，很省事。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be bound to ...</div><div class="writing-phrase-cn">一定会……</div><div class="writing-phrase-src">原句：<em>it is bound to lead to cloning of other species</em></div><div class="writing-phrase-use">作文套用：If you work hard, you <em>are bound to</em> make progress. 说话很有把握时用，作文里比 will 有力量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Furthermore, ... / Finally, ...</div><div class="writing-phrase-cn">此外，……／最后，……</div><div class="writing-phrase-src">原句：<em>Furthermore, clones may be viewed as mere copies ... Finally, they worry that ...</em></div><div class="writing-phrase-use">作文套用：<em>Furthermore</em>, reading helps us relax. <em>Finally</em>, it makes us wiser. 列几条理由时，用 Furthermore 接第二条，Finally 收尾，条理一下就出来了。</div></div><div class="writing-phrase"><div class="writing-phrase-en">lead to ...</div><div class="writing-phrase-cn">导致……，带来……</div><div class="writing-phrase-src">原句：<em>The successful cloning of primates has led to worldwide praise</em></div><div class="writing-phrase-use">作文套用：Too much screen time can <em>lead to</em> poor eyesight. 写原因、结果都能用，lead to 后面接名词，高考作文高频。</div></div><div class="writing-phrase"><div class="writing-phrase-en">As Einstein said, “...”</div><div class="writing-phrase-cn">正如爱因斯坦所说……</div><div class="writing-phrase-src">原句：<em>As Einstein said, “Science is a powerful instrument.”</em></div><div class="writing-phrase-use">作文套用：As <em>Lu Xun</em> said, “...”. 结尾引用名人的话，很快就能升华主题，和前面那篇的 As the saying goes 是一类用法。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">For example</span><span class="conn-item">However</span><span class="conn-item">Furthermore</span><span class="conn-item">Finally</span><span class="conn-item">While</span><span class="conn-item">So far</span><span class="conn-item">In comparison with</span><div class="conn-note">For example 举例，However 转折，While 摆出两种对立看法，Furthermore 再加一条，Finally 收尾。作文里把 and / but 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Cloning is the process of making an exact copy of a plant or animal and developing it either naturally or artificially.",
+  "Natural cloning has been going on for generations.",
+  "For example, gardeners have been using a form of cloning when they take a cutting from a plant and place it in a suitable medium, such as soil.",
+  "Another example of natural cloning is identical twins, who are produced from the same egg.",
+  "For years, there had been attempts to clone animals artificially.",
+  "The first successfully cloned animal was a sheep named Dolly in 1996.",
+  "At first, Dolly grew normally, but later she developed an illness that is more normally found in much older animals.",
+  "She lived for six and a half years, only half the life of the sheep from which she was cloned.",
+  "After Dolly, scientists have cloned more than 20 mammal species, including camels, cattle, deer, dogs, goats and mice.",
+  "However, they have found a similar pattern of health problems with these other species as well.",
+  "This has led to questions such as, “Will this be a major issue for all cloned animals?” “Will it continue to happen forever?”.",
+  "In January 2018, the cloning of two long-tailed monkeys, Zhong Zhong and Hua Hua, was announced by Chinese scientists.",
+  "They were the first-ever primates (the order of mammals which include apes, monkeys, and humans) to have been cloned!",
+  "In comparison with other species, cloning primates has proved to be “much harder”, and doing so with non-reproductive cells was even more complicated.",
+  "Dr. Sun Qiang, director of the research team, said they had been wholly devoted to the research and had been taking care of more than 1,000 monkeys 24 hours a day, 7 days a week for more than 5 years.",
+  "There had been a number of failures before they eventually found a way to successfully clone a monkey.",
+  "The reason they worked so hard to break this technical barrier was to get animals with edited genes and produce animal models that are helpful for medical research and human health.",
+  "The successful cloning of primates has led to worldwide praise as a huge breakthrough that might lead to cures for various diseases and may also offer clues on how to prevent the aging process.",
+  "With this technology, we have the potential to raise a large number of monkeys with identical genes in a short amount of time, and we can even change their genes to suit research needs.",
+  "This could help save research time, reduce the number of animals required for testing, produce more accurate results, and lead to more effective treatments.",
+  "Cloning, however, continues to be an issue that causes a great deal of disagreement and provokes strong emotions.",
+  "While some people believe it is crucial for scientific advancement, others raise moral concerns.",
+  "They believe it is bound to lead to cloning of other species, and they worry about the ethical questions this raises.",
+  "For example, they wonder if clones should be treated as objects or as individuals with their own identity.",
+  "Furthermore, clones may be viewed as mere copies of originals thus being seen as inferior.",
+  "Finally, they worry that some organisations may abuse the technology for unethical purposes.",
+  "So far, it is still unknown what will happen to Zhong Zhong and Hua Hua as they grow up.",
+  "Researchers insist that the science of cloning should be further explored and advanced.",
+  "As Einstein said, “Science is a powerful instrument.",
+  "How it is used, whether it is a blessing or a curse to mankind, depends on mankind and not on the instrument.",
+  "A knife is useful, but it can also kill.”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X3U9L1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi3_x3u9l1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi3_x3u9l1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi3_x3u9l1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

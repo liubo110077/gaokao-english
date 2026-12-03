@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必四 · Unit 10 · How Closely Connected Are We?</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必四 · Unit 10 · How Closely Connected Are We?</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第四册 · Unit 10 Connections · Lesson 1 · 阅读</div>
+  <div class="passage-subtitle">How Closely Connected Are We?</div>
+
+  <div class="paragraph" id="para-p1">
+    <span class="sentence complex" data-idx="0"><span class="tip" data-tip="Research|研究，调查｜re-（再）+ search（搜寻）= 一遍一遍地找，找出真相 = 研究。Research shows that... = 研究表明……，阅读和作文开头都爱用｜research 不可数，不说 researches；do research on 对……做研究">Research</span> shows the <span class="tip" data-tip="average|平均的，普通的｜the average person = 普通人、一般人；the average number = 平均数。on average 平均来说｜高考常考：above average 高于平均水平" data-level="选必">average</span> person only has <span class="tip" data-tip="regular|经常的，有规律的｜rule（规则）你认识，regular = 按规则来的 = 定时的、经常的。regular communication = 经常保持联系｜同一家：rule → regular → regularly｜反义：irregular 不规则的（ir- = 不）" data-level="选必">regular</span> <span class="tip" data-tip="communication|交流，联系｜communicate 是动词（交流），communicate with sb = 和某人沟通。communication 是名词｜同一家：communicate → communication｜作文常用：communicate with friends，communication skills 沟通能力">communication</span> with between seven and fifteen people, and that most of our <span class="tip" data-tip="communication|交流，联系｜communicate 是动词（交流），communicate with sb = 和某人沟通。communication 是名词｜同一家：communicate → communication｜作文常用：communicate with friends，communication skills 沟通能力">communication</span> is <span class="tip" data-tip="in fact|事实上，实际上｜用来说出真实情况，常和前面的想法对比。most of our communication is in fact with ... = 其实我们大部分的联系都是和……｜近义：actually，in reality">in fact</span> with five to ten people who are <span class="tip" data-tip="closest|最亲近的，离得最近的｜close 你认识（近的），closer 更近，closest 最近。人际关系里 close 指「亲近」：close friends = 密友｜同一家：close → closer → closest → closely（紧密地，见下文）">closest</span> to us.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">研究表明</span><span class="sb-core">Research shows</span> <span class="sb-chip sb-core-chip">第一点</span><span class="sb-core">the average person only has regular communication with between seven and fifteen people,</span> <span class="sb-chip sb-core-chip">第二点</span><span class="sb-core">and that most of our communication is in fact with five to ten people</span> <span class="sb-chip sb-rest-chip">是哪些人</span><span class="sb-rest">who are closest to us.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Research shows</em><span class="arrow">→</span>研究表明（后面有两条内容）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the average person only has regular communication with between seven and fifteen people</em><span class="arrow">→</span>第一条：普通人只和七到十五个人经常联系</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and that most of our communication is in fact with five to ten people</em><span class="arrow">→</span>第二条：其实大多数交流只和五到十个人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>who are closest to us</em><span class="arrow">→</span>回头看结尾：这五到十个人，是最亲近的人</div></div></div><div class="sb-tip">💡 shows / says / found 后面直接跟一整句话，就是「研究表明的内容」。如果后面又出现 and that，说明还有第二条内容，别以为是新句子。</div></div>
+    <div class="analysis" id="analysis-0"><p>先抓主干：Research shows，研究表明。后面跟的是两件事，用 and 连起来：第一件，一般人只和七到十五个人保持经常联系；第二件，and that 后面，其实大多数交流，都是和五到十个最亲近的人。</p><p>最后的 who are closest to us 是插进来介绍这五到十个人是谁：离我们最近、最亲的人。读的时候先别管它，找到 shows 后面的两个内容就行。</p></div>
+    <span class="sentence" data-idx="1"><span class="tip" data-tip="However|然而，不过｜转折词，用法和 but 差不多，但更书面，常放句首，后面加逗号：However, perhaps we are closer... 前面说「联系只有几个人」，这里转个弯｜作文好用，比 but 高级">However</span>, <span class="tip" data-tip="perhaps|也许，或许｜= maybe，但更书面。perhaps we are closer than we think = 也许我们比想象中联系得更紧密｜作文里表达推测很好用：Perhaps it is true.">perhaps</span> we are <span class="tip" data-tip="closer|更近的，更亲近的｜close（近）+ -er（更）。closer to the rest of the world = 和世界上其他人离得更近，联系更紧｜closer than we think = 比我们想的要近｜同一家：close → closer → closest → closely">closer</span> to <span class="tip" data-tip="the rest of|其余的……｜the rest of the world = 世界的其余部分 = 世界上别的人。the rest of the day 这一天剩下的时间｜rest 还有「休息」的意思，这里是「剩下的」">the rest of</span> the world than we think.</span>
+    <span class="sentence" data-idx="2">“<span class="tip" data-tip="Six Degrees of Separation|六度分隔（理论）｜degree 在这里是「一级、一层」，separation 来自 separate（分开），是「分隔」。字面是「隔了六层」：你和任何陌生人之间，最多隔五个人（五个中间人 = 六步）｜这是课文的主角，后面一直在讲它是怎么被提出来、怎么被验证的">Six Degrees of Separation</span>” <span class="tip" data-tip="refers to|指的是，说的是｜refer to = 指向 = 所指就是……。Six Degrees of Separation refers to the theory that... = 「六度分隔」说的就是这么一个理论｜refer to 还能表示「查阅」：refer to a dictionary 查词典｜高考阅读常见" data-level="选必">refers to</span> the <span class="tip" data-tip="theory|理论，学说｜theory 是想出来的一套解释，还没完全证明。in theory 理论上（后面常接 but in practice 实际上……）｜复数 theories。这篇文章里的 theory = 「六度分隔」这个说法" data-level="拓展">theory</span> that any person on <span class="tip" data-tip="Earth|地球｜首字母大写的 Earth 就是我们的地球。any person on Earth = 地球上的任何一个人｜Earth Day 地球日，planet Earth 地球这颗星球">Earth</span> can be <span class="tip" data-tip="connected|联系在一起的｜con-（一起）+ nect（连接），connect = 连在一起。be connected to sb = 和某人有联系，connected by 通过……连在一起｜同一家：connect → connected → connection（联系）。connect A with B 把 A 和 B 连起来｜课文标题 Connections 就是它的复数名词">connected</span> to any other person through a <span class="tip" data-tip="chain|链条，一连串｜铁链一环扣一环；a chain of five people = 一环扣一环的一串人，每个人认识下一个人。email chains 电子邮件链｜还有 supermarket chain 连锁超市，food chain 食物链" data-level="选必">chain</span> of <span class="tip" data-tip="no more than|不超过，至多｜no more than five = 至多五个，强调「只有这么点」。反过来 more than = 超过｜注意别和 not more than 搞混：它们都是「不超过」，而 no more than 更强调少">no more than</span> five other people.</span>
+    <div class="translation-inline">研究表明，一般人只和七到十五个人保持经常联系，而且我们大部分的交流，其实都是和最亲近的五到十个人进行的。然而，也许我们和世界上其他人的联系，比我们想象的要紧密。“六度分隔”指的是这样一个理论：地球上的任何一个人，都可以通过不超过五个人组成的一条链，和其他任何一个人联系在一起。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">研究表明</span><span class="sb-core">Research shows</span> <span class="sb-chip sb-core-chip">第一点</span><span class="sb-core">the average person only has regular communication with between seven and fifteen people,</span> <span class="sb-chip sb-core-chip">第二点</span><span class="sb-core">and that most of our communication is in fact with five to ten people</span> <span class="sb-chip sb-rest-chip">是哪些人</span><span class="sb-rest">who are closest to us.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Research shows</em><span class="arrow">→</span>研究表明（后面有两条内容）</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the average person only has regular communication with between seven and fifteen people</em><span class="arrow">→</span>第一条：普通人只和七到十五个人经常联系</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and that most of our communication is in fact with five to ten people</em><span class="arrow">→</span>第二条：其实大多数交流只和五到十个人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>who are closest to us</em><span class="arrow">→</span>回头看结尾：这五到十个人，是最亲近的人</div></div></div><div class="sb-tip">💡 shows / says / found 后面直接跟一整句话，就是「研究表明的内容」。如果后面又出现 and that，说明还有第二条内容，别以为是新句子。</div></div>
+  </div>
+  <div class="paragraph" id="para-p2">
+    <span class="sentence" data-idx="3">The <span class="tip" data-tip="concept|概念，想法｜和 idea 差不多，但更书面、更正式。the concept of friendship networks = 「朋友关系网」这个概念｜高考阅读常见：the concept of ..." data-level="拓展">concept</span> was first talked about <span class="tip" data-tip="as long ago as|早在……｜as ... as 加强「早到什么时候」的感觉：as long ago as the 1920s = 早在二十世纪二十年代就有了，比你想的还要早｜类似：as early as 早在……">as long ago as</span> <span class="tip" data-tip="the 1920s|二十世纪二十年代｜年份后面加 s，指那十年：the 1920s = 1920 到 1929 年。mid-1990s = 九十年代中期，the 1950s = 五十年代｜读法：the nineteen twenties">the 1920s</span>.</span>
+    <span class="sentence complex" data-idx="4">The <span class="tip" data-tip="Hungarian|匈牙利的｜Hungary 是匈牙利，欧洲中部的国家，Hungarian = 匈牙利的（也指匈牙利人）" data-pn="1">Hungarian</span> <span class="tip" data-tip="author|作者，作家｜写书、写文章的人。the author of this book 这本书的作者｜近义：writer" data-level="选必">author</span> <span class="tip" data-tip="Frigyes Karinthy|弗里杰什·卡林蒂｜一位匈牙利作家的名字" data-pn="1" data-level="超纲">Frigyes Karinthy</span> <span class="tip" data-tip="published|出版，发表｜publish a book = 出版一本书，publish a paper = 发表论文。第二次出现的 were published in the magazine = 被登在杂志上｜同一家：publish → publisher 出版社 → publication 出版物" data-level="选必">published</span> a book called <span class="tip" data-tip="Everything Is Different|《一切都不同》｜一本书的名字，意思是「一切都不一样了」" data-pn="1">Everything Is Different</span> in 1929, in which he <span class="tip" data-tip="introduced|提出，引进｜introduce 你认识：介绍某人给别人。介绍的东西也可以是想法：introduce the idea = 把一个新想法拿出来给大家认识 = 提出这个想法｜名词 introduction 介绍；introduce sb to sb 把某人介绍给某人">introduced</span> the idea of friendship <span class="tip" data-tip="networks|网络，关系网｜net 是渔网，network = 一个结连着一个结的网。social network 社交网络，friendship network 朋友关系网｜高考话题常见：social networks，computer network 计算机网络" data-level="拓展">networks</span> and his ideas <span class="tip" data-tip="influenced|影响｜influence 是动词也是名词：influence sb/sth，have an influence on sth = 对……有影响｜近义：affect。高考作文好用：Social media has influenced our lives.">influenced</span> many of our early <span class="tip" data-tip="impressions|印象｜impress 是「使留下深刻印象」，impression 就是留下的那份印象。first impression 第一印象，make a good impression on sb 给某人留下好印象（作文好用）｜同一家：impress → impression → impressive 令人印象深刻的" data-level="选必">impressions</span> of social <span class="tip" data-tip="networks|网络，关系网｜net 是渔网，network = 一个结连着一个结的网。social network 社交网络，friendship network 朋友关系网｜高考话题常见：social networks，computer network 计算机网络" data-level="拓展">networks</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">The Hungarian author Frigyes Karinthy published a book called Everything Is Different in 1929,</span> <span class="sb-chip sb-rest-chip">书里讲了</span><span class="sb-rest">in which he introduced the idea of friendship networks</span> <span class="sb-chip sb-rest-chip">带来影响</span><span class="sb-rest">and his ideas influenced many of our early impressions of social networks.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The Hungarian author Frigyes Karinthy published a book called Everything Is Different in 1929</em><span class="arrow">→</span>匈牙利作家卡林蒂在 1929 年出版了一本书</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in which he introduced the idea of friendship networks</em><span class="arrow">→</span>in which = 在这本书里：他提出了朋友关系网这个想法</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and his ideas influenced many of our early impressions of social networks</em><span class="arrow">→</span>and 后面是第二件事：他的想法影响了人们对社交网络的最初印象</div></div></div><div class="sb-tip">💡 逗号后面出现 in which，which 就是前面那个名词（这里是 the book）：in which = 在这本书里。看到 in which 先问：which 指什么？</div></div>
+    <div class="analysis" id="analysis-4"><p>主干是：一位匈牙利作家出版了一本书，书名叫 Everything Is Different，时间是 1929 年。逗号后面的 in which he introduced the idea of friendship networks，意思是「在这本书里，他提出了朋友关系网的想法」，in which 的 which 指的就是那本书。</p><p>再后面 and his ideas influenced ... 是第二件事：他的想法影响了我们早期对社交网络的印象。这一句讲了「他做了什么」和「产生了什么影响」两件事。</p></div>
+    <div class="translation-inline">这个概念早在二十世纪二十年代就被人谈起过。匈牙利作家弗里杰什·卡林蒂在 1929 年出版了一本名为《一切都不同》的书，书中他提出了朋友关系网的想法，他的这些想法影响了我们早期对社交网络的许多印象。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">The Hungarian author Frigyes Karinthy published a book called Everything Is Different in 1929,</span> <span class="sb-chip sb-rest-chip">书里讲了</span><span class="sb-rest">in which he introduced the idea of friendship networks</span> <span class="sb-chip sb-rest-chip">带来影响</span><span class="sb-rest">and his ideas influenced many of our early impressions of social networks.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The Hungarian author Frigyes Karinthy published a book called Everything Is Different in 1929</em><span class="arrow">→</span>匈牙利作家卡林蒂在 1929 年出版了一本书</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in which he introduced the idea of friendship networks</em><span class="arrow">→</span>in which = 在这本书里：他提出了朋友关系网这个想法</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and his ideas influenced many of our early impressions of social networks</em><span class="arrow">→</span>and 后面是第二件事：他的想法影响了人们对社交网络的最初印象</div></div></div><div class="sb-tip">💡 逗号后面出现 in which，which 就是前面那个名词（这里是 the book）：in which = 在这本书里。看到 in which 先问：which 指什么？</div></div>
+  </div>
+  <div class="paragraph" id="para-p3">
+    <span class="sentence" data-idx="5">In <span class="tip" data-tip="the 1950s|二十世纪五十年代｜年份加 s 指那十年：the 1950s = 1950 到 1959 年｜读法：the nineteen fifties">the 1950s</span>, an <span class="tip" data-tip="attempt|尝试，努力｜an attempt was made to do sth = 有人试着去做某事。make an attempt to do sth = 努力尝试做某事｜attempt 也是动词：attempt to do，意思和 try to do 相近，但更正式" data-level="选必">attempt</span> was made by two scientists to <span class="tip" data-tip="prove|证明｜proof（证据）是它的名词。prove the theory = 证明这个理论是对的｜例：The result proved that he was right. 结果证明他是对的" data-level="选必">prove</span> the <span class="tip" data-tip="theory|理论，学说｜theory 是想出来的一套解释，还没完全证明。in theory 理论上（后面常接 but in practice 实际上……）｜复数 theories。这篇文章里的 theory = 「六度分隔」这个说法" data-level="拓展">theory</span> <span class="tip" data-tip="mathematically|用数学方法地｜math 数学你认识，mathematics 是它的全称，mathematical 是「数学的」，加 -ly 变副词。prove mathematically = 用数学公式、计算来证明｜同一家：math → mathematics → mathematical → mathematically" data-level="超纲">mathematically</span>; but after twenty years, they still had not had any <span class="tip" data-tip="success|成功｜动词 succeed（成功）→ 名词 success → 形容词 successful。have success = 取得成功。they still had not had any success = 他们还是没有成功｜同一家：succeed → success → successful → successfully｜反义：failure 失败">success</span>.</span>
+    <span class="sentence" data-idx="6">In 1967, an American <span class="tip" data-tip="sociologist|社会学家｜social（社会的）→ society（社会）→ sociology（社会学，-logy 是「……学」，像 biology 生物学）→ sociologist（-ist 是「做……的人」，像 scientist）｜超纲词，认识就好，靠 social 猜到「研究社会的人」">sociologist</span> called Stanley Milgram tried using a new <span class="tip" data-tip="method|方法｜和 way 差不多，更书面。a new method to do / of doing sth = 做某事的新方法｜作文好用：a good method of learning English">method</span> to <span class="tip" data-tip="test|检验，测试｜test 不只是考试。这里是动词：test the theory = 检验这个理论对不对，通过做实验去验证｜例：test a new phone 测试新手机">test</span> the <span class="tip" data-tip="theory|理论，学说｜theory 是想出来的一套解释，还没完全证明。in theory 理论上（后面常接 but in practice 实际上……）｜复数 theories。这篇文章里的 theory = 「六度分隔」这个说法" data-level="拓展">theory</span>, which he called the <span class="tip" data-tip="“small-world problem”|「小世界问题」｜small world 是「世界真小啊」——两个陌生人一聊，居然有共同认识的人，就会这么感叹。米尔格拉姆给自己的实验起的名字：想弄清人和人之间到底隔多远">“small-world problem”</span>.</span>
+    <span class="sentence" data-idx="7">He chose a <span class="tip" data-tip="random sample|随机样本｜random = 随便的，不挑的，碰到谁就是谁。sample 是样本，就像商店里的免费试用装，是从全体里拿出来的一小部分。random sample = 随便抽出来的一些人，用来代表所有人｜同一家：random → randomly（见下文）" data-level="拓展">random sample</span> of people in the middle of America and asked them to send <span class="tip" data-tip="package|包裹｜send a package = 寄包裹。和 parcel 是同义词，课文里换着说｜package 也是「包装」：plastic package 塑料包装" data-level="选必">packages</span> to a <span class="tip" data-tip="stranger|陌生人｜strange 是「陌生的、奇怪的」，加 -er 变成「陌生的人」。Don't talk to strangers. 别和陌生人说话｜反义：friend 朋友。the target stranger = 要找的那个陌生人">stranger</span> in the <span class="tip" data-tip="state|州｜美国由五十个 state（州）组成，就像中国的省。the state of Massachusetts = 马萨诸塞州｜state 还有「国家」「状态」的意思，看上下文：这里是「州」">state</span> of <span class="tip" data-tip="Massachusetts|马萨诸塞州｜美国东北部的一个州，波士顿（Boston）就在这个州" data-pn="1" data-level="超纲">Massachusetts</span>.</span>
+    <span class="sentence" data-idx="8">The people sending the <span class="tip" data-tip="package|包裹｜send a package = 寄包裹。和 parcel 是同义词，课文里换着说｜package 也是「包装」：plastic package 塑料包装" data-level="选必">packages</span> only knew the name, job and <span class="tip" data-tip="general location|大致位置｜general 在这里是「大概的、不具体的」：general idea 大意，general location = 只知道大概在哪（比如哪个城市），不知道具体地址｜in general 总的来说（作文好用）｜location 来自 locate（找到位置），= 地点、位置" data-level="选必">general location</span> of the <span class="tip" data-tip="stranger|陌生人｜strange 是「陌生的、奇怪的」，加 -er 变成「陌生的人」。Don't talk to strangers. 别和陌生人说话｜反义：friend 朋友。the target stranger = 要找的那个陌生人">stranger</span>.</span>
+    <span class="sentence complex" data-idx="9">Milgram told them to send the <span class="tip" data-tip="package|包裹｜send a package = 寄包裹。和 parcel 是同义词，课文里换着说｜package 也是「包装」：plastic package 塑料包装" data-level="选必">package</span> to a person they knew <span class="tip" data-tip="personally|亲自，本人｜person 你认识，person → personal（个人的）→ personally（本人地、亲自地）。a person they knew personally = 他们本人认识的人（直接认识，不是听别人说的）。personally delivered = 亲手交到对方手里｜同一家：person → personal → personally">personally</span> who they thought might know the <span class="tip" data-tip="target|目标｜射箭用的靶子，瞄准的就是 target。the target stranger = 要找的那个目标陌生人，target people 目标人物｜hit the target 命中目标，meet the target 达到指标" data-level="选必">target</span> <span class="tip" data-tip="stranger|陌生人｜strange 是「陌生的、奇怪的」，加 -er 变成「陌生的人」。Don't talk to strangers. 别和陌生人说话｜反义：friend 朋友。the target stranger = 要找的那个陌生人">stranger</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">Milgram told them to send the package to a person</span> <span class="sb-chip sb-ins-chip">本人认识的</span><span class="sb-ins">they knew personally</span> <span class="sb-chip sb-ins-chip">觉得可能认识</span><span class="sb-ins">who they thought might know the target stranger.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Milgram told them to send the package to a person</em><span class="arrow">→</span>米尔格拉姆让他们把包裹寄给一个人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they knew personally</em><span class="arrow">→</span>什么人？他们本人认识的人（前面省略了 that）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who they thought might know the target stranger</em><span class="arrow">→</span>还要满足：他们觉得，可能认识目标陌生人的人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>a person they knew personally who they thought might know ...</em><span class="arrow">→</span>合起来：寄给自己认识、又觉得他可能认识目标的人</div></div></div><div class="sb-tip">💡 who they thought might ... 里的 they thought 是插进来的，读的时候把它盖住：who might know = 可能认识……的人。名词后直接跟「they + 动词」是在说明「哪个人」。</div></div>
+    <div class="analysis" id="analysis-9"><p>主干很清楚：Milgram told them to send the package to a person，米尔格拉姆让他们把包裹寄给一个人。关键是这是怎样的一个人？后面连着两段补充。</p><p>第一段 they knew personally 没有 that，意思是「他们本人认识的」；第二段 who they thought might know the target stranger，插进来的 they thought 只是「他们觉得」，去掉它读就是 who might know the target stranger = 可能认识那个目标陌生人。合起来：寄给一个自己认识、而且觉得他可能认识目标的人。</p></div>
+    <span class="sentence complex" data-idx="10"><span class="tip" data-tip="Once|一旦……之后｜Once the parcel had been received = 包裹一被收到之后。Once 放句首，引出「先发生的事」，后面是接着发生的事｜例：Once you start, you can't stop. 一旦开始，你就停不下来｜高考常考 once = 一旦">Once</span> the <span class="tip" data-tip="parcel|包裹｜和 package 一个意思，英式英语更爱用 parcel（美式更爱 package）。the person who delivers your parcels = 给你送包裹的人，快递员" data-level="拓展">parcel</span> had been <span class="tip" data-tip="received|收到｜receive a letter = 收到一封信。had been received by this person = 被这个人收到了（先到他手里）｜名词：reception 接待；receive 的反义是 send">received</span> by this person, he / she would <span class="tip" data-tip="send the parcel onto|把包裹转交给｜send 是寄，onto 有「接着往下」的感觉：send ... onto sb = 收到后，再转寄给下一个人。就像接力赛传接力棒｜类似：pass on 传下去" data-level="拓展">send the parcel onto</span> a <span class="tip" data-tip="contact|熟人，联系人｜contact 本来是「联系」，手机里 contacts = 通讯录。a contact of theirs = 他们认识的一个人，能联系上的人｜keep in contact with sb 和某人保持联系（高考常考）" data-level="选必">contact</span> of theirs until the <span class="tip" data-tip="parcel|包裹｜和 package 一个意思，英式英语更爱用 parcel（美式更爱 package）。the person who delivers your parcels = 给你送包裹的人，快递员" data-level="拓展">parcel</span> could be <span class="tip" data-tip="personally|亲自，本人｜person 你认识，person → personal（个人的）→ personally（本人地、亲自地）。a person they knew personally = 他们本人认识的人（直接认识，不是听别人说的）。personally delivered = 亲手交到对方手里｜同一家：person → personal → personally">personally</span> <span class="tip" data-tip="delivered|送达，递送｜deliver parcels = 送快递，deliver a speech = 发表演讲。be delivered to sb = 被送到某人手里｜名词：delivery 快递、递送，delivery man 送货员" data-level="选必">delivered</span> to the correct person.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Once the parcel had been received by this person,</span> <span class="sb-chip sb-core-chip">怎么做</span><span class="sb-core">he / she would send the parcel onto a contact of theirs</span> <span class="sb-chip sb-rest-chip">做到哪一步</span><span class="sb-rest">until the parcel could be personally delivered to the correct person.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>he / she would send the parcel onto a contact of theirs</em><span class="arrow">→</span>他（她）会把包裹转给自己认识的人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div>回头看开头：<em>Once the parcel had been received by this person</em><span class="arrow">→</span>是在包裹被这个人收到之后</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>until the parcel could be personally delivered to the correct person</em><span class="arrow">→</span>until 后面是终点：直到包裹被亲手送到对的人手里</div></div></div><div class="sb-tip">💡 Once ... 开头的一段，是在说「一旦……之后」，是时间背景，先跳过。until = 一直到……，后面是这件事结束的时间。</div></div>
+    <div class="analysis" id="analysis-10"><p>这句话的主干在中间：he / she would send the parcel onto a contact of theirs，他或她就会把包裹转给自己认识的人。开头的 Once the parcel had been received by this person 是交代时间：包裹被这个人收到之后。</p><p>结尾 until ... 讲什么时候停：一直转，直到包裹亲手送到正确的人手里。would 在这里是「每次都会这样做」。整句描述的是一个重复的流程：收到、再转、再收到、再转……</p></div>
+    <span class="sentence" data-idx="11"><span class="tip" data-tip="Amazingly|令人惊讶的是｜amaze 是「使惊讶」，amazing 是「令人惊讶的」，amazingly 是它的副词。放在句首，是作者在说「说出来你别不信」，评论整句话｜同一家：amaze → amazed（人感到惊讶）→ amazing（事物令人惊讶）→ amazingly｜amazed 和 amazing 的区别高考常考" data-level="选必">Amazingly</span>, it only took between five and seven people to get the <span class="tip" data-tip="parcel|包裹｜和 package 一个意思，英式英语更爱用 parcel（美式更爱 package）。the person who delivers your parcels = 给你送包裹的人，快递员" data-level="拓展">parcels</span> <span class="tip" data-tip="delivered|送达，递送｜deliver parcels = 送快递，deliver a speech = 发表演讲。be delivered to sb = 被送到某人手里｜名词：delivery 快递、递送，delivery man 送货员" data-level="选必">delivered</span>, and <span class="tip" data-tip="once released|一旦公布｜once 在这里是「一旦」。once released 是省略了 the results were：once (the results were) released = 结果一经公布。release 是「释放、发布」，release a film 上映电影｜这种省略在高考阅读里常见：when asked = 被问到时" data-level="拓展">once released</span>, the results were <span class="tip" data-tip="published|出版，发表｜publish a book = 出版一本书，publish a paper = 发表论文。第二次出现的 were published in the magazine = 被登在杂志上｜同一家：publish → publisher 出版社 → publication 出版物" data-level="选必">published</span> in the <span class="tip" data-tip="bimonthly|每两个月一期的｜bi- 是「二」，像 bicycle（两个轮子的车）；monthly 是每月的。bimonthly magazine = 两个月出一期的杂志（双月刊）｜超纲词，认识就好，靠 bi- 和 monthly 能猜出大概" data-level="超纲">bimonthly</span> magazine <span class="tip" data-tip="Psychology Today|《今日心理学》｜美国的一本杂志，专门介绍心理学（研究人心理的学问）" data-pn="1" data-level="拓展">Psychology Today</span>.</span>
+    <span class="sentence" data-idx="12">It was this research that <span class="tip" data-tip="inspired|启发，激发｜inspire = 给人带来灵感。It was this research that inspired the phrase = 就是这项研究，让人想出了这个说法｜inspire sb to do sth 激励某人去做某事；名词 inspiration 灵感｜作文好用：The story inspired me to work harder." data-level="选必">inspired</span> the <span class="tip" data-tip="phrase|短语，说法｜几个词合在一起的说法。the phrase Six Degrees of Separation = 「六度分隔」这个说法｜还可以是「习语」：a useful phrase 一个好用的短语" data-level="拓展">phrase</span> “<span class="tip" data-tip="Six Degrees of Separation|六度分隔（理论）｜degree 在这里是「一级、一层」，separation 来自 separate（分开），是「分隔」。字面是「隔了六层」：你和任何陌生人之间，最多隔五个人（五个中间人 = 六步）｜这是课文的主角，后面一直在讲它是怎么被提出来、怎么被验证的">Six Degrees of Separation</span>”.</span>
+    <div class="translation-inline">二十世纪五十年代，两位科学家试图用数学方法证明这个理论，但二十年过去了，他们仍然没有取得任何成功。1967 年，一位名叫斯坦利·米尔格拉姆的美国社会学家，尝试用一种新方法来检验这个理论，他把这种方法称作“小世界问题”。他在美国中部随机选了一些人，请他们把包裹寄给马萨诸塞州的一位陌生人。寄包裹的人只知道这位陌生人的名字、职业和大致所在的地方。米尔格拉姆让他们把包裹寄给自己本人认识的、而且觉得可能认识那位目标陌生人的人。包裹被这个人收到之后，他（她）就会把包裹再转给自己认识的人，一直转到包裹被亲手送到正确的人手里。令人惊讶的是，只需要五到七个人，就能把包裹送到；结果一经公布，就发表在双月刊《今日心理学》上。正是这项研究，激发了“六度分隔”这个说法。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">Milgram told them to send the package to a person</span> <span class="sb-chip sb-ins-chip">本人认识的</span><span class="sb-ins">they knew personally</span> <span class="sb-chip sb-ins-chip">觉得可能认识</span><span class="sb-ins">who they thought might know the target stranger.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Milgram told them to send the package to a person</em><span class="arrow">→</span>米尔格拉姆让他们把包裹寄给一个人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>they knew personally</em><span class="arrow">→</span>什么人？他们本人认识的人（前面省略了 that）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>who they thought might know the target stranger</em><span class="arrow">→</span>还要满足：他们觉得，可能认识目标陌生人的人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>a person they knew personally who they thought might know ...</em><span class="arrow">→</span>合起来：寄给自己认识、又觉得他可能认识目标的人</div></div></div><div class="sb-tip">💡 who they thought might ... 里的 they thought 是插进来的，读的时候把它盖住：who might know = 可能认识……的人。名词后直接跟「they + 动词」是在说明「哪个人」。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Once the parcel had been received by this person,</span> <span class="sb-chip sb-core-chip">怎么做</span><span class="sb-core">he / she would send the parcel onto a contact of theirs</span> <span class="sb-chip sb-rest-chip">做到哪一步</span><span class="sb-rest">until the parcel could be personally delivered to the correct person.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>he / she would send the parcel onto a contact of theirs</em><span class="arrow">→</span>他（她）会把包裹转给自己认识的人</div></div><div class="sb-step"><span class="sb-step-n">2</span><div>回头看开头：<em>Once the parcel had been received by this person</em><span class="arrow">→</span>是在包裹被这个人收到之后</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>until the parcel could be personally delivered to the correct person</em><span class="arrow">→</span>until 后面是终点：直到包裹被亲手送到对的人手里</div></div></div><div class="sb-tip">💡 Once ... 开头的一段，是在说「一旦……之后」，是时间背景，先跳过。until = 一直到……，后面是这件事结束的时间。</div></div>
+  </div>
+  <div class="paragraph" id="para-p4">
+    <span class="sentence" data-idx="13">In the last few <span class="tip" data-tip="decades|十年，几十年｜decade = 十年（想想 decimal 十进制的 dec-）。the last few decades = 过去几十年，for decades 几十年来｜高考阅读常见：in recent decades 近几十年来" data-level="拓展">decades</span>, the <span class="tip" data-tip="theory|理论，学说｜theory 是想出来的一套解释，还没完全证明。in theory 理论上（后面常接 but in practice 实际上……）｜复数 theories。这篇文章里的 theory = 「六度分隔」这个说法" data-level="拓展">theory</span> and the <span class="tip" data-tip="phrase|短语，说法｜几个词合在一起的说法。the phrase Six Degrees of Separation = 「六度分隔」这个说法｜还可以是「习语」：a useful phrase 一个好用的短语" data-level="拓展">phrase</span> have <span class="tip" data-tip="appeared|出现｜appear = 出现，反义 disappear = 消失（dis- = 不、相反）。appear again = 再一次出现｜高考常考：appear 是不及物动词，不能用被动，不说 was appeared">appeared</span> again.</span>
+    <span class="sentence" data-idx="14">Its name was used as the <span class="tip" data-tip="title|标题，名称｜书、电影、文章的名字。the title of a play = 一部戏剧的名字，He gave the book a title. 他给书起了个名字｜还有「头衔」的意思：the title of champion 冠军称号" data-level="选必">title</span> of a <span class="tip" data-tip="play|戏剧，话剧｜play 不光是「玩」，还可以是名词：a play = 一出话剧，在舞台上演的。write a play 写剧本｜这里是名词，不是动词">play</span> and then a film.</span>
+    <span class="sentence" data-idx="15">Then, more films and TV <span class="tip" data-tip="programmes|节目｜TV programme = 电视节目。programme 是英式拼写，美式是 program（和电脑「程序」同一个词）｜课文是英式英语">programmes</span> <span class="tip" data-tip="based on|以……为基础，根据……｜base 是「底座」，be based on = 建立在……的基础上。a film based on a true story = 根据真实故事改编的电影｜高考阅读、作文常用：make decisions based on facts 根据事实做决定">based on</span> the <span class="tip" data-tip="concept|概念，想法｜和 idea 差不多，但更书面、更正式。the concept of friendship networks = 「朋友关系网」这个概念｜高考阅读常见：the concept of ..." data-level="拓展">concept</span> were made and <span class="tip" data-tip="broadcast|播出，广播｜broad 是「宽广」，cast 是「撒出去」，像撒网一样往很广的地方播出去 = 广播、播出。made and broadcast = 拍出来并播出｜过去式也是 broadcast（不变）：broadcast - broadcast - broadcast" data-level="拓展">broadcast</span>.</span>
+    <span class="sentence" data-idx="16">For example, the <span class="tip" data-tip="Oscar-winning|获得奥斯卡奖的｜Oscar 是奥斯卡金像奖，电影界最有名的大奖。winning 是「获奖的」，Oscar-winning film = 拿过奥斯卡奖的电影｜award-winning 获奖的" data-level="超纲">Oscar-winning</span> film <span class="tip" data-tip="Babel|《通天塔》｜一部电影的名字（中文常译为《通天塔》）" data-pn="1" data-level="超纲">Babel</span> is <span class="tip" data-tip="based on|以……为基础，根据……｜base 是「底座」，be based on = 建立在……的基础上。a film based on a true story = 根据真实故事改编的电影｜高考阅读、作文常用：make decisions based on facts 根据事实做决定">based on</span> the <span class="tip" data-tip="concept|概念，想法｜和 idea 差不多，但更书面、更正式。the concept of friendship networks = 「朋友关系网」这个概念｜高考阅读常见：the concept of ..." data-level="拓展">concept</span> of “<span class="tip" data-tip="Six Degrees of Separation|六度分隔（理论）｜degree 在这里是「一级、一层」，separation 来自 separate（分开），是「分隔」。字面是「隔了六层」：你和任何陌生人之间，最多隔五个人（五个中间人 = 六步）｜这是课文的主角，后面一直在讲它是怎么被提出来、怎么被验证的">Six Degrees of Separation</span>”.</span>
+    <span class="sentence" data-idx="17">The lives of all the <span class="tip" data-tip="characters|人物，角色｜character 在故事里 = 里面的人物。all the characters = 所有角色｜character 还有「性格」的意思：a strong character 坚强的性格" data-level="选必">characters</span> were <span class="tip" data-tip="closely|紧密地｜close 你认识（近的），加 -ly 变副词 closely = 紧紧地、密切地。closely connected = 紧密联系在一起｜同一家：close → closer → closest → closely，和 regularly、randomly 一样，都是加 -ly 变副词">closely</span> <span class="tip" data-tip="connected|联系在一起的｜con-（一起）+ nect（连接），connect = 连在一起。be connected to sb = 和某人有联系，connected by 通过……连在一起｜同一家：connect → connected → connection（联系）。connect A with B 把 A 和 B 连起来｜课文标题 Connections 就是它的复数名词">connected</span>, <span class="tip" data-tip="although|虽然，尽管｜although they did not know each other = 虽然他们互不认识。和 though 差不多，更正式｜高考常考：although 不和 but 连用，不能说 Although ..., but ...，二选一">although</span> they did not know each other and lived thousands of miles <span class="tip" data-tip="apart|分开，相隔｜apart 是「相隔、分开」：thousands of miles apart = 相隔几千英里，live apart 分开住｜thousands of 成千上万的，mile 是英里（约 1.6 公里）｜apart from 除了……之外" data-level="拓展">apart</span>.</span>
+    <span class="sentence complex" data-idx="18">The television <span class="tip" data-tip="series|系列，连续剧｜a TV series = 一部电视连续剧，一集接一集。series 单数复数写法一样：one series，two series｜a series of 一系列……" data-level="选必">series</span> <span class="tip" data-tip="Lost|《迷失》｜一部美国电视剧的名字（Lost 本意是「迷路的」）" data-pn="1">Lost</span> also <span class="tip" data-tip="explored|探讨，探索｜explore = 去没去过的地方看看，也可以是探讨一个想法。explored the idea = 把这个想法拿来琢磨、探讨｜名词：explorer 探险家，exploration 探索" data-level="选必">explored</span> the idea of “<span class="tip" data-tip="Six Degrees of Separation|六度分隔（理论）｜degree 在这里是「一级、一层」，separation 来自 separate（分开），是「分隔」。字面是「隔了六层」：你和任何陌生人之间，最多隔五个人（五个中间人 = 六步）｜这是课文的主角，后面一直在讲它是怎么被提出来、怎么被验证的">Six Degrees of Separation</span>”, as almost all the <span class="tip" data-tip="characters|人物，角色｜character 在故事里 = 里面的人物。all the characters = 所有角色｜character 还有「性格」的意思：a strong character 坚强的性格" data-level="选必">characters</span> had <span class="tip" data-tip="randomly|随机地，碰巧地｜random 的副词（前面见过 random sample）。randomly met each other = 碰巧撞见对方，没有事先约好｜同一家：random → randomly，加 -ly 变副词，和 closely 一样" data-level="拓展">randomly</span> met each other, or had met someone the other <span class="tip" data-tip="characters|人物，角色｜character 在故事里 = 里面的人物。all the characters = 所有角色｜character 还有「性格」的意思：a strong character 坚强的性格" data-level="选必">characters</span> knew, before they were all in the same <span class="tip" data-tip="plane crash|飞机失事｜crash 是「撞毁」，car crash 车祸，plane crash = 飞机坠毁。before they were all in the same plane crash = 在他们都遇上同一起空难之前｜crash 也有「（电脑）死机」的意思" data-level="选必">plane crash</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">The television series Lost also explored the idea of “Six Degrees of Separation”,</span> <span class="sb-chip sb-rest-chip">原因一</span><span class="sb-rest">as almost all the characters had randomly met each other,</span> <span class="sb-chip sb-rest-chip">原因二</span><span class="sb-rest">or had met someone the other characters knew,</span> <span class="sb-chip sb-rest-chip">时间</span><span class="sb-rest">before they were all in the same plane crash.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The television series Lost also explored the idea of “Six Degrees of Separation”</em><span class="arrow">→</span>电视剧《迷失》也探讨了六度分隔</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as almost all the characters had randomly met each other</em><span class="arrow">→</span>as 后面是理由：几乎所有角色之前都碰巧遇到过彼此</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or had met someone the other characters knew</em><span class="arrow">→</span>或者遇到过别的角色认识的人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>before they were all in the same plane crash</em><span class="arrow">→</span>回头看最后：这些发生在他们一起遇上空难之前</div></div></div><div class="sb-tip">💡 as 在这里是「因为」，后面接着的是理由；or 两边是两种可能。读长句，先抓主干（谁做了什么），再一段一段读 as、or、before 后面的补充。</div></div>
+    <div class="analysis" id="analysis-18"><p>先抓主干：The television series Lost also explored the idea of “Six Degrees of Separation”，电视剧《迷失》同样探讨了六度分隔的想法。后面 as ... 是在解释为什么这么说：几乎所有角色，之前都碰巧遇到过彼此。</p><p>接着 or had met someone the other characters knew，说的是另一种情况：或者遇到过其他角色认识的人（the other characters knew 是在说明 someone）。最后 before they were all in the same plane crash 说的是时间：在他们一起遇上空难之前。</p></div>
+    <span class="sentence" data-idx="19">In <span class="tip" data-tip="mid-1990s|二十世纪九十年代中期｜mid 是「中间」：mid-night 半夜，mid-1990s = 1990 年代的中间，大约 1995 年前后" data-level="超纲">the mid-1990s</span>, two <span class="tip" data-tip="college|大学，学院｜在美国，college 常指大学，college student = 大学生。和 university 差不多，不过 college 通常规模小一点｜go to college 上大学">college</span> students in the United States <span class="tip" data-tip="invented|发明｜invent a game = 发明一个游戏。名词：inventor 发明家，invention 发明｜同一家：invent → invention → inventor｜高考常考：Who invented the telephone?">invented</span> a game.</span>
+    <span class="sentence" data-idx="20">The idea of the game was to <span class="tip" data-tip="link|联系，环节；联系起来｜动词 link A to B = 把 A 和 B 连起来；名词 link = 链条里的一环。link any actor to Kevin Bacon = 把任何演员和凯文·贝肯连起来｜这一页里的 link 就是 chain（链条）上的一环，同一个意思｜作文：link them together" data-level="拓展">link</span> any actor to <span class="tip" data-tip="Kevin Bacon|凯文·贝肯｜一位美国演员的名字" data-pn="1" data-level="超纲">Kevin Bacon</span>, a famous American actor and <span class="tip" data-tip="musician|音乐人，音乐家｜music 加 -ian（做……的人）：musician = 搞音乐的人，和 magician 魔术师、electrician 电工 同一个套路">musician</span>, through <span class="tip" data-tip="no more than|不超过，至多｜no more than five = 至多五个，强调「只有这么点」。反过来 more than = 超过｜注意别和 not more than 搞混：它们都是「不超过」，而 no more than 更强调少">no more than</span> six <span class="tip" data-tip="link|联系，环节；联系起来｜动词 link A to B = 把 A 和 B 连起来；名词 link = 链条里的一环。link any actor to Kevin Bacon = 把任何演员和凯文·贝肯连起来｜这一页里的 link 就是 chain（链条）上的一环，同一个意思｜作文：link them together" data-level="拓展">links</span>.</span>
+    <span class="sentence" data-idx="21">Soon the game <span class="tip" data-tip="was being played|正在被玩｜was being + 过去分词 = 那时候正在被……。Soon the game was being played = 很快，到处都有人在玩这个游戏｜说的是一个「正在发生」的过程，不是一次动作">was being played</span> in universities <span class="tip" data-tip="across|遍及，在各处｜across the United States = 横跨整个美国，全美各地。across the world 全世界｜还有「穿过」的意思：walk across the street 过马路">across</span> the United States.</span>
+    <div class="translation-inline">在过去几十年里，这个理论和这个说法又重新出现了。它的名字先后被用作一部话剧、一部电影的名字。随后，更多以这个概念为基础的电影和电视节目被拍摄并播出。例如，获得奥斯卡奖的电影《通天塔》就是以“六度分隔”这一概念为基础的。片中所有人物的生活都紧密相连，尽管他们互不认识，还相隔几千英里。电视剧《迷失》也探讨了“六度分隔”的想法，因为几乎所有的角色，在一起遇上那场空难之前，要么碰巧遇到过彼此，要么遇到过其他角色认识的人。九十年代中期，美国的两名大学生发明了一个游戏。这个游戏的玩法是，通过不超过六层联系，把任何一位演员和凯文·贝肯（一位著名的美国演员兼音乐人）联系起来。很快，全美各地的大学里都有人在玩这个游戏。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主干</span><span class="sb-core">The television series Lost also explored the idea of “Six Degrees of Separation”,</span> <span class="sb-chip sb-rest-chip">原因一</span><span class="sb-rest">as almost all the characters had randomly met each other,</span> <span class="sb-chip sb-rest-chip">原因二</span><span class="sb-rest">or had met someone the other characters knew,</span> <span class="sb-chip sb-rest-chip">时间</span><span class="sb-rest">before they were all in the same plane crash.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The television series Lost also explored the idea of “Six Degrees of Separation”</em><span class="arrow">→</span>电视剧《迷失》也探讨了六度分隔</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>as almost all the characters had randomly met each other</em><span class="arrow">→</span>as 后面是理由：几乎所有角色之前都碰巧遇到过彼此</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>or had met someone the other characters knew</em><span class="arrow">→</span>或者遇到过别的角色认识的人</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>before they were all in the same plane crash</em><span class="arrow">→</span>回头看最后：这些发生在他们一起遇上空难之前</div></div></div><div class="sb-tip">💡 as 在这里是「因为」，后面接着的是理由；or 两边是两种可能。读长句，先抓主干（谁做了什么），再一段一段读 as、or、before 后面的补充。</div></div>
+  </div>
+  <div class="paragraph" id="para-p5">
+    <span class="sentence" data-idx="22">In 2001, <span class="tip" data-tip="Columbia University|哥伦比亚大学｜美国纽约的一所著名大学" data-pn="1" data-level="超纲">Columbia University</span> tried to <span class="tip" data-tip="recreate|重做，重现｜re-（再）+ create（创造）= 再造一遍。recreate the experiment = 把这个实验重新做一遍，只不过换到网上做｜re- 表示「再」：rewrite 重写，rebuild 重建">recreate</span> Milgram's <span class="tip" data-tip="experiment|实验｜do an experiment = 做实验，experiment on/with sth = 用……做实验。Milgram's experiment 米尔格拉姆的实验｜同一家：experiment → experimental 实验的｜高考科普阅读常见词" data-level="选必">experiment</span> on the Internet.</span>
+    <span class="sentence" data-idx="23">This <span class="tip" data-tip="became known as|被称为……｜be known as = 以……的名字被人知道 = 被称作。This became known as the Columbia Small-world Project = 它后来被叫做「哥伦比亚小世界项目」｜别和 be known for（因……而出名）搞混：be known as + 名称，be known for + 原因">became known as</span> the “Columbia Small-world Project”.</span>
+    <span class="sentence" data-idx="24">The <span class="tip" data-tip="experiment|实验｜do an experiment = 做实验，experiment on/with sth = 用……做实验。Milgram's experiment 米尔格拉姆的实验｜同一家：experiment → experimental 实验的｜高考科普阅读常见词" data-level="选必">experiment</span> <span class="tip" data-tip="involved|涉及，包括｜involve = 把……包含在里面。The experiment involved 24,163 email chains = 这个实验涉及两万四千多条邮件链｜be involved in sth = 参与某事（作文好用）" data-level="拓展">involved</span> 24,163 email <span class="tip" data-tip="chains|链条，一连串｜铁链一环扣一环；这里的 email chains = 一封邮件传给下一个人，下一个人再往下传，形成的一条传递链｜chain 在课文里反复出现，记住「一环扣一环」就行" data-level="选必">chains</span> with 18 <span class="tip" data-tip="target|目标｜射箭用的靶子，瞄准的就是 target。the target stranger = 要找的那个目标陌生人，target people 目标人物｜hit the target 命中目标，meet the target 达到指标" data-level="选必">target</span> people in 13 different countries.</span>
+    <span class="sentence" data-idx="25">The results <span class="tip" data-tip="confirmed|证实，确认｜firm 是「牢固的」，confirm = 把事情说牢 = 证实。The results confirmed that... = 结果证实了……｜confirm a plan 确认计划，confirm a booking 确认预订" data-level="选必">confirmed</span> that the <span class="tip" data-tip="average|平均的，普通的｜the average person = 普通人、一般人；the average number = 平均数。on average 平均来说｜高考常考：above average 高于平均水平" data-level="选必">average</span> number of <span class="tip" data-tip="link|联系，环节；联系起来｜动词 link A to B = 把 A 和 B 连起来；名词 link = 链条里的一环。link any actor to Kevin Bacon = 把任何演员和凯文·贝肯连起来｜这一页里的 link 就是 chain（链条）上的一环，同一个意思｜作文：link them together" data-level="拓展">links</span> in the <span class="tip" data-tip="chain|链条，一连串｜铁链一环扣一环；a chain of five people = 一环扣一环的一串人，每个人认识下一个人。email chains 电子邮件链｜还有 supermarket chain 连锁超市，food chain 食物链" data-level="选必">chain</span> was six.</span>
+    <div class="translation-inline">2001 年，哥伦比亚大学尝试在互联网上重做米尔格拉姆的实验。这个实验后来被称为“哥伦比亚小世界项目”。实验涉及 24,163 条电子邮件链，目标人物有 18 个，分布在 13 个不同的国家。结果证实，链条上的平均环节数是六个。</div>
+  </div>
+  <div class="paragraph" id="para-p6">
+    <span class="sentence" data-idx="26"><span class="tip" data-tip="Most recently|最近的一次｜recent 是「最近的」，recently 是「最近」，most recently = 最近的一次，是整段时间线上最新的一个事件｜同一家：recent → recently → most recently">Most recently</span>, an <span class="tip" data-tip="experiment|实验｜do an experiment = 做实验，experiment on/with sth = 用……做实验。Milgram's experiment 米尔格拉姆的实验｜同一家：experiment → experimental 实验的｜高考科普阅读常见词" data-level="选必">experiment</span> in 2011 at the <span class="tip" data-tip="University of Milan|米兰大学｜意大利米兰市的一所大学" data-pn="1" data-level="超纲">University of Milan</span> <span class="tip" data-tip="analysed|分析｜analyse 是英式拼写，美式是 analyze。analyse the relationship = 把这层关系分析清楚｜名词：analysis 分析｜高考作文、阅读常见：analyse data 分析数据" data-level="拓展">analysed</span> the <span class="tip" data-tip="relationship|关系｜relate 联系，relation 关系，relationship 人与人（物与物）之间的关系。the relationship between A and B = A 和 B 之间的关系｜作文好用：the relationship between students and teachers">relationship</span> between 721 million social media users and found that 92 percent were <span class="tip" data-tip="connected|联系在一起的｜con-（一起）+ nect（连接），connect = 连在一起。be connected to sb = 和某人有联系，connected by 通过……连在一起｜同一家：connect → connected → connection（联系）。connect A with B 把 A 和 B 连起来｜课文标题 Connections 就是它的复数名词">connected</span> by only four <span class="tip" data-tip="stages|阶段，步骤｜stage 也是舞台。这里 four stages = 四步，四个环节，也就是链条中间的四个人｜by only four stages = 只用了四步就连上了｜还有：at this stage 在这个阶段" data-level="选必">stages</span>, or five degrees of separation.</span>
+    <div class="translation-inline">最近的一次是 2011 年米兰大学的一项实验，它分析了 7.21 亿社交媒体用户之间的关系，发现其中 92% 的人只经过四个环节，也就是五度分隔，就连在了一起。</div>
+  </div>
+  <div class="paragraph" id="para-p7">
+    <span class="sentence" data-idx="27">So, think about it for a minute: How might you be <span class="tip" data-tip="connected|联系在一起的｜con-（一起）+ nect（连接），connect = 连在一起。be connected to sb = 和某人有联系，connected by 通过……连在一起｜同一家：connect → connected → connection（联系）。connect A with B 把 A 和 B 连起来｜课文标题 Connections 就是它的复数名词">connected</span> to the driver of the bus you <span class="tip" data-tip="regularly|经常地，定期地｜regular 加 -ly 变副词。the bus you regularly take = 你经常乘坐的那路公交｜同一家：rule → regular → regularly，也是 regular 加 -ly 的套路，和 closely、randomly 一样" data-level="选必">regularly</span> take or the person who <span class="tip" data-tip="delivers|送（快递），递送｜deliver 的第三人称单数。the person who delivers your parcels = 给你送包裹的人，就是快递员｜名词：delivery 快递" data-level="选必">delivers</span> your <span class="tip" data-tip="parcel|包裹｜和 package 一个意思，英式英语更爱用 parcel（美式更爱 package）。the person who delivers your parcels = 给你送包裹的人，快递员" data-level="拓展">parcels</span>?</span>
+    <div class="translation-inline">那么，花一分钟想一想：你和你常坐的那路公交车的司机，或者给你送包裹的人，可能是怎样联系在一起的呢？</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（68个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Research" onclick="vocabClick(this.dataset.w)">Research</span>
+          <span class="vocab-meaning">研究，调查</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ search（搜寻）= 一遍一遍地找，找出真相 = 研究。Research shows that... = 研究表明……，阅读和作文开头都爱用<br>research 不可数，不说 researches；do research on 对……做研究</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="communication" onclick="vocabClick(this.dataset.w)">communication</span>
+          <span class="vocab-meaning">交流，联系</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">communicate 是动词（交流），communicate with sb = 和某人沟通。communication 是名词<br>同一家：communicate → communication<br>作文常用：communicate with friends，communication skills 沟通能力</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="closest" onclick="vocabClick(this.dataset.w)">closest</span>
+          <span class="vocab-meaning">最亲近的，离得最近的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">close 你认识（近的），closer 更近，closest 最近。人际关系里 close 指「亲近」：close friends = 密友<br>同一家：close → closer → closest → closely（紧密地，见下文）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="However" onclick="vocabClick(this.dataset.w)">However</span>
+          <span class="vocab-meaning">然而，不过</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">转折词，用法和 but 差不多，但更书面，常放句首，后面加逗号：However, perhaps we are closer... 前面说「联系只有几个人」，这里转个弯<br>作文好用，比 but 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="perhaps" onclick="vocabClick(this.dataset.w)">perhaps</span>
+          <span class="vocab-meaning">也许，或许</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">= maybe，但更书面。perhaps we are closer than we think = 也许我们比想象中联系得更紧密<br>作文里表达推测很好用：Perhaps it is true.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="closer" onclick="vocabClick(this.dataset.w)">closer</span>
+          <span class="vocab-meaning">更近的，更亲近的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">close（近）+ -er（更）。closer to the rest of the world = 和世界上其他人离得更近，联系更紧<br>closer than we think = 比我们想的要近<br>同一家：close → closer → closest → closely</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Earth" onclick="vocabClick(this.dataset.w)">Earth</span>
+          <span class="vocab-meaning">地球</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">首字母大写的 Earth 就是我们的地球。any person on Earth = 地球上的任何一个人<br>Earth Day 地球日，planet Earth 地球这颗星球</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="connected" onclick="vocabClick(this.dataset.w)">connected</span>
+          <span class="vocab-meaning">联系在一起的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">con-（一起）+ nect（连接），connect = 连在一起。be connected to sb = 和某人有联系，connected by 通过……连在一起<br>同一家：connect → connected → connection（联系）。connect A with B 把 A 和 B 连起来<br>课文标题 Connections 就是它的复数名词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="introduced" onclick="vocabClick(this.dataset.w)">introduced</span>
+          <span class="vocab-meaning">提出，引进</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">introduce 你认识：介绍某人给别人。介绍的东西也可以是想法：introduce the idea = 把一个新想法拿出来给大家认识 = 提出这个想法<br>名词 introduction 介绍；introduce sb to sb 把某人介绍给某人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="influenced" onclick="vocabClick(this.dataset.w)">influenced</span>
+          <span class="vocab-meaning">影响</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">influence 是动词也是名词：influence sb/sth，have an influence on sth = 对……有影响<br>近义：affect。高考作文好用：Social media has influenced our lives.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="success" onclick="vocabClick(this.dataset.w)">success</span>
+          <span class="vocab-meaning">成功</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">动词 succeed（成功）→ 名词 success → 形容词 successful。have success = 取得成功。they still had not had any success = 他们还是没有成功<br>同一家：succeed → success → successful → successfully<br>反义：failure 失败</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sociologist" onclick="vocabClick(this.dataset.w)">sociologist</span>
+          <span class="vocab-meaning">社会学家</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">social（社会的）→ society（社会）→ sociology（社会学，-logy 是「……学」，像 biology 生物学）→ sociologist（-ist 是「做……的人」，像 scientist）<br>超纲词，认识就好，靠 social 猜到「研究社会的人」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="method" onclick="vocabClick(this.dataset.w)">method</span>
+          <span class="vocab-meaning">方法</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">和 way 差不多，更书面。a new method to do / of doing sth = 做某事的新方法<br>作文好用：a good method of learning English</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="test" onclick="vocabClick(this.dataset.w)">test</span>
+          <span class="vocab-meaning">检验，测试</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">test 不只是考试。这里是动词：test the theory = 检验这个理论对不对，通过做实验去验证<br>例：test a new phone 测试新手机</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stranger" onclick="vocabClick(this.dataset.w)">stranger</span>
+          <span class="vocab-meaning">陌生人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">strange 是「陌生的、奇怪的」，加 -er 变成「陌生的人」。Don't talk to strangers. 别和陌生人说话<br>反义：friend 朋友。the target stranger = 要找的那个陌生人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="state" onclick="vocabClick(this.dataset.w)">state</span>
+          <span class="vocab-meaning">州</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">美国由五十个 state（州）组成，就像中国的省。the state of Massachusetts = 马萨诸塞州<br>state 还有「国家」「状态」的意思，看上下文：这里是「州」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="general location" onclick="vocabClick(this.dataset.w)">general</span>
+          <span class="vocab-meaning">大概的，一般的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">general = 大概的、不具体的。general idea = 大意，general location = 大致位置。<br>in general 总的来说 &nbsp;·&nbsp; generally 通常，一般来说</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="personally" onclick="vocabClick(this.dataset.w)">personally</span>
+          <span class="vocab-meaning">亲自，本人</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">person 你认识，person → personal（个人的）→ personally（本人地、亲自地）。a person they knew personally = 他们本人认识的人（直接认识，不是听别人说的）。personally delivered = 亲手交到对方手里<br>同一家：person → personal → personally</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Once" onclick="vocabClick(this.dataset.w)">Once</span>
+          <span class="vocab-meaning">一旦……之后</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Once the parcel had been received = 包裹一被收到之后。Once 放句首，引出「先发生的事」，后面是接着发生的事<br>例：Once you start, you can't stop. 一旦开始，你就停不下来<br>高考常考 once = 一旦</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="received" onclick="vocabClick(this.dataset.w)">received</span>
+          <span class="vocab-meaning">收到</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">receive a letter = 收到一封信。had been received by this person = 被这个人收到了（先到他手里）<br>名词：reception 接待；receive 的反义是 send</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appeared" onclick="vocabClick(this.dataset.w)">appeared</span>
+          <span class="vocab-meaning">出现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear = 出现，反义 disappear = 消失（dis- = 不、相反）。appear again = 再一次出现<br>高考常考：appear 是不及物动词，不能用被动，不说 was appeared</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="play" onclick="vocabClick(this.dataset.w)">play</span>
+          <span class="vocab-meaning">戏剧，话剧</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">play 不光是「玩」，还可以是名词：a play = 一出话剧，在舞台上演的。write a play 写剧本<br>这里是名词，不是动词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="programmes" onclick="vocabClick(this.dataset.w)">programmes</span>
+          <span class="vocab-meaning">节目</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">TV programme = 电视节目。programme 是英式拼写，美式是 program（和电脑「程序」同一个词）<br>课文是英式英语</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="closely" onclick="vocabClick(this.dataset.w)">closely</span>
+          <span class="vocab-meaning">紧密地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">close 你认识（近的），加 -ly 变副词 closely = 紧紧地、密切地。closely connected = 紧密联系在一起<br>同一家：close → closer → closest → closely，和 regularly、randomly 一样，都是加 -ly 变副词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="although" onclick="vocabClick(this.dataset.w)">although</span>
+          <span class="vocab-meaning">虽然，尽管</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">although they did not know each other = 虽然他们互不认识。和 though 差不多，更正式<br>高考常考：although 不和 but 连用，不能说 Although ..., but ...，二选一</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="college" onclick="vocabClick(this.dataset.w)">college</span>
+          <span class="vocab-meaning">大学，学院</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">在美国，college 常指大学，college student = 大学生。和 university 差不多，不过 college 通常规模小一点<br>go to college 上大学</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="invented" onclick="vocabClick(this.dataset.w)">invented</span>
+          <span class="vocab-meaning">发明</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">invent a game = 发明一个游戏。名词：inventor 发明家，invention 发明<br>同一家：invent → invention → inventor<br>高考常考：Who invented the telephone?</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="musician" onclick="vocabClick(this.dataset.w)">musician</span>
+          <span class="vocab-meaning">音乐人，音乐家</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">music 加 -ian（做……的人）：musician = 搞音乐的人，和 magician 魔术师、electrician 电工 同一个套路</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="across" onclick="vocabClick(this.dataset.w)">across</span>
+          <span class="vocab-meaning">遍及，在各处</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">across the United States = 横跨整个美国，全美各地。across the world 全世界<br>还有「穿过」的意思：walk across the street 过马路</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="recreate" onclick="vocabClick(this.dataset.w)">recreate</span>
+          <span class="vocab-meaning">重做，重现</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">re-（再）+ create（创造）= 再造一遍。recreate the experiment = 把这个实验重新做一遍，只不过换到网上做<br>re- 表示「再」：rewrite 重写，rebuild 重建</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="relationship" onclick="vocabClick(this.dataset.w)">relationship</span>
+          <span class="vocab-meaning">关系</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">relate 联系，relation 关系，relationship 人与人（物与物）之间的关系。the relationship between A and B = A 和 B 之间的关系<br>作文好用：the relationship between students and teachers</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="average" onclick="vocabClick(this.dataset.w)">average</span>
+          <span class="vocab-meaning">平均的，普通的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">the average person = 普通人、一般人；the average number = 平均数。on average 平均来说<br>高考常考：above average 高于平均水平</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="regular" onclick="vocabClick(this.dataset.w)">regular</span>
+          <span class="vocab-meaning">经常的，有规律的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">rule（规则）你认识，regular = 按规则来的 = 定时的、经常的。regular communication = 经常保持联系<br>同一家：rule → regular → regularly<br>反义：irregular 不规则的（ir- = 不）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="chain" onclick="vocabClick(this.dataset.w)">chain</span>
+          <span class="vocab-meaning">链条，一连串</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">铁链一环扣一环；a chain of five people = 一环扣一环的一串人，每个人认识下一个人。email chains 电子邮件链<br>还有 supermarket chain 连锁超市，food chain 食物链</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="author" onclick="vocabClick(this.dataset.w)">author</span>
+          <span class="vocab-meaning">作者，作家</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">写书、写文章的人。the author of this book 这本书的作者<br>近义：writer</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="published" onclick="vocabClick(this.dataset.w)">published</span>
+          <span class="vocab-meaning">出版，发表</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">publish a book = 出版一本书，publish a paper = 发表论文。第二次出现的 were published in the magazine = 被登在杂志上<br>同一家：publish → publisher 出版社 → publication 出版物</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="impressions" onclick="vocabClick(this.dataset.w)">impressions</span>
+          <span class="vocab-meaning">印象</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">impress 是「使留下深刻印象」，impression 就是留下的那份印象。first impression 第一印象，make a good impression on sb 给某人留下好印象（作文好用）<br>同一家：impress → impression → impressive 令人印象深刻的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attempt" onclick="vocabClick(this.dataset.w)">attempt</span>
+          <span class="vocab-meaning">尝试，努力</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">an attempt was made to do sth = 有人试着去做某事。make an attempt to do sth = 努力尝试做某事<br>attempt 也是动词：attempt to do，意思和 try to do 相近，但更正式</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prove" onclick="vocabClick(this.dataset.w)">prove</span>
+          <span class="vocab-meaning">证明</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">proof（证据）是它的名词。prove the theory = 证明这个理论是对的<br>例：The result proved that he was right. 结果证明他是对的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="package" onclick="vocabClick(this.dataset.w)">package</span>
+          <span class="vocab-meaning">包裹</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">send a package = 寄包裹。和 parcel 是同义词，课文里换着说<br>package 也是「包装」：plastic package 塑料包装</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="target" onclick="vocabClick(this.dataset.w)">target</span>
+          <span class="vocab-meaning">目标</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">射箭用的靶子，瞄准的就是 target。the target stranger = 要找的那个目标陌生人，target people 目标人物<br>hit the target 命中目标，meet the target 达到指标</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="contact" onclick="vocabClick(this.dataset.w)">contact</span>
+          <span class="vocab-meaning">熟人，联系人</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">contact 本来是「联系」，手机里 contacts = 通讯录。a contact of theirs = 他们认识的一个人，能联系上的人<br>keep in contact with sb 和某人保持联系（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="delivered" onclick="vocabClick(this.dataset.w)">delivered</span>
+          <span class="vocab-meaning">送达，递送</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">deliver parcels = 送快递，deliver a speech = 发表演讲。be delivered to sb = 被送到某人手里<br>名词：delivery 快递、递送，delivery man 送货员</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Amazingly" onclick="vocabClick(this.dataset.w)">Amazingly</span>
+          <span class="vocab-meaning">令人惊讶的是</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">amaze 是「使惊讶」，amazing 是「令人惊讶的」，amazingly 是它的副词。放在句首，是作者在说「说出来你别不信」，评论整句话<br>同一家：amaze → amazed（人感到惊讶）→ amazing（事物令人惊讶）→ amazingly<br>amazed 和 amazing 的区别高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="inspired" onclick="vocabClick(this.dataset.w)">inspired</span>
+          <span class="vocab-meaning">启发，激发</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">inspire = 给人带来灵感。It was this research that inspired the phrase = 就是这项研究，让人想出了这个说法<br>inspire sb to do sth 激励某人去做某事；名词 inspiration 灵感<br>作文好用：The story inspired me to work harder.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="title" onclick="vocabClick(this.dataset.w)">title</span>
+          <span class="vocab-meaning">标题，名称</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">书、电影、文章的名字。the title of a play = 一部戏剧的名字，He gave the book a title. 他给书起了个名字<br>还有「头衔」的意思：the title of champion 冠军称号</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="characters" onclick="vocabClick(this.dataset.w)">characters</span>
+          <span class="vocab-meaning">人物，角色</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">character 在故事里 = 里面的人物。all the characters = 所有角色<br>character 还有「性格」的意思：a strong character 坚强的性格</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="series" onclick="vocabClick(this.dataset.w)">series</span>
+          <span class="vocab-meaning">系列，连续剧</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">a TV series = 一部电视连续剧，一集接一集。series 单数复数写法一样：one series，two series<br>a series of 一系列……</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="explored" onclick="vocabClick(this.dataset.w)">explored</span>
+          <span class="vocab-meaning">探讨，探索</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">explore = 去没去过的地方看看，也可以是探讨一个想法。explored the idea = 把这个想法拿来琢磨、探讨<br>名词：explorer 探险家，exploration 探索</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="experiment" onclick="vocabClick(this.dataset.w)">experiment</span>
+          <span class="vocab-meaning">实验</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">do an experiment = 做实验，experiment on/with sth = 用……做实验。Milgram's experiment 米尔格拉姆的实验<br>同一家：experiment → experimental 实验的<br>高考科普阅读常见词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="chains" onclick="vocabClick(this.dataset.w)">chains</span>
+          <span class="vocab-meaning">链条，一连串</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">铁链一环扣一环；这里的 email chains = 一封邮件传给下一个人，下一个人再往下传，形成的一条传递链<br>chain 在课文里反复出现，记住「一环扣一环」就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="confirmed" onclick="vocabClick(this.dataset.w)">confirmed</span>
+          <span class="vocab-meaning">证实，确认</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">firm 是「牢固的」，confirm = 把事情说牢 = 证实。The results confirmed that... = 结果证实了……<br>confirm a plan 确认计划，confirm a booking 确认预订</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stages" onclick="vocabClick(this.dataset.w)">stages</span>
+          <span class="vocab-meaning">阶段，步骤</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">stage 也是舞台。这里 four stages = 四步，四个环节，也就是链条中间的四个人<br>by only four stages = 只用了四步就连上了<br>还有：at this stage 在这个阶段</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="regularly" onclick="vocabClick(this.dataset.w)">regularly</span>
+          <span class="vocab-meaning">经常地，定期地</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">regular 加 -ly 变副词。the bus you regularly take = 你经常乘坐的那路公交<br>同一家：rule → regular → regularly，也是 regular 加 -ly 的套路，和 closely、randomly 一样</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="delivers" onclick="vocabClick(this.dataset.w)">delivers</span>
+          <span class="vocab-meaning">送（快递），递送</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">deliver 的第三人称单数。the person who delivers your parcels = 给你送包裹的人，就是快递员<br>名词：delivery 快递</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="theory" onclick="vocabClick(this.dataset.w)">theory</span>
+          <span class="vocab-meaning">理论，学说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">theory 是想出来的一套解释，还没完全证明。in theory 理论上（后面常接 but in practice 实际上……）<br>复数 theories。这篇文章里的 theory = 「六度分隔」这个说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="concept" onclick="vocabClick(this.dataset.w)">concept</span>
+          <span class="vocab-meaning">概念，想法</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">和 idea 差不多，但更书面、更正式。the concept of friendship networks = 「朋友关系网」这个概念<br>高考阅读常见：the concept of ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="networks" onclick="vocabClick(this.dataset.w)">networks</span>
+          <span class="vocab-meaning">网络，关系网</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">net 是渔网，network = 一个结连着一个结的网。social network 社交网络，friendship network 朋友关系网<br>高考话题常见：social networks，computer network 计算机网络</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="random sample" onclick="vocabClick(this.dataset.w)">random</span>
+          <span class="vocab-meaning">随便的，随机的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">random = 不挑、没有规律，碰到谁就是谁。a random sample = 随便抽出来的一部分人。<br>randomly 随机地 &nbsp;·&nbsp; at random 随便地</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="parcel" onclick="vocabClick(this.dataset.w)">parcel</span>
+          <span class="vocab-meaning">包裹</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">和 package 一个意思，英式英语更爱用 parcel（美式更爱 package）。the person who delivers your parcels = 给你送包裹的人，快递员</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="phrase" onclick="vocabClick(this.dataset.w)">phrase</span>
+          <span class="vocab-meaning">短语，说法</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">几个词合在一起的说法。the phrase Six Degrees of Separation = 「六度分隔」这个说法<br>还可以是「习语」：a useful phrase 一个好用的短语</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="decades" onclick="vocabClick(this.dataset.w)">decades</span>
+          <span class="vocab-meaning">十年，几十年</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">decade = 十年（想想 decimal 十进制的 dec-）。the last few decades = 过去几十年，for decades 几十年来<br>高考阅读常见：in recent decades 近几十年来</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="broadcast" onclick="vocabClick(this.dataset.w)">broadcast</span>
+          <span class="vocab-meaning">播出，广播</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">broad 是「宽广」，cast 是「撒出去」，像撒网一样往很广的地方播出去 = 广播、播出。made and broadcast = 拍出来并播出<br>过去式也是 broadcast（不变）：broadcast - broadcast - broadcast</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="apart" onclick="vocabClick(this.dataset.w)">apart</span>
+          <span class="vocab-meaning">分开，相隔</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">apart 是「相隔、分开」：thousands of miles apart = 相隔几千英里，live apart 分开住<br>thousands of 成千上万的，mile 是英里（约 1.6 公里）<br>apart from 除了……之外</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="randomly" onclick="vocabClick(this.dataset.w)">randomly</span>
+          <span class="vocab-meaning">随机地，碰巧地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">random 的副词（前面见过 random sample）。randomly met each other = 碰巧撞见对方，没有事先约好<br>同一家：random → randomly，加 -ly 变副词，和 closely 一样</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="link" onclick="vocabClick(this.dataset.w)">link</span>
+          <span class="vocab-meaning">联系，环节；联系起来</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">动词 link A to B = 把 A 和 B 连起来；名词 link = 链条里的一环。link any actor to Kevin Bacon = 把任何演员和凯文·贝肯连起来<br>这一页里的 link 就是 chain（链条）上的一环，同一个意思<br>作文：link them together</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="involved" onclick="vocabClick(this.dataset.w)">involved</span>
+          <span class="vocab-meaning">涉及，包括</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">involve = 把……包含在里面。The experiment involved 24,163 email chains = 这个实验涉及两万四千多条邮件链<br>be involved in sth = 参与某事（作文好用）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="analysed" onclick="vocabClick(this.dataset.w)">analysed</span>
+          <span class="vocab-meaning">分析</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">analyse 是英式拼写，美式是 analyze。analyse the relationship = 把这层关系分析清楚<br>名词：analysis 分析<br>高考作文、阅读常见：analyse data 分析数据</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出年份对应的事</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：科普文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是「科普说明文」，高考阅读里的科普文章也是这个路数：先说一个现象，再讲它是怎么被发现、怎么被验证的。精读时可以自己问自己 3 个问题：</p>
+    <p style="margin-bottom:6px;"><strong>① 年份当路标，一条时间线串到底</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">the 1920s、the 1950s、1967、the mid-1990s、2001、2011——这篇文章的骨架就是年份。每次读到一个年份，就问：这一年谁做了什么、结果怎样？细节题多半问「在哪一年谁做了什么」，回头找年份就对了。</p>
+    <p style="margin-bottom:6px;"><strong>② 看到 However / Amazingly，作者要转弯了</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">开头先说「一般人只和几个人联系」，然后 <em>However</em>, perhaps we are closer ... 转弯：其实我们离世界很近。<em>Amazingly</em> 也是在提醒你：下面的结果出乎意料（只要五到七个人）。转折词后面常是作者最想说的话。</p>
+    <p style="margin-bottom:6px;"><strong>③ 结尾的提问，是在邀请你代入</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">最后一句 <em>How might you be connected to the driver of the bus you regularly take ...?</em> 不是要你回答，而是让你想想自己：我和身边的人也是这样联系在一起的。科普文的结尾常常这样把话题拉回到读者身上，做「文章主旨」题的时候要留意。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">Research shows (that) ...</div><div class="writing-phrase-cn">研究表明……</div><div class="writing-phrase-src">原句：<em>Research shows the average person only has regular communication with between seven and fifteen people</em></div><div class="writing-phrase-use">作文套用：Research shows that <em>reading every day helps students learn English</em>. 作文里引出一个观点，用 Research shows 比 I think 更有说服力。</div></div><div class="writing-phrase"><div class="writing-phrase-en">A refers to B</div><div class="writing-phrase-cn">A 指的是 B</div><div class="writing-phrase-src">原句：<em>“Six Degrees of Separation” refers to the theory that ...</em></div><div class="writing-phrase-use">作文套用：“Digital native” <em>refers to</em> people who grew up with the Internet. 作文里解释一个词或现象时很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">no more than ...</div><div class="writing-phrase-cn">不超过……，至多……</div><div class="writing-phrase-src">原句：<em>through a chain of no more than five other people</em></div><div class="writing-phrase-use">作文套用：The meeting took <em>no more than</em> twenty minutes. 强调「才这么一点」的时候用，比 only 书面。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It was ... that ...</div><div class="writing-phrase-cn">正是……（强调句）</div><div class="writing-phrase-src">原句：<em>It was this research that inspired the phrase “Six Degrees of Separation”.</em></div><div class="writing-phrase-use">作文套用：It was <em>my teacher</em> that inspired me to love English. 想强调某个人或某件事时，把它夹在 It was ... that ... 中间。</div></div><div class="writing-phrase"><div class="writing-phrase-en">be based on ...</div><div class="writing-phrase-cn">以……为基础，根据……</div><div class="writing-phrase-src">原句：<em>the Oscar-winning film Babel is based on the concept of ...</em></div><div class="writing-phrase-use">作文套用：My advice is <em>based on my own experience</em>. 作文里说明建议或观点的依据，一句话就够。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., although they did not ...</div><div class="writing-phrase-cn">尽管他们不……</div><div class="writing-phrase-src">原句：<em>The lives of all the characters were closely connected, although they did not know each other ...</em></div><div class="writing-phrase-use">作文套用：We became friends, <em>although we lived far apart</em>. 先说结果，再用 although 补一个让人意外的事实，句子立刻有层次。</div></div><div class="writing-phrase"><div class="writing-phrase-en">This became known as ...</div><div class="writing-phrase-cn">这被称为……</div><div class="writing-phrase-src">原句：<em>This became known as the “Columbia Small-world Project”.</em></div><div class="writing-phrase-use">作文套用：This activity <em>became known as</em> “Reading Hour”. 介绍一个活动或现象的名字时用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">However</span><span class="conn-item">For example</span><span class="conn-item">Then</span><span class="conn-item">Soon</span><span class="conn-item">Most recently</span><span class="conn-item">Although</span><span class="conn-item">So</span><div class="conn-note">However 转折，For example 举例，Then / Soon 往下接着说，Most recently 说最近的一次，Although 先让一步。作文里把 but / and / also 换成它们</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Research shows the average person only has regular communication with between seven and fifteen people, and that most of our communication is in fact with five to ten people who are closest to us.",
+  "However, perhaps we are closer to the rest of the world than we think.",
+  "“Six Degrees of Separation” refers to the theory that any person on Earth can be connected to any other person through a chain of no more than five other people.",
+  "The concept was first talked about as long ago as the 1920s.",
+  "The Hungarian author Frigyes Karinthy published a book called Everything Is Different in 1929, in which he introduced the idea of friendship networks and his ideas influenced many of our early impressions of social networks.",
+  "In the 1950s, an attempt was made by two scientists to prove the theory mathematically; but after twenty years, they still had not had any success.",
+  "In 1967, an American sociologist called Stanley Milgram tried using a new method to test the theory, which he called the “small-world problem”.",
+  "He chose a random sample of people in the middle of America and asked them to send packages to a stranger in the state of Massachusetts.",
+  "The people sending the packages only knew the name, job and general location of the stranger.",
+  "Milgram told them to send the package to a person they knew personally who they thought might know the target stranger.",
+  "Once the parcel had been received by this person, he / she would send the parcel onto a contact of theirs until the parcel could be personally delivered to the correct person.",
+  "Amazingly, it only took between five and seven people to get the parcels delivered, and once released, the results were published in the bimonthly magazine Psychology Today.",
+  "It was this research that inspired the phrase “Six Degrees of Separation”.",
+  "In the last few decades, the theory and the phrase have appeared again.",
+  "Its name was used as the title of a play and then a film.",
+  "Then, more films and TV programmes based on the concept were made and broadcast.",
+  "For example, the Oscar-winning film Babel is based on the concept of “Six Degrees of Separation”.",
+  "The lives of all the characters were closely connected, although they did not know each other and lived thousands of miles apart.",
+  "The television series Lost also explored the idea of “Six Degrees of Separation”, as almost all the characters had randomly met each other, or had met someone the other characters knew, before they were all in the same plane crash.",
+  "In the mid-1990s, two college students in the United States invented a game.",
+  "The idea of the game was to link any actor to Kevin Bacon, a famous American actor and musician, through no more than six links.",
+  "Soon the game was being played in universities across the United States.",
+  "In 2001, Columbia University tried to recreate Milgram's experiment on the Internet.",
+  "This became known as the “Columbia Small-world Project”.",
+  "The experiment involved 24,163 email chains with 18 target people in 13 different countries.",
+  "The results confirmed that the average number of links in the chain was six.",
+  "Most recently, an experiment in 2011 at the University of Milan analysed the relationship between 721 million social media users and found that 92 percent were connected by only four stages, or five degrees of separation.",
+  "So, think about it for a minute: How might you be connected to the driver of the bus you regularly take or the person who delivers your parcels?"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X4U10L1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi4_x4u10l1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi4_x4u10l1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi4_x4u10l1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

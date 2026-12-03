@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必四 · Unit 11 · War Memories</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必四 · Unit 11 · War Memories</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第四册 · Unit 11 Conflict and Compromise · Lesson 3 · 阅读</div>
+  <div class="passage-subtitle">War Memories</div>
+
+  <div class="restaurant-name">Story A</div>
+  <div class="paragraph" id="para-a">
+    <span class="sentence" data-idx="0">Do Chuc is a 48-year-old <span class="tip" data-tip="Vietnamese|越南的，越南人｜Vietnam 是越南，加 -ese 就是「越南的/越南人」。Chinese、Japanese 也是同样的变法" data-pn="1">Vietnamese</span> farmer <span class="tip" data-tip="whose|他的（接在人后面插进来介绍）｜whose two daughters and aunt = 这个人的两个女儿和姑姑。whose 后面那一串，是在补充介绍这位农民遭遇了什么｜whose = 谁的，后面接名词">whose</span> two daughters and aunt <span class="tip" data-tip="were killed|被杀死｜kill 是杀死，be killed = 被杀。这里平实地讲述事实：战争中死去的平民｜kill 也能用在事故里：be killed in a car accident 死于车祸">were killed</span> by American soldiers in <span class="tip" data-tip="My Lai|美莱村，越南中部的一个村子｜越南战争期间（1968 年），这个村子的平民遭到美军袭击，是战争中很有名的一起事件" data-pn="1" data-level="超纲">My Lai</span> that day.</span>
+    <span class="sentence" data-idx="1">He and his family were eating breakfast when the American soldiers entered the village and <span class="tip" data-tip="ordered|命令｜order sb to do sth = 命令某人做某事。这里 ordered all civilians out of their homes = 命令所有平民从家里出来｜order 还有「点菜」「订购」的意思，高考两个义项都考">ordered</span> all <span class="tip" data-tip="civilians|平民，老百姓｜不是士兵、不在军队里的普通人。soldier 是士兵，civilian 就是和士兵相对的「普通市民」｜写和平话题的作文好用：protect civilians 保护平民" data-level="拓展">civilians</span> out of their homes.</span>
+    <span class="sentence complex" data-idx="2">Together with other villagers, they <span class="tip" data-tip="were marched|被赶着走｜march 本来是士兵列队「行军」，一步一步地走。be marched = 被人押着、赶着走，不是自己想走｜高考常见：march into / march along" data-level="选必">were marched</span> a few hundred metres into the village <span class="tip" data-tip="square|广场｜square 的本意是正方形。village square = 村里的小广场，大家聚集的空地｜Tiananmen Square 天安门广场">square</span> where they were told to sit.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">和谁一起 · 先跳过</span><span class="sb-ins">Together with other villagers,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">they were marched a few hundred metres into the village square</span> <span class="sb-chip sb-rest-chip">在广场上</span><span class="sb-rest">where they were told to sit.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>they were marched a few hundred metres into the village square</em><span class="arrow">→</span>他们被赶着走了几百米，到了村里广场</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where they were told to sit</em><span class="arrow">→</span>where 是在补充：到了广场，被叫坐下</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Together with other villagers</em><span class="arrow">→</span>是和其他村民一起</div></div></div><div class="sb-tip">💡 逗号前面一长串开头，常常是「和谁一起、什么时候、什么背景」。先找 they were ...，主干就出来了。</div></div>
+    <div class="analysis" id="analysis-2"><p>这句话开头 Together with other villagers 只是交代「和其他村民一起」，先跳过。主干是 they were marched a few hundred metres into the village square，他们被赶着走了几百米，走到村里的广场。</p><p>最后 where they were told to sit，是补充说明：在那个广场上，他们被告知坐下来。where 就是在说「广场」这个地方发生了什么。</p></div>
+    <span class="sentence" data-idx="3">“Still we had no reason to be afraid,” Chuc remembered.</span>
+    <span class="sentence" data-idx="4">“Everyone was <span class="tip" data-tip="calm|平静的，镇定的｜calm down 冷静下来。Everyone was calm = 大家都很平静，没人觉得会出事｜反义词：nervous 紧张的，panic 惊慌｜高考作文好用：stay calm 保持冷静" data-level="选必">calm</span>.</span>
+    <span class="sentence" data-idx="5">We'd seen it all before.”</span>
+    <span class="sentence" data-idx="6">Then he watched in surprise as the soldiers <span class="tip" data-tip="set up|架起，设置｜set 放置，up 往上——把东西立起来摆好。set up a machine gun = 架起一挺机枪｜set up 还能指建立：set up a company 创办公司，set up a tent 搭帐篷">set up</span> a <span class="tip" data-tip="machine gun|机关枪｜machine 机器，gun 枪。machine gun = 能连续不断开火的枪｜这里它是一个信号：气氛要变了">machine gun</span>.</span>
+    <span class="sentence" data-idx="7">The <span class="tip" data-tip="calm|平静的，镇定的｜calm down 冷静下来。Everyone was calm = 大家都很平静，没人觉得会出事｜反义词：nervous 紧张的，panic 惊慌｜高考作文好用：stay calm 保持冷静" data-level="选必">calm</span> ended and <span class="tip" data-tip="panic|恐慌，惊慌｜突然的、控制不住的害怕。panic 常和 calm 对着用：The calm ended and panic set in = 平静结束了，恐慌来了｜同一类：in a panic 惊慌失措，Don't panic! 别慌" data-level="拓展">panic</span> <span class="tip" data-tip="set in|开始（并持续）｜set in 说的是不好的东西「来了，而且住下了」，像 winter set in 冬天到了，panic set in 恐慌袭来｜set 是放下，in 是进来：落进来就待着不走">set in</span>.</span>
+    <span class="sentence" data-idx="8">The people began <span class="tip" data-tip="weeping|哭泣，流泪｜比 cry 更书面、更安静一点，多是伤心地流泪。weep 的过去式 wept｜课文里同类的词还有 sob（抽泣），都是「哭」的不同样子" data-level="拓展">weeping</span> and <span class="tip" data-tip="praying|祈祷｜pray 是向神或心里的希望祈求，pray for peace 祈祷和平｜prayer 祈祷（名词）" data-level="拓展">praying</span>.</span>
+    <span class="sentence" data-idx="9">One man showed his <span class="tip" data-tip="identification papers|身份证件｜identify 是「认出是谁」，identification 就是能证明「我是谁」的东西，常缩写 ID。papers 在这里指证件｜ID card 身份证。这个人拿出证件，想证明自己是普通村民" data-level="选必">identification papers</span> to a soldier, but the American <span class="tip" data-tip="simply|只是，就是（没多说什么）｜the American simply said, Sorry = 那个美国兵只说了一句「对不起」，没有别的反应｜simple 是简单的，simply 说的是「简单直接地，没多说什么」">simply</span> said, “Sorry.”</span>
+    <span class="sentence" data-idx="10">Then the <span class="tip" data-tip="shooting|射击，开枪｜shoot 是开枪射击，shooting = 开枪的事。Then the shooting started = 枪声响了｜shoot 的过去式 shot，课文后面 fired a shot 就是开了一枪" data-level="选必">shooting</span> started.</span>
+    <span class="sentence complex" data-idx="11">Chuc was <span class="tip" data-tip="wounded|受伤的（被武器伤到）｜wound 是伤口。wounded in the leg = 腿受了伤｜和 hurt 的区别：wounded 多指战斗、枪炮、刀等造成的伤；the wounded 是伤员｜同一家：wound 伤口 → wounded 受伤的">wounded</span> in the leg and almost <span class="tip" data-tip="unconscious|昏迷的，失去知觉的｜conscious 是「清醒的、有意识的」，前面加 un-（不）就反过来：不清醒。almost unconscious = 差不多昏过去了｜un- 表否定，和 unhappy、unable 一样" data-level="超纲">unconscious</span>, but he was covered by <span class="tip" data-tip="a pile of|一堆｜pile 是堆起来的一堆东西。a pile of books 一堆书，a pile of work 一堆工作｜pile up 堆积起来" data-level="超纲">a pile of</span> <span class="tip" data-tip="dead bodies|尸体｜dead 是死了的，body 是身体，dead bodies = 死去的人的身体。这里很平实地交代了他是怎么活下来的">dead bodies</span> and <span class="tip" data-tip="thus|因此，所以｜thus 是书面的「所以」，= so，常出现在文章里交代结果｜thus his life was saved = 就这样，他的命保住了｜同义：therefore，as a result" data-level="选必">thus</span>, his life was <span class="tip" data-tip="was saved|被救了，保住了｜save 是救。save his life = 救了他的命，was saved = 被救下来｜save 还有「节省」：save money，高考两个意思都常考">saved</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">坏情况</span><span class="sb-core">Chuc was wounded in the leg and almost unconscious,</span> <span class="sb-chip sb-core-chip">转折</span><span class="sb-core">but he was covered by a pile of dead bodies</span> <span class="sb-chip sb-rest-chip">结果</span><span class="sb-rest">and thus, his life was saved.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Chuc was wounded in the leg and almost unconscious</em><span class="arrow">→</span>他腿受伤，几乎昏迷</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but he was covered by a pile of dead bodies</em><span class="arrow">→</span>but 转折：但他被一堆尸体盖住了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and thus, his life was saved</em><span class="arrow">→</span>thus = so，结果：命保住了</div></div></div><div class="sb-tip">💡 看到 but 就停一下：前面是一种情况，后面常常反过来。thus 就是书面的 so，后面跟结果。</div></div>
+    <div class="analysis" id="analysis-11"><p>这句话里有一个 but，把意思分成两半。前半是坏消息：Chuc was wounded in the leg and almost unconscious，他腿受了伤，几乎昏过去。后半是转折：but he was covered by a pile of dead bodies，但他被一堆尸体盖住了。</p><p>最后 and thus 说的是结果：thus 就是「所以」，就这样他的命保住了。别被 thus 吓到，它就是书面的 so。</p></div>
+    <span class="sentence" data-idx="12">After waiting an hour, he <span class="tip" data-tip="fled|逃走，逃离｜flee 的过去式（不规则：flee - fled - fled）。fled the village = 逃出了村子｜后面常接地方：flee the country 逃离国家。课前词汇里的 fleeing homeland 就是「逃离家园」" data-level="超纲">fled</span> the village.</span>
+    <span class="sentence" data-idx="13">(<span class="tip" data-tip="Adapted from|改编自｜adapt 是「改一改让它适合」，adapted from 就是「根据……改写的」。书里的选文是把原书的一部分改写后选出来的｜adapt to 还有「适应」：adapt to new life" data-level="选必">Adapted from</span> My Lai 4 by Seymour Hersh)</span>
+    <div class="translation-inline">杜·楚是一位 48 岁的越南农民，那天他的两个女儿和姑姑在美莱村被美国士兵杀害。美国士兵进村时，他和家人正在吃早饭，士兵命令所有平民走出家门。他们和其他村民一起被押着走了几百米，来到村里的广场，被告知坐下。“我们还是没有理由害怕，”楚回忆道，“大家都很平静。这样的事我们以前见过。”然后他惊讶地看着士兵架起一挺机关枪。平静结束了，恐慌袭来。人们开始哭泣、祈祷。一个人把身份证件拿给一个士兵看，但那个美国兵只说了一句：“对不起。”接着，枪声响了。楚腿部受伤，几乎昏迷，但他被一堆尸体盖住，所以保住了性命。等了一个小时后，他逃出了村子。（改编自西摩·赫什的《美莱 4》）</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">和谁一起 · 先跳过</span><span class="sb-ins">Together with other villagers,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">they were marched a few hundred metres into the village square</span> <span class="sb-chip sb-rest-chip">在广场上</span><span class="sb-rest">where they were told to sit.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>they were marched a few hundred metres into the village square</em><span class="arrow">→</span>他们被赶着走了几百米，到了村里广场</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where they were told to sit</em><span class="arrow">→</span>where 是在补充：到了广场，被叫坐下</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Together with other villagers</em><span class="arrow">→</span>是和其他村民一起</div></div></div><div class="sb-tip">💡 逗号前面一长串开头，常常是「和谁一起、什么时候、什么背景」。先找 they were ...，主干就出来了。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">坏情况</span><span class="sb-core">Chuc was wounded in the leg and almost unconscious,</span> <span class="sb-chip sb-core-chip">转折</span><span class="sb-core">but he was covered by a pile of dead bodies</span> <span class="sb-chip sb-rest-chip">结果</span><span class="sb-rest">and thus, his life was saved.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Chuc was wounded in the leg and almost unconscious</em><span class="arrow">→</span>他腿受伤，几乎昏迷</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>but he was covered by a pile of dead bodies</em><span class="arrow">→</span>but 转折：但他被一堆尸体盖住了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and thus, his life was saved</em><span class="arrow">→</span>thus = so，结果：命保住了</div></div></div><div class="sb-tip">💡 看到 but 就停一下：前面是一种情况，后面常常反过来。thus 就是书面的 so，后面跟结果。</div></div>
+  </div>
+  <div class="restaurant-name">Story B</div>
+  <div class="paragraph" id="para-b1">
+    <span class="sentence" data-idx="14">We were on the <span class="tip" data-tip="frontier|边界，前线｜两方势力交界的地方。on the frontier = 在前线｜border 也是边界（国与国之间），frontier 这里更像「两军对峙的最前沿」" data-level="拓展">frontier</span> and on Christmas morning we <span class="tip" data-tip="stuck up|竖起，挂起｜stick up = 把东西贴上、竖起来。stuck 是 stick 的过去式（stick - stuck - stuck）。stuck up a board = 立起一块牌子｜stick 也有「粘」：stick a note on the door">stuck up</span> a <span class="tip" data-tip="board|牌子，板子｜blackboard 黑板的 board 就是它。这里是一块写着字的牌子，立起来给对面看">board</span> <span class="tip" data-tip="displaying|展示，显示｜display 是把东西摆出来让人看到。displaying A Merry Christmas = 上面写着「圣诞快乐」｜on display 展出中，display 也可以是名词：电脑的显示屏" data-level="拓展">displaying</span> “A Merry Christmas” on it.</span>
+    <span class="sentence" data-idx="15">The <span class="tip" data-tip="enemy|敌人，敌方｜战争中站在对面的一方。the enemy 常指整个敌方｜反义词 friend。同一类：war 战争，soldier 士兵">enemy</span> had <span class="tip" data-tip="stuck up|竖起，挂起｜stick up = 把东西贴上、竖起来。stuck 是 stick 的过去式（stick - stuck - stuck）。stuck up a board = 立起一块牌子｜stick 也有「粘」：stick a note on the door">stuck up</span> a <span class="tip" data-tip="similar|相似的，类似的｜similar 就是「差不多的」。a similar one = 一块类似的牌子｜be similar to sth 和……相似，similarity 相似之处。高考作文好用，表示对比时常写">similar</span> one.</span>
+    <span class="sentence complex" data-idx="16">Two of our men then threw their <span class="tip" data-tip="equipment|装备，设备｜士兵带在身上的东西，像枪、背包这些。threw their equipment off = 把身上的装备扔下来，表示「我们不打」｜equipment 不可数，不能说 equipments" data-level="选必">equipment</span> off and climbed out of the <span class="tip" data-tip="trench|战壕，沟｜士兵在地上挖出来躲避枪炮的长长的沟。第一次世界大战时，双方就是躲在两排战壕里对着打｜这里 climbed out of the trench = 爬出战壕" data-level="超纲">trench</span> with their hands above their heads as our <span class="tip" data-tip="representatives|代表｜represent 是「代表」，representative 就是代表别人出面的人。这里的两个人代表全体战友去和对方打招呼｜同一家：represent 代表 → representative 代表（人）→ representation（认识就好）" data-level="选必">representatives</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">Two of our men then threw their equipment off and climbed out of the trench</span> <span class="sb-chip sb-rest-chip">怎么出来的</span><span class="sb-rest">with their hands above their heads</span> <span class="sb-chip sb-rest-chip">身份</span><span class="sb-rest">as our representatives.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Two of our men then threw their equipment off and climbed out of the trench</em><span class="arrow">→</span>两个人扔下装备，爬出战壕</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>with their hands above their heads</em><span class="arrow">→</span>手举过头顶，表示没有恶意</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as our representatives</em><span class="arrow">→</span>as = 作为，他们是代表大家出去的</div></div></div><div class="sb-tip">💡 一句话里 and 连着两个动作，先把两个动作找出来；后面 with ...、as ... 都是补充。</div></div>
+    <div class="analysis" id="analysis-16"><p>主干是 Two of our men threw their equipment off and climbed out of the trench：两个人先把装备扔下，再爬出战壕。动作一个接一个，and 连着。</p><p>后面两块是补充：with their hands above their heads 说他们怎么爬出来的，手举过头顶；as our representatives 说他们的身份，是我们的代表。</p></div>
+    <span class="sentence" data-idx="17">Two of the Germans did the same.</span>
+    <span class="sentence" data-idx="18">They <span class="tip" data-tip="greeted|问候，打招呼｜greet = 见面时说你好、握手。They greeted each other = 他们互相打了招呼｜greeting 问候，greeting card 贺卡。高考常考 greet sb with a smile" data-level="拓展">greeted</span> each other and <span class="tip" data-tip="shook hands|握手｜shake 是摇，shake hands = 摇一摇手 = 握手。shook 是 shake 的过去式（shake - shook - shaken）｜shake hands with sb 和某人握手，注意 hands 要用复数">shook hands</span>.</span>
+    <span class="sentence" data-idx="19">Then we all got out of the <span class="tip" data-tip="trench|战壕，沟｜士兵在地上挖出来躲避枪炮的长长的沟。第一次世界大战时，双方就是躲在两排战壕里对着打｜这里 climbed out of the trench = 爬出战壕" data-level="超纲">trench</span>.</span>
+    <span class="sentence" data-idx="20">Bill (our <span class="tip" data-tip="officer|军官，官员｜带兵的人，比普通 soldier 职位高。Bill (our officer) = 我们的长官比尔｜police officer 警官，高考常见">officer</span>) tried to <span class="tip" data-tip="prevent|阻止，防止｜pre-（事先）+ vent（来），在事情来之前先挡住。try to prevent it = 想拦住这件事｜prevent sb from doing sth 阻止某人做某事（高考常考，from 不能丢）" data-level="选必">prevent</span> it but it was too late, so he and the other <span class="tip" data-tip="officer|军官，官员｜带兵的人，比普通 soldier 职位高。Bill (our officer) = 我们的长官比尔｜police officer 警官，高考常见">officers</span> climbed out, too.</span>
+    <span class="sentence" data-idx="21">We, and the Germans, walked through the <span class="tip" data-tip="mud|泥，泥巴｜下雨天路上踩出来的那种烂泥。walked through the mud = 蹚着泥走｜muddy 满是泥的（mud + -y）" data-level="拓展">mud</span> and met in the middle of <span class="tip" data-tip="no-man's land|无人地带｜两边战壕中间那一片空地，谁都不属于，叫 no-man's land（没有人的地）。平时没人敢走进去，这次双方却在这里见面了" data-pn="1">no-man's land</span>.</span>
+    <div class="translation-inline">我们当时在前线，圣诞节早晨，我们竖起一块牌子，上面写着“圣诞快乐”。敌人也竖起了一块类似的牌子。我们的两个人随后扔下装备，双手举过头顶，作为我们的代表爬出战壕。两个德国人也这样做了。他们互相打招呼、握了手。然后我们全都爬出了战壕。我们的军官比尔想阻止，但已经来不及了，于是他和其他军官也爬了出来。我们和德国人踩着泥地，在无人地带的中间碰了面。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">做了什么</span><span class="sb-core">Two of our men then threw their equipment off and climbed out of the trench</span> <span class="sb-chip sb-rest-chip">怎么出来的</span><span class="sb-rest">with their hands above their heads</span> <span class="sb-chip sb-rest-chip">身份</span><span class="sb-rest">as our representatives.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>Two of our men then threw their equipment off and climbed out of the trench</em><span class="arrow">→</span>两个人扔下装备，爬出战壕</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>with their hands above their heads</em><span class="arrow">→</span>手举过头顶，表示没有恶意</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>as our representatives</em><span class="arrow">→</span>as = 作为，他们是代表大家出去的</div></div></div><div class="sb-tip">💡 一句话里 and 连着两个动作，先把两个动作找出来；后面 with ...、as ... 都是补充。</div></div>
+  </div>
+  <div class="paragraph" id="para-b2">
+    <span class="sentence" data-idx="22">We spent all day with one another.</span>
+    <span class="sentence" data-idx="23">Some of them could speak English.</span>
+    <span class="sentence" data-idx="24"><span class="tip" data-tip="By the look of them|看他们的样子｜look 在这里是名词「样子」。by the look of sth = 从样子判断。by the look of the sky 看天色（像要下雨）｜说出你是靠什么「看」出来的">By the look of them</span>, their <span class="tip" data-tip="trench|战壕，沟｜士兵在地上挖出来躲避枪炮的长长的沟。第一次世界大战时，双方就是躲在两排战壕里对着打｜这里 climbed out of the trench = 爬出战壕" data-level="超纲">trenches</span> were in as bad a <span class="tip" data-tip="state|状态，情况｜in a bad state = 状态很糟。their trenches were in as bad a state as our own = 他们的战壕和我们的一样糟｜state 还有「国家」「州」，这里是「状态」。in good state 状态好">state</span> as our own.</span>
+    <span class="sentence complex" data-idx="25">One of their men, speaking in English, said that he had worked in England for some years and that he was <span class="tip" data-tip="fed up|受够了，厌烦透了｜fed 是 feed（喂）的过去分词，被喂得太饱，喂到「吃不下」，所以是「腻了」。fed up with sth = 对某事烦透了｜fed up to the neck = 喂到脖子这儿了，意思是烦得不能再烦｜高考口语常见">fed up</span> to the neck with this war and would be glad when it was over.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁说</span><span class="sb-core">One of their men,</span> <span class="sb-chip sb-ins-chip">怎么说 · 先跳过</span><span class="sb-ins">speaking in English,</span> <span class="sb-chip sb-core-chip">说了</span><span class="sb-core">said</span> <span class="sb-chip sb-rest-chip">第一件事</span><span class="sb-rest">that he had worked in England for some years</span> <span class="sb-chip sb-rest-chip">第二件事</span><span class="sb-rest">and that he was fed up to the neck with this war and would be glad when it was over.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>One of their men ... said</em><span class="arrow">→</span>他们中的一个人说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that he had worked in England for some years</em><span class="arrow">→</span>第一件：他在英国工作过几年</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and that he was fed up to the neck with this war and would be glad when it was over</em><span class="arrow">→</span>第二件：他受够了战争，战争结束会很高兴</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>speaking in English</em><span class="arrow">→</span>回头看：他是用英语说的</div></div></div><div class="sb-tip">💡 said 后面的 that 就像一个大箩筐，里面装他说的话。看到 and that，说明又装了一件。</div></div>
+    <div class="analysis" id="analysis-25"><p>这句话很长，但骨架是：One of their men said that ... and that ...。他说了两件事，都用 that 开头，用 and 连起来。</p><p>第一件：他在英国工作过几年。第二件：他对这场战争烦透了（fed up to the neck），要是战争结束他会很高兴。中间 speaking in English 是顺便交代他用英语在说话，可以先跳过。</p></div>
+    <span class="sentence" data-idx="26">We told him he wasn't the only one who was <span class="tip" data-tip="fed up|受够了，厌烦透了｜fed 是 feed（喂）的过去分词，被喂得太饱，喂到「吃不下」，所以是「腻了」。fed up with sth = 对某事烦透了｜fed up to the neck = 喂到脖子这儿了，意思是烦得不能再烦｜高考口语常见">fed up</span> with it.</span>
+    <span class="sentence" data-idx="27">The German <span class="tip" data-tip="officer|军官，官员｜带兵的人，比普通 soldier 职位高。Bill (our officer) = 我们的长官比尔｜police officer 警官，高考常见">officer</span> asked Bill if we would like some beer and they brought it over to us.</span>
+    <span class="sentence" data-idx="28">Bill <span class="tip" data-tip="distributed|分发，分配｜dis-（分开）+ tribute，把东西一份一份分出去。distribute the beer among us = 把啤酒分给我们大家｜among 是「在三者以上之间」。distribute sth to sb 把……分给某人" data-level="拓展">distributed</span> the beer <span class="tip" data-tip="among|在（三个以上的人或物）之间｜among us = 在我们这群人中间。和 between 的区别：between 用于两者之间，among 用于三者或更多｜among the students 在学生中">among</span> us and we <span class="tip" data-tip="consumed|吃掉，喝掉，消耗｜这里是书面的「喝了」。we consumed a lot = 我们喝了很多｜consume 还指消耗：consume energy 耗能，consumer 消费者（高考常考）" data-level="拓展">consumed</span> a lot.</span>
+    <span class="sentence" data-idx="29">The <span class="tip" data-tip="officer|军官，官员｜带兵的人，比普通 soldier 职位高。Bill (our officer) = 我们的长官比尔｜police officer 警官，高考常见">officers</span> came to <span class="tip" data-tip="an understanding|默契，达成共识｜understand 是明白。come to an understanding = 双方彼此明白、达成一致，不一定写成条文｜这里是双方军官心里说好了：今天先不打">an understanding</span> that we would <span class="tip" data-tip="celebrate|庆祝｜celebrate Christmas 过圣诞节。celebrate the Spring Festival 过春节｜celebration 庆祝（名词）。高考作文常用来写节日话题">celebrate</span> Christmas in <span class="tip" data-tip="temporary|暂时的，临时的｜只管一阵子，不长久。temporary peace = 暂时的和平｜反义词：permanent 永久的。短期工作叫 temporary job" data-level="拓展">temporary</span> <span class="tip" data-tip="peace|和平，平静｜战争的反面。in peace 平静地；world peace 世界和平。这个词在前面「Activate and share」里就出现了｜peaceful 和平的，同一家：peace → peaceful">peace</span> until midnight.</span>
+    <div class="translation-inline">我们和德国人在一起待了一整天。他们中有些人会说英语。从他们的样子看，他们的战壕和我们的一样糟。他们中有个人用英语说，他曾在英国工作过几年，对这场战争烦透了，要是战争结束他会很高兴。我们告诉他，烦透了这场战争的不止他一个。德国军官问比尔我们想不想喝点啤酒，他们就把啤酒拿了过来。比尔把啤酒分给我们大家，我们喝了很多。军官们达成了一个默契：我们在暂时的和平中过圣诞节，一直到午夜。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">谁说</span><span class="sb-core">One of their men,</span> <span class="sb-chip sb-ins-chip">怎么说 · 先跳过</span><span class="sb-ins">speaking in English,</span> <span class="sb-chip sb-core-chip">说了</span><span class="sb-core">said</span> <span class="sb-chip sb-rest-chip">第一件事</span><span class="sb-rest">that he had worked in England for some years</span> <span class="sb-chip sb-rest-chip">第二件事</span><span class="sb-rest">and that he was fed up to the neck with this war and would be glad when it was over.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>One of their men ... said</em><span class="arrow">→</span>他们中的一个人说</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that he had worked in England for some years</em><span class="arrow">→</span>第一件：他在英国工作过几年</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>and that he was fed up to the neck with this war and would be glad when it was over</em><span class="arrow">→</span>第二件：他受够了战争，战争结束会很高兴</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>speaking in English</em><span class="arrow">→</span>回头看：他是用英语说的</div></div></div><div class="sb-tip">💡 said 后面的 that 就像一个大箩筐，里面装他说的话。看到 and that，说明又装了一件。</div></div>
+  </div>
+  <div class="paragraph" id="para-b3">
+    <span class="sentence" data-idx="30">Just before midnight, we all decided not to start <span class="tip" data-tip="firing|开火，开枪｜fire 作动词是「开枪、开炮」，start firing = 开始开火。fire 也是「火」和「解雇」，这里是开火｜fire a shot 开一枪">firing</span> before they did.</span>
+    <span class="sentence complex" data-idx="31">We'd formed <span class="tip" data-tip="bond|纽带，联系｜把人连在一起的东西，像一条看不见的绳子。form a bond = 建立起感情联系｜a bond between friends 朋友之间的情谊。作文里写友谊、亲情好用" data-level="拓展">a bond</span> and during the whole of <span class="tip" data-tip="Boxing Day|节礼日，12 月 26 日｜英国等国家圣诞节后的第二天，是公共假日。和拳击没关系｜这里指圣诞节的第二天，士兵们没有开战" data-pn="1" data-level="选必">Boxing Day</span>, we never <span class="tip" data-tip="fired a shot|开了一枪｜fire a shot = 开一枪。never fired a shot = 一枪都没开｜这一天双方都没有开火" data-level="选必">fired a shot</span> and they the same; each side seemed to be waiting for the other to <span class="tip" data-tip="set the ball rolling|让事情开始，带个头｜让一个球滚起来，后面就自然会动了。set the ball rolling = 先开个头，把事情启动｜这里说的是：双方都在等对面先开火，没人想当第一个｜作文里：to set the ball rolling 首先" data-level="选必">set the ball rolling</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">没有开火</span><span class="sb-core">We'd formed a bond and during the whole of Boxing Day, we never fired a shot</span> <span class="sb-chip sb-ins-chip">对面也一样</span><span class="sb-ins">and they the same;</span> <span class="sb-chip sb-core-chip">都在等</span><span class="sb-core">each side seemed to be waiting for the other</span> <span class="sb-chip sb-rest-chip">等什么</span><span class="sb-rest">to set the ball rolling.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>We'd formed a bond ... we never fired a shot</em><span class="arrow">→</span>先读前半：我们建立了联系，一整天没开枪</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and they the same</em><span class="arrow">→</span>他们也一样，省掉了重复的话</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>each side seemed to be waiting for the other</em><span class="arrow">→</span>分号后：双方好像都在等对方</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>to set the ball rolling</em><span class="arrow">→</span>等什么：等对方先开头</div></div></div><div class="sb-tip">💡 分号 ; 就像句号，后面是新的一整句。they the same 省掉了重复的动词，意思是「他们也一样」。</div></div>
+    <div class="analysis" id="analysis-31"><p>这句话分号前后各是一整句。分号前：We'd formed a bond and ... we never fired a shot，我们建立了联系，整整一天一枪没开。and they the same 的意思是「他们也一样」，省掉了重复的 never fired a shot。</p><p>分号后：each side seemed to be waiting for the other to set the ball rolling，双方好像都在等对面先动手。set the ball rolling 就是「带个头」。</p></div>
+    <span class="sentence" data-idx="32">One of their men <span class="tip" data-tip="shouted across|隔着喊话｜shout 是大声喊，across 是「穿过中间」。shouted across in English = 隔着中间的空地用英语喊过来｜shout at sb 对某人吼，shout to sb 对某人喊（让他听到）">shouted across</span> in English and asked how we had enjoyed the beer.</span>
+    <span class="sentence" data-idx="33">We <span class="tip" data-tip="replied|回答，回复｜reply 是对别人的话作出回应，= answer，但更正式。We replied that... = 我们回答说……｜reply to sb / sth 回复。reply 的过去式 replied（y 变 ied）">replied</span> that we were very <span class="tip" data-tip="grateful|感激的｜心里很感谢别人的好意。We were very grateful = 我们非常感谢｜be grateful to sb for sth 为某事感谢某人（高考作文书信常用）。和 thankful 差不多｜同一家：grateful → gratitude 感激（认识就好）" data-level="拓展">grateful</span> and spent the whole day chatting with them.</span>
+    <span class="sentence" data-idx="34">That evening we <span class="tip" data-tip="were replaced|被替换了，被换下｜place 是位置，re-（再）+ place，把原来的人换掉，放别人进来。be replaced by sb = 被某人接替｜replace A with B 用 B 换掉 A。高考常考">were replaced</span> by other soldiers.</span>
+    <span class="sentence" data-idx="35">(<span class="tip" data-tip="Adapted from|改编自｜adapt 是「改一改让它适合」，adapted from 就是「根据……改写的」。书里的选文是把原书的一部分改写后选出来的｜adapt to 还有「适应」：adapt to new life" data-level="选必">Adapted from</span> Old Soldiers Never Die by Frank Richards)</span>
+    <div class="translation-inline">就在午夜前，我们都决定不先开火。我们已经建立了联系，整个节礼日我们一枪没开，他们也一样；双方好像都在等对方先开头。他们中有个人隔着空地用英语喊过来，问我们啤酒喝得怎么样。我们回答说非常感激，并且和他们聊了一整天。那天傍晚，我们被其他士兵换了下来。（改编自弗兰克·理查兹的《老兵不死》）</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">没有开火</span><span class="sb-core">We'd formed a bond and during the whole of Boxing Day, we never fired a shot</span> <span class="sb-chip sb-ins-chip">对面也一样</span><span class="sb-ins">and they the same;</span> <span class="sb-chip sb-core-chip">都在等</span><span class="sb-core">each side seemed to be waiting for the other</span> <span class="sb-chip sb-rest-chip">等什么</span><span class="sb-rest">to set the ball rolling.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>We'd formed a bond ... we never fired a shot</em><span class="arrow">→</span>先读前半：我们建立了联系，一整天没开枪</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and they the same</em><span class="arrow">→</span>他们也一样，省掉了重复的话</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>each side seemed to be waiting for the other</em><span class="arrow">→</span>分号后：双方好像都在等对方</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>to set the ball rolling</em><span class="arrow">→</span>等什么：等对方先开头</div></div></div><div class="sb-tip">💡 分号 ; 就像句号，后面是新的一整句。they the same 省掉了重复的动词，意思是「他们也一样」。</div></div>
+  </div>
+  <div class="restaurant-name">Story C</div>
+  <div class="paragraph" id="para-c">
+    <span class="sentence" data-idx="36">I got a phone call from the <span class="tip" data-tip="chief nurse|护士长｜chief 是「主要的、最高的」，chief nurse = 护士里管事的头儿。chief 还可以是名词「首领」｜同一类：chief editor 主编" data-level="选必">chief nurse</span>, saying, “You've got a <span class="tip" data-tip="patient|病人，伤员｜在医院里被照顾的人。这里的 patient 是名词，不是「有耐心的」｜patient 作形容词才是「耐心的」：be patient with sb 对某人有耐心">patient</span> there who is going to get an <span class="tip" data-tip="award|奖，奖励｜get an award 得奖。award 可以是奖状、奖章、奖品｜高考常考：win an award，give sb an award" data-level="选必">award</span>. Make sure that the <span class="tip" data-tip="ward|病房｜医院里很多病人住的大房间。clean up the ward = 把病房收拾干净｜hospital 医院，ward 是医院里的一个区域" data-level="拓展">ward</span> looks good.”</span>
+    <span class="sentence" data-idx="37">This really <span class="tip" data-tip="turned me off|让我反感，让我没了兴趣｜turn off 本来是关掉开关。turn sb off = 把某人的兴趣「关掉」，让人很烦｜口语说法。This really turned me off to begin with = 一开始我就觉得很反感">turned me off</span> to begin with, “Let's clean up the <span class="tip" data-tip="ward|病房｜医院里很多病人住的大房间。clean up the ward = 把病房收拾干净｜hospital 医院，ward 是医院里的一个区域" data-level="拓展">ward</span> because we've got <span class="tip" data-tip="VIPs|重要人物，贵宾｜VIP = very important person，非常重要的人。就是要特别接待的客人｜VIPs 是复数。VIP card 贵宾卡，VIP room 贵宾室" data-level="超纲">VIPs</span> coming in.”</span>
+    <span class="sentence" data-idx="38">Well, the <span class="tip" data-tip="VIPs|重要人物，贵宾｜VIP = very important person，非常重要的人。就是要特别接待的客人｜VIPs 是复数。VIP card 贵宾卡，VIP room 贵宾室" data-level="超纲">VIPs</span> <span class="tip" data-tip="happened to be|刚好是，碰巧是｜happen to be = 碰巧是。the VIPs happened to be a general and ... = 那些贵宾碰巧是一位将军和……｜happen to do sth 碰巧做某事，高考常考">happened to be</span> a <span class="tip" data-tip="general|将军｜军队里职位很高的军官，比 officer 高得多。这里 a general 是一位将军｜general 还有「一般的」意思，高考也常考：in general 总的来说">general</span> and a group of about <span class="tip" data-tip="a dozen|一打，十二个｜a dozen eggs 十二个鸡蛋。about a dozen people = 大约十来个人｜dozens of 几十个（很多）" data-level="拓展">a dozen</span> people.</span>
+    <span class="sentence" data-idx="39">It was this patient's second <span class="tip" data-tip="visit|来访，探望，这里指伤员第二次来医院｜second visit to us = 第二次来我们这儿｜visit 也可以是动词：visit a friend">visit</span> to us and this time he'd had both his legs <span class="tip" data-tip="blown off|被炸掉｜blow 是吹，blow off = 吹走、炸飞。had both his legs blown off = 两条腿都被炸没了｜这里讲的是战争给人留下的严重伤害，读的时候别被字面吓到，意思是：他失去了双腿">blown off</span> — he was all of about 20 years old.</span>
+    <span class="sentence" data-idx="40">When he was waking up after the <span class="tip" data-tip="surgeon|外科医生，做手术的医生｜surgery 是手术，surgeon 是动手术的人｜同一家：surgery 手术 → surgeon 外科医生。高考阅读常见" data-level="拓展">surgeon</span> had finished, he <span class="tip" data-tip="whispered|小声说，低声说｜whisper 是压低声音，只让身边的人听到。比 say 更轻｜和 shout（喊）是反的。这个伤员刚醒，没有力气，所以是 whisper" data-level="拓展">whispered</span>, “Don't you remember me, <span class="tip" data-tip="ma'am|夫人，女士（称呼）｜ma'am 是 madam 的口语缩写，士兵称呼女性长官或年纪大的女士，很客气｜男的对应 sir，下面他也叫将军 sir">ma'am</span>?”</span>
+    <span class="sentence" data-idx="41">I said, “Oh yeah!”</span>
+    <span class="sentence" data-idx="42">But really I didn't because there were so many of them.</span>
+    <span class="sentence" data-idx="43">The <span class="tip" data-tip="general|将军｜军队里职位很高的军官，比 officer 高得多。这里 a general 是一位将军｜general 还有「一般的」意思，高考也常考：in general 总的来说">general</span> was coming to give him the <span class="tip" data-tip="award|奖，奖励｜get an award 得奖。award 可以是奖状、奖章、奖品｜高考常考：win an award，give sb an award" data-level="选必">award</span> because he <span class="tip" data-tip="happened to be|刚好是，碰巧是｜happen to be = 碰巧是。the VIPs happened to be a general and ... = 那些贵宾碰巧是一位将军和……｜happen to do sth 碰巧做某事，高考常考">happened to be</span> number 20,000 to come through this hospital.</span>
+    <span class="sentence" data-idx="44">They had this little <span class="tip" data-tip="ceremony|仪式｜有流程的正式场合，像颁奖典礼、毕业典礼。a little ceremony = 一个简短的小仪式｜graduation ceremony 毕业典礼，opening ceremony 开幕式" data-level="超纲">ceremony</span>, where they <span class="tip" data-tip="presented him with|把……颁发给他｜present sb with sth = 把某物正式送给某人。presented him with a Purple Heart and a watch = 给他颁了一枚紫心勋章和一块手表｜present 还有「礼物」「现在」「出席」的意思，要看句子">presented him with</span> a <span class="tip" data-tip="Purple Heart|紫心勋章｜美国军队颁给在战斗中受伤或牺牲的军人的一种荣誉奖章｜purple 是紫色，heart 是心，因为那枚勋章是紫色、心形" data-pn="1">Purple Heart</span> and a watch.</span>
+    <span class="sentence complex" data-idx="45">As the <span class="tip" data-tip="general|将军｜军队里职位很高的军官，比 officer 高得多。这里 a general 是一位将军｜general 还有「一般的」意思，高考也常考：in general 总的来说">general</span> <span class="tip" data-tip="handed|递给，交给｜hand 是手，用手递过去。hand sb sth = 把某物递给某人。hand in 上交，hand out 分发｜这里是将军亲手把手表交到他手里">handed</span> him the watch, “from the army, to show our <span class="tip" data-tip="appreciation|感谢，感激｜appreciate 是感激、欣赏，appreciation 是它的名词。to show our appreciation = 来表示我们的谢意｜I really appreciate your help. 非常感谢你的帮助（书信常用）｜同一家：appreciate → appreciation，appreciative（认识就好）" data-level="拓展">appreciation</span>,” the <span class="tip" data-tip="kid|孩子，小伙子｜口语里指年纪轻的人。这个伤员才二十岁左右，护士就叫他 the kid｜kid 也可以说「开玩笑」：Are you kidding? 你开玩笑吧？">kid</span> <span class="tip" data-tip="more or less|差不多，几乎｜more 更多，less 更少，合起来就是「大致上」。more or less threw the watch back = 差不多是把手表扔了回去｜同义：almost，about">more or less</span> threw the watch back at him.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">As the general handed him the watch, “from the army, to show our appreciation,”</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">the kid more or less threw the watch back at him.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the kid more or less threw the watch back at him</em><span class="arrow">→</span>年轻人差不多是把手表扔了回去</div></div><div class="sb-step"><span class="sb-step-n">2</span><div>回头看开头：<em>As the general handed him the watch</em><span class="arrow">→</span>就在将军把手表递给他的时候</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>“from the army, to show our appreciation,”</em><span class="arrow">→</span>引号里是将军说的话：代表军队表示感谢</div></div></div><div class="sb-tip">💡 As 开头的一段，是在交代「就在这时」，先跳过，找逗号后面的主语和动作。引号里的话是别人说的，读的时候可以当成插进来的一句。</div></div>
+    <div class="analysis" id="analysis-45"><p>开头 As the general handed him the watch 是交代背景：将军把手表递给他的时候。引号里那句 from the army, to show our appreciation 是将军当时说的话，也可以先跳过。</p><p>主干在最后：the kid more or less threw the watch back at him，那个年轻人差不多是把手表扔回给他。读到逗号之后才是主语 the kid。</p></div>
+    <span class="sentence" data-idx="46">He said something like, “I can't <span class="tip" data-tip="accept|接受｜accept a gift 收下礼物，accept an invitation 接受邀请。I cannot accept this = 这个我不能收｜反义词 refuse 拒绝。高考常考">accept</span> this, sir; it's not going to help me walk.”</span>
+    <span class="sentence" data-idx="47">After this little <span class="tip" data-tip="incident|事件，小插曲｜指发生的一件事，常指有点意外的事。this little incident = 刚才这个小插曲｜accident 是事故，incident 是比较小的、突发的事" data-level="拓展">incident</span>, I went over and <span class="tip" data-tip="took him in my arms|把他抱在怀里｜arm 是手臂，take sb in your arms = 用双臂把某人抱住。这里是护士给他一个拥抱｜take 的这个用法常见：take a child in your arms 把孩子抱起来">took him in my arms</span>.</span>
+    <span class="sentence" data-idx="48">If I remember <span class="tip" data-tip="correctly|正确地，没记错的话｜correct 是正确的，correctly 是它的副词。If I remember correctly = 如果我没记错的话，说话时对自己的记忆没把握｜口语里常用，用来引出回忆">correctly</span>, I started <span class="tip" data-tip="sobbing|抽泣，哽咽着哭｜sob 是一边哭一边抽气，一抽一抽的那种，比 cry 更伤心、更压抑｜sob 和 cry 都是「哭」，课后练习里常放在一起比较" data-level="超纲">sobbing</span> and I think he was <span class="tip" data-tip="crying|哭｜cry 是最常用的「哭」。he was crying, too = 他也在哭｜cry 还有「喊」的意思，cry for help 呼救。同一类：weep、sob">crying</span>, too.</span>
+    <span class="sentence" data-idx="49">I really <span class="tip" data-tip="admired|钦佩，佩服｜admire sb for sth = 因某事而佩服某人。I admired him for that = 我为这件事佩服他｜admiration 钦佩（名词）。作文里写偶像、榜样好用：I admire her for her courage." data-level="选必">admired</span> him for that.</span>
+    <span class="sentence" data-idx="50">That was the only time I let somebody see what I felt.</span>
+    <span class="sentence complex" data-idx="51"><span class="tip" data-tip="It took a lot|很不容易，要很大勇气｜take 在这里是「需要」：It took a lot for him to do that = 他做这件事需要很大的勇气和力气｜It takes courage to do sth. 做某事需要勇气（作文里夸别人好用）">It took a lot</span> for him to do that, and it <span class="tip" data-tip="sort of|有点，在某种程度上｜sort of = kind of，口语里让话没那么绝对。it sort of said... = 它多少说出了……｜口语里常见，作文里别用" data-level="选必">sort of</span> said what this war <span class="tip" data-tip="was all about|说的就是，关键在于｜what this war was all about = 这场战争到底是怎么一回事｜be all about sth = 全都是关于某事的，口语里很常用" data-level="超纲">was all about</span> to me.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">不容易</span><span class="sb-core">It took a lot for him to do that,</span> <span class="sb-chip sb-core-chip">也说出了</span><span class="sb-core">and it sort of said</span> <span class="sb-chip sb-rest-chip">说出什么</span><span class="sb-rest">what this war was all about to me.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It took a lot for him to do that</em><span class="arrow">→</span>他做那件事很不容易</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and it sort of said</em><span class="arrow">→</span>and 后面又一句：它多少说出了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>what this war was all about to me</em><span class="arrow">→</span>说出了什么：这场战争对我来说到底是怎么回事</div></div></div><div class="sb-tip">💡 It took a lot for sb to do sth：It 先占位，真正的内容是 to do 后面。意思是「某人做这件事要费很大劲」。</div></div>
+    <div class="analysis" id="analysis-51"><p>这句话 It 先占位，真正的内容是后面 for him to do that：他做那件事。It took a lot = 需要花很大的力气、勇气。意思是：他那样做很不容易。</p><p>and 后面第二半：it sort of said what this war was all about to me，对我来说，它多少说出了这场战争到底是怎么回事。what 开头的这一串，装的是「说了什么」。</p></div>
+    <span class="sentence" data-idx="52">(<span class="tip" data-tip="Adapted from|改编自｜adapt 是「改一改让它适合」，adapted from 就是「根据……改写的」。书里的选文是把原书的一部分改写后选出来的｜adapt to 还有「适应」：adapt to new life" data-level="选必">Adapted from</span> A Piece of My Heart by Keith Walker)</span>
+    <div class="translation-inline">我接到护士长的电话，她说：“你那儿有位伤员要领奖，要让病房看上去整洁点。”这一开始真让我反感：“因为有重要客人要来，所以要把病房打扫干净。”结果，来的客人是一位将军和大约十几个人。这是这位伤员第二次来我们这里，而这一次，他的两条腿都被炸没了——他才二十岁左右。外科医生做完手术，他醒过来时，小声说：“您不记得我了吗，女士？”我说：“哦，记得！”但其实我不记得，因为来的人太多了。将军来给他颁奖，是因为他正好是从这家医院走过的第两万名伤员。他们举行了一个小小的仪式，给他颁发了一枚紫心勋章和一块手表。将军把手表递给他，说“这是军队的一点心意，表示感谢”，那个年轻人差不多是把手表扔了回去。他说了类似这样的话：“长官，这个我不能收，它帮不了我走路。”这个小插曲之后，我走过去把他抱在怀里。如果我没记错的话，我抽泣起来，我想他也哭了。我真的为此佩服他。那是我唯一一次让别人看到我心里的感受。他那样做很不容易，在我看来，这多少说出了这场战争到底是怎么回事。（改编自基思·沃克的《我的一片心》）</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">As the general handed him the watch, “from the army, to show our appreciation,”</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">the kid more or less threw the watch back at him.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the kid more or less threw the watch back at him</em><span class="arrow">→</span>年轻人差不多是把手表扔了回去</div></div><div class="sb-step"><span class="sb-step-n">2</span><div>回头看开头：<em>As the general handed him the watch</em><span class="arrow">→</span>就在将军把手表递给他的时候</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>“from the army, to show our appreciation,”</em><span class="arrow">→</span>引号里是将军说的话：代表军队表示感谢</div></div></div><div class="sb-tip">💡 As 开头的一段，是在交代「就在这时」，先跳过，找逗号后面的主语和动作。引号里的话是别人说的，读的时候可以当成插进来的一句。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">不容易</span><span class="sb-core">It took a lot for him to do that,</span> <span class="sb-chip sb-core-chip">也说出了</span><span class="sb-core">and it sort of said</span> <span class="sb-chip sb-rest-chip">说出什么</span><span class="sb-rest">what this war was all about to me.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It took a lot for him to do that</em><span class="arrow">→</span>他做那件事很不容易</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and it sort of said</em><span class="arrow">→</span>and 后面又一句：它多少说出了</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>what this war was all about to me</em><span class="arrow">→</span>说出了什么：这场战争对我来说到底是怎么回事</div></div></div><div class="sb-tip">💡 It took a lot for sb to do sth：It 先占位，真正的内容是 to do 后面。意思是「某人做这件事要费很大劲」。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（52个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="whose" onclick="vocabClick(this.dataset.w)">whose</span>
+          <span class="vocab-meaning">他的（接在人后面插进来介绍）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">whose two daughters and aunt = 这个人的两个女儿和姑姑。whose 后面那一串，是在补充介绍这位农民遭遇了什么<br>whose = 谁的，后面接名词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ordered" onclick="vocabClick(this.dataset.w)">ordered</span>
+          <span class="vocab-meaning">命令</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">order sb to do sth = 命令某人做某事。这里 ordered all civilians out of their homes = 命令所有平民从家里出来<br>order 还有「点菜」「订购」的意思，高考两个义项都考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="square" onclick="vocabClick(this.dataset.w)">square</span>
+          <span class="vocab-meaning">广场</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">square 的本意是正方形。village square = 村里的小广场，大家聚集的空地<br>Tiananmen Square 天安门广场</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="simply" onclick="vocabClick(this.dataset.w)">simply</span>
+          <span class="vocab-meaning">只是，就是（没多说什么）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">the American simply said, Sorry = 那个美国兵只说了一句「对不起」，没有别的反应<br>simple 是简单的，simply 说的是「简单直接地，没多说什么」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="wounded" onclick="vocabClick(this.dataset.w)">wounded</span>
+          <span class="vocab-meaning">受伤的（被武器伤到）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">wound 是伤口。wounded in the leg = 腿受了伤<br>和 hurt 的区别：wounded 多指战斗、枪炮、刀等造成的伤；the wounded 是伤员<br>同一家：wound 伤口 → wounded 受伤的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="board" onclick="vocabClick(this.dataset.w)">board</span>
+          <span class="vocab-meaning">牌子，板子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">blackboard 黑板的 board 就是它。这里是一块写着字的牌子，立起来给对面看</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="enemy" onclick="vocabClick(this.dataset.w)">enemy</span>
+          <span class="vocab-meaning">敌人，敌方</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">战争中站在对面的一方。the enemy 常指整个敌方<br>反义词 friend。同一类：war 战争，soldier 士兵</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="similar" onclick="vocabClick(this.dataset.w)">similar</span>
+          <span class="vocab-meaning">相似的，类似的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">similar 就是「差不多的」。a similar one = 一块类似的牌子<br>be similar to sth 和……相似，similarity 相似之处。高考作文好用，表示对比时常写</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="officer" onclick="vocabClick(this.dataset.w)">officer</span>
+          <span class="vocab-meaning">军官，官员</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">带兵的人，比普通 soldier 职位高。Bill (our officer) = 我们的长官比尔<br>police officer 警官，高考常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="state" onclick="vocabClick(this.dataset.w)">state</span>
+          <span class="vocab-meaning">状态，情况</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">in a bad state = 状态很糟。their trenches were in as bad a state as our own = 他们的战壕和我们的一样糟<br>state 还有「国家」「州」，这里是「状态」。in good state 状态好</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="among" onclick="vocabClick(this.dataset.w)">among</span>
+          <span class="vocab-meaning">在（三个以上的人或物）之间</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">among us = 在我们这群人中间。和 between 的区别：between 用于两者之间，among 用于三者或更多<br>among the students 在学生中</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="celebrate" onclick="vocabClick(this.dataset.w)">celebrate</span>
+          <span class="vocab-meaning">庆祝</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">celebrate Christmas 过圣诞节。celebrate the Spring Festival 过春节<br>celebration 庆祝（名词）。高考作文常用来写节日话题</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="peace" onclick="vocabClick(this.dataset.w)">peace</span>
+          <span class="vocab-meaning">和平，平静</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">战争的反面。in peace 平静地；world peace 世界和平。这个词在前面「Activate and share」里就出现了<br>peaceful 和平的，同一家：peace → peaceful</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="firing" onclick="vocabClick(this.dataset.w)">firing</span>
+          <span class="vocab-meaning">开火，开枪</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">fire 作动词是「开枪、开炮」，start firing = 开始开火。fire 也是「火」和「解雇」，这里是开火<br>fire a shot 开一枪</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="replied" onclick="vocabClick(this.dataset.w)">replied</span>
+          <span class="vocab-meaning">回答，回复</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">reply 是对别人的话作出回应，= answer，但更正式。We replied that... = 我们回答说……<br>reply to sb / sth 回复。reply 的过去式 replied（y 变 ied）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="patient" onclick="vocabClick(this.dataset.w)">patient</span>
+          <span class="vocab-meaning">病人，伤员</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">在医院里被照顾的人。这里的 patient 是名词，不是「有耐心的」<br>patient 作形容词才是「耐心的」：be patient with sb 对某人有耐心</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="general" onclick="vocabClick(this.dataset.w)">general</span>
+          <span class="vocab-meaning">将军</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">军队里职位很高的军官，比 officer 高得多。这里 a general 是一位将军<br>general 还有「一般的」意思，高考也常考：in general 总的来说</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="visit" onclick="vocabClick(this.dataset.w)">visit</span>
+          <span class="vocab-meaning">来访，探望，这里指伤员第二次来医院</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">second visit to us = 第二次来我们这儿<br>visit 也可以是动词：visit a friend</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ma&#x27;am" onclick="vocabClick(this.dataset.w)">ma'am</span>
+          <span class="vocab-meaning">夫人，女士（称呼）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ma'am 是 madam 的口语缩写，士兵称呼女性长官或年纪大的女士，很客气<br>男的对应 sir，下面他也叫将军 sir</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="handed" onclick="vocabClick(this.dataset.w)">handed</span>
+          <span class="vocab-meaning">递给，交给</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">hand 是手，用手递过去。hand sb sth = 把某物递给某人。hand in 上交，hand out 分发<br>这里是将军亲手把手表交到他手里</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="kid" onclick="vocabClick(this.dataset.w)">kid</span>
+          <span class="vocab-meaning">孩子，小伙子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">口语里指年纪轻的人。这个伤员才二十岁左右，护士就叫他 the kid<br>kid 也可以说「开玩笑」：Are you kidding? 你开玩笑吧？</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="accept" onclick="vocabClick(this.dataset.w)">accept</span>
+          <span class="vocab-meaning">接受</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">accept a gift 收下礼物，accept an invitation 接受邀请。I cannot accept this = 这个我不能收<br>反义词 refuse 拒绝。高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="correctly" onclick="vocabClick(this.dataset.w)">correctly</span>
+          <span class="vocab-meaning">正确地，没记错的话</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">correct 是正确的，correctly 是它的副词。If I remember correctly = 如果我没记错的话，说话时对自己的记忆没把握<br>口语里常用，用来引出回忆</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crying" onclick="vocabClick(this.dataset.w)">crying</span>
+          <span class="vocab-meaning">哭</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cry 是最常用的「哭」。he was crying, too = 他也在哭<br>cry 还有「喊」的意思，cry for help 呼救。同一类：weep、sob</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="were marched" onclick="vocabClick(this.dataset.w)">march</span>
+          <span class="vocab-meaning">行军；押着走</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">march 本来是士兵列队前进，一步一步走。be marched = 被人押着、赶着走。<br>march into / march along 行进 &nbsp;·&nbsp; march 也能当名词：游行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="calm" onclick="vocabClick(this.dataset.w)">calm</span>
+          <span class="vocab-meaning">平静的，镇定的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">calm down 冷静下来。Everyone was calm = 大家都很平静，没人觉得会出事<br>反义词：nervous 紧张的，panic 惊慌<br>高考作文好用：stay calm 保持冷静</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="shooting" onclick="vocabClick(this.dataset.w)">shooting</span>
+          <span class="vocab-meaning">射击，开枪</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">shoot 是开枪射击，shooting = 开枪的事。Then the shooting started = 枪声响了<br>shoot 的过去式 shot，课文后面 fired a shot 就是开了一枪</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="thus" onclick="vocabClick(this.dataset.w)">thus</span>
+          <span class="vocab-meaning">因此，所以</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">thus 是书面的「所以」，= so，常出现在文章里交代结果<br>thus his life was saved = 就这样，他的命保住了<br>同义：therefore，as a result</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="equipment" onclick="vocabClick(this.dataset.w)">equipment</span>
+          <span class="vocab-meaning">装备，设备</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">士兵带在身上的东西，像枪、背包这些。threw their equipment off = 把身上的装备扔下来，表示「我们不打」<br>equipment 不可数，不能说 equipments</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="representatives" onclick="vocabClick(this.dataset.w)">representatives</span>
+          <span class="vocab-meaning">代表</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">represent 是「代表」，representative 就是代表别人出面的人。这里的两个人代表全体战友去和对方打招呼<br>同一家：represent 代表 → representative 代表（人）→ representation（认识就好）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="prevent" onclick="vocabClick(this.dataset.w)">prevent</span>
+          <span class="vocab-meaning">阻止，防止</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">pre-（事先）+ vent（来），在事情来之前先挡住。try to prevent it = 想拦住这件事<br>prevent sb from doing sth 阻止某人做某事（高考常考，from 不能丢）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fired a shot" onclick="vocabClick(this.dataset.w)">shot</span>
+          <span class="vocab-meaning">一枪；射击</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">shot 是 shoot（开枪）的名词，也是过去式。fired a shot = 开了一枪。<br>a shot of ... 一枪 &nbsp;·&nbsp; shoot - shot - shot</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="award" onclick="vocabClick(this.dataset.w)">award</span>
+          <span class="vocab-meaning">奖，奖励</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">get an award 得奖。award 可以是奖状、奖章、奖品<br>高考常考：win an award，give sb an award</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="admired" onclick="vocabClick(this.dataset.w)">admired</span>
+          <span class="vocab-meaning">钦佩，佩服</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">admire sb for sth = 因某事而佩服某人。I admired him for that = 我为这件事佩服他<br>admiration 钦佩（名词）。作文里写偶像、榜样好用：I admire her for her courage.</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="civilians" onclick="vocabClick(this.dataset.w)">civilians</span>
+          <span class="vocab-meaning">平民，老百姓</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">不是士兵、不在军队里的普通人。soldier 是士兵，civilian 就是和士兵相对的「普通市民」<br>写和平话题的作文好用：protect civilians 保护平民</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="panic" onclick="vocabClick(this.dataset.w)">panic</span>
+          <span class="vocab-meaning">恐慌，惊慌</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">突然的、控制不住的害怕。panic 常和 calm 对着用：The calm ended and panic set in = 平静结束了，恐慌来了<br>同一类：in a panic 惊慌失措，Don't panic! 别慌</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="weeping" onclick="vocabClick(this.dataset.w)">weeping</span>
+          <span class="vocab-meaning">哭泣，流泪</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">比 cry 更书面、更安静一点，多是伤心地流泪。weep 的过去式 wept<br>课文里同类的词还有 sob（抽泣），都是「哭」的不同样子</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="praying" onclick="vocabClick(this.dataset.w)">praying</span>
+          <span class="vocab-meaning">祈祷</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">pray 是向神或心里的希望祈求，pray for peace 祈祷和平<br>prayer 祈祷（名词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="frontier" onclick="vocabClick(this.dataset.w)">frontier</span>
+          <span class="vocab-meaning">边界，前线</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">两方势力交界的地方。on the frontier = 在前线<br>border 也是边界（国与国之间），frontier 这里更像「两军对峙的最前沿」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="displaying" onclick="vocabClick(this.dataset.w)">displaying</span>
+          <span class="vocab-meaning">展示，显示</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">display 是把东西摆出来让人看到。displaying A Merry Christmas = 上面写着「圣诞快乐」<br>on display 展出中，display 也可以是名词：电脑的显示屏</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="greeted" onclick="vocabClick(this.dataset.w)">greeted</span>
+          <span class="vocab-meaning">问候，打招呼</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">greet = 见面时说你好、握手。They greeted each other = 他们互相打了招呼<br>greeting 问候，greeting card 贺卡。高考常考 greet sb with a smile</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="mud" onclick="vocabClick(this.dataset.w)">mud</span>
+          <span class="vocab-meaning">泥，泥巴</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">下雨天路上踩出来的那种烂泥。walked through the mud = 蹚着泥走<br>muddy 满是泥的（mud + -y）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="distributed" onclick="vocabClick(this.dataset.w)">distributed</span>
+          <span class="vocab-meaning">分发，分配</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">dis-（分开）+ tribute，把东西一份一份分出去。distribute the beer among us = 把啤酒分给我们大家<br>among 是「在三者以上之间」。distribute sth to sb 把……分给某人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="consumed" onclick="vocabClick(this.dataset.w)">consumed</span>
+          <span class="vocab-meaning">吃掉，喝掉，消耗</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">这里是书面的「喝了」。we consumed a lot = 我们喝了很多<br>consume 还指消耗：consume energy 耗能，consumer 消费者（高考常考）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="temporary" onclick="vocabClick(this.dataset.w)">temporary</span>
+          <span class="vocab-meaning">暂时的，临时的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">只管一阵子，不长久。temporary peace = 暂时的和平<br>反义词：permanent 永久的。短期工作叫 temporary job</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="bond" onclick="vocabClick(this.dataset.w)">bond</span>
+          <span class="vocab-meaning">纽带，联系</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">把人连在一起的东西，像一条看不见的绳子。form a bond = 建立起感情联系<br>a bond between friends 朋友之间的情谊。作文里写友谊、亲情好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="grateful" onclick="vocabClick(this.dataset.w)">grateful</span>
+          <span class="vocab-meaning">感激的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">心里很感谢别人的好意。We were very grateful = 我们非常感谢<br>be grateful to sb for sth 为某事感谢某人（高考作文书信常用）。和 thankful 差不多<br>同一家：grateful → gratitude 感激（认识就好）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ward" onclick="vocabClick(this.dataset.w)">ward</span>
+          <span class="vocab-meaning">病房</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">医院里很多病人住的大房间。clean up the ward = 把病房收拾干净<br>hospital 医院，ward 是医院里的一个区域</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="surgeon" onclick="vocabClick(this.dataset.w)">surgeon</span>
+          <span class="vocab-meaning">外科医生，做手术的医生</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">surgery 是手术，surgeon 是动手术的人<br>同一家：surgery 手术 → surgeon 外科医生。高考阅读常见</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="whispered" onclick="vocabClick(this.dataset.w)">whispered</span>
+          <span class="vocab-meaning">小声说，低声说</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">whisper 是压低声音，只让身边的人听到。比 say 更轻<br>和 shout（喊）是反的。这个伤员刚醒，没有力气，所以是 whisper</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="appreciation" onclick="vocabClick(this.dataset.w)">appreciation</span>
+          <span class="vocab-meaning">感谢，感激</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">appreciate 是感激、欣赏，appreciation 是它的名词。to show our appreciation = 来表示我们的谢意<br>I really appreciate your help. 非常感谢你的帮助（书信常用）<br>同一家：appreciate → appreciation，appreciative（认识就好）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="incident" onclick="vocabClick(this.dataset.w)">incident</span>
+          <span class="vocab-meaning">事件，小插曲</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">指发生的一件事，常指有点意外的事。this little incident = 刚才这个小插曲<br>accident 是事故，incident 是比较小的、突发的事</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出每个故事的转折点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：三个人各讲各的故事，怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这一课是三段「我亲眼见到」的战争回忆，谁在说、说了什么、最后心里怎样，是出题人最爱问的地方。精读时可以问自己 3 件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 谁在讲？是「我」「我们」还是「他」？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">Story A 是别人转述的（Chuc remembered），Story B 用 <em>we</em>（一群士兵），Story C 用 <em>I</em>（一位护士）。看人称，就知道是谁的眼睛、谁的感受。</p>
+    <p style="margin-bottom:6px;"><strong>② 故事在哪里转弯？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">A 在 <em>The calm ended and panic set in</em>：前面平静，后面恐慌。B 在 <em>Then we all got out of the trench</em>：从对峙变成握手。C 在 <em>I can't accept this</em>：把手表还回去。转折点往往就是题目要问的地方。</p>
+    <p style="margin-bottom:6px;"><strong>③ 作者没明说的，用线索去猜。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">C 里护士从来没说「我很难过」，但 <em>I started sobbing</em> 就是线索。高考推断题常问「作者的感受/态度是什么」，要从动作和用词里找答案，不要硬猜。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">... tried to prevent it, but it was too late</div><div class="writing-phrase-cn">想阻止，但已经来不及了</div><div class="writing-phrase-src">原句：<em>Bill (our officer) tried to prevent it but it was too late, so ...</em></div><div class="writing-phrase-use">作文套用：I tried to <em>catch the bus</em>, but it was too late. 写事情的转折时，but it was too late 一句话就能交代结果。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It took a lot for sb to do sth</div><div class="writing-phrase-cn">某人做某事很不容易/要很大勇气</div><div class="writing-phrase-src">原句：<em>It took a lot for him to do that</em></div><div class="writing-phrase-use">作文套用：It took a lot for her to <em>speak in front of the whole school</em>. 写自己或别人克服困难时很好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">sb happen to be ...</div><div class="writing-phrase-cn">碰巧是……</div><div class="writing-phrase-src">原句：<em>the VIPs happened to be a general and ...</em></div><div class="writing-phrase-use">作文套用：I happened to be <em>the first one to arrive</em>. 讲故事时，说「碰巧」比 by chance 自然。</div></div><div class="writing-phrase"><div class="writing-phrase-en">admire sb for sth</div><div class="writing-phrase-cn">因某事佩服某人</div><div class="writing-phrase-src">原句：<em>I really admired him for that.</em></div><div class="writing-phrase-use">作文套用：I admire my teacher <em>for her patience</em>. 写偶像、榜样或感谢别人时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">each side / each other</div><div class="writing-phrase-cn">双方；彼此</div><div class="writing-phrase-src">原句：<em>each side seemed to be waiting for the other</em></div><div class="writing-phrase-use">作文套用：Each of us has a different opinion, but we respect <em>each other</em>. 写双方、两种观点时好用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">spend (the whole day) doing sth</div><div class="writing-phrase-cn">花（一整天）做某事</div><div class="writing-phrase-src">原句：<em>spent the whole day chatting with them</em></div><div class="writing-phrase-use">作文套用：We spent the whole day <em>cleaning the park</em>. 写活动经过，用 spend ... doing 一句话说清时间和做的事。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Then</span><span class="conn-item">However</span><span class="conn-item">but</span><span class="conn-item">so</span><span class="conn-item">thus</span><span class="conn-item">because</span><div class="conn-note">Then 是按顺序往下讲，but / so / thus 表示转折和结果。记叙文里这几个词一出现，故事就往前走了一步</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Do Chuc is a 48-year-old Vietnamese farmer whose two daughters and aunt were killed by American soldiers in My Lai that day.",
+  "He and his family were eating breakfast when the American soldiers entered the village and ordered all civilians out of their homes.",
+  "Together with other villagers, they were marched a few hundred metres into the village square where they were told to sit.",
+  "“Still we had no reason to be afraid,” Chuc remembered.",
+  "“Everyone was calm.",
+  "We'd seen it all before.”",
+  "Then he watched in surprise as the soldiers set up a machine gun.",
+  "The calm ended and panic set in.",
+  "The people began weeping and praying.",
+  "One man showed his identification papers to a soldier, but the American simply said, “Sorry.”",
+  "Then the shooting started.",
+  "Chuc was wounded in the leg and almost unconscious, but he was covered by a pile of dead bodies and thus, his life was saved.",
+  "After waiting an hour, he fled the village.",
+  "(Adapted from My Lai 4 by Seymour Hersh)",
+  "We were on the frontier and on Christmas morning we stuck up a board displaying “A Merry Christmas” on it.",
+  "The enemy had stuck up a similar one.",
+  "Two of our men then threw their equipment off and climbed out of the trench with their hands above their heads as our representatives.",
+  "Two of the Germans did the same.",
+  "They greeted each other and shook hands.",
+  "Then we all got out of the trench.",
+  "Bill (our officer) tried to prevent it but it was too late, so he and the other officers climbed out, too.",
+  "We, and the Germans, walked through the mud and met in the middle of no-man's land.",
+  "We spent all day with one another.",
+  "Some of them could speak English.",
+  "By the look of them, their trenches were in as bad a state as our own.",
+  "One of their men, speaking in English, said that he had worked in England for some years and that he was fed up to the neck with this war and would be glad when it was over.",
+  "We told him he wasn't the only one who was fed up with it.",
+  "The German officer asked Bill if we would like some beer and they brought it over to us.",
+  "Bill distributed the beer among us and we consumed a lot.",
+  "The officers came to an understanding that we would celebrate Christmas in temporary peace until midnight.",
+  "Just before midnight, we all decided not to start firing before they did.",
+  "We'd formed a bond and during the whole of Boxing Day, we never fired a shot and they the same; each side seemed to be waiting for the other to set the ball rolling.",
+  "One of their men shouted across in English and asked how we had enjoyed the beer.",
+  "We replied that we were very grateful and spent the whole day chatting with them.",
+  "That evening we were replaced by other soldiers.",
+  "(Adapted from Old Soldiers Never Die by Frank Richards)",
+  "I got a phone call from the chief nurse, saying, “You've got a patient there who is going to get an award. Make sure that the ward looks good.”",
+  "This really turned me off to begin with, “Let's clean up the ward because we've got VIPs coming in.”",
+  "Well, the VIPs happened to be a general and a group of about a dozen people.",
+  "It was this patient's second visit to us and this time he'd had both his legs blown off — he was all of about 20 years old.",
+  "When he was waking up after the surgeon had finished, he whispered, “Don't you remember me, ma'am?”",
+  "I said, “Oh yeah!”",
+  "But really I didn't because there were so many of them.",
+  "The general was coming to give him the award because he happened to be number 20,000 to come through this hospital.",
+  "They had this little ceremony, where they presented him with a Purple Heart and a watch.",
+  "As the general handed him the watch, “from the army, to show our appreciation,” the kid more or less threw the watch back at him.",
+  "He said something like, “I can't accept this, sir; it's not going to help me walk.”",
+  "After this little incident, I went over and took him in my arms.",
+  "If I remember correctly, I started sobbing and I think he was crying, too.",
+  "I really admired him for that.",
+  "That was the only time I let somebody see what I felt.",
+  "It took a lot for him to do that, and it sort of said what this war was all about to me.",
+  "(Adapted from A Piece of My Heart by Keith Walker)"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X4U11L3/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi4_x4u11l3_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi4_x4u11l3_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi4_x4u11l3_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

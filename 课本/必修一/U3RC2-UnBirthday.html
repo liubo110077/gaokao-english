@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修一 · Unit 3 · The Un-Birthday</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修一 · Unit 3 · The Un-Birthday</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第一册 · Unit 3 Celebrations · 拓展阅读 2</div>
+  <div class="passage-subtitle">The Un-Birthday</div>
+
+  <div class="restaurant-name">Lewis Carroll</div>
+  <div class="paragraph" id="para-author">
+    <span class="sentence" data-idx="0"><span class="tip" data-tip="Lewis Carroll|刘易斯·卡罗尔，英国作家｜他写了《爱丽丝梦游仙境》，全世界的孩子都读过｜他的本职是数学老师，所以书里的玩笑常常带着「逻辑」的味道，一本正经地讲荒唐话" data-pn="1" data-level="超纲">Lewis Carroll</span> was born in 1832 in <span class="tip" data-tip="England|英格兰，英国的主体部分｜London 所在的那个地方" data-pn="1">England</span> and died in 1898.</span>
+    <span class="sentence" data-idx="1">Carroll’s most famous books were Alice’s Adventures in <span class="tip" data-tip="Wonderland|《爱丽丝漫游奇境记》（书名里的奇境）｜wonder 是「惊奇」，wonderland = 充满奇妙的地方。小女孩 Alice 掉进兔子洞，来到一个奇怪的世界，这是第一本书｜下面的 Looking-Glass 是第二本" data-pn="1" data-level="超纲">Wonderland</span> (<span class="tip" data-tip="published|出版，发表｜public 是「公开」，publish = 把书公开给大家看 = 出版。published in 1865 = 1865 年出版的｜名词 publisher 出版社，高考阅读里作者介绍常用" data-level="选必">published</span> in 1865) and Through the <span class="tip" data-tip="Looking-Glass|《镜中奇遇》（书名里的镜子）｜glass 是玻璃，looking-glass 是老式说法的「镜子」，就是 mirror。Alice 穿过镜子，进入镜子里的世界，这是第二本书，下面的故事就出自这里｜在这个世界里，什么都是反过来、说不通的" data-pn="1">Looking-Glass</span> (<span class="tip" data-tip="published|出版，发表｜public 是「公开」，publish = 把书公开给大家看 = 出版。published in 1865 = 1865 年出版的｜名词 publisher 出版社，高考阅读里作者介绍常用" data-level="选必">published</span> in 1871).</span>
+    <span class="sentence" data-idx="2"><span class="tip" data-tip="As well as|除了……之外（还）｜As well as being a writer, he was also ... = 他除了是作家，还是……。后面接 doing 或名词｜和 besides 差不多，作文里写「不仅……还……」好用：As well as English, I like maths.">As well as</span> being a writer, he was also a <span class="tip" data-tip="mathematician|数学家｜math 是数学，加 -ician 表示「搞这一行的人」。同类：musician 音乐家，electrician 电工｜Carroll 白天教数学，晚上写奇怪的故事。超纲词，认识就好" data-level="超纲">mathematician</span> and <span class="tip" data-tip="photographer|摄影师｜photo 照片，加 -er 表示「做某事的人」。同一家：photo → photograph → photographer（照相的人）｜teach 老师 teacher，photograph 摄影 photographer，一个套路" data-level="拓展">photographer</span>, <span class="tip" data-tip="amongst|在……之中｜amongst 就是 among 的英式写法，意思一样。amongst other things = 在其他许多事情中（还做过别的）｜超纲词，认识 among 就行">amongst</span> other things.</span>
+    <div class="translation-inline">刘易斯·卡罗尔 1832 年出生于英国，1898 年去世。他最著名的作品是《爱丽丝漫游奇境记》（1865 年出版）和《镜中奇遇》（1871 年出版）。除了作家，他还是数学家和摄影师，另外还做过许多别的事情。</div>
+  </div>
+  <div class="paragraph" id="para-intro">
+    <span class="sentence" data-idx="3"><span class="tip" data-tip="Adapted from|改编自｜adapt 是「改一改让它合适」。adapted from Chapter 6 = 改编自第六章，说明课文不是原文全搬，是删改过的｜adapt 还有「适应」的意思：adapt to new life 适应新生活，高考常考" data-level="选必">Adapted from</span> Chapter 6: <span class="tip" data-tip="Humpty Dumpty|蛋形人，英国童谣里的人物｜童谣里说他坐在墙头，摔下来再也拼不起来。画里他就是一个长着脸和手脚的大鸡蛋｜在这个故事里，他脾气大，爱咬文字、爱挑别人说话的毛病" data-pn="1" data-level="超纲">Humpty Dumpty</span>, Through the <span class="tip" data-tip="Looking-Glass|《镜中奇遇》（书名里的镜子）｜glass 是玻璃，looking-glass 是老式说法的「镜子」，就是 mirror。Alice 穿过镜子，进入镜子里的世界，这是第二本书，下面的故事就出自这里｜在这个世界里，什么都是反过来、说不通的" data-pn="1">Looking-Glass</span>.</span>
+    <span class="sentence" data-idx="4">Alice met different kinds of <span class="tip" data-tip="creatures|生物，动物｜creature 是活着的东西，可以是动物，也可以是怪物、小精灵。different kinds of creatures = 各种奇怪的生物｜在 Alice 的世界里，什么古怪的东西都有" data-level="拓展">creatures</span> in this world, <span class="tip" data-tip="including|包括｜include 是「包括」，including Humpty Dumpty = 其中有 Humpty Dumpty。放在名词后面，列举其中一个或几个｜例：many countries, including China 许多国家，包括中国｜反义 excluding 不包括">including</span> <span class="tip" data-tip="Humpty Dumpty|蛋形人，英国童谣里的人物｜童谣里说他坐在墙头，摔下来再也拼不起来。画里他就是一个长着脸和手脚的大鸡蛋｜在这个故事里，他脾气大，爱咬文字、爱挑别人说话的毛病" data-pn="1" data-level="超纲">Humpty Dumpty</span>, a <span class="tip" data-tip="dumpy|矮胖的｜超纲词。后面 who looks like an egg 帮你猜：像鸡蛋一样，圆圆胖胖、矮矮的｜这是整个笑话的起点：他像个蛋，所以没有明显的脖子和腰" data-level="超纲">dumpy</span> person who looks like an egg.</span>
+    <div class="translation-inline">改编自《镜中奇遇》第六章：Humpty Dumpty。爱丽丝在这个世界里遇到了各种各样的生物，其中有 Humpty Dumpty，一个矮胖、长得像鸡蛋的人。</div>
+  </div>
+  <div class="paragraph" id="para-belt">
+    <span class="sentence" data-idx="5">“What a beautiful <span class="tip" data-tip="belt|腰带｜belt 系在腰上。seat belt 安全带，belt 在这里是笑话的关键：Alice 先说腰带，马上又改口说围巾｜因为蛋形人没有明显的脖子和腰，她分不清他系的东西该在哪" data-level="选必">belt</span> you’ve got on!” Alice suddenly said.</span>
+    <span class="sentence complex" data-idx="6">“<span class="tip" data-tip="At least|至少；更确切地说｜at least 常见意思是「至少」：at least ten 至少十个。但这里是改口用的：我是说……更准确地讲……｜她刚夸完腰带，发现可能说错了，赶紧用 At least 开头纠正自己">At least</span>,” she <span class="tip" data-tip="corrected herself|纠正自己，改口｜correct 是「改正」（correct mistakes 改错），correct herself = 自己改自己的话。意思是：刚说错了，马上改口｜高考常考：correct 既是动词「改正」，也是形容词「正确的」">corrected herself</span>, “a beautiful <span class="tip" data-tip="scarf|围巾｜冬天围在脖子上的那条。围脖子的是 scarf，系腰的是 belt。笑话就是这两样东西他分不清放在哪儿：脖子和腰长得太像了｜词形：scarf 复数是 scarves">scarf</span>, I <span class="tip" data-tip="should have said|本来应该说的是｜should have + 过去分词 = 本该……（实际没有）。I should have said a scarf = 我本该说是围巾（可我说成了腰带）｜高考常考：should have done 表示「本该做，却没做」，带着一点后悔或纠正">should have said</span> — no, a <span class="tip" data-tip="belt|腰带｜belt 系在腰上。seat belt 安全带，belt 在这里是笑话的关键：Alice 先说腰带，马上又改口说围巾｜因为蛋形人没有明显的脖子和腰，她分不清他系的东西该在哪" data-level="选必">belt</span>, I mean — <span class="tip" data-tip="I beg your pardon|对不起；请再说一遍｜beg 是「恳求」，pardon 是「原谅」，I beg your pardon = 请原谅我。第一次出现是「对不起」，因为她说错话得罪了人。后面还会出现一次，意思不同｜很客气的说法，比 sorry 正式，也用来请对方重说一遍" data-level="超纲">I beg your pardon</span>!”</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">改口 · 先跳过</span><span class="sb-ins">“At least,” she corrected herself,</span> <span class="sb-chip sb-core-chip">本该说</span><span class="sb-core">“a beautiful scarf, I should have said</span> <span class="sb-chip sb-ins-chip">又改口</span><span class="sb-ins">— no, a belt, I mean —</span> <span class="sb-chip sb-rest-chip">道歉</span><span class="sb-rest">I beg your pardon!”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>a beautiful scarf, I should have said</em><span class="arrow">→</span>我本该说的是一条漂亮的围巾</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>no, a belt, I mean</em><span class="arrow">→</span>破折号里是又一次改口：不对，我是说腰带</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>At least, she corrected herself</em><span class="arrow">→</span>开头在说明她在自己改口，At least = 更准确地说</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>I beg your pardon!</em><span class="arrow">→</span>最后道歉：请原谅</div></div></div><div class="sb-tip">💡 对话里一连串破折号 — 是人说话时的停顿和改口。不用硬翻成一整句，一段一段读，就像听人说话一样。</div></div>
+    <div class="analysis" id="analysis-6"><p>这句话是 Alice 在手忙脚乱地改口。她先说 At least，更准确地说，a beautiful scarf, I should have said，我本来应该说的是一条漂亮的围巾。话说到一半，又改口：no, a belt, I mean，不对，我是说腰带。</p><p>最后 I beg your pardon，是向对方道歉。两个破折号之间是插进来的，她一边说一边改，所以句子很乱，这就是慌张的样子。主线就一条：a beautiful scarf, I should have said。</p></div>
+    <span class="sentence complex" data-idx="7">Humpty Dumpty looked <span class="tip" data-tip="thoroughly|彻底地，完全地｜thorough 是「彻底的」，加 -ly 变副词。thoroughly offended = 彻底生气了，一点不留余地｜后面 look it over thoroughly = 彻底检查一遍｜同义 completely，作文好用" data-level="拓展">thoroughly</span> <span class="tip" data-tip="offended|生气的，被冒犯的｜课本脚注给了意思。你说了一句话让别人不高兴，他就是 offended。be offended by ... 被……冒犯了｜名词是 offence，动词 offend 冒犯。这里：Humpty Dumpty 听了她的话，觉得很不高兴" data-level="超纲">offended</span>, and she began to <span class="tip" data-tip="wish she hadn't chosen|希望自己当初没选……｜wish + had + 过去分词 = 真希望当初没有……，是一种后悔。she began to wish she hadn't chosen that subject = 她开始后悔提起这个话题｜高考常考：wish 后面用过去的形式，表示和事实相反">wish she hadn’t chosen</span> that <span class="tip" data-tip="subject|话题，主题｜这里的 subject 不是学校科目，而是聊天的话题。choose a subject = 选一个话题聊｜change the subject 换个话题，the subject of the talk 谈话的主题｜Alice 选的话题是夸他的腰带，结果踩了雷">subject</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他怎么样</span><span class="sb-core">Humpty Dumpty looked thoroughly offended,</span> <span class="sb-chip sb-core-chip">她怎么样</span><span class="sb-core">and she began to wish</span> <span class="sb-chip sb-rest-chip">后悔什么</span><span class="sb-rest">she hadn’t chosen that subject.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>Humpty Dumpty looked thoroughly offended</em><span class="arrow">→</span>先读前半句：Humpty Dumpty 看上去彻底生气了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and she began to wish</em><span class="arrow">→</span>and 后面换了主语 she：她开始希望……</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>she hadn't chosen that subject</em><span class="arrow">→</span>希望什么：希望自己没选那个话题（后悔）</div></div></div><div class="sb-tip">💡 and 前后主语不一样时要看清：前面是 Humpty Dumpty，后面是 she。wish 后面直接跟一整句，就是「希望的内容」，用 had + 过去分词表示后悔。</div></div>
+    <div class="analysis" id="analysis-7"><p>这句是两件事用 and 连起来。前一件：Humpty Dumpty looked thoroughly offended，Humpty Dumpty 看上去彻底生气了。</p><p>后一件：she began to wish she hadn't chosen that subject，她开始后悔提起这个话题。wish she hadn't chosen = 真希望自己当初没选，这是一种后悔。后一件的主语是 she，指 Alice。</p></div>
+    <span class="sentence" data-idx="8">“<span class="tip" data-tip="If only|要是……就好了｜if only + 过去的形式 = 真希望……。If only I knew = 要是我知道就好了（可惜我不知道）｜强烈地表达遗憾和愿望：If only I had more time! 要是我时间多点就好了">If only</span> I knew,” she thought to herself, “which was <span class="tip" data-tip="neck and which was waist|哪里是脖子，哪里是腰｜neck 是脖子，waist 是腰。这是整段的笑点：Humpty Dumpty 是一个蛋，蛋没有脖子，也没有腰，上下一样粗。所以 Alice 看不出他系的东西到底该在脖子上还是腰上。她心里也知道自己的话很不礼貌｜waist 和 waste（浪费）读音一样，别写混" data-level="拓展">neck and which was waist</span>!”</span>
+    <div class="translation-inline">“你系的这条腰带真漂亮！”爱丽丝突然说。“至少，”她纠正自己说，“我本来该说是一条漂亮的围巾——不对，我是说腰带——请原谅我！”Humpty Dumpty 看上去彻底生气了，她开始后悔提起这个话题。“要是我能知道哪里是脖子、哪里是腰就好了！”她心里想。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">改口 · 先跳过</span><span class="sb-ins">“At least,” she corrected herself,</span> <span class="sb-chip sb-core-chip">本该说</span><span class="sb-core">“a beautiful scarf, I should have said</span> <span class="sb-chip sb-ins-chip">又改口</span><span class="sb-ins">— no, a belt, I mean —</span> <span class="sb-chip sb-rest-chip">道歉</span><span class="sb-rest">I beg your pardon!”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>a beautiful scarf, I should have said</em><span class="arrow">→</span>我本该说的是一条漂亮的围巾</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>no, a belt, I mean</em><span class="arrow">→</span>破折号里是又一次改口：不对，我是说腰带</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>At least, she corrected herself</em><span class="arrow">→</span>开头在说明她在自己改口，At least = 更准确地说</div></div><div class="sb-step"><span class="sb-step-n">4</span><div><em>I beg your pardon!</em><span class="arrow">→</span>最后道歉：请原谅</div></div></div><div class="sb-tip">💡 对话里一连串破折号 — 是人说话时的停顿和改口。不用硬翻成一整句，一段一段读，就像听人说话一样。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">他怎么样</span><span class="sb-core">Humpty Dumpty looked thoroughly offended,</span> <span class="sb-chip sb-core-chip">她怎么样</span><span class="sb-core">and she began to wish</span> <span class="sb-chip sb-rest-chip">后悔什么</span><span class="sb-rest">she hadn’t chosen that subject.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div><em>Humpty Dumpty looked thoroughly offended</em><span class="arrow">→</span>先读前半句：Humpty Dumpty 看上去彻底生气了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and she began to wish</em><span class="arrow">→</span>and 后面换了主语 she：她开始希望……</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>she hadn't chosen that subject</em><span class="arrow">→</span>希望什么：希望自己没选那个话题（后悔）</div></div></div><div class="sb-tip">💡 and 前后主语不一样时要看清：前面是 Humpty Dumpty，后面是 she。wish 后面直接跟一整句，就是「希望的内容」，用 had + 过去分词表示后悔。</div></div>
+  </div>
+  <div class="paragraph" id="para-angry">
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="Evidently|显然，明显地｜evident 是「明显的」，加 -ly 变副词。Evidently ... was very angry = 看得出来他很生气｜evidence 是「证据」，同一家：evident → evidently → evidence（都是「看得见的」）｜高考阅读常见" data-level="超纲">Evidently</span> Humpty Dumpty was very angry, though he said nothing for a minute or two.</span>
+    <span class="sentence" data-idx="10">When he did speak again, it was in a deep <span class="tip" data-tip="growl|低吼声，咆哮｜课本脚注给了意思：低哮。狗生气时喉咙里发出的「呜——」就是 growl。in a deep growl = 用低沉的、压着火的声音｜他生气了，但还保持着架子，所以不是大吼，而是低吼" data-level="超纲">growl</span>.</span>
+    <span class="sentence complex" data-idx="11">“It is a — most — <span class="tip" data-tip="provoking|气人的，惹人生气的｜课本脚注给了意思。一件事让你火冒三丈，就是 provoking。a most provoking thing = 一件极其气人的事｜他说话一顿一顿的：is a — most — provoking — thing，每个词之间停一下，是在压怒火，也是在摆谱" data-level="超纲">provoking</span> — thing,” he said at last, “when a person doesn’t <span class="tip" data-tip="know a scarf from a belt|分得清围巾和腰带｜know A from B = 分辨 A 和 B。tell A from B 也是一个意思｜Humpty Dumpty 的意思：你连围巾和腰带都分不清，太气人了｜笑话在这里：他自己是个蛋，连他都说不清哪里是脖子哪里是腰，却在怪别人分不清" data-level="选必">know a scarf from a belt</span>!”</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">说话人 · 先跳过</span><span class="sb-core">“It is a — most — provoking — thing,” he said at last,</span> <span class="sb-chip sb-rest-chip">什么时候气人</span><span class="sb-rest">“when a person doesn’t know a scarf from a belt!”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is a most provoking thing</em><span class="arrow">→</span>这是一件极其气人的事</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when a person doesn't know a scarf from a belt</em><span class="arrow">→</span>什么事：一个人分不清围巾和腰带</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>he said at last</em><span class="arrow">→</span>最后看这句是谁说的：他终于开口了</div></div></div><div class="sb-tip">💡 引号里的话被 he said at last 切成了两半，把引号里的两半拼起来读就是完整一句。看到引语被切开，先把话连起来，再看是谁说的。</div></div>
+    <div class="analysis" id="analysis-11"><p>这句话 Humpty Dumpty 说得一顿一顿的，因为他在压着火。主干：It is a most provoking thing，这是一件极其气人的事。中间的破折号只是停顿。</p><p>when 后面是在说「什么时候气人」：when a person doesn't know a scarf from a belt，当一个人分不清围巾和腰带的时候。</p></div>
+    <div class="translation-inline">很明显 Humpty Dumpty 非常生气，不过他一两分钟都没说话。等他再开口的时候，是用低沉的怒吼声。“这是一件——极其——气人的——事，”他终于说，“一个人居然分不清围巾和腰带！”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">说话人 · 先跳过</span><span class="sb-core">“It is a — most — provoking — thing,” he said at last,</span> <span class="sb-chip sb-rest-chip">什么时候气人</span><span class="sb-rest">“when a person doesn’t know a scarf from a belt!”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>It is a most provoking thing</em><span class="arrow">→</span>这是一件极其气人的事</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>when a person doesn't know a scarf from a belt</em><span class="arrow">→</span>什么事：一个人分不清围巾和腰带</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>he said at last</em><span class="arrow">→</span>最后看这句是谁说的：他终于开口了</div></div></div><div class="sb-tip">💡 引号里的话被 he said at last 切成了两半，把引号里的两半拼起来读就是完整一句。看到引语被切开，先把话连起来，再看是谁说的。</div></div>
+  </div>
+  <div class="paragraph" id="para-relent">
+    <span class="sentence" data-idx="12">“I know it’s very <span class="tip" data-tip="ignorant|无知的，不懂的｜课本脚注给了意思。ignore 是「忽视」，ignorant 是「对什么都不知道的」。It is very ignorant of me = 我真是太无知了｜这是 Alice 在认错、说好话，让对方消气。高考常见，反义 knowledgeable" data-level="超纲">ignorant</span> of me,” Alice said, <span class="tip" data-tip="so humbly that|那么……以至于……｜humble 是「谦虚的」，humbly 是它的副词（-ly），课本脚注：谦虚地。so humbly = 那么谦卑地｜so + 形容词/副词 + that + 结果 = 如此……以致于……。so humbly that he relented = 谦卑到他心软了｜高考常考：so ... that ...，注意别和 so that（为了）搞混" data-level="拓展">so humbly that</span> Humpty Dumpty <span class="tip" data-tip="relented|态度软下来，不再生气｜课本脚注给了意思：变温和。一个人本来绷着，听了好话，态度松动了，就是 relent｜sothat 句型：so humbly that Humpty Dumpty relented = 她那么谦卑，他就心软了" data-level="超纲">relented</span>.</span>
+    <span class="sentence" data-idx="13">“It’s a <span class="tip" data-tip="scarf|围巾｜冬天围在脖子上的那条。围脖子的是 scarf，系腰的是 belt。笑话就是这两样东西他分不清放在哪儿：脖子和腰长得太像了｜词形：scarf 复数是 scarves">scarf</span>, <span class="tip" data-tip="child|孩子｜Humpty Dumpty 用 child 称呼 Alice，是大人的口气，带点居高临下。生气之后，他又摆出长辈的样子，说「小孩子」">child</span>, and a beautiful one, as you say. It’s a <span class="tip" data-tip="present|礼物｜birthday present 生日礼物，present 就是 gift。注意重音：礼物读 PRE-sent，「现在」也是 present（现在，目前），意思不同｜它还有动词「赠送、展示」的意思">present</span> from the <span class="tip" data-tip="White King and Queen|白国王和白王后｜这个故事里的角色，是镜子世界里的国王和王后，属于国际象棋里的白棋。他们是 Alice 在镜中世界遇到的人物" data-pn="1">White King and Queen</span>. <span class="tip" data-tip="There now|好啦，行了｜口语里用来收尾，带着「看吧，说清楚了」或「这下好了」的口气。Humpty Dumpty 说完话，摆出一副「事情就这样结了」的样子">There now</span>!”</span>
+    <span class="sentence complex" data-idx="14">“Is it really?” said Alice, quite <span class="tip" data-tip="pleased to find that|高兴地发现……｜please 是「使高兴」，be pleased = 感到高兴。pleased to find that ... = 发现……很高兴｜她高兴是因为：刚才怕选错了话题，原来这个话题也不错（围巾是国王送的礼物）｜be pleased with 对……满意">pleased to find that</span> she had chosen a good <span class="tip" data-tip="subject|话题，主题｜这里的 subject 不是学校科目，而是聊天的话题。choose a subject = 选一个话题聊｜change the subject 换个话题，the subject of the talk 谈话的主题｜Alice 选的话题是夸他的腰带，结果踩了雷">subject</span>, <span class="tip" data-tip="after all|毕竟，终究｜after all 有两个意思。这里是「到头来还是……」：原来她选的话题还是对的，说明前面是白担心一场｜另一个意思：毕竟，说明理由。高考常考">after all</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">她问</span><span class="sb-core">“Is it really?” said Alice,</span> <span class="sb-chip sb-rest-chip">她的心情</span><span class="sb-rest">quite pleased</span> <span class="sb-chip sb-rest-chip">高兴什么</span><span class="sb-rest">to find that she had chosen a good subject, after all.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>“Is it really?” said Alice</em><span class="arrow">→</span>她问：真的吗？</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>quite pleased</em><span class="arrow">→</span>说明她的心情：相当高兴</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to find that she had chosen a good subject, after all</em><span class="arrow">→</span>高兴什么：发现自己选的话题其实没选错</div></div></div><div class="sb-tip">💡 find that + 一整句，就是「发现了什么」，that 后面是发现的内容。after all 放在最后，有「原来还是……」的意思，是在说前面的担心白费了。</div></div>
+    <div class="analysis" id="analysis-14"><p>主干：Is it really? said Alice，她问：真的吗？后面 quite pleased 是在说明她当时的心情：相当高兴。</p><p>高兴什么呢？to find that she had chosen a good subject, after all，发现自己选的话题其实不错，毕竟还是对的。that 后面是她发现的内容。</p></div>
+    <div class="translation-inline">“我知道这是我太无知了，”爱丽丝说，态度那么谦卑，以至于 Humpty Dumpty 心软了。“这是围巾，孩子，而且正如你所说，是一条漂亮的围巾。这是白国王和白王后送的礼物。行了吧！”“真的吗？”爱丽丝说，她很高兴地发现，自己选的话题毕竟还是不错的。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">她问</span><span class="sb-core">“Is it really?” said Alice,</span> <span class="sb-chip sb-rest-chip">她的心情</span><span class="sb-rest">quite pleased</span> <span class="sb-chip sb-rest-chip">高兴什么</span><span class="sb-rest">to find that she had chosen a good subject, after all.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>“Is it really?” said Alice</em><span class="arrow">→</span>她问：真的吗？</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>quite pleased</em><span class="arrow">→</span>说明她的心情：相当高兴</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>to find that she had chosen a good subject, after all</em><span class="arrow">→</span>高兴什么：发现自己选的话题其实没选错</div></div></div><div class="sb-tip">💡 find that + 一整句，就是「发现了什么」，that 后面是发现的内容。after all 放在最后，有「原来还是……」的意思，是在说前面的担心白费了。</div></div>
+  </div>
+  <div class="paragraph" id="para-unbirthday">
+    <span class="sentence" data-idx="15">“They gave it to me,” Humpty Dumpty <span class="tip" data-tip="continued|接着说，继续｜continue 是「继续」。Humpty Dumpty continued = 他接着说下去｜continue to do / continue doing 继续做，高考常考">continued</span> <span class="tip" data-tip="thoughtfully|若有所思地，深思地｜thought 是「想法」，-ful 是「充满」，-ly 变副词 = 脑子里在想事情的样子｜他一边装深沉，一边讲出一个荒唐的说法">thoughtfully</span>, as he <span class="tip" data-tip="crossed one knee over the other|翘起二郎腿｜cross 是「交叉」，把一条腿的膝盖架到另一条上，就是翘二郎腿。在这里 Humpty Dumpty 摆出一副要讲大道理的姿势｜画面感：一个大鸡蛋翘着二郎腿，手抱着膝盖，一本正经">crossed one knee over the other</span> and <span class="tip" data-tip="wrapped his hands round|用手抱住｜wrap 是「包、裹」，把手绕在膝盖外面抱着。想象他双手抱膝，坐在墙头，悠闲地聊天｜wrap up 包好" data-level="拓展">wrapped his hands round</span> it.</span>
+    <span class="sentence" data-idx="16">They gave it to me — as an <span class="tip" data-tip="un-birthday|不是生日的日子（作者造的词）｜un- 表示「不」，你认识：happy → unhappy 不高兴，fair → unfair 不公平。所以 un-birthday = not birthday = 「非生日」。词典里没有这个词，是 Carroll 编的，这就是笑点：生日只有一天，其他 364 天都是 un-birthday，天天都能收礼物｜un-present 这种造词法，就是文字游戏">un-birthday</span> <span class="tip" data-tip="present|礼物｜birthday present 生日礼物，present 就是 gift。注意重音：礼物读 PRE-sent，「现在」也是 present（现在，目前），意思不同｜它还有动词「赠送、展示」的意思">present</span>.”</span>
+    <span class="sentence" data-idx="17">“<span class="tip" data-tip="I beg your pardon|请再说一遍｜这次不是道歉，是没听懂，请对方重说一遍。Alice 没听懂 un-birthday present 是什么意思，所以这样问｜同一句话，不同的场合有两个意思：道歉 或 请再说一遍。后面她紧接着问：I mean, what is ...?" data-level="超纲">I beg your pardon</span>?” Alice said. “I mean, what is an <span class="tip" data-tip="un-birthday|不是生日的日子（作者造的词）｜un- 表示「不」，你认识：happy → unhappy 不高兴，fair → unfair 不公平。所以 un-birthday = not birthday = 「非生日」。词典里没有这个词，是 Carroll 编的，这就是笑点：生日只有一天，其他 364 天都是 un-birthday，天天都能收礼物｜un-present 这种造词法，就是文字游戏">un-birthday</span> <span class="tip" data-tip="present|礼物｜birthday present 生日礼物，present 就是 gift。注意重音：礼物读 PRE-sent，「现在」也是 present（现在，目前），意思不同｜它还有动词「赠送、展示」的意思">present</span>?”</span>
+    <span class="sentence" data-idx="18">“A <span class="tip" data-tip="present|礼物｜birthday present 生日礼物，present 就是 gift。注意重音：礼物读 PRE-sent，「现在」也是 present（现在，目前），意思不同｜它还有动词「赠送、展示」的意思">present</span> given when it isn’t your birthday, of course,” Humpty Dumpty said.</span>
+    <span class="sentence" data-idx="19">Alice <span class="tip" data-tip="considered|考虑，思考｜consider 是「考虑」（consider the question 考虑问题）。considered a little = 想了一小会儿｜高考常考：consider doing sth 考虑做某事，也可以是「认为」">considered</span> a little. “I like birthday presents best,” she said at last.</span>
+    <div class="translation-inline">“他们把它送给我，”Humpty Dumpty 接着若有所思地说，他一边把一条腿架到另一条腿上，一边用手抱住膝盖。“他们把它送给我——当作一份不过生日的礼物。”“请再说一遍？”爱丽丝说，“我是说，什么是不过生日的礼物？”“就是不是你生日的时候送的礼物，当然啦，”Humpty Dumpty 说。爱丽丝想了一会儿。“我最喜欢生日礼物，”她终于说。</div>
+  </div>
+  <div class="paragraph" id="para-sum">
+    <span class="sentence" data-idx="20">“You don’t know <span class="tip" data-tip="what you're talking about|你在说什么｜You don't know what you're talking about = 你根本不知道你在说什么，意思是「你说得不对，什么都不懂」。口语里很常见，带着不耐烦的口气｜注意，这是 Humpty Dumpty 在怪 Alice，其实胡扯的人是他" data-level="超纲">what you’re talking about</span>!” <span class="tip" data-tip="cried|大声说，喊｜cry 最常见的意思是「哭」，这里是「喊」。cried Humpty Dumpty = Humpty Dumpty 大声说｜看上下文：他刚说完 You don't know ...!，带着感叹号，是喊出来的">cried</span> Humpty Dumpty. “How many days are there in a year?”</span>
+    <span class="sentence" data-idx="21">“Three hundred and sixty-five,” said Alice.</span>
+    <span class="sentence" data-idx="22">“And how many birthdays have you?”</span>
+    <span class="sentence" data-idx="23">“One.”</span>
+    <span class="sentence" data-idx="24">“And if you take one from three hundred and sixty-five, what <span class="tip" data-tip="remains|剩下｜remain 是「剩下」。what remains = 还剩什么。365 减 1，还剩 364，所以问「what remains」｜笑点从这里开始：他把「生日」当成一天被拿走，剩下的 364 天就是 un-birthday｜高考常考：remain 也有「保持」的意思：remain silent 保持沉默">remains</span>?”</span>
+    <span class="sentence" data-idx="25">“Three hundred and sixty-four, of course.”</span>
+    <span class="sentence" data-idx="26">Humpty Dumpty looked <span class="tip" data-tip="doubtful|怀疑的，不太相信的｜doubt 是「怀疑」，加 -ful 变形容词 doubtful = 充满怀疑的。looked doubtful = 一脸不相信的样子｜他其实不会算，所以先说「我宁愿看写在纸上的」，给自己找台阶">doubtful</span>. “<span class="tip" data-tip="Id rather see|我宁愿看……｜I would rather + 动词原形 = 我宁愿做……。I'd rather see that done on paper = 我更想看到它写在纸上｜高考常考：would rather do（宁愿做），would rather not do（宁愿不做）" data-level="选必">I’d rather see</span> that done <span class="tip" data-tip="on paper|写在纸上｜on paper 表示书面写出来。算数的时候，把算式写在纸上，是为了检查｜这里 Humpty Dumpty 是想装作很懂的样子，其实他是在拖时间">on paper</span>,” he said.</span>
+    <span class="sentence" data-idx="27">Alice <span class="tip" data-tip="couldn't help smiling|忍不住笑了｜can/could not help doing = 忍不住做某事。She couldn't help laughing. 她忍不住笑了出来｜高考常考，这是固定搭配：can not help doing">couldn’t help smiling</span> as she took out her notebook, and <span class="tip" data-tip="worked the sum|算出这道算术题｜sum 在这里不是「总和」，而是一道算术题。work the sum = 把这道题算出来｜Alice 拿出笔记本，在纸上写下 365 − 1 = 364" data-level="拓展">worked the sum</span> for him:</span>
+    <div class="translation-inline">“你根本不知道你在说什么！”Humpty Dumpty 大声说，“一年有多少天？”“三百六十五天，”爱丽丝说。“那你有多少个生日？”“一个。”“如果从三百六十五里减去一，还剩多少？”“当然是三百六十四。”Humpty Dumpty 看上去有点怀疑。“我倒想看看这个写在纸上，”他说。爱丽丝忍不住笑了，她拿出笔记本，为他算出了这道题：</div>
+  </div>
+  <div class="paragraph" id="para-upside">
+    <span class="sentence" data-idx="28">Humpty Dumpty took the notebook, and looked at it <span class="tip" data-tip="carefully|仔细地，小心地｜careful 是「小心的」，加 -ly 变副词。looked at it carefully = 仔细看｜他装模作样看得很认真，下一句 Alice 就点穿他拿反了——所以他其实什么都没看懂｜同一家：care → careful → carefully">carefully</span>. “That <span class="tip" data-tip="seems to be done right|看起来算对了｜seem to be = 看起来是。that seems to be done right = 这道题好像算得没错｜seem 是「似乎」，不是百分百肯定，所以这是一种爱面子的说法：不想直接说他看不懂｜高考常考 seem to do">seems to be done right</span> —” he began.</span>
+    <span class="sentence" data-idx="29">“You’re holding it <span class="tip" data-tip="upside down|上下颠倒地｜upside 是「上面那一边」，down 是向下 = 上面那一边朝下。hold it upside down = 把它倒过来拿｜笑点：他一本正经地检查算式，其实拿反了，说明他根本看不懂这些数字｜画面感很强，一次就记住" data-level="超纲">upside down</span>!” Alice <span class="tip" data-tip="interrupted|打断｜inter-（之间）+ rupt（断）= 在别人说话之间断开。interrupt sb 打断某人｜Don't interrupt me. 别打断我。高考话题常见" data-level="拓展">interrupted</span>.</span>
+    <span class="sentence complex" data-idx="30">“<span class="tip" data-tip="To be sure|当然，可不是嘛｜to be sure 是「的确，确实」。Humpty Dumpty 被点穿拿反了，却假装是故意的，说 To be sure I was!（我当然是拿反了！）｜为了不丢面子，他立刻接上一句：I thought it looked a little odd（我就觉得有点怪呢）。这是整篇另一个笑点">To be sure</span> I was!” Humpty Dumpty said happily, as she turned it round for him. “I thought it looked a little <span class="tip" data-tip="odd|奇怪的｜odd = strange。looked a little odd = 看上去有点怪｜笑点：他拿反了才觉得怪，却假装自己早就发现了。高考常见：an odd thing 一件怪事｜odd 还有「奇数」的意思：odd numbers" data-level="选必">odd</span>. As I was saying, that seems to be done right — though I haven’t time to <span class="tip" data-tip="look it over|检查一遍，看一遍｜look over = 从头到尾看一遍。I haven't time to look it over thoroughly = 我没时间彻底检查一遍｜这是又一个借口：他没空看，所以拿反了也不怪他｜look over 常用于检查作业、文件">look it over</span> <span class="tip" data-tip="thoroughly|彻底地，完全地｜thorough 是「彻底的」，加 -ly 变副词。thoroughly offended = 彻底生气了，一点不留余地｜后面 look it over thoroughly = 彻底检查一遍｜同义 completely，作文好用" data-level="拓展">thoroughly</span> right now — and that <span class="tip" data-tip="shows that|说明，表明｜show 在这里是「说明」，不是「给……看」。that shows that there are 364 days ... = 这就说明有 364 天……｜高考常考：show 作「证明」讲，后面接 that 句子">shows that</span> there are three hundred and sixty-four days when you <span class="tip" data-tip="might get|可能会得到｜might 表示「有可能」。364 天里，你有可能收到 un-birthday 礼物｜might 比 may 更不确定，高考里 might/may/could 都表示「可能」">might get</span> <span class="tip" data-tip="un-birthday|不是生日的日子（作者造的词）｜un- 表示「不」，你认识：happy → unhappy 不高兴，fair → unfair 不公平。所以 un-birthday = not birthday = 「非生日」。词典里没有这个词，是 Carroll 编的，这就是笑点：生日只有一天，其他 364 天都是 un-birthday，天天都能收礼物｜un-present 这种造词法，就是文字游戏">un-birthday</span> presents —”</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">圆场 · 先跳过</span><span class="sb-ins">“To be sure I was!” Humpty Dumpty said happily, as she turned it round for him. “I thought it looked a little odd.</span> <span class="sb-chip sb-core-chip">接着说</span><span class="sb-core">As I was saying, that seems to be done right</span> <span class="sb-chip sb-ins-chip">借口 · 先跳过</span><span class="sb-ins">— though I haven’t time to look it over thoroughly right now —</span> <span class="sb-chip sb-rest-chip">所以说明</span><span class="sb-rest">and that shows that there are three hundred and sixty-four days when you might get un-birthday presents —”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>that seems to be done right</em><span class="arrow">→</span>这道题好像算对了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and that shows that there are 364 days ...</em><span class="arrow">→</span>and 后面是结论：这说明有 364 天……</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>when you might get un-birthday presents</em><span class="arrow">→</span>哪些天：你可能收到不过生日礼物的日子</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>To be sure I was! ... I thought it looked a little odd</em><span class="arrow">→</span>被点穿拿反了，他假装自己早知道</div></div></div><div class="sb-tip">💡 长长的一段话里，两个破折号之间的部分是「插进来的话」，先跳过，读完主干再回头看。这样 though I haven't time ... 就不会打断你的思路。</div></div>
+    <div class="analysis" id="analysis-30"><p>这是 Humpty Dumpty 被点穿以后的圆场。先说 To be sure I was，我当然是倒着拿的。再补一句 I thought it looked a little odd，我还觉得有点怪呢，好像他早就发现了。</p><p>后面 As I was saying 是在把话题接回去：刚才说到哪了。破折号里 though I haven't time to look it over thoroughly right now，是插进来的借口：虽然我现在没时间仔细检查。最后 and that shows that，这说明有 364 天可能收到 un-birthday 礼物。</p></div>
+    <span class="sentence" data-idx="31">“<span class="tip" data-tip="Certainly|当然，没错｜表示同意。Alice 听懂了他的歪理：365 天里有 364 天不是生日，所以她说「当然」｜同义 of course。Alice 其实觉得有意思，笑着陪他说">Certainly</span>,” said Alice.</span>
+    <span class="sentence" data-idx="32">“And <span class="tip" data-tip="only one for birthday presents|只有一天收生日礼物｜整段的收尾笑话：Humpty Dumpty 算出 364 天可以收「不过生日的礼物」，生日礼物只有 1 天。所以不过生日的日子比过生日的日子多得多，这才叫划算｜他是说：un-birthday 比 birthday 好太多了。胡说八道，但数学上没错">only one for birthday presents</span>!”</span>
+    <div class="translation-inline">Humpty Dumpty 接过笔记本，仔细地看了看。“这看起来算对了——”他开口说。“你拿倒了！”爱丽丝打断他。“我当然是拿倒的！”Humpty Dumpty 高兴地说，爱丽丝一边把本子给他转过来。“我就觉得它看起来有点怪。就像我说的，这看起来算对了——虽然我现在没时间仔细检查——这说明一年里有三百六十四天，你可能会收到不过生日的礼物——”“当然，”爱丽丝说。“而生日礼物只有一天！”</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">圆场 · 先跳过</span><span class="sb-ins">“To be sure I was!” Humpty Dumpty said happily, as she turned it round for him. “I thought it looked a little odd.</span> <span class="sb-chip sb-core-chip">接着说</span><span class="sb-core">As I was saying, that seems to be done right</span> <span class="sb-chip sb-ins-chip">借口 · 先跳过</span><span class="sb-ins">— though I haven’t time to look it over thoroughly right now —</span> <span class="sb-chip sb-rest-chip">所以说明</span><span class="sb-rest">and that shows that there are three hundred and sixty-four days when you might get un-birthday presents —”</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>that seems to be done right</em><span class="arrow">→</span>这道题好像算对了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>and that shows that there are 364 days ...</em><span class="arrow">→</span>and 后面是结论：这说明有 364 天……</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>when you might get un-birthday presents</em><span class="arrow">→</span>哪些天：你可能收到不过生日礼物的日子</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>To be sure I was! ... I thought it looked a little odd</em><span class="arrow">→</span>被点穿拿反了，他假装自己早知道</div></div></div><div class="sb-tip">💡 长长的一段话里，两个破折号之间的部分是「插进来的话」，先跳过，读完主干再回头看。这样 though I haven't time ... 就不会打断你的思路。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（22个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="amongst" onclick="vocabClick(this.dataset.w)">amongst</span>
+          <span class="vocab-meaning">在……之中</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">amongst 就是 among 的英式写法，意思一样。amongst other things = 在其他许多事情中（还做过别的）<br>超纲词，认识 among 就行</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="including" onclick="vocabClick(this.dataset.w)">including</span>
+          <span class="vocab-meaning">包括</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">include 是「包括」，including Humpty Dumpty = 其中有 Humpty Dumpty。放在名词后面，列举其中一个或几个<br>例：many countries, including China 许多国家，包括中国<br>反义 excluding 不包括</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="scarf" onclick="vocabClick(this.dataset.w)">scarf</span>
+          <span class="vocab-meaning">围巾</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">冬天围在脖子上的那条。围脖子的是 scarf，系腰的是 belt。笑话就是这两样东西他分不清放在哪儿：脖子和腰长得太像了<br>词形：scarf 复数是 scarves</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="subject" onclick="vocabClick(this.dataset.w)">subject</span>
+          <span class="vocab-meaning">话题，主题</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">这里的 subject 不是学校科目，而是聊天的话题。choose a subject = 选一个话题聊<br>change the subject 换个话题，the subject of the talk 谈话的主题<br>Alice 选的话题是夸他的腰带，结果踩了雷</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="child" onclick="vocabClick(this.dataset.w)">child</span>
+          <span class="vocab-meaning">孩子</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">Humpty Dumpty 用 child 称呼 Alice，是大人的口气，带点居高临下。生气之后，他又摆出长辈的样子，说「小孩子」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="present" onclick="vocabClick(this.dataset.w)">present</span>
+          <span class="vocab-meaning">礼物</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">birthday present 生日礼物，present 就是 gift。注意重音：礼物读 PRE-sent，「现在」也是 present（现在，目前），意思不同<br>它还有动词「赠送、展示」的意思</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="continued" onclick="vocabClick(this.dataset.w)">continued</span>
+          <span class="vocab-meaning">接着说，继续</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">continue 是「继续」。Humpty Dumpty continued = 他接着说下去<br>continue to do / continue doing 继续做，高考常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="thoughtfully" onclick="vocabClick(this.dataset.w)">thoughtfully</span>
+          <span class="vocab-meaning">若有所思地，深思地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">thought 是「想法」，-ful 是「充满」，-ly 变副词 = 脑子里在想事情的样子<br>他一边装深沉，一边讲出一个荒唐的说法</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="un-birthday" onclick="vocabClick(this.dataset.w)">un-birthday</span>
+          <span class="vocab-meaning">不是生日的日子（作者造的词）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">un- 表示「不」，你认识：happy → unhappy 不高兴，fair → unfair 不公平。所以 un-birthday = not birthday = 「非生日」。词典里没有这个词，是 Carroll 编的，这就是笑点：生日只有一天，其他 364 天都是 un-birthday，天天都能收礼物<br>un-present 这种造词法，就是文字游戏</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="considered" onclick="vocabClick(this.dataset.w)">considered</span>
+          <span class="vocab-meaning">考虑，思考</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">consider 是「考虑」（consider the question 考虑问题）。considered a little = 想了一小会儿<br>高考常考：consider doing sth 考虑做某事，也可以是「认为」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="cried" onclick="vocabClick(this.dataset.w)">cried</span>
+          <span class="vocab-meaning">大声说，喊</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">cry 最常见的意思是「哭」，这里是「喊」。cried Humpty Dumpty = Humpty Dumpty 大声说<br>看上下文：他刚说完 You don't know ...!，带着感叹号，是喊出来的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="remains" onclick="vocabClick(this.dataset.w)">remains</span>
+          <span class="vocab-meaning">剩下</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">remain 是「剩下」。what remains = 还剩什么。365 减 1，还剩 364，所以问「what remains」<br>笑点从这里开始：他把「生日」当成一天被拿走，剩下的 364 天就是 un-birthday<br>高考常考：remain 也有「保持」的意思：remain silent 保持沉默</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="doubtful" onclick="vocabClick(this.dataset.w)">doubtful</span>
+          <span class="vocab-meaning">怀疑的，不太相信的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">doubt 是「怀疑」，加 -ful 变形容词 doubtful = 充满怀疑的。looked doubtful = 一脸不相信的样子<br>他其实不会算，所以先说「我宁愿看写在纸上的」，给自己找台阶</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="carefully" onclick="vocabClick(this.dataset.w)">carefully</span>
+          <span class="vocab-meaning">仔细地，小心地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">careful 是「小心的」，加 -ly 变副词。looked at it carefully = 仔细看<br>他装模作样看得很认真，下一句 Alice 就点穿他拿反了——所以他其实什么都没看懂<br>同一家：care → careful → carefully</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Certainly" onclick="vocabClick(this.dataset.w)">Certainly</span>
+          <span class="vocab-meaning">当然，没错</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">表示同意。Alice 听懂了他的歪理：365 天里有 364 天不是生日，所以她说「当然」<br>同义 of course。Alice 其实觉得有意思，笑着陪他说</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="published" onclick="vocabClick(this.dataset.w)">published</span>
+          <span class="vocab-meaning">出版，发表</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">public 是「公开」，publish = 把书公开给大家看 = 出版。published in 1865 = 1865 年出版的<br>名词 publisher 出版社，高考阅读里作者介绍常用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="belt" onclick="vocabClick(this.dataset.w)">belt</span>
+          <span class="vocab-meaning">腰带</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">belt 系在腰上。seat belt 安全带，belt 在这里是笑话的关键：Alice 先说腰带，马上又改口说围巾<br>因为蛋形人没有明显的脖子和腰，她分不清他系的东西该在哪</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="odd" onclick="vocabClick(this.dataset.w)">odd</span>
+          <span class="vocab-meaning">奇怪的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">odd = strange。looked a little odd = 看上去有点怪<br>笑点：他拿反了才觉得怪，却假装自己早就发现了。高考常见：an odd thing 一件怪事<br>odd 还有「奇数」的意思：odd numbers</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="photographer" onclick="vocabClick(this.dataset.w)">photographer</span>
+          <span class="vocab-meaning">摄影师</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">photo 照片，加 -er 表示「做某事的人」。同一家：photo → photograph → photographer（照相的人）<br>teach 老师 teacher，photograph 摄影 photographer，一个套路</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="creatures" onclick="vocabClick(this.dataset.w)">creatures</span>
+          <span class="vocab-meaning">生物，动物</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">creature 是活着的东西，可以是动物，也可以是怪物、小精灵。different kinds of creatures = 各种奇怪的生物<br>在 Alice 的世界里，什么古怪的东西都有</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="thoroughly" onclick="vocabClick(this.dataset.w)">thoroughly</span>
+          <span class="vocab-meaning">彻底地，完全地</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">thorough 是「彻底的」，加 -ly 变副词。thoroughly offended = 彻底生气了，一点不留余地<br>后面 look it over thoroughly = 彻底检查一遍<br>同义 completely，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="interrupted" onclick="vocabClick(this.dataset.w)">interrupted</span>
+          <span class="vocab-meaning">打断</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">inter-（之间）+ rupt（断）= 在别人说话之间断开。interrupt sb 打断某人<br>Don't interrupt me. 别打断我。高考话题常见</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 没看出三个笑点</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：读文学对话，先抓「谁在说话」和「笑点在哪」<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是小说里的对话，没有考题。高考阅读也会考小说，题目常问「某人为什么这么说」「他当时是什么心情」。读对话可以用 3 个办法：</p>
+    <p style="margin-bottom:6px;"><strong>① 先把「谁说的」圈出来。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">这篇一问一答，说话人名字常在引号外面：<em>Alice said</em>、<em>cried Humpty Dumpty</em>。引号里的话被切开时（<em>"It is a — most — provoking — thing," he said at last, "when ..."</em>），把引号里的两半拼起来读。</p>
+    <p style="margin-bottom:6px;"><strong>② 看动词和副词，判断心情。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">作者很少直接写「他生气了」，而是写：<em>looked thoroughly offended</em>、<em>in a deep growl</em>（低吼）、<em>so humbly</em>（谦卑地）、<em>said happily</em>。高考问人物心情，答案就藏在这些词里。</p>
+    <p style="margin-bottom:6px;"><strong>③ 找笑点：这篇的幽默来自三处。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">一是 Humpty Dumpty 是个<strong>蛋</strong>，没有脖子也没有腰，所以 Alice 分不清围巾和腰带；二是造词 <strong>un-birthday</strong>（un- 表示不），一年 364 天都能收礼物；三是他被点穿<strong>拿反了本子</strong>，还装作早就知道。Carroll 白天教数学，这种「一本正经地胡说」就是他最拿手的玩笑，课后题里说的「literary nonsense」就是这个。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">As well as being ..., he was also ...</div><div class="writing-phrase-cn">除了……，他还……</div><div class="writing-phrase-src">原句：<em>As well as being a writer, he was also a mathematician and photographer</em></div><div class="writing-phrase-use">作文套用：As well as being a student, I am also <em>a volunteer</em>. 介绍人物或自己的时候，一句话说出两个身份。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I beg your pardon</div><div class="writing-phrase-cn">对不起；请再说一遍</div><div class="writing-phrase-src">原句：<em>I beg your pardon!  /  I beg your pardon?</em></div><div class="writing-phrase-use">作文套用：写对话或书信道歉时好用：<em>I beg your pardon</em> for being late. 比 sorry 正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">If only I knew ...</div><div class="writing-phrase-cn">要是我知道……就好了</div><div class="writing-phrase-src">原句：<em>If only I knew, which was neck and which was waist!</em></div><div class="writing-phrase-use">作文套用：<em>If only I had</em> more time to read! 表达遗憾的愿望句，比 I wish 更强烈，作文抒情时可以用。</div></div><div class="writing-phrase"><div class="writing-phrase-en">so + 形容词/副词 + that ...</div><div class="writing-phrase-cn">如此……以至于……</div><div class="writing-phrase-src">原句：<em>so humbly that Humpty Dumpty relented</em></div><div class="writing-phrase-use">作文套用：He ran <em>so fast that</em> nobody could catch him. 写结果的万能句，高考常考。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I would rather do ...</div><div class="writing-phrase-cn">我宁愿做……</div><div class="writing-phrase-src">原句：<em>I’d rather see that done on paper</em></div><div class="writing-phrase-use">作文套用：I would rather <em>stay at home</em> than go out in the rain. 表达选择和倾向，比 I prefer 更口语。</div></div><div class="writing-phrase"><div class="writing-phrase-en">couldn’t help doing</div><div class="writing-phrase-cn">忍不住做……</div><div class="writing-phrase-src">原句：<em>Alice couldn’t help smiling</em></div><div class="writing-phrase-use">作文套用：I <em>couldn’t help laughing</em> when I saw it. 写人物的反应，比 laugh 更有画面感。</div></div><div class="writing-phrase"><div class="writing-phrase-en">seem to be + 过去分词</div><div class="writing-phrase-cn">看起来被……了</div><div class="writing-phrase-src">原句：<em>That seems to be done right</em></div><div class="writing-phrase-use">作文套用：The problem <em>seems to be solved</em>. 说得不那么绝对，写议论文时留有余地。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Lewis Carroll was born in 1832 in England and died in 1898.",
+  "Carroll’s most famous books were Alice’s Adventures in Wonderland (published in 1865) and Through the Looking-Glass (published in 1871).",
+  "As well as being a writer, he was also a mathematician and photographer, amongst other things.",
+  "Adapted from Chapter 6: Humpty Dumpty, Through the Looking-Glass.",
+  "Alice met different kinds of creatures in this world, including Humpty Dumpty, a dumpy person who looks like an egg.",
+  "“What a beautiful belt you’ve got on!” Alice suddenly said.",
+  "“At least,” she corrected herself, “a beautiful scarf, I should have said — no, a belt, I mean — I beg your pardon!”",
+  "Humpty Dumpty looked thoroughly offended, and she began to wish she hadn’t chosen that subject.",
+  "“If only I knew,” she thought to herself, “which was neck and which was waist!”",
+  "Evidently Humpty Dumpty was very angry, though he said nothing for a minute or two.",
+  "When he did speak again, it was in a deep growl.",
+  "“It is a — most — provoking — thing,” he said at last, “when a person doesn’t know a scarf from a belt!”",
+  "“I know it’s very ignorant of me,” Alice said, so humbly that Humpty Dumpty relented.",
+  "“It’s a scarf, child, and a beautiful one, as you say. It’s a present from the White King and Queen. There now!”",
+  "“Is it really?” said Alice, quite pleased to find that she had chosen a good subject, after all.",
+  "“They gave it to me,” Humpty Dumpty continued thoughtfully, as he crossed one knee over the other and wrapped his hands round it.",
+  "They gave it to me — as an un-birthday present.”",
+  "“I beg your pardon?” Alice said. “I mean, what is an un-birthday present?”",
+  "“A present given when it isn’t your birthday, of course,” Humpty Dumpty said.",
+  "Alice considered a little. “I like birthday presents best,” she said at last.",
+  "“You don’t know what you’re talking about!” cried Humpty Dumpty. “How many days are there in a year?”",
+  "“Three hundred and sixty-five,” said Alice.",
+  "“And how many birthdays have you?”",
+  "“One.”",
+  "“And if you take one from three hundred and sixty-five, what remains?”",
+  "“Three hundred and sixty-four, of course.”",
+  "Humpty Dumpty looked doubtful. “I’d rather see that done on paper,” he said.",
+  "Alice couldn’t help smiling as she took out her notebook, and worked the sum for him:",
+  "Humpty Dumpty took the notebook, and looked at it carefully. “That seems to be done right —” he began.",
+  "“You’re holding it upside down!” Alice interrupted.",
+  "“To be sure I was!” Humpty Dumpty said happily, as she turned it round for him. “I thought it looked a little odd. As I was saying, that seems to be done right — though I haven’t time to look it over thoroughly right now — and that shows that there are three hundred and sixty-four days when you might get un-birthday presents —”",
+  "“Certainly,” said Alice.",
+  "“And only one for birthday presents!”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/U3RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu1_u3rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu1_u3rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu1_u3rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

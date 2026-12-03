@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>必修二 · Unit 5 · Nature Films</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>必修二 · Unit 5 · Nature Films</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版必修第二册 · Unit 5 Humans and Nature · 拓展阅读 2</div>
+  <div class="passage-subtitle">Nature Films</div>
+
+  <div class="restaurant-name">TomTom</div>
+  <div class="paragraph" id="para-t1">
+    <span class="sentence" data-idx="0">Hey everyone!</span>
+    <span class="sentence" data-idx="1">I just watched the film <span class="tip" data-tip="Wolf Totem|《狼图腾》，一部电影的名字｜totem 是「图腾」，wolf 是「狼」。帖子里说的就是这部电影，后面会讲它的内容" data-pn="1" data-level="超纲">Wolf Totem</span>.</span>
+    <span class="sentence" data-idx="2">It was <span class="tip" data-tip="directed by|由……导演｜direct 在这里是「指导、导演」。It was directed by ... = 这部电影是由……导演的。director = 导演（指挥拍电影的人）｜同一家：direct 导演 → director 导演 → direction 方向、指导｜被动句 be directed by，写影评常用">directed by</span> a French <span class="tip" data-tip="director|导演｜direct（指挥、导演）+ -or（做这件事的人）= 导演。和 actor 演员（act + -or）是同一类词｜同一家：direct → director → direction｜a French director = 一位法国导演">director</span> called <span class="tip" data-tip="Jean-Jacques Annaud|让-雅克·阿诺，一位导演的名字｜前面说他是 French director，是法国人，所以名字读起来像法语" data-pn="1" data-level="超纲">Jean-Jacques Annaud</span> — I hope I've <span class="tip" data-tip="spelt|拼写（spell 的过去式）｜spell 是「拼写」，英国英语里过去式常写 spelt，美国英语写 spelled。I hope I've spelt that right = 希望我拼对了｜因为是外国人名，拼起来不容易，发帖的人有点不好意思｜spelling 拼写（名词）">spelt</span> that right!</span>
+    <span class="sentence" data-idx="3">It's about a young student who went to <span class="tip" data-tip="Inner Mongolia|内蒙古｜中国北方的一个自治区，有一望无际的大草原。后面说的 grasslands（草原）就是这里的风景" data-pn="1" data-level="超纲">Inner Mongolia</span> in the 1960s.</span>
+    <span class="sentence" data-idx="4">He became interested in wolves.</span>
+    <span class="sentence" data-idx="5">I enjoyed the film and I <span class="tip" data-tip="wondered if|心里想知道是否……｜wonder 本来是「想知道」，wonder if = 琢磨着是不是……。I wondered if other people liked it, too = 我在想别人是不是也喜欢它｜Wonder 还有「奇迹」：Wonders of the World 世界奇迹">wondered if</span> other people liked it, too.</span>
+    <span class="sentence" data-idx="6">Some things I liked were:</span>
+    <div class="translation-inline">大家好！我刚看了电影《狼图腾》。导演是法国人让-雅克·阿诺——希望我拼对了他的名字！电影讲的是一位年轻学生在 20 世纪 60 年代去了内蒙古，对狼产生了兴趣。我很喜欢这部电影，也想知道别人是不是也喜欢。我喜欢的地方有：</div>
+  </div>
+  <div class="paragraph" id="para-t1b">
+    <span class="sentence" data-idx="7"><span class="tip" data-tip="originality|独创性，新鲜感｜origin 是「起源」，original 是「最初的、原创的」，加 -ity 变名词 originality = 原创性，不是照抄别人的新鲜感｜同一家：origin 起源 → original 原创的 → originality 独创性｜下文 not an original story 就是在说「它不是原创故事」" data-level="选必">originality</span></span>
+    <span class="sentence" data-idx="8">exciting <span class="tip" data-tip="scenes|场景，一幕｜电影里的一段画面，叫 scene。exciting scenes = 让人激动的片段｜scene 还可以指「景色」：a beautiful scene 美景；the scene of the accident 事故现场" data-level="选必">scenes</span> — especially the one where the horses are <span class="tip" data-tip="attacked|袭击，攻击｜attack 是「攻击」，be attacked by ... = 被……袭击。the horses are attacked by a pack of wolves = 马群被一群狼攻击｜名词 attack 也是攻击：a heart attack 心脏病发作" data-level="选必">attacked</span> by <span class="tip" data-tip="a pack of wolves|一群狼｜pack 本来是「包、一包」，这里是说「一帮、一群」，专门指一起行动的狼或狗。a pack of wolves = 一群狼｜wolves 是 wolf 的复数（f 变 v 加 -es，和 knife → knives 一样）｜下文的 the wolf pack 也是狼群" data-level="超纲">a pack of wolves</span></span>
+    <span class="sentence" data-idx="9"><span class="tip" data-tip="great shots|精彩的镜头｜shot 平时是「射击」，拍电影里是「一个镜头」，书页下面的注释也写了。great shots = 拍得好的画面。像是摄影机「射」出去拍下一个画面｜后文 almost all of the shots are of real wolves = 几乎所有镜头拍的都是真狼" data-level="选必">great shots</span> — the <span class="tip" data-tip="grasslands|草原｜grass（草）+ land（地）= 长满草的大片土地。the grasslands of Inner Mongolia = 内蒙古的草原｜后面 the grassland 是同一个词，单数用法，指一片草原" data-level="超纲">grasslands</span> of Inner Mongolia look really beautiful</span>
+    <span class="sentence" data-idx="10">a strong <span class="tip" data-tip="environmental|环境的，环保的｜environment 是「环境」，加 -al 变形容词 environmental = 与环境有关的。a strong environmental message = 很强的环保信息｜同一家：environment 环境 → environmental 环境的｜高考话题高频词，作文谈环保都要用到">environmental</span> message</span>
+    <span class="sentence complex" data-idx="11">(The <span class="tip" data-tip="main character|主角，主要人物｜main 是「主要的」，character 是「人物、角色」（也是「性格」）。the main character = 电影、故事的主角｜类似：main road 主干道，main idea 主旨大意" data-level="选必">main character</span> quickly <span class="tip" data-tip="sees|看出，明白｜see 除了「看见」，还有「明白、认识到」。The main character quickly sees how easy it is ... = 主角很快就看出来……有多容易｜I see. 我明白了。后面 how 引出的是看出来的内容">sees</span> how easy it is for humans to <span class="tip" data-tip="upset the natural balance|打乱自然平衡｜upset 平时是「难过的」，但作动词有「打乱、搞乱」的意思：upset the balance = 把平衡弄乱。balance 是平衡，像两边的秤盘一样平。natural balance = 大自然里各种生物互相制约的平衡｜这句话是全文的关键，后面 TomTom 会举例解释｜upset 作动词的过去式还是 upset" data-level="拓展">upset the natural balance</span> of the environment.)</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主角看出来</span><span class="sb-core">(The main character quickly sees</span> <span class="sb-chip sb-rest-chip">看出什么</span><span class="sb-rest">how easy it is</span> <span class="sb-chip sb-rest-chip">容易在哪</span><span class="sb-rest">for humans to upset the natural balance of the environment.)</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The main character quickly sees</em><span class="arrow">→</span>主角很快就看出来了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how easy it is</em><span class="arrow">→</span>看出什么：有多容易（it 先占位，不用翻译）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for humans to upset the natural balance of the environment</em><span class="arrow">→</span>容易做的是什么：人类打乱环境的平衡</div></div></div><div class="sb-tip">💡 how + 形容词 + it is for sb to do ... = 做某事对某人来说有多……，it 先占位，真正的内容在 to 后面。看到 see / know 后面跟 how，那一整串就是「看出来、知道的内容」。</div></div>
+    <div class="analysis" id="analysis-11"><p>括号里这句的主干是 The main character quickly sees，主角很快就看出来了。看出什么？how 后面就是内容：how easy it is for humans to upset the natural balance of the environment。</p><p>这里的 it 只是先占个位置，不用翻译。真正的内容在后面：for humans to upset the natural balance，人类去打乱自然的平衡。整句话就是：主角很快看出来，人类打乱环境的平衡有多容易。</p></div>
+    <div class="translation-inline">独创性；刺激的场景——尤其是马群被狼群袭击的那一幕；很棒的镜头——内蒙古的草原看起来真美；强烈的环保信息（主角很快就明白，人类要打乱环境的自然平衡是多么容易。）</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">主角看出来</span><span class="sb-core">(The main character quickly sees</span> <span class="sb-chip sb-rest-chip">看出什么</span><span class="sb-rest">how easy it is</span> <span class="sb-chip sb-rest-chip">容易在哪</span><span class="sb-rest">for humans to upset the natural balance of the environment.)</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The main character quickly sees</em><span class="arrow">→</span>主角很快就看出来了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>how easy it is</em><span class="arrow">→</span>看出什么：有多容易（it 先占位，不用翻译）</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>for humans to upset the natural balance of the environment</em><span class="arrow">→</span>容易做的是什么：人类打乱环境的平衡</div></div></div><div class="sb-tip">💡 how + 形容词 + it is for sb to do ... = 做某事对某人来说有多……，it 先占位，真正的内容在 to 后面。看到 see / know 后面跟 how，那一整串就是「看出来、知道的内容」。</div></div>
+  </div>
+  <div class="restaurant-name">Rubicon</div>
+  <div class="paragraph" id="para-r1">
+    <span class="sentence" data-idx="12"><span class="tip" data-tip="Actually|其实，事实上｜用来纠正或补充别人的想法：你说它是原创，Actually，其实不是。Actually, it is not an original story = 其实它不是原创故事｜别翻成「现在」，现在是 now" data-level="选必">Actually</span>, it's not an <span class="tip" data-tip="original|原创的，最初的｜origin 是「起源」，original = 起源的、最初的。an original story = 原创的故事，不是照搬别人的｜同一家：origin 起源 → original 原创的 → originality 独创性｜下一句 based on a book 就是在说它并非原创" data-level="选必">original</span> story — the film was <span class="tip" data-tip="based on|根据……改编，以……为基础｜base 是「基础」，be based on = 站在……的基础上。The film was based on a book = 电影是根据一本书改编的｜高考常考：a film based on a true story 根据真实故事改编的电影">based on</span> a book by a Chinese writer called Jiang Rong.</span>
+    <span class="sentence" data-idx="13">He wrote the book about his <span class="tip" data-tip="experiences|经历，经验｜experience 作「经验」时不可数，作「经历」时可数，这里加 s，就是「一段段经历」。his experiences in Inner Mongolia = 他在内蒙古的种种经历｜a great experience 一次很棒的经历">experiences</span> in Inner Mongolia.</span>
+    <div class="translation-inline">其实它不是原创故事——这部电影是根据中国作家姜戎的一本书改编的。他写这本书，讲的是他自己在内蒙古的经历。</div>
+  </div>
+  <div class="restaurant-name">Josie55</div>
+  <div class="paragraph" id="para-j1">
+    <span class="sentence" data-idx="14">What were the <span class="tip" data-tip="special effects|特效｜effect 是「效果」，special effects = 电影里特意做出来的特别效果，比如爆炸、怪兽、会飞的人。常缩写成 SFX｜后面 CGI 就是特效的一种" data-level="选必">special effects</span> like in the film?</span>
+    <span class="sentence" data-idx="15"><span class="tip" data-tip="I mean|我的意思是，我是说｜说完一句话，觉得没说清楚，就用 I mean 再换种说法补一句。What were the special effects like? I mean, were the wolves ... = 我是想问，那些狼是不是……｜日常口语常用，写作文少用">I mean</span>, were the wolves all <span class="tip" data-tip="created|创造，制作出｜create 是「创造」，were created by CGI = 是用电脑特效做出来的｜同一家：create 创造 → creative 有创造力的 → creation 创造物｜作文好用：create a good environment">created</span> by <span class="tip" data-tip="CGI|计算机成像，电脑特效｜CGI 是 computer-generated imagery 的缩写，书页下面的注释写了。意思是用电脑画出来、做出来的画面，而不是真的拍到的｜这里 Josie55 问的是：那些狼是电脑做的，还是真的狼" data-level="超纲">CGI</span>?</span>
+    <div class="translation-inline">电影里的特效怎么样？我是说，那些狼都是用电脑特效做出来的吗？</div>
+  </div>
+  <div class="restaurant-name">TomTom</div>
+  <div class="paragraph" id="para-t2">
+    <span class="sentence" data-idx="16">@Josie55 No, there's not a lot of <span class="tip" data-tip="CGI|计算机成像，电脑特效｜CGI 是 computer-generated imagery 的缩写，书页下面的注释写了。意思是用电脑画出来、做出来的画面，而不是真的拍到的｜这里 Josie55 问的是：那些狼是电脑做的，还是真的狼" data-level="超纲">CGI</span> in Wolf Totem — <span class="tip" data-tip="almost all of|几乎所有的｜almost 是「几乎」，almost all of the shots = 几乎所有的镜头｜almost 后面不能直接加名词，要说 almost all of 或 almost every｜同义：nearly all">almost all of</span> the <span class="tip" data-tip="great shots|精彩的镜头｜shot 平时是「射击」，拍电影里是「一个镜头」，书页下面的注释也写了。great shots = 拍得好的画面。像是摄影机「射」出去拍下一个画面｜后文 almost all of the shots are of real wolves = 几乎所有镜头拍的都是真狼" data-level="选必">shots</span> are of real wolves!</span>
+    <span class="sentence complex" data-idx="17">I read in a magazine that the <span class="tip" data-tip="production company|制作公司，出品公司｜produce 是「生产、制作」，production 是名词「制作」。production company = 出钱出力把电影拍出来的公司｜production 还有「产量」：food production 粮食产量" data-level="选必">production company</span> chose Annaud to <span class="tip" data-tip="direct|导演，执导｜direct 在这里是「导演」：to direct the film = 来拍这部电影，当导演。director 就是它的家人｜direct 的其他意思：direct 直接的，direct flight 直飞航班｜同一家：direct → director → direction">direct</span> the film because he had worked with animals many times.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我在杂志上看到</span><span class="sb-core">I read in a magazine</span> <span class="sb-chip sb-rest-chip">看到的内容</span><span class="sb-rest">that the production company chose Annaud to direct the film</span> <span class="sb-chip sb-rest-chip">选他的原因</span><span class="sb-rest">because he had worked with animals many times.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I read in a magazine</em><span class="arrow">→</span>我在杂志上看到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that the production company chose Annaud to direct the film</em><span class="arrow">→</span>that 后面是看到的内容：制作公司选 Annaud 当导演</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because he had worked with animals many times</em><span class="arrow">→</span>为什么选他：他以前和动物合作过很多次</div></div></div><div class="sb-tip">💡 read / know / say 后面 that + 一整句话，那一整句就是「内容」；句子里 because 后面才是原因。读长句时把 that 和 because 当成两个路标。</div></div>
+    <div class="analysis" id="analysis-17"><p>主干是 I read in a magazine，我在杂志上看到。看到了什么？that 后面一整句就是内容：the production company chose Annaud to direct the film，制作公司选了 Annaud 来当导演。</p><p>为什么选他？because he had worked with animals many times，因为他以前和动物合作过很多次。这个 had worked 是在说「选他之前」就已经发生过的事。</p></div>
+    <span class="sentence" data-idx="18">Annaud actually had <span class="tip" data-tip="wolf cubs|小狼崽｜cub 是狮子、狼、熊这些猛兽的幼崽。wolf cubs = 小狼。小猫小狗叫 kitten、puppy，猛兽的幼崽叫 cub｜lion cub 小狮子，bear cub 小熊" data-level="超纲">wolf cubs</span> <span class="tip" data-tip="specially trained|专门训练好的｜special 是「特别的」，加 -ly 变副词 specially = 特意地、专门地。had wolf cubs specially trained = 让人专门训练小狼｜同一家：special 特别的 → specially 专门地 → especially 尤其｜had + 宾语 + 过去分词 = 请人做某事：have my hair cut">specially</span> trained for the film.</span>
+    <span class="sentence" data-idx="19">It took several years to train them — they had to learn to <span class="tip" data-tip="trust|信任｜trust sb = 相信某人，可以依靠他。learn to trust humans = 学会信任人类。小狼要学会不害怕人，才能配合拍摄｜trust 也是名词：build trust 建立信任｜反义：distrust 不信任">trust</span> humans and not to be <span class="tip" data-tip="afraid of|害怕……｜be afraid of sth = 怕某物。not to be afraid of cameras = 不怕摄像机｜afraid 后面能接 of + 名词，也能接 to do：be afraid to go out 不敢出门｜近义：be scared of">afraid of</span> cameras.</span>
+    <span class="sentence complex" data-idx="20">I <span class="tip" data-tip="admire|钦佩，欣赏｜admire sb for sth = 因某事佩服某人。I admire the way ... = 我佩服的是……那种做法｜名词 admiration 钦佩，形容词 admirable 令人钦佩的｜作文好用：I admire his courage. 我佩服他的勇气" data-level="选必">admire</span> <span class="tip" data-tip="the way|……的方式，……的做法｜the way + 一句话 = 做某事的方式。I admire the way the film crew took such good care of the animals = 我佩服剧组照顾动物的那种方式｜the way 后面不用 how，直接接句子：the way he speaks 他说话的方式">the way</span> the film <span class="tip" data-tip="crew|一队工作人员，全体人员｜film crew = 电影剧组，拍电影的工作人员那一整队人。书页注释也写了｜ship 的 crew 是船员，air crew 机组人员｜都是「一起干活的一队人」" data-level="拓展">crew</span> <span class="tip" data-tip="took such good care of|非常用心地照顾｜take care of 照顾，中间插入 such good，就变成了「照顾得那么好」。such good care = 那么好的照顾。take good care of = 好好照顾｜高考作文：take good care of yourself 好好照顾自己">took such good care of</span> the animals.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我佩服</span><span class="sb-core">I admire the way</span> <span class="sb-chip sb-rest-chip">哪种做法</span><span class="sb-rest">the film crew took such good care of the animals.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I admire the way</em><span class="arrow">→</span>我佩服那种方式</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the film crew took such good care of the animals</em><span class="arrow">→</span>哪种方式：剧组那么用心地照顾动物</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>the way + 句子</em><span class="arrow">→</span>the way 后面直接跟句子，意思是「……的那种做法」</div></div></div><div class="sb-tip">💡 the way + 一句话 = 做某事的方式，中间不需要加 how。the way he talks 他说话的方式，the way she smiles 她笑的样子。</div></div>
+    <div class="analysis" id="analysis-20"><p>主干是 I admire the way，我佩服那种方式。哪种方式？后面 the film crew took such good care of the animals 就是内容：剧组那么用心照顾动物的方式。</p><p>the way 后面直接跟一整句话，中间没有 how，也没有 that，意思就是「……的那种做法」。</p></div>
+    <span class="sentence" data-idx="21">For me, this <span class="tip" data-tip="further|进一步地，更加｜further 本来是 far 的比较级（更远），这里是「更进一步」。this further highlights ... = 这（又）进一步突出了……｜further 也可作形容词：further information 更多信息" data-level="选必">further</span> <span class="tip" data-tip="highlights|突出，强调｜highlight 本来是「用荧光笔画重点」，现在是「把……凸显出来」。this further highlights the environmental message = 这件事让环保的信息更突出了｜名词也是「精彩部分」：highlights of the game 比赛的精彩镜头" data-level="拓展">highlights</span> the <span class="tip" data-tip="environmental|环境的，环保的｜environment 是「环境」，加 -al 变形容词 environmental = 与环境有关的。a strong environmental message = 很强的环保信息｜同一家：environment 环境 → environmental 环境的｜高考话题高频词，作文谈环保都要用到">environmental</span> message of the film.</span>
+    <div class="translation-inline">@Josie55 不，《狼图腾》里没有多少电脑特效——几乎所有的镜头拍的都是真狼！我在杂志上读到，制作公司选阿诺来当导演，是因为他以前和动物合作过很多次。阿诺实际上专门请人训练了小狼崽来拍这部电影。训练它们花了好几年——它们要学会信任人类，不怕摄像机。我很佩服剧组照顾动物的那种方式。对我来说，这进一步突出了这部电影的环保信息。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我在杂志上看到</span><span class="sb-core">I read in a magazine</span> <span class="sb-chip sb-rest-chip">看到的内容</span><span class="sb-rest">that the production company chose Annaud to direct the film</span> <span class="sb-chip sb-rest-chip">选他的原因</span><span class="sb-rest">because he had worked with animals many times.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I read in a magazine</em><span class="arrow">→</span>我在杂志上看到</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that the production company chose Annaud to direct the film</em><span class="arrow">→</span>that 后面是看到的内容：制作公司选 Annaud 当导演</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>because he had worked with animals many times</em><span class="arrow">→</span>为什么选他：他以前和动物合作过很多次</div></div></div><div class="sb-tip">💡 read / know / say 后面 that + 一整句话，那一整句就是「内容」；句子里 because 后面才是原因。读长句时把 that 和 because 当成两个路标。</div></div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">我佩服</span><span class="sb-core">I admire the way</span> <span class="sb-chip sb-rest-chip">哪种做法</span><span class="sb-rest">the film crew took such good care of the animals.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>I admire the way</em><span class="arrow">→</span>我佩服那种方式</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the film crew took such good care of the animals</em><span class="arrow">→</span>哪种方式：剧组那么用心地照顾动物</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>the way + 句子</em><span class="arrow">→</span>the way 后面直接跟句子，意思是「……的那种做法」</div></div></div><div class="sb-tip">💡 the way + 一句话 = 做某事的方式，中间不需要加 how。the way he talks 他说话的方式，the way she smiles 她笑的样子。</div></div>
+  </div>
+  <div class="restaurant-name">Josie55</div>
+  <div class="paragraph" id="para-j2">
+    <span class="sentence" data-idx="22">@TomTom Can you explain the thing about the <span class="tip" data-tip="environmental|环境的，环保的｜environment 是「环境」，加 -al 变形容词 environmental = 与环境有关的。a strong environmental message = 很强的环保信息｜同一家：environment 环境 → environmental 环境的｜高考话题高频词，作文谈环保都要用到">environmental</span> message?</span>
+    <span class="sentence" data-idx="23">What do you mean by “<span class="tip" data-tip="upset the natural balance|打乱自然平衡｜upset 平时是「难过的」，但作动词有「打乱、搞乱」的意思：upset the balance = 把平衡弄乱。balance 是平衡，像两边的秤盘一样平。natural balance = 大自然里各种生物互相制约的平衡｜这句话是全文的关键，后面 TomTom 会举例解释｜upset 作动词的过去式还是 upset" data-level="拓展">upset the natural balance</span>”?</span>
+    <div class="translation-inline">@TomTom 你能解释一下那个环保信息吗？你说的“打乱自然平衡”是什么意思？</div>
+  </div>
+  <div class="restaurant-name">TomTom</div>
+  <div class="paragraph" id="para-t3">
+    <span class="sentence" data-idx="24">@Josie55 Maybe I can give you an example from the film to help explain ...</span>
+    <span class="sentence" data-idx="25"><span class="tip" data-tip="At one point|在某个时候，（故事）有一次｜这里 point 是「时刻」。at one point = 在某一个节点，讲故事时用来引出其中一件事。后面就是电影情节｜类似：at that point 在那时">At one point</span>, some <span class="tip" data-tip="greedy|贪心的，贪婪的｜greed 是「贪婪」，加 -y 变形容词。greedy people = 总想多拿一点、不知满足的人｜想象一个吃了还想吃的小孩：a greedy boy 贪吃的男孩｜反义：generous 慷慨的" data-level="拓展">greedy</span> people <span class="tip" data-tip="steal|偷｜steal sth from sb = 从某人那里偷东西。steal a lot of meat from the wolf pack = 从狼群那里偷走大量的肉｜过去式 stole，过去分词 stolen。高考常考不规则变化：steal - stole - stolen">steal</span> a lot of meat from the <span class="tip" data-tip="wolf pack|狼群｜pack 是一起行动的一群（狼、狗）。wolf pack = 一群狼｜前面 a pack of wolves 就是同一个意思" data-level="超纲">wolf pack</span>.</span>
+    <span class="sentence" data-idx="26">That <span class="tip" data-tip="leaves the wolves with nothing to eat|让狼群没有东西吃｜leave A with B = 让 A 只剩下 B，没剩别的。leave the wolves with nothing to eat = 让狼群什么吃的都没有了｜That left me with no money. 这让我一分钱也没了" data-level="超纲">leaves the wolves with nothing to eat</span> so they start attacking the farmers' animals.</span>
+    <span class="sentence complex" data-idx="27"><span class="tip" data-tip="As a result|结果，因此｜as a result 带出前面那件事造成的结果。前面是狼没东西吃，开始攻击农场里的动物，As a result 就是接着说结果：人们决定杀掉狼｜同义：therefore，so｜as a result of + 名词 = 由于……（别和它混）">As a result</span>, <span class="tip" data-tip="a decision is made to kill|做出决定要杀死……｜make a decision 是「做决定」，变成被动：a decision is made = 决定被做出了。a decision is made to kill the wolves = 有人决定要杀掉狼｜不说是谁决定，只说有了这个决定，写作文里被动句常用">a decision is made to kill</span> the wolves, <span class="tip" data-tip="ignoring|不理会，无视｜ignore 是「不去管」。ignoring the warning = 对警告置之不理｜ignore the advice 不听建议，ignore the problem 无视问题｜这句话里 ignoring 是在补充：做了杀狼的决定，同时没把警告当回事" data-level="选必">ignoring</span> the <span class="tip" data-tip="warning|警告，提醒｜warn 是「警告」，加 -ing 变名词。the warning that ... = 那个警告：狼其实在保护草原｜warn sb of/about sth 警告某人某事，warning sign 警告标志" data-level="拓展">warning</span> that wolves <span class="tip" data-tip="protect the grassland from|保护草原不受……｜protect A from B = 保护 A 不受 B 的伤害。wolves protect the grassland from the invasion of hares = 狼让草原不被野兔等小动物大批侵入｜protect the environment 保护环境（作文超常用）" data-level="超纲">protect the grassland from</span> the <span class="tip" data-tip="invasion|入侵，大批闯入｜invade 是「入侵」，invasion 是名词。the invasion of hares, rats and other animals = 野兔、老鼠和其他动物大批涌进来｜invasion 常用在战争：the invasion of a country，这里是动物「大批涌进草原」" data-level="超纲">invasion</span> of <span class="tip" data-tip="hares|野兔｜书页注释也写了。hare 比兔子 rabbit 腿更长、更会跑。hares, rats and other animals = 野兔、老鼠和其他动物，这些小动物会啃草，数量太多草原就毁了｜rabbit 是家养的兔子，hare 是野兔" data-level="超纲">hares</span>, rats and other animals.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">结果 · 先跳过</span><span class="sb-ins">As a result,</span> <span class="sb-chip sb-core-chip">做出决定</span><span class="sb-core">a decision is made to kill the wolves,</span> <span class="sb-chip sb-rest-chip">却无视了</span><span class="sb-rest">ignoring the warning</span> <span class="sb-chip sb-rest-chip">警告内容</span><span class="sb-rest">that wolves protect the grassland from the invasion of hares, rats and other animals.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>a decision is made to kill the wolves</em><span class="arrow">→</span>有人决定要杀掉狼</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>ignoring the warning</em><span class="arrow">→</span>逗号后面补充：同时无视了一个警告</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that wolves protect the grassland from the invasion of hares, rats and other animals</em><span class="arrow">→</span>警告的内容：狼在保护草原，不让野兔老鼠等大批闯入</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>As a result</em><span class="arrow">→</span>结果——因为前面狼没东西吃，开始攻击农场的动物</div></div></div><div class="sb-tip">💡 逗号后面以 -ing 开头的一小段，通常是在补充「同时发生的事」，不用当成新句子。the warning that ... 里的 that，后面说的就是警告的内容。</div></div>
+    <div class="analysis" id="analysis-27"><p>主干：a decision is made to kill the wolves，有人做出了杀掉狼的决定。前面 As a result 是「结果」：因为前面狼没东西吃，开始攻击农场的动物，所以才有这个决定。</p><p>逗号后面 ignoring the warning 是在补充：做决定的时候，把一个警告当成了耳旁风。什么警告？that 后面说：wolves protect the grassland from the invasion of hares, rats and other animals，狼其实在保护草原，不让野兔、老鼠这些小动物大批闯进来。</p></div>
+    <span class="sentence" data-idx="28">The <span class="tip" data-tip="disappearance|消失｜appear 是「出现」，dis- 表否定，disappear = 不见了，加 -ance 变名词 disappearance。the disappearance of the wolves = 狼的消失｜同一家：appear 出现 → disappear 消失 → disappearance 消失（名词）｜appearance 外表，也是 appear 的家人">disappearance</span> of the wolves brings <span class="tip" data-tip="disaster|灾难，灾害｜earthquake 地震、flood 洪水这类大灾，都叫 disaster。brings disaster to the grassland = 给草原带来灾难｜natural disaster 自然灾害（高考话题高频词）｜形容词 disastrous 灾难性的" data-level="选必">disaster</span> to the grassland and has <span class="tip" data-tip="inevitable|不可避免的，必然的｜in- 表否定，意思是「躲不开的」。has inevitable negative effects on the farmers = 对农民免不了有坏影响｜超纲词，靠上下文猜：狼没了，草原遭殃，农民受影响，这是躲不开的｜高考里这类词考的是你能不能猜" data-level="超纲">inevitable</span> <span class="tip" data-tip="negative|负面的，消极的｜negative effects = 坏的影响，对人有伤害的影响。反义 positive 积极的、正面的｜a negative attitude 消极的态度｜negative 还有「否定的」：a negative answer 否定的回答" data-level="选必">negative</span> <span class="tip" data-tip="effects on|对……的影响｜effect 是「影响，效果」，have an effect on = 对……有影响。negative effects on the farmers = 对农民的负面影响｜effect on 后面接受影响的对象，作文常用：the effect of social media on teenagers" data-level="选必">effects on</span> the farmers.</span>
+    <div class="translation-inline">@Josie55 也许我可以举一个电影里的例子来帮助解释……有一次，一些贪心的人从狼群那里偷走了大量的肉。这让狼群没有东西可吃，于是它们开始攻击农民的牲畜。结果，人们决定杀掉狼，却无视了一个警告：狼保护着草原，使野兔、老鼠和其他动物不会大批入侵。狼的消失给草原带来了灾难，也不可避免地对农民产生了负面影响。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">结果 · 先跳过</span><span class="sb-ins">As a result,</span> <span class="sb-chip sb-core-chip">做出决定</span><span class="sb-core">a decision is made to kill the wolves,</span> <span class="sb-chip sb-rest-chip">却无视了</span><span class="sb-rest">ignoring the warning</span> <span class="sb-chip sb-rest-chip">警告内容</span><span class="sb-rest">that wolves protect the grassland from the invasion of hares, rats and other animals.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>a decision is made to kill the wolves</em><span class="arrow">→</span>有人决定要杀掉狼</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>ignoring the warning</em><span class="arrow">→</span>逗号后面补充：同时无视了一个警告</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>that wolves protect the grassland from the invasion of hares, rats and other animals</em><span class="arrow">→</span>警告的内容：狼在保护草原，不让野兔老鼠等大批闯入</div></div><div class="sb-step"><span class="sb-step-n">4</span><div>回头看开头：<em>As a result</em><span class="arrow">→</span>结果——因为前面狼没东西吃，开始攻击农场的动物</div></div></div><div class="sb-tip">💡 逗号后面以 -ing 开头的一小段，通常是在补充「同时发生的事」，不用当成新句子。the warning that ... 里的 that，后面说的就是警告的内容。</div></div>
+  </div>
+  <div class="paragraph" id="para-t3b">
+    <span class="sentence complex" data-idx="29">If people <span class="tip" data-tip="If people had not taken|要是当初没拿走肉的话｜If people hadn't taken ... 是在假设「当初要是没有……」，说的是已经过去、没法改变的事。后面 would have left 对应：就会已经不去招惹了｜这是 if 的「过去相反」句型：If + had done, ... would have done">hadn't taken the meat</span>, the wolves would have <span class="tip" data-tip="left the farmers sheep alone|不去招惹农民的羊｜leave sb alone = 别去打扰某人，让他独自待着。the wolves would have left the farmers' sheep alone = 狼就不会去碰农民的羊了｜Leave me alone! 别烦我！">left the farmers' sheep alone</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">要是当初</span><span class="sb-rest">If people hadn't taken the meat,</span> <span class="sb-chip sb-core-chip">结果就会</span><span class="sb-core">the wolves would have left the farmers' sheep alone.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the wolves would have left the farmers' sheep alone</em><span class="arrow">→</span>狼就不会去碰农民的羊了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If people hadn't taken the meat</em><span class="arrow">→</span>条件是：要是当初人们没拿走肉</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>If ... had done, ... would have done</em><span class="arrow">→</span>这个配对说的是过去没发生的事：要是当初没……就……了</div></div></div><div class="sb-tip">💡 If + had done, ... would have done = 要是当初……就……了，表示后悔或者假设。作文里想说「要是我早点……」也用它：If I had studied harder, I would have passed.</div></div>
+    <div class="analysis" id="analysis-29"><p>这是一个「要是当初……就……」的句子，说的是已经过去、改变不了的事。前半句 If people hadn't taken the meat：要是当初人们没拿走那些肉。</p><p>后半句 the wolves would have left the farmers' sheep alone：狼就不会去招惹农民的羊了。读这类句子，看到 had done 加 would have done，就知道是在说「过去没发生的事」。</p></div>
+    <span class="sentence" data-idx="30">This shows how one small human <span class="tip" data-tip="action|行动，行为｜act 是「行动」，action 是名词「一个行动」。one small human action = 人类一个小小的举动｜同一家：act → action → active 积极的 → activity 活动｜take action 采取行动，作文好用">action</span> can cause <span class="tip" data-tip="major|重大的，主要的｜major problems = 大问题，严重的问题。反义 minor 次要的、小的｜major 还可以指「主修专业」：major in English 主修英语｜高考话题里常用：a major cause of ..." data-level="选必">major</span> problems for many other <span class="tip" data-tip="species|物种，种类｜species 单复数一样。many other species = 许多其他物种｜endangered species 濒危物种，是环保话题阅读的高频词" data-level="拓展">species</span>.</span>
+    <div class="translation-inline">如果当初人们没有拿走那些肉，狼就不会去招惹农民的羊了。这说明，人类一个小小的举动，就可能给许多其他物种造成重大问题。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-rest-chip">要是当初</span><span class="sb-rest">If people hadn't taken the meat,</span> <span class="sb-chip sb-core-chip">结果就会</span><span class="sb-core">the wolves would have left the farmers' sheep alone.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the wolves would have left the farmers' sheep alone</em><span class="arrow">→</span>狼就不会去碰农民的羊了</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>If people hadn't taken the meat</em><span class="arrow">→</span>条件是：要是当初人们没拿走肉</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>If ... had done, ... would have done</em><span class="arrow">→</span>这个配对说的是过去没发生的事：要是当初没……就……了</div></div></div><div class="sb-tip">💡 If + had done, ... would have done = 要是当初……就……了，表示后悔或者假设。作文里想说「要是我早点……」也用它：If I had studied harder, I would have passed.</div></div>
+  </div>
+  <div class="restaurant-name">Rubicon</div>
+  <div class="paragraph" id="para-r2">
+    <span class="sentence" data-idx="31">Yes, the book and the film really show how important it is for humans to protect the environment.</span>
+    <span class="sentence" data-idx="32">Here's a <span class="tip" data-tip="relevant|有关的，贴切的｜be relevant to = 和……有关。a relevant quote = 一句和这个话题正好有关的引文｜反义：irrelevant 无关的（ir- 表否定）｜名词 relevance 相关性" data-level="拓展">relevant</span> <span class="tip" data-tip="quote|引文，引用的话｜quote 作动词是「引用」，作名词是「被引用的那句话」。a quote from the book = 从书里摘出来的一句话｜作文里引名言：To quote Mark Twain, ... 套用「To quote ...」" data-level="拓展">quote</span> from the book, “Protecting the grassland is <span class="tip" data-tip="hard on us|对我们很难，让我们吃苦头｜be hard on sb = 对某人苛刻，或给某人带来困难。Protecting the grassland is hard on us = 保护草原对我们人类来说不容易，要付出代价｜My teacher is hard on me. 我的老师对我很严">hard on us</span>. If we don't kill wolves, there'll be <span class="tip" data-tip="fewer|更少的｜few 是「几乎没有」，fewer 是比较级「更少」，修饰能数的东西：fewer people 更少的人。there will be fewer of us = 我们人会越来越少｜less 修饰不可数：less water。even fewer = 更少得多">fewer</span> of us. But if we kill too many of them, there'll be <span class="tip" data-tip="even fewer|还要更少｜even 放在比较级前面，加强语气，意思是「更加」：even better 更好，even worse 更糟。there will be even fewer = 人会减少得更多｜别用 very 修饰比较级，用 much、even、a lot">even fewer</span>.”</span>
+    <div class="translation-inline">是的，这本书和这部电影都清楚地表明，保护环境对人类有多重要。这里有一句书里很贴切的话：“保护草原对我们来说很不容易。如果我们不杀狼，我们人会变少。但如果我们杀了太多的狼，人会变得更少。”</div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（32个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="director" onclick="vocabClick(this.dataset.w)">director</span>
+          <span class="vocab-meaning">导演</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">direct（指挥、导演）+ -or（做这件事的人）= 导演。和 actor 演员（act + -or）是同一类词<br>同一家：direct → director → direction<br>a French director = 一位法国导演</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="spelt" onclick="vocabClick(this.dataset.w)">spelt</span>
+          <span class="vocab-meaning">拼写（spell 的过去式）</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">spell 是「拼写」，英国英语里过去式常写 spelt，美国英语写 spelled。I hope I've spelt that right = 希望我拼对了<br>因为是外国人名，拼起来不容易，发帖的人有点不好意思<br>spelling 拼写（名词）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="environmental" onclick="vocabClick(this.dataset.w)">environmental</span>
+          <span class="vocab-meaning">环境的，环保的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">environment 是「环境」，加 -al 变形容词 environmental = 与环境有关的。a strong environmental message = 很强的环保信息<br>同一家：environment 环境 → environmental 环境的<br>高考话题高频词，作文谈环保都要用到</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="sees" onclick="vocabClick(this.dataset.w)">sees</span>
+          <span class="vocab-meaning">看出，明白</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">see 除了「看见」，还有「明白、认识到」。The main character quickly sees how easy it is ... = 主角很快就看出来……有多容易<br>I see. 我明白了。后面 how 引出的是看出来的内容</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="experiences" onclick="vocabClick(this.dataset.w)">experiences</span>
+          <span class="vocab-meaning">经历，经验</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">experience 作「经验」时不可数，作「经历」时可数，这里加 s，就是「一段段经历」。his experiences in Inner Mongolia = 他在内蒙古的种种经历<br>a great experience 一次很棒的经历</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="created" onclick="vocabClick(this.dataset.w)">created</span>
+          <span class="vocab-meaning">创造，制作出</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">create 是「创造」，were created by CGI = 是用电脑特效做出来的<br>同一家：create 创造 → creative 有创造力的 → creation 创造物<br>作文好用：create a good environment</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="direct" onclick="vocabClick(this.dataset.w)">direct</span>
+          <span class="vocab-meaning">导演，执导</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">direct 在这里是「导演」：to direct the film = 来拍这部电影，当导演。director 就是它的家人<br>direct 的其他意思：direct 直接的，direct flight 直飞航班<br>同一家：direct → director → direction</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="trust" onclick="vocabClick(this.dataset.w)">trust</span>
+          <span class="vocab-meaning">信任</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">trust sb = 相信某人，可以依靠他。learn to trust humans = 学会信任人类。小狼要学会不害怕人，才能配合拍摄<br>trust 也是名词：build trust 建立信任<br>反义：distrust 不信任</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="steal" onclick="vocabClick(this.dataset.w)">steal</span>
+          <span class="vocab-meaning">偷</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">steal sth from sb = 从某人那里偷东西。steal a lot of meat from the wolf pack = 从狼群那里偷走大量的肉<br>过去式 stole，过去分词 stolen。高考常考不规则变化：steal - stole - stolen</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disappearance" onclick="vocabClick(this.dataset.w)">disappearance</span>
+          <span class="vocab-meaning">消失</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">appear 是「出现」，dis- 表否定，disappear = 不见了，加 -ance 变名词 disappearance。the disappearance of the wolves = 狼的消失<br>同一家：appear 出现 → disappear 消失 → disappearance 消失（名词）<br>appearance 外表，也是 appear 的家人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="action" onclick="vocabClick(this.dataset.w)">action</span>
+          <span class="vocab-meaning">行动，行为</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">act 是「行动」，action 是名词「一个行动」。one small human action = 人类一个小小的举动<br>同一家：act → action → active 积极的 → activity 活动<br>take action 采取行动，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fewer" onclick="vocabClick(this.dataset.w)">fewer</span>
+          <span class="vocab-meaning">更少的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">few 是「几乎没有」，fewer 是比较级「更少」，修饰能数的东西：fewer people 更少的人。there will be fewer of us = 我们人会越来越少<br>less 修饰不可数：less water。even fewer = 更少得多</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="originality" onclick="vocabClick(this.dataset.w)">originality</span>
+          <span class="vocab-meaning">独创性，新鲜感</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">origin 是「起源」，original 是「最初的、原创的」，加 -ity 变名词 originality = 原创性，不是照抄别人的新鲜感<br>同一家：origin 起源 → original 原创的 → originality 独创性<br>下文 not an original story 就是在说「它不是原创故事」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="scenes" onclick="vocabClick(this.dataset.w)">scenes</span>
+          <span class="vocab-meaning">场景，一幕</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">电影里的一段画面，叫 scene。exciting scenes = 让人激动的片段<br>scene 还可以指「景色」：a beautiful scene 美景；the scene of the accident 事故现场</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="attacked" onclick="vocabClick(this.dataset.w)">attacked</span>
+          <span class="vocab-meaning">袭击，攻击</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">attack 是「攻击」，be attacked by ... = 被……袭击。the horses are attacked by a pack of wolves = 马群被一群狼攻击<br>名词 attack 也是攻击：a heart attack 心脏病发作</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="upset the natural balance" onclick="vocabClick(this.dataset.w)">balance</span>
+          <span class="vocab-meaning">平衡</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">balance 像两边的秤盘一样平。upset the balance = 把平衡弄乱。<br>keep the balance 保持平衡 &nbsp;·&nbsp; a balanced diet 均衡饮食</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Actually" onclick="vocabClick(this.dataset.w)">Actually</span>
+          <span class="vocab-meaning">其实，事实上</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">用来纠正或补充别人的想法：你说它是原创，Actually，其实不是。Actually, it is not an original story = 其实它不是原创故事<br>别翻成「现在」，现在是 now</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="original" onclick="vocabClick(this.dataset.w)">original</span>
+          <span class="vocab-meaning">原创的，最初的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">origin 是「起源」，original = 起源的、最初的。an original story = 原创的故事，不是照搬别人的<br>同一家：origin 起源 → original 原创的 → originality 独创性<br>下一句 based on a book 就是在说它并非原创</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="special effects" onclick="vocabClick(this.dataset.w)">effect</span>
+          <span class="vocab-meaning">效果，影响</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">effect 是「效果、影响」。special effects = 特效。<br>have an effect on 对……有影响 &nbsp;·&nbsp; cause and effect 原因和结果 &nbsp;·&nbsp; side effect 副作用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="admire" onclick="vocabClick(this.dataset.w)">admire</span>
+          <span class="vocab-meaning">钦佩，欣赏</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">admire sb for sth = 因某事佩服某人。I admire the way ... = 我佩服的是……那种做法<br>名词 admiration 钦佩，形容词 admirable 令人钦佩的<br>作文好用：I admire his courage. 我佩服他的勇气</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="further" onclick="vocabClick(this.dataset.w)">further</span>
+          <span class="vocab-meaning">进一步地，更加</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">further 本来是 far 的比较级（更远），这里是「更进一步」。this further highlights ... = 这（又）进一步突出了……<br>further 也可作形容词：further information 更多信息</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ignoring" onclick="vocabClick(this.dataset.w)">ignoring</span>
+          <span class="vocab-meaning">不理会，无视</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">ignore 是「不去管」。ignoring the warning = 对警告置之不理<br>ignore the advice 不听建议，ignore the problem 无视问题<br>这句话里 ignoring 是在补充：做了杀狼的决定，同时没把警告当回事</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="disaster" onclick="vocabClick(this.dataset.w)">disaster</span>
+          <span class="vocab-meaning">灾难，灾害</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">earthquake 地震、flood 洪水这类大灾，都叫 disaster。brings disaster to the grassland = 给草原带来灾难<br>natural disaster 自然灾害（高考话题高频词）<br>形容词 disastrous 灾难性的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="negative" onclick="vocabClick(this.dataset.w)">negative</span>
+          <span class="vocab-meaning">负面的，消极的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">negative effects = 坏的影响，对人有伤害的影响。反义 positive 积极的、正面的<br>a negative attitude 消极的态度<br>negative 还有「否定的」：a negative answer 否定的回答</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="major" onclick="vocabClick(this.dataset.w)">major</span>
+          <span class="vocab-meaning">重大的，主要的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">major problems = 大问题，严重的问题。反义 minor 次要的、小的<br>major 还可以指「主修专业」：major in English 主修英语<br>高考话题里常用：a major cause of ...</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="crew" onclick="vocabClick(this.dataset.w)">crew</span>
+          <span class="vocab-meaning">一队工作人员，全体人员</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">film crew = 电影剧组，拍电影的工作人员那一整队人。书页注释也写了<br>ship 的 crew 是船员，air crew 机组人员<br>都是「一起干活的一队人」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="highlights" onclick="vocabClick(this.dataset.w)">highlights</span>
+          <span class="vocab-meaning">突出，强调</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">highlight 本来是「用荧光笔画重点」，现在是「把……凸显出来」。this further highlights the environmental message = 这件事让环保的信息更突出了<br>名词也是「精彩部分」：highlights of the game 比赛的精彩镜头</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="greedy" onclick="vocabClick(this.dataset.w)">greedy</span>
+          <span class="vocab-meaning">贪心的，贪婪的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">greed 是「贪婪」，加 -y 变形容词。greedy people = 总想多拿一点、不知满足的人<br>想象一个吃了还想吃的小孩：a greedy boy 贪吃的男孩<br>反义：generous 慷慨的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="warning" onclick="vocabClick(this.dataset.w)">warning</span>
+          <span class="vocab-meaning">警告，提醒</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">warn 是「警告」，加 -ing 变名词。the warning that ... = 那个警告：狼其实在保护草原<br>warn sb of/about sth 警告某人某事，warning sign 警告标志</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="species" onclick="vocabClick(this.dataset.w)">species</span>
+          <span class="vocab-meaning">物种，种类</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">species 单复数一样。many other species = 许多其他物种<br>endangered species 濒危物种，是环保话题阅读的高频词</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="relevant" onclick="vocabClick(this.dataset.w)">relevant</span>
+          <span class="vocab-meaning">有关的，贴切的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">be relevant to = 和……有关。a relevant quote = 一句和这个话题正好有关的引文<br>反义：irrelevant 无关的（ir- 表否定）<br>名词 relevance 相关性</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="quote" onclick="vocabClick(this.dataset.w)">quote</span>
+          <span class="vocab-meaning">引文，引用的话</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">quote 作动词是「引用」，作名词是「被引用的那句话」。a quote from the book = 从书里摘出来的一句话<br>作文里引名言：To quote Mark Twain, ... 套用「To quote ...」</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不清“打乱自然平衡”是什么意思</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：网络留言体怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是论坛里的留言，一问一答。高考阅读也会考这种「对话体」「书信体」文章。读的时候可以这样抓：</p>
+    <p style="margin-bottom:6px;"><strong>① 先看「谁在说」，再看「说什么」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">每条留言前面都有用户名：TomTom 看完了电影，是在介绍；Rubicon 补充背景，纠正说法；Josie55 在提问。<em>@Josie55</em> 这种写法表示「我在回答你」。先弄清楚这条留言是回答谁的，就不容易串。</p>
+    <p style="margin-bottom:6px;"><strong>② 回答里找「原因」「例子」「结果」。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">TomTom 解释“打乱自然平衡”，是举了一个例子：人偷肉 → 狼没东西吃 → 攻击农民的牲畜 → 人决定杀狼 → 狼没了，草原遭灾。路标词很清楚：<em>That leaves... so...</em>、<em>As a result</em>。顺着路标走，一条因果链就出来了。</p>
+    <p style="margin-bottom:6px;"><strong>③ 最后一句常是作者要说的重点。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">TomTom 例子最后一句：<em>one small human action can cause major problems for many other species</em>——一个小举动，就可能引起大问题。Rubicon 引用的话也在说同一个道理：杀太多狼，人也会受伤害。书上的第三题问作者想说什么，答案就藏在这些总结句里。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">A is based on B</div><div class="writing-phrase-cn">A 是根据 B 改编的</div><div class="writing-phrase-src">原句：<em>the film was based on a book by a Chinese writer</em></div><div class="writing-phrase-use">作文套用：The film is <em>based on</em> a true story. 介绍影视、阅读的作品，一句话说清来源。</div></div><div class="writing-phrase"><div class="writing-phrase-en">I admire the way ...</div><div class="writing-phrase-cn">我佩服……的做法</div><div class="writing-phrase-src">原句：<em>I admire the way the film crew took such good care of the animals.</em></div><div class="writing-phrase-use">作文套用：I <em>admire the way</em> my teacher explains difficult questions. 夸别人，比 I like 更有分量。</div></div><div class="writing-phrase"><div class="writing-phrase-en">As a result, ...</div><div class="writing-phrase-cn">结果，……</div><div class="writing-phrase-src">原句：<em>As a result, a decision is made to kill the wolves, ...</em></div><div class="writing-phrase-use">作文套用：He ran out of money. <em>As a result</em>, he had to walk home. 说清因果，作文里很加分。</div></div><div class="writing-phrase"><div class="writing-phrase-en">protect A from B</div><div class="writing-phrase-cn">保护 A 不受 B 的伤害</div><div class="writing-phrase-src">原句：<em>wolves protect the grassland from the invasion of hares, rats and other animals</em></div><div class="writing-phrase-use">作文套用：We should <em>protect</em> the forest <em>from</em> fire. 环保话题作文高频搭配。</div></div><div class="writing-phrase"><div class="writing-phrase-en">It is important for sb to do sth</div><div class="writing-phrase-cn">对某人来说做某事很重要</div><div class="writing-phrase-src">原句：<em>how important it is for humans to protect the environment</em></div><div class="writing-phrase-use">作文套用：It is important <em>for students to</em> take exercise every day. 写建议的常用理由句。</div></div><div class="writing-phrase"><div class="writing-phrase-en">This shows how ...</div><div class="writing-phrase-cn">这说明了……</div><div class="writing-phrase-src">原句：<em>This shows how one small human action can cause major problems for many other species.</em></div><div class="writing-phrase-use">作文套用：This <em>shows how</em> important a good habit is. 写完例子，用它收尾，点出道理。</div></div><div class="writing-phrase"><div class="writing-phrase-en">If ... had done, ... would have done</div><div class="writing-phrase-cn">要是当初……就……了</div><div class="writing-phrase-src">原句：<em>If people hadn't taken the meat, the wolves would have left the farmers' sheep alone.</em></div><div class="writing-phrase-use">作文套用：If I <em>had got up</em> earlier, I <em>would have caught</em> the bus. 表达后悔、假设，写故事、续写常用。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Actually</span><span class="conn-item">especially</span><span class="conn-item">As a result</span><span class="conn-item">Maybe</span><span class="conn-item">too</span><span class="conn-item">even</span><div class="conn-note">Actually 纠正或补充，As a result 说结果，especially 突出重点。作文里把 so / and 换成 as a result，因果更清楚</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "Hey everyone!",
+  "I just watched the film Wolf Totem.",
+  "It was directed by a French director called Jean-Jacques Annaud — I hope I've spelt that right!",
+  "It's about a young student who went to Inner Mongolia in the 1960s.",
+  "He became interested in wolves.",
+  "I enjoyed the film and I wondered if other people liked it, too.",
+  "Some things I liked were:",
+  "originality",
+  "exciting scenes — especially the one where the horses are attacked by a pack of wolves",
+  "great shots — the grasslands of Inner Mongolia look really beautiful",
+  "a strong environmental message",
+  "(The main character quickly sees how easy it is for humans to upset the natural balance of the environment.)",
+  "Actually, it's not an original story — the film was based on a book by a Chinese writer called Jiang Rong.",
+  "He wrote the book about his experiences in Inner Mongolia.",
+  "What were the special effects like in the film?",
+  "I mean, were the wolves all created by CGI?",
+  "@Josie55 No, there's not a lot of CGI in Wolf Totem — almost all of the shots are of real wolves!",
+  "I read in a magazine that the production company chose Annaud to direct the film because he had worked with animals many times.",
+  "Annaud actually had wolf cubs specially trained for the film.",
+  "It took several years to train them — they had to learn to trust humans and not to be afraid of cameras.",
+  "I admire the way the film crew took such good care of the animals.",
+  "For me, this further highlights the environmental message of the film.",
+  "@TomTom Can you explain the thing about the environmental message?",
+  "What do you mean by “upset the natural balance”?",
+  "@Josie55 Maybe I can give you an example from the film to help explain ...",
+  "At one point, some greedy people steal a lot of meat from the wolf pack.",
+  "That leaves the wolves with nothing to eat so they start attacking the farmers' animals.",
+  "As a result, a decision is made to kill the wolves, ignoring the warning that wolves protect the grassland from the invasion of hares, rats and other animals.",
+  "The disappearance of the wolves brings disaster to the grassland and has inevitable negative effects on the farmers.",
+  "If people hadn't taken the meat, the wolves would have left the farmers' sheep alone.",
+  "This shows how one small human action can cause major problems for many other species.",
+  "Yes, the book and the film really show how important it is for humans to protect the environment.",
+  "Here's a relevant quote from the book, “Protecting the grassland is hard on us. If we don't kill wolves, there'll be fewer of us. But if we kill too many of them, there'll be even fewer.”"
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/B2U5RC2/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_bixiu2_b2u5rc2_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_bixiu2_b2u5rc2_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_bixiu2_b2u5rc2_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>

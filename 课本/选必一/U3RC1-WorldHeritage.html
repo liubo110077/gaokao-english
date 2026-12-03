@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>选必一 · Unit 3 · World Heritage Sites in China</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --complex-bg: #f0f6fc;
+  --border: #e2e2e0;
+  --card-bg: #fff;
+  --hover-bg: #f5f5f4;
+  --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --radius: 6px;
+}
+.theme-yellow {
+  --bg: #f5f0e8;
+  --card-bg: #faf6ee;
+  --border: #ddd5bf;
+  --complex-bg: #ece4d4;
+  --hover-bg: #ede7d8;
+  --accent-light: #fde8b8;
+}
+.theme-green {
+  --bg: #edecea;
+  --card-bg: #f3f2f0;
+  --border: #d6d5d0;
+  --complex-bg: #e5e4e0;
+  --hover-bg: #e8e7e3;
+  --accent-light: #dddcd6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+.container { max-width: min(1100px, 88vw); margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ── */
+.header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header .container { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.header h1 { font-size: 16px; font-weight: 600; flex: 1; min-width: 200px; }
+.header-sub { font-size: 12px; color: var(--accent); font-weight: 500; background: var(--accent-light); padding: 2px 8px; border-radius: 10px; }
+.header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card-bg); color: var(--text); font-size: 13px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Mode steps ── */
+.mode-steps { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.mode-step {
+  padding: 6px 12px; border: none; background: var(--card-bg); color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.mode-step + .mode-step { border-left: 1px solid var(--border); }
+.mode-step.active { background: var(--accent); color: #fff; }
+.mode-step:hover:not(.active) { background: var(--accent-light); }
+
+/* ── Passage ── */
+.passage {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 20px; padding: 28px 32px;
+}
+.passage-title {
+  text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  margin-bottom: 20px; color: var(--text-secondary);
+}
+.passage-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: 700; text-align: center;
+  margin-bottom: 16px; color: var(--text);
+}
+.restaurant-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; font-size: 16px;
+  margin: 18px 0 6px 0; color: var(--text);
+}
+.paragraph { margin-bottom: 4px; text-indent: 2em; }
+.sentence {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px; line-height: 1.75;
+  position: relative; transition: background .2s; border-radius: 3px;
+  cursor: pointer;
+}
+.sentence:hover { background: var(--hover-bg); }
+.sentence.playing { background: var(--complex-bg); border-radius: 3px; }
+.sentence.complex { border-bottom: 1.5px dashed #93c5fd; }
+.sentence.complex.playing { background: var(--complex-bg); }
+
+/* ── Phrase tips ── */
+.tip {
+  border-bottom: 1.5px dashed var(--accent);
+  cursor: pointer;
+  position: relative;
+  transition: background .15s;
+}
+.tip:hover { background: var(--accent-light); }
+.tip.tip-flash { outline: 2px solid var(--accent); border-radius: 2px; animation: tipFlash 1.6s ease-out forwards; }
+@keyframes tipFlash { 0%{background:var(--accent);color:#fff;} 40%{background:var(--accent-light);color:inherit;} 100%{background:transparent;} }
+/* 注解模式：上标序号 */
+sup.ann-sup {
+  display: none;
+  font-size: 0.6em; color: var(--accent); font-weight: 700;
+  vertical-align: super; line-height: 0; margin-left: 2px;
+  font-family: system-ui, sans-serif; pointer-events: none;
+}
+body.mode-annotate sup.ann-sup { display: inline; }
+
+/* 注解模式：段后词注块 */
+.para-ann {
+  display: none;
+  margin: 16px 0 28px 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 15px; color: #333; text-indent: 0;
+}
+body.mode-annotate .para-ann {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+  gap: 16px 18px;
+  align-items: start;
+}
+.pan-row {
+  background: #fff;
+  border: 1px solid #ece8e0;
+  border-radius: 12px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.pan-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pan-num {
+  flex-shrink: 0;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pan-en  { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: #1a1a1a; }
+.pan-cn  { color: var(--accent); font-weight: 600; font-size: 15px; }
+.pan-lv { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; line-height: 1.4; }
+.lv-超纲 { background: #fee2e2; color: #b91c1c; }
+.pan-det { margin: 12px 0 0 32px; color: #666; font-size: 14px; line-height: 1.85; }
+.pan-det div { position: relative; padding-left: 12px; }
+.pan-det div + div { margin-top: 8px; }
+.pan-det div::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 4px; height: 4px; border-radius: 50%; background: #c9c3b8; }
+
+
+body.mode-quiz .para-ann, body.mode-raw .para-ann { display: none !important; }
+body.mode-quiz sup.ann-sup, body.mode-raw sup.ann-sup { display: none !important; }
+
+/* Tooltip bubble */
+.tooltip {
+  position: fixed;
+  z-index: 200;
+  background: var(--text);
+  color: #fff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: min(520px, calc(100vw - 16px));
+  width: max-content;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  pointer-events: auto;
+  animation: tipIn .15s ease-out;
+}
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--arrow-left, 50%);
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.tooltip.below::after {
+  bottom: auto; top: -6px;
+  border-top: none;
+  border-bottom: 6px solid var(--text);
+}
+.tooltip .tip-phrase {
+  font-family: Georgia, serif;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+.tooltip .tip-speak {
+  display: inline-block;
+  cursor: pointer;
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: .7;
+  vertical-align: middle;
+}
+.tooltip .tip-speak:hover { opacity: 1; }
+.level-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-left: 6px; vertical-align: middle; font-family: -apple-system, "PingFang SC", sans-serif; }
+.badge-超纲 { background: rgba(239,68,68,.25); color: #fca5a5; }
+.badge-拓展 { background: rgba(251,146,60,.2); color: #fdba74; }
+.badge-高频 { background: rgba(74,222,128,.2); color: #86efac; }
+.badge-选必 { background: rgba(96,165,250,.2); color: #93c5fd; }
+.tooltip .tip-zh-play {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  color: #93c5fd;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.tooltip .tip-zh-play:hover { background: rgba(255,255,255,.25); }
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Expandable analysis ── */
+.analysis {
+  display: none; margin: 8px 0 12px 0; padding: 12px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-secondary); line-height: 1.7; text-indent: 0;
+}
+.analysis.open { display: block; }
+.analysis p { margin-bottom: 4px; }
+.analysis b { color: var(--text); font-size: 13px; }
+.analysis-play {
+  float: right; margin-left: 8px;
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  font-size: 12px; padding: 2px 8px; cursor: pointer; color: var(--accent);
+  transition: all .15s;
+}
+.analysis-play:hover { background: var(--accent-light); border-color: var(--accent); }
+.analysis-play.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ── Translation ── */
+.translation-inline {
+  display: none;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  margin: 2px 0 6px 0; text-indent: 0;
+}
+body.compare-mode .translation-inline,
+body.mode-annotate .translation-inline { display: block; }
+
+/* ── Panels ── */
+.panel {
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-top: 16px; overflow: hidden;
+}
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; cursor: pointer; user-select: none;
+  font-weight: 600; font-size: 15px;
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.panel-header:hover { color: var(--accent); }
+.panel-header .arrow { transition: transform .2s; font-size: 12px; color: var(--text-muted); }
+.panel.open .panel-header { border-bottom-color: var(--border); }
+.panel.open .panel-header .arrow { transform: rotate(180deg); }
+.panel-body { display: none; padding: 16px 24px; }
+.panel.open .panel-body { display: block; }
+
+/* Vocab cards */
+.vocab-card { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+.vocab-card:last-child { border-bottom: none; }
+.vocab-card-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.vocab-word { font-family: Georgia, serif; font-weight: 600; color: var(--accent); cursor: pointer; font-size: 15px; }
+.vocab-word:hover { text-decoration: underline; }
+.vocab-meaning { font-size: 14px; color: var(--text); }
+.vocab-extra { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.vocab-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fef3c7; color: #92400e; vertical-align: middle; }
+.vocab-tag.tag-core { background: #dcfce7; color: #166534; }
+.vocab-tag.tag-exam { background: #dbeafe; color: #1e40af; }
+.vocab-tag.tag-beyond { background: #fef3c7; color: #92400e; }
+.vocab-tag.tag-extend { background: #ffedd5; color: #c2410c; }
+.vocab-detail { display: none; margin-top: 8px; padding: 10px 14px; background: #f8f9fa; border-radius: var(--radius); font-size: 13.5px; line-height: 1.7; }
+.vocab-detail.open { display: block; }
+.vocab-detail .vd-section { margin-bottom: 6px; }
+.vocab-detail .vd-label { font-weight: 600; color: var(--accent); margin-right: 4px; }
+.vocab-detail .vd-example { color: var(--text-secondary); padding-left: 16px; }
+.vocab-detail .vd-example em { color: var(--text); font-style: normal; font-weight: 600; }
+.vocab-expand { font-size: 12px; color: var(--accent); cursor: pointer; border: none; background: none; padding: 0; margin-left: 8px; }
+.vocab-expand:hover { text-decoration: underline; }
+
+/* ── SRS review buttons ── */
+.srs-btns { display: flex; gap: 5px; margin-left: auto; }
+.srs-btn { font-size: 11px; padding: 2px 7px; border-radius: 10px; border: 1.5px solid; cursor: pointer; transition: all .15s; background: none; white-space: nowrap; }
+.srs-btn-know  { border-color: #16a34a; color: #16a34a; }
+.srs-btn-know:hover  { background: #dcfce7; }
+.srs-btn-forget { border-color: #dc2626; color: #dc2626; }
+.srs-btn-forget:hover { background: #fee2e2; }
+.vocab-card.srs-due  .vocab-word::after { content: ' 📌'; font-size: 10px; }
+.vocab-card.srs-known .vocab-word::after { content: ' ✓';  font-size: 11px; color: #16a34a; }
+.srs-badge { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #fef2f2; color: #dc2626; }
+.srs-badge.all-done { background: #dcfce7; color: #16a34a; }
+
+/* ── Questions ── */
+.question-item { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+.question-item:last-child { border-bottom: none; }
+.question-stem { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.question-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; font-size: 14px; margin-bottom: 8px; }
+.question-option { padding: 2px 0; }
+.show-answer-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; padding: 4px 0; }
+.show-answer-btn:hover { text-decoration: underline; }
+.question-analysis { display: none; margin-top: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: var(--radius); font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.question-analysis.open { display: block; }
+.question-analysis .answer-line { font-weight: 700; color: #16a34a; margin-bottom: 6px; font-size: 15px; }
+.question-analysis .locate { background: #fef9c3; padding: 6px 10px; border-radius: 4px; margin: 6px 0; font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--text); }
+.option-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.option-item { padding: 3px 0; font-size: 13.5px; line-height: 1.5; }
+.option-item .opt-letter { font-weight: 700; }
+.option-item .opt-mark { font-weight: 700; }
+.option-item.correct .opt-mark { color: #15803d; }
+.option-item.wrong .opt-mark { color: #b91c1c; }
+.option-item .opt-why { color: #888; font-size: 12.5px; margin-left: 4px; }
+
+/* ── Writing panel ── */
+.writing-block { margin-bottom: 20px; }
+.writing-block:last-child { margin-bottom: 0; }
+.writing-block-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.writing-phrase-list { display: flex; flex-direction: column; gap: 0; }
+.writing-phrase { padding: 10px 0; border-bottom: 1px solid #f3f3f3; font-size: 14px; }
+.writing-phrase:last-child { border-bottom: none; }
+.writing-phrase-en { font-family: Georgia, serif; font-weight: 600; color: var(--text); font-size: 15px; }
+.writing-phrase-cn { color: var(--text-secondary); font-size: 13px; margin: 2px 0; }
+.writing-phrase-src { font-size: 12px; color: #aaa; font-style: italic; }
+.writing-phrase-src em { color: var(--accent); font-style: normal; }
+.writing-phrase-use { font-size: 13px; color: #555; margin-top: 4px; padding: 5px 10px; background: var(--hover-bg); border-radius: 4px; border-left: 2px solid var(--accent); }
+.conn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 600px) { .conn-grid { grid-template-columns: 1fr; } }
+.conn-card { padding: 10px 12px; border-radius: var(--radius); background: var(--hover-bg); font-size: 13.5px; }
+.conn-card-title { font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+.conn-card.c-add .conn-card-title { color: #0369a1; }
+.conn-card.c-contrast .conn-card-title { color: #b45309; }
+.conn-card.c-result .conn-card-title { color: #15803d; }
+.conn-card.c-example .conn-card-title { color: #7c3aed; }
+.conn-card.c-conclude .conn-card-title { color: #be185d; }
+.conn-item { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 10px; font-size: 12.5px; font-family: Georgia, serif; }
+.conn-card.c-add .conn-item { background: #e0f2fe; color: #0369a1; }
+.conn-card.c-contrast .conn-item { background: #fef3c7; color: #92400e; }
+.conn-card.c-result .conn-item { background: #dcfce7; color: #15803d; }
+.conn-card.c-example .conn-item { background: #ede9fe; color: #6d28d9; }
+.conn-card.c-conclude .conn-item { background: #fce7f3; color: #9d174d; }
+.conn-note { font-size: 12px; color: #888; margin-top: 5px; }
+
+/* ── Review ── */
+.review-section { padding: 20px 24px; }
+.review-section h3 { font-size: 15px; margin-bottom: 12px; }
+.review-checks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.review-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); transition: all .15s; }
+.review-checks label:has(input:checked) { background: var(--accent-light); border-color: var(--accent); }
+.review-checks input { accent-color: var(--accent); }
+
+/* ── Raw mode ── */
+body.mode-raw .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-raw .tip:hover { background: none; }
+body.mode-raw .analysis,
+body.mode-raw .translation-inline,
+body.mode-raw .panel { display: none !important; }
+body.mode-raw .sentence.complex { border-bottom: none; }
+body.mode-raw .sentence { cursor: default; }
+body.mode-raw .sentence:hover { background: none; }
+
+/* ── Quiz mode ── */
+body.mode-quiz .tip { border-bottom: none; cursor: default; pointer-events: none; }
+body.mode-quiz .tip:hover { background: none; }
+body.mode-quiz .analysis,
+body.mode-quiz .translation-inline,
+body.mode-quiz #vocabPanel,
+body.mode-quiz #reviewPanel,
+body.mode-quiz #tipPanel,
+body.mode-quiz #writingPanel,
+body.mode-quiz #playbar { display: none !important; }
+body.mode-quiz .sentence.complex { border-bottom: none; cursor: default; }
+body.mode-quiz .sentence { cursor: default; }
+body.mode-quiz .sentence:hover { background: none; }
+body.mode-annotate .sentence.complex { border-bottom: none; }
+body.mode-annotate .sentence { cursor: default; }
+body.mode-annotate .sentence:hover { background: none; }
+body.mode-quiz #questionsPanel { display: block; }
+body.mode-quiz #questionsPanel .panel-body { display: block; }
+body.mode-quiz .question-analysis { display: none !important; }
+body.mode-quiz .show-answer-btn { display: none; }
+body.mode-quiz .question-option { cursor: pointer; padding: 6px 10px; border-radius: var(--radius); border: 1.5px solid transparent; transition: all .15s; }
+body.mode-quiz .question-option:hover { background: var(--accent-light); }
+body.mode-quiz .question-option.selected { border-color: var(--accent); background: var(--accent-light); }
+body.mode-quiz .question-option.correct { border-color: #16a34a; background: #dcfce7; }
+body.mode-quiz .question-option.wrong { border-color: #dc2626; background: #fee2e2; }
+.quiz-score { text-align: center; padding: 16px; font-size: 16px; font-weight: 600; color: var(--accent); display: none; }
+.quiz-score.show { display: block; }
+
+/* ── Bottom Playbar ── */
+#playbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: #1a1a1a; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px; height: 52px;
+  font-size: 14px;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.2);
+}
+#playbar button {
+  background: none; border: none; color: #fff; font-size: 18px;
+  cursor: pointer; padding: 4px 8px; border-radius: 4px; line-height: 1;
+  transition: background .15s;
+}
+#playbar button:hover { background: rgba(255,255,255,.15); }
+#pb-play { font-size: 22px; }
+#pb-counter { font-size: 13px; color: #aaa; min-width: 52px; text-align: center; }
+#pb-speed {
+  background: #333; border: none; color: #fff; font-size: 13px;
+  padding: 3px 6px; border-radius: 4px; cursor: pointer;
+}
+
+/* ── Responsive ── */
+.sentence.highlighted { background: #fef08a; border-radius: 3px; }
+@media (max-width: 600px) {
+  .passage { padding: 20px 16px; }
+  .sentence { font-size: 16px; }
+  .question-options { grid-template-columns: 1fr; }
+  .panel-header, .question-item, .review-section { padding-left: 16px; padding-right: 16px; }
+  .panel-body { padding: 12px 16px; }
+}
+
+/* ── Full-width layout + safe areas (iPad / iPhone / home-screen app) ── */
+.container {
+  max-width: 1400px; width: 100%;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+.header { padding-top: calc(16px + env(safe-area-inset-top)); }
+body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+#playbar {
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.passage { padding: 24px 24px; }
+@media (max-width: 600px) {
+  .passage { padding: 18px 14px; }
+  .panel-header, .question-item, .review-section { padding-left: 14px; padding-right: 14px; }
+  .panel-body { padding: 12px 14px; }
+}
+/* Tooltip: arrow stays outside the scroll area; only the body scrolls */
+.tooltip .tip-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ── Larger type for iPad / desktop (>=700px). Phones keep the compact sizes. ── */
+@media (min-width: 700px) {
+  .header h1 { font-size: 19px; }
+  .passage-title { font-size: 19px; }
+  .restaurant-name { font-size: 20px; }
+  .passage h2, .passage h3 { font-size: 20px; }
+  .header-sub { font-size: 14px; }
+  .sentence { font-size: 23px; line-height: 1.8; }
+  .translation-inline { font-size: 18px !important; line-height: 1.8; }
+  .analysis { font-size: 18px; line-height: 1.8; }
+  .analysis b { font-size: 16px; }
+  .panel-header { font-size: 18px; }
+  .vocab-word { font-size: 20px; }
+  .vocab-meaning { font-size: 18px; }
+  .vocab-extra { font-size: 16.5px; line-height: 1.7; }
+  .vocab-detail, .vd-example { font-size: 16px; }
+  .vocab-tag, .level-badge { font-size: 13px; }
+  .vocab-expand, .srs-btn, .srs-badge { font-size: 14px; }
+  .question-stem { font-size: 19px; }
+  .question-options { font-size: 18px; }
+  .show-answer-btn { font-size: 15.5px; }
+  .question-analysis .answer-line { font-size: 17px; }
+  .option-item { font-size: 16.5px; }
+  .option-item .opt-why { font-size: 15px; }
+  .writing-phrase, .writing-phrase-en { font-size: 18px; }
+  .writing-phrase-cn, .writing-phrase-use { font-size: 16px; }
+  .conn-card { font-size: 16px; } .conn-item { font-size: 15px; }
+  .review-section h3 { font-size: 17px; } .review-checks { font-size: 17px; }
+  .panel-body[style] { font-size: 17px !important; }
+  .tooltip { font-size: 17px; line-height: 1.55; }
+  .tooltip .tip-phrase { font-size: 19px; }
+  .tooltip .tip-zh-play { font-size: 14px; }
+  #pb-counter, #pb-speed { font-size: 15px; }
+}
+
+/* 注解模式：长难句拆解（无音频，替代 .analysis） */
+.sb-block { display: none; }
+body.mode-annotate .sb-block {
+  display: block; margin: 4px 0 28px; padding: 16px 20px 18px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .analysis { display: none !important; }
+body.mode-quiz .sb-block, body.mode-raw .sb-block { display: none !important; }
+.sb-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .08em; margin-bottom: 12px; }
+.sb-sent { font-family: Georgia, serif; font-size: 18px; line-height: 2.3; color: #1a1a1a; background: #fff; border: 1px solid #ece8e0; border-radius: 10px; padding: 14px 18px; }
+.sb-chip { display: inline-block; font-family: -apple-system, "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; margin-right: 5px; vertical-align: 3px; }
+.sb-core { font-weight: 700; border-bottom: 2.5px solid var(--accent); }
+.sb-core-chip { background: var(--accent); color: #fff; }
+.sb-ins { color: #9a9a9a; background: #eeebe4; border-radius: 4px; padding: 2px 4px; }
+.sb-ins-chip { background: #e4e0d8; color: #777; }
+.sb-rest { border-bottom: 2.5px solid #4caf7a; }
+.sb-rest-chip { background: #4caf7a; color: #fff; }
+.sb-steps { margin-top: 14px; display: grid; gap: 10px; }
+.sb-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.75; color: #333; }
+.sb-step-n { width: 24px; height: 24px; border-radius: 50%; background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.sb-step em { font-style: normal; font-family: Georgia, serif; color: #111; background: #fff; border: 1px solid #ece8e0; padding: 0 5px; border-radius: 4px; }
+.sb-step .arrow { color: #aaa; margin: 0 4px; }
+.sb-tip { margin-top: 14px; font-size: 14px; color: #8a6d1f; background: #fdf6e3; border-radius: 8px; padding: 9px 14px; }
+
+/* 打印：只印正文区（课本模式最完整），去掉导航/播放条/面板，卡片不跨页 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .header, #playbar, .panel, .tooltip { display: none !important; }
+  .passage { box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .sentence { font-size: 15px !important; line-height: 1.85 !important; }
+  .translation-inline { font-size: 12.5px !important; break-inside: avoid; }
+  body.mode-annotate .para-ann { grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 8px 0 14px; }
+  .pan-row { box-shadow: none; padding: 9px 12px 10px; break-inside: avoid; }
+  .pan-en { font-size: 14px; }
+  .pan-cn { font-size: 12.5px; }
+  .pan-det { margin: 6px 0 0 30px; font-size: 11.5px; line-height: 1.6; }
+  .pan-det div + div { margin-top: 3px; }
+  body.mode-annotate .sb-block { break-inside: avoid; padding: 12px 14px; margin: 4px 0 16px; }
+  .sb-sent { font-size: 14px; line-height: 2.1; padding: 10px 12px; }
+  .sb-step { font-size: 12.5px; line-height: 1.6; }
+  .sb-tip { font-size: 12px; }
+  .restaurant-name, h2, h3 { break-after: avoid; }
+}
+.paragraph.poem { text-indent: 0; margin-bottom: 16px; }
+body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
+  display: block; margin: 6px 0 4px; padding: 14px 18px 16px;
+  background: #f8f9fa; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
+}
+body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+</style>
+</head>
+<body class="mode-study">
+
+<div class="header">
+  <div class="container">
+    <h1>选必一 · Unit 3 · World Heritage Sites in China</h1>
+    <div class="header-controls">
+      <div class="mode-steps">
+        <button class="mode-step active" data-mode="study" onclick="setMode('study')">① 精读</button>
+        <button class="mode-step" data-mode="raw" onclick="setMode('raw')">② 原文</button>
+        <button class="mode-step" data-mode="annotate" onclick="setMode('annotate')">③ 课本</button>
+      </div>
+      <button class="btn" id="theme-btn" onclick="cycleTheme()" title="切换护眼色">⬜ 默认白</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="passage" id="passage">
+  <div class="passage-title">北师大版选择性必修第一册 · Unit 3 Conservation · 拓展阅读 1</div>
+  <div class="passage-subtitle">World Heritage Sites in China</div>
+
+  <div class="paragraph" id="para-intro">
+    <span class="sentence complex" data-idx="0">The <span class="tip" data-tip="official|官方的，正式的｜office 是办公室，official = 办公室里（官方机构）定下来的，正式的。the official title = 正式的名称｜official language 官方语言，official website 官方网站。名词 official 还可以指「官员」" data-level="选必">official</span> title of “World <span class="tip" data-tip="Heritage|遗产｜前辈留给后人的、值得保护的宝贵东西。World Heritage Site = 世界遗产地｜书上的注释：heritage n. 遗产。cultural heritage 文化遗产（作文爱用：protect our cultural heritage）。site 是「地点、场所」，这里指被评上的那个地方" data-level="超纲">Heritage</span> Site” is given by <span class="tip" data-tip="the United Nations Educational, Scientific and Cultural Organisation (UNESCO)|联合国教育、科学及文化组织，简称 UNESCO（联合国教科文组织）｜联合国下面专管教育、科学、文化的一个机构，世界遗产就是它评选的。同一家词：education 教育，science 科学，culture 文化" data-pn="1" data-level="超纲">the United Nations Educational, Scientific and Cultural Organisation (UNESCO)</span> <span class="tip" data-tip="committee|委员会｜一群人组成的小组，专门负责决定某件事。这里的 committee 就是负责评选遗产的那个小组｜高考阅读里常见：the school committee，the organizing committee 组委会" data-level="选必">committee</span> to places in the world that are <span class="tip" data-tip="outstanding|杰出的，非常出色的｜out（外面）+ standing（站着），站在人群之外、比别人都突出 = 杰出的。outstanding examples = 突出的好例子｜outstanding students 优秀学生，outstanding performance 出色的表现。作文好用，比 very good 高级" data-level="拓展">outstanding</span> examples of <span class="tip" data-tip="Cultural|文化的｜culture 是「文化」，加 -al 变形容词 cultural = 文化的。cultural history 文化方面的历史｜同一家：culture 文化 → cultural 文化的。cultural exchange 文化交流，作文好用">cultural</span> or <span class="tip" data-tip="natural|自然的，天然的｜nature 是「大自然」，加 -al 变形容词 natural = 自然的。natural history 自然方面的历史，natural beauty 自然美景，natural wonder 自然奇观｜同一家：nature → natural → naturally 自然地。反义 artificial 人造的">natural</span> history.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">称号是给……的</span><span class="sb-core">The official title of “World Heritage Site” is given</span> <span class="sb-chip sb-ins-chip">谁给的 · 先跳过</span><span class="sb-ins">by the United Nations Educational, Scientific and Cultural Organisation (UNESCO) committee</span> <span class="sb-chip sb-core-chip">给哪些地方</span><span class="sb-core">to places in the world</span> <span class="sb-chip sb-rest-chip">什么样的地方</span><span class="sb-rest">that are outstanding examples of cultural or natural history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The official title ... is given ... to places in the world</em><span class="arrow">→</span>这个正式称号是授予一些地方的</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that are outstanding examples of cultural or natural history</em><span class="arrow">→</span>是什么样的地方：文化或自然历史上的杰出范例</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>by the United Nations Educational, ... committee</em><span class="arrow">→</span>回头看中间：授予它的是联合国教科文组织的委员会</div></div></div><div class="sb-tip">💡 名字特别长的机构（一长串大写字母开头的词）先整体当作「某个机构」跳过，抓住 is given by ... to ... 这条线就够了。</div></div>
+    <div class="analysis" id="analysis-0"><p>这句话很长，但主干很短：The official title of World Heritage Site is given by the committee to places，世界遗产这个正式称号，是由委员会授予一些地方的。中间那一长串联合国教科文组织的名字，只是在说这个委员会是谁的，先跳过。</p><p>最后 that are outstanding examples of cultural or natural history 是在介绍这些地方：是文化或自然历史上的杰出范例。读的时候，先找 title is given to places，再回头补细节。</p></div>
+    <span class="sentence" data-idx="1"><span class="tip" data-tip="Up to 2023|到2023年为止｜up to + 时间 = 截止到某个时间。Up to now 到目前为止，up to 2023 = 到2023年为止｜up to 还可以表示「多达」：up to 50 people 多达50人">Up to 2023</span>, there are 57 world heritage sites in China.</span>
+    <span class="sentence" data-idx="2">Here are three of them.</span>
+    <div class="translation-inline">“世界遗产地”这一正式称号，是由联合国教育、科学及文化组织委员会授予世界上一些地方的，这些地方是文化或自然历史方面的杰出范例。截至2023年，中国有57处世界遗产。下面介绍其中三处。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-core-chip">称号是给……的</span><span class="sb-core">The official title of “World Heritage Site” is given</span> <span class="sb-chip sb-ins-chip">谁给的 · 先跳过</span><span class="sb-ins">by the United Nations Educational, Scientific and Cultural Organisation (UNESCO) committee</span> <span class="sb-chip sb-core-chip">给哪些地方</span><span class="sb-core">to places in the world</span> <span class="sb-chip sb-rest-chip">什么样的地方</span><span class="sb-rest">that are outstanding examples of cultural or natural history.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>The official title ... is given ... to places in the world</em><span class="arrow">→</span>这个正式称号是授予一些地方的</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>that are outstanding examples of cultural or natural history</em><span class="arrow">→</span>是什么样的地方：文化或自然历史上的杰出范例</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>by the United Nations Educational, ... committee</em><span class="arrow">→</span>回头看中间：授予它的是联合国教科文组织的委员会</div></div></div><div class="sb-tip">💡 名字特别长的机构（一长串大写字母开头的词）先整体当作「某个机构」跳过，抓住 is given by ... to ... 这条线就够了。</div></div>
+  </div>
+  <div class="restaurant-name">Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu</div>
+  <div class="paragraph" id="para-qufu">
+    <span class="sentence" data-idx="3">This site <span class="tip" data-tip="is located in|位于……｜locate 是「找到位置」，be located in = 位置在……。This site is located in Qufu = 这个地方位于曲阜｜说地点的好用句型，作文里介绍家乡、学校：My school is located in the east of the city.">is located in</span> <span class="tip" data-tip="Qufu, Shandong Province|曲阜，山东省的一座城市｜孔子的家乡，位于山东省西南部" data-pn="1" data-level="超纲">Qufu, Shandong Province</span> and is a <span class="tip" data-tip="memorial|纪念物，纪念馆｜memory 是「记忆」，memorial = 为了让人们记住而建的东西。a memorial to Confucius = 纪念孔子的地方｜同一家：memory 记忆 → memorial 纪念物。memorial hall 纪念馆" data-level="拓展">memorial</span> to <span class="tip" data-tip="Confucius|孔子，中国古代的思想家、教育家｜生活在两千五百多年前，主张「有教无类」，影响了中国两千多年" data-pn="1" data-level="拓展">Confucius</span>.</span>
+    <span class="sentence" data-idx="4">The site is <span class="tip" data-tip="huge|巨大的｜比 big 更大。The site is huge. = 这地方特别大｜同义：very big，enormous。作文好用，描写规模：a huge success 巨大成功，a huge city">huge</span>.</span>
+    <span class="sentence" data-idx="5"><span class="tip" data-tip="On the ground|在地面上｜ground 是地面、土地。这里说的是地面上能看到的建筑，不包括后面说的石碑和坟墓｜ground floor（英式）一层，playground 操场（play + ground）">On the ground</span>, there are more than 900 <span class="tip" data-tip="halls|大厅，殿堂｜学校的礼堂、古代的大殿都叫 hall。halls and rooms = 一座座大殿和房间｜dining hall 食堂，concert hall 音乐厅，town hall 市政厅">halls</span> and rooms.</span>
+    <span class="sentence" data-idx="6">The <span class="tip" data-tip="building|建筑物｜build 是「建造」，building = 建好的东西，房子、大殿都是。注意：The building that people visit most = 人们参观得最多的那座建筑｜build → building → builder 建筑工人">building</span> that people visit most is <span class="tip" data-tip="the Temple of Confucius|孔庙｜纪念孔子的庙。temple 是庙、寺" data-pn="1" data-level="拓展">the Temple of Confucius</span>.</span>
+    <span class="sentence complex" data-idx="7"><span class="tip" data-tip="Besides|除了……（还有）｜Besides the temple, visitors can... = 除了庙，游客还能……（庙和后面的东西都能看）｜别和 except 混：except 是除了……（不包括）。高考常考这个区别" data-level="超纲">Besides</span> the temple, visitors can enjoy <span class="tip" data-tip="the grounds|场地，庭园｜grounds 是一座大建筑旁边的一大片地，常有草地、树。这里指庙外面那片大场地｜school grounds 校园，football grounds 足球场。注意加了 s，和上面单数的 ground（地面）不一样">the grounds</span> outside, where there are more than 1,000 <span class="tip" data-tip="stone tablets|石碑｜tablet 是平平的一块板。stone tablets = 石头板子，古人在上面刻字，立在庙里，就是碑。你熟悉的 tablet 还有「平板电脑」，也是平平的一块｜超纲词，靠上下文和 stone 猜" data-level="拓展">stone tablets</span> and over 100,000 <span class="tip" data-tip="tombs|坟墓｜超纲词，认识就好。和 100,000 连在一起，说明这里埋了很多人。靠前面的 stone tablets（石碑）和后面的数字猜：墓地里的墓｜同一家：tomb 坟墓，tombstone 墓碑（tomb + stone）" data-level="超纲">tombs</span>.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">除了 · 先跳过</span><span class="sb-ins">Besides the temple,</span> <span class="sb-chip sb-core-chip">游客能看</span><span class="sb-core">visitors can enjoy the grounds outside,</span> <span class="sb-chip sb-rest-chip">场地上有什么</span><span class="sb-rest">where there are more than 1,000 stone tablets and over 100,000 tombs.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>visitors can enjoy the grounds outside</em><span class="arrow">→</span>游客可以欣赏庙外面的场地</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where there are more than 1,000 stone tablets and over 100,000 tombs</em><span class="arrow">→</span>where 后面说场地上有什么：一千多块石碑、十万多座墓</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Besides the temple</em><span class="arrow">→</span>除了庙以外，还能看这些</div></div></div><div class="sb-tip">💡 地点名词后面跟 where，后面说的就是「在那个地方有什么」。Besides + 名词 = 除了……还有。</div></div>
+    <div class="analysis" id="analysis-7"><p>主干：visitors can enjoy the grounds outside，游客可以欣赏庙外面的场地。开头 Besides the temple 是「除了庙之外」，说明庙之外还有别的好看的。</p><p>where 后面是在介绍这片场地上有什么：there are more than 1,000 stone tablets and over 100,000 tombs，一千多块石碑、十万多座坟墓。where 前面的地方（the grounds）就是 where 说的那个地方。</p></div>
+    <div class="translation-inline">这处遗产位于山东省曲阜，是纪念孔子的地方。这个地方非常大。地面上有九百多间大殿和房间。人们参观最多的建筑是孔庙。除了孔庙，游客还可以欣赏庙外的场地，那里有一千多块石碑和十万多座坟墓。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">除了 · 先跳过</span><span class="sb-ins">Besides the temple,</span> <span class="sb-chip sb-core-chip">游客能看</span><span class="sb-core">visitors can enjoy the grounds outside,</span> <span class="sb-chip sb-rest-chip">场地上有什么</span><span class="sb-rest">where there are more than 1,000 stone tablets and over 100,000 tombs.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>visitors can enjoy the grounds outside</em><span class="arrow">→</span>游客可以欣赏庙外面的场地</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>where there are more than 1,000 stone tablets and over 100,000 tombs</em><span class="arrow">→</span>where 后面说场地上有什么：一千多块石碑、十万多座墓</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Besides the temple</em><span class="arrow">→</span>除了庙以外，还能看这些</div></div></div><div class="sb-tip">💡 地点名词后面跟 where，后面说的就是「在那个地方有什么」。Besides + 名词 = 除了……还有。</div></div>
+  </div>
+  <div class="restaurant-name">Old Town of Lijiang</div>
+  <div class="paragraph" id="para-lijiang">
+    <span class="sentence" data-idx="8">This site is a few hours bus-ride away from the <span class="tip" data-tip="ancient|古代的，古老的｜ancient city = 有很久历史的古城。ancient China 古代中国｜和 old 的区别：old 可以说旧东西，ancient 指几百上千年前的。常考：ancient times 古代">ancient</span> city of <span class="tip" data-tip="Dali|大理，云南省的一座古城｜位于云南西部，以苍山洱海闻名" data-pn="1" data-level="超纲">Dali</span> in <span class="tip" data-tip="Yunnan Province|云南省，在中国西南部｜省会是昆明，大理、丽江都在这里" data-pn="1" data-level="超纲">Yunnan Province</span>.</span>
+    <span class="sentence complex" data-idx="9"><span class="tip" data-tip="Surrounded by|被……围绕着｜surround 是「围住」，be surrounded by = 周围全是……。Surrounded by fields, mountains and rivers = 被田野、群山、河流围着｜高考常考：be surrounded by。描写环境时好用，比 around 生动" data-level="选必">Surrounded by</span> <span class="tip" data-tip="fields|田野，田地｜农民种庄稼的地。rice field 稻田，football field 足球场｜field 还有「领域」：in the field of science 在科学领域">fields</span>, mountains and rivers, the Old Town of Lijiang looks like a <span class="tip" data-tip="jade|翡翠，玉｜书里的注释：jade n. 翡翠。绿绿的、温润的玉石，丽江古城被群山田野围着，从远处看颜色像一块玉｜超纲词，认识就好" data-level="超纲">jade</span> <span class="tip" data-tip="ink stone|砚台｜ink 是墨水，stone 是石头：磨墨用的石头，就是砚台。文房四宝之一，常是青黑色，温润｜这里作者在打比方：古城躺在山水之间，像一块砚台" data-level="超纲">ink stone</span> in spring and summer.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">Surrounded by fields, mountains and rivers,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">the Old Town of Lijiang looks like a jade ink stone</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">in spring and summer.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the Old Town of Lijiang looks like a jade ink stone</em><span class="arrow">→</span>丽江古城看起来像一块翡翠砚台</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in spring and summer</em><span class="arrow">→</span>什么时候：春天和夏天</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Surrounded by fields, mountains and rivers</em><span class="arrow">→</span>它被田野、群山、河流围着</div></div></div><div class="sb-tip">💡 句子开头 Surrounded by... 加逗号，是在交代「主语处于什么环境」，后面的主语才是主角。先找逗号后面的主语。</div></div>
+    <div class="analysis" id="analysis-9"><p>先抓主干：the Old Town of Lijiang looks like a jade ink stone in spring and summer，丽江古城春夏看起来像一块翡翠色的砚台。</p><p>开头 Surrounded by fields, mountains and rivers 是在交代背景：古城被田野、群山、河流围着。逗号前面说的是古城的处境，逗号后面才是主语。</p></div>
+    <span class="sentence" data-idx="10">Each year, many <span class="tip" data-tip="foreign|外国的｜foreign tourists = 外国游客。foreign 是「不属于本国的」｜foreign language 外语，foreign countries 外国。名词：foreigner 外国人（foreign + -er 的人）">foreign</span> <span class="tip" data-tip="tourists|游客｜tour 是「旅行、参观」，tourist = 去旅游的人，-ist 表示「做某事的人」。tourist attraction 旅游景点（作文好用）｜同一家：tour → tourist → tourism 旅游业">tourists</span> visit the Old Town, and the place is like “<span class="tip" data-tip="Venice|威尼斯，意大利的著名水城｜城里有许多小河道，人们坐小船在城里来往，以桥和水闻名" data-pn="1" data-level="超纲">Venice</span> in the East” to them.</span>
+    <span class="sentence" data-idx="11">There are <span class="tip" data-tip="narrow|窄的｜反义词 wide 宽的。narrow road 窄路，narrow river 窄窄的河｜narrow 还能表示「勉强的」：a narrow escape 九死一生" data-level="选必">narrow</span> <span class="tip" data-tip="alleys|小巷｜书里的注释：alley n. 小巷。窄窄的、小小的路，比 street 窄多了。narrow alleys = 窄窄的巷子｜北京的胡同，英文也可以叫 alley" data-level="超纲">alleys</span>, pretty <span class="tip" data-tip="streams|小溪｜比 river 小得多的水流。pretty streams = 好看的小溪｜stream 也用于「一股」：a stream of people 一股人流" data-level="拓展">streams</span>, small stone bridges and houses with <span class="tip" data-tip="carved|雕刻的｜carve 是「雕刻」，用刀在木头或石头上刻出花纹。houses with carved doors = 门上有雕花的房子｜carve a name on a tree 在树上刻名字" data-level="拓展">carved</span> doors and <span class="tip" data-tip="painted|彩绘的，涂了颜色的｜paint 是「画、涂颜色」。painted windows = 窗户上绘着图案、涂了颜色｜paint 名词：油漆、颜料。painter 画家">painted</span> windows.</span>
+    <div class="translation-inline">这个地方离云南省的古城大理有几个小时的公交车程。被田野、群山和河流环绕着，丽江古城在春夏两季看起来像一块翡翠色的砚台。每年，许多外国游客来参观古城，对他们来说，这个地方就像“东方的威尼斯”。这里有窄窄的小巷、漂亮的小溪、小石桥，还有门上雕着花、窗户上绘着彩画的房子。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">背景 · 先跳过</span><span class="sb-ins">Surrounded by fields, mountains and rivers,</span> <span class="sb-chip sb-core-chip">主干</span><span class="sb-core">the Old Town of Lijiang looks like a jade ink stone</span> <span class="sb-chip sb-rest-chip">什么时候</span><span class="sb-rest">in spring and summer.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>the Old Town of Lijiang looks like a jade ink stone</em><span class="arrow">→</span>丽江古城看起来像一块翡翠砚台</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>in spring and summer</em><span class="arrow">→</span>什么时候：春天和夏天</div></div><div class="sb-step"><span class="sb-step-n">3</span><div>回头看开头：<em>Surrounded by fields, mountains and rivers</em><span class="arrow">→</span>它被田野、群山、河流围着</div></div></div><div class="sb-tip">💡 句子开头 Surrounded by... 加逗号，是在交代「主语处于什么环境」，后面的主语才是主角。先找逗号后面的主语。</div></div>
+  </div>
+  <div class="restaurant-name">Jiuzhaigou Valley Scenic and Historic Interest Area</div>
+  <div class="paragraph" id="para-jzg">
+    <span class="sentence" data-idx="12">This area, north of <span class="tip" data-tip="Sichuan Province|四川省，在中国西南部｜省会是成都" data-pn="1" data-level="超纲">Sichuan Province</span>, is a <span class="tip" data-tip="unique|独一无二的，独特的｜uni- 表示「一」，unique = 只有一个，没有别的和它一样。a unique natural wonder = 独一无二的自然奇观｜同一家：unit 单位，united 联合的，uniform 校服。作文好用：a unique experience" data-level="选必">unique</span> <span class="tip" data-tip="natural wonder|自然奇观｜wonder 作名词是「奇迹、奇观」，让人惊叹的东西。natural wonder = 大自然造出来的奇观，不是人修的｜同一家：nature → natural。wonder 作动词是「想知道」：I wonder why. 高考也常考">natural wonder</span>.</span>
+    <span class="sentence complex" data-idx="13">Every year, <span class="tip" data-tip="visitors|游客，参观者｜visit 是「参观」，visitor = 来参观的人。visitors from all over the world = 来自世界各地的游客｜和 tourist 差不多，visitor 更通用，也指来做客的人">visitors</span> from all over the world come to <span class="tip" data-tip="admire|欣赏，钦佩｜这里是「欣赏」：admire the mountains = 欣赏群山。也可以是「佩服」：I admire her. 我很佩服她｜名词 admiration。admire sb for sth 因某事钦佩某人，高考写作常考" data-level="选必">admire</span> the mountains, lakes, <span class="tip" data-tip="streams|小溪｜比 river 小得多的水流。pretty streams = 好看的小溪｜stream 也用于「一股」：a stream of people 一股人流" data-level="拓展">streams</span>, trees, <span class="tip" data-tip="underground springs|地下泉水｜spring 你熟悉是「春天」，这里是另一个意思：泉水，从地下冒出来的水。underground = 地下的（under 下面 + ground 地面）｜hot spring 温泉。spring 一词多义，看上下文">underground springs</span> and <span class="tip" data-tip="waterfalls|瀑布｜water（水）+ fall（落下），水从高处落下来 = 瀑布。一看就懂｜同类：rainfall 降雨量，snowfall 降雪，都是「从天上落下」" data-level="超纲">waterfalls</span>, <span class="tip" data-tip="which make|（这些景物）使……｜which 指的是前面列出的山、湖、溪、树、泉、瀑布一大串。make Jiuzhaigou Valley an area of outstanding natural beauty = 让九寨沟成为自然风光格外出色的地方｜make + 宾语 + 名词 = 使成为……：make her a teacher 让她当老师">which make</span> <span class="tip" data-tip="Jiuzhaigou Valley|九寨沟，位于四川省北部的风景区｜以彩色的湖泊和瀑布闻名" data-pn="1" data-level="超纲">Jiuzhaigou Valley</span> an area of <span class="tip" data-tip="outstanding|突出的，非常出色的｜out（外面）+ standing（站着），站在人群之外、比别人都突出。outstanding natural beauty = 自然风光格外出色｜作文好用，比 very good 高级" data-level="拓展">outstanding</span> <span class="tip" data-tip="natural|自然的，天然的｜nature 是大自然，natural = 自然的。natural beauty = 自然风光，山水之美｜同一家：nature → natural">natural</span> beauty.</span>
+    <div class="sb-block sb-study"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Every year,</span> <span class="sb-chip sb-core-chip">游客来干什么</span><span class="sb-core">visitors from all over the world come to admire the mountains, lakes, streams, trees, underground springs and waterfalls,</span> <span class="sb-chip sb-rest-chip">这些景物使……</span><span class="sb-rest">which make Jiuzhaigou Valley an area of outstanding natural beauty.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>visitors from all over the world come to admire ...</em><span class="arrow">→</span>世界各地的游客来欣赏……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the mountains, lakes, streams, trees, underground springs and waterfalls</em><span class="arrow">→</span>欣赏什么：六样东西排队，不用每个都认识</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which make Jiuzhaigou Valley an area of outstanding natural beauty</em><span class="arrow">→</span>which 补充评价：这些使九寨沟成为风景格外出色的地方</div></div></div><div class="sb-tip">💡 逗号后面的 which，常常指前面一整串东西，补一句评价。一长串名词用逗号和 and 连起来，就是「排队」，先抓住动词 come to admire。</div></div>
+    <div class="analysis" id="analysis-13"><p>主干：visitors from all over the world come to admire the mountains, lakes, streams, trees, underground springs and waterfalls，来自世界各地的游客，来欣赏群山、湖、溪、树、地下泉和瀑布。</p><p>which make Jiuzhaigou Valley an area of outstanding natural beauty 是在补一句评价：这一大串景物，使九寨沟成为自然风光格外出色的地方。which 指的是前面列的那一串东西。</p></div>
+    <span class="sentence" data-idx="14">The valley is also <span class="tip" data-tip="home to|是……的家，栖息着……｜home to many species = 许多物种生活在这里。不只是人才有家，动物植物也有｜be home to 作文里介绍地方好用：China is home to pandas.">home to</span> many <span class="tip" data-tip="protected|受保护的｜protect 是「保护」，加 -ed 变形容词 protected = 被保护的。protected species = 受保护的物种｜同一家：protect → protection 保护 → protected 受保护的。作文常用：protect the environment">protected</span> <span class="tip" data-tip="species|物种｜生物学上分「种类」的说法：一种鸟、一种花，就是一个 species。单数和复数一样，都是 species｜超纲词。前面 protected species of plants = 受保护的植物种类" data-level="拓展">species</span> of plants and <span class="tip" data-tip="endangered|濒危的｜danger 是「危险」，en- = 使处于，endanger = 使陷入危险，endangered = 濒临灭绝的。endangered animals = 快要灭绝的动物｜同一家：danger → dangerous 危险的 → endanger → endangered。作文好用：protect endangered animals">endangered</span> animals.</span>
+    <div class="translation-inline">这片区域位于四川省北部，是一处独一无二的自然奇观。每年，来自世界各地的游客前来欣赏这里的山、湖、溪、树、地下泉和瀑布，这些使九寨沟成为自然风光格外出色的地方。这个山谷也是许多受保护的植物物种和濒危动物的家园。</div>
+    <div class="sb-block"><div class="sb-title">长难句拆解</div><div class="sb-sent"><span class="sb-chip sb-ins-chip">时间 · 先跳过</span><span class="sb-ins">Every year,</span> <span class="sb-chip sb-core-chip">游客来干什么</span><span class="sb-core">visitors from all over the world come to admire the mountains, lakes, streams, trees, underground springs and waterfalls,</span> <span class="sb-chip sb-rest-chip">这些景物使……</span><span class="sb-rest">which make Jiuzhaigou Valley an area of outstanding natural beauty.</span></div><div class="sb-steps"><div class="sb-step"><span class="sb-step-n">1</span><div>先读主干：<em>visitors from all over the world come to admire ...</em><span class="arrow">→</span>世界各地的游客来欣赏……</div></div><div class="sb-step"><span class="sb-step-n">2</span><div><em>the mountains, lakes, streams, trees, underground springs and waterfalls</em><span class="arrow">→</span>欣赏什么：六样东西排队，不用每个都认识</div></div><div class="sb-step"><span class="sb-step-n">3</span><div><em>which make Jiuzhaigou Valley an area of outstanding natural beauty</em><span class="arrow">→</span>which 补充评价：这些使九寨沟成为风景格外出色的地方</div></div></div><div class="sb-tip">💡 逗号后面的 which，常常指前面一整串东西，补一句评价。一长串名词用逗号和 and 连起来，就是「排队」，先抓住动词 come to admire。</div></div>
+  </div>
+</div>
+
+<div class="panel" id="vocabPanel">
+  <div class="panel-header" onclick="togglePanel('vocabPanel')">
+    <span>生词与短语（25个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span class="arrow">&#9660;</span>
+  </div>
+  <div class="panel-body">
+    <div class="vocab-list">
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Cultural" onclick="vocabClick(this.dataset.w)">Cultural</span>
+          <span class="vocab-meaning">文化的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">culture 是「文化」，加 -al 变形容词 cultural = 文化的。cultural history 文化方面的历史<br>同一家：culture 文化 → cultural 文化的。cultural exchange 文化交流，作文好用</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="natural" onclick="vocabClick(this.dataset.w)">natural</span>
+          <span class="vocab-meaning">自然的，天然的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">nature 是「大自然」，加 -al 变形容词 natural = 自然的。natural history 自然方面的历史，natural beauty 自然美景，natural wonder 自然奇观<br>同一家：nature → natural → naturally 自然地。反义 artificial 人造的</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="huge" onclick="vocabClick(this.dataset.w)">huge</span>
+          <span class="vocab-meaning">巨大的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">比 big 更大。The site is huge. = 这地方特别大<br>同义：very big，enormous。作文好用，描写规模：a huge success 巨大成功，a huge city</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="halls" onclick="vocabClick(this.dataset.w)">halls</span>
+          <span class="vocab-meaning">大厅，殿堂</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">学校的礼堂、古代的大殿都叫 hall。halls and rooms = 一座座大殿和房间<br>dining hall 食堂，concert hall 音乐厅，town hall 市政厅</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="building" onclick="vocabClick(this.dataset.w)">building</span>
+          <span class="vocab-meaning">建筑物</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">build 是「建造」，building = 建好的东西，房子、大殿都是。注意：The building that people visit most = 人们参观得最多的那座建筑<br>build → building → builder 建筑工人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="ancient" onclick="vocabClick(this.dataset.w)">ancient</span>
+          <span class="vocab-meaning">古代的，古老的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">ancient city = 有很久历史的古城。ancient China 古代中国<br>和 old 的区别：old 可以说旧东西，ancient 指几百上千年前的。常考：ancient times 古代</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="fields" onclick="vocabClick(this.dataset.w)">fields</span>
+          <span class="vocab-meaning">田野，田地</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">农民种庄稼的地。rice field 稻田，football field 足球场<br>field 还有「领域」：in the field of science 在科学领域</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="foreign" onclick="vocabClick(this.dataset.w)">foreign</span>
+          <span class="vocab-meaning">外国的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">foreign tourists = 外国游客。foreign 是「不属于本国的」<br>foreign language 外语，foreign countries 外国。名词：foreigner 外国人（foreign + -er 的人）</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="tourists" onclick="vocabClick(this.dataset.w)">tourists</span>
+          <span class="vocab-meaning">游客</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">tour 是「旅行、参观」，tourist = 去旅游的人，-ist 表示「做某事的人」。tourist attraction 旅游景点（作文好用）<br>同一家：tour → tourist → tourism 旅游业</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="painted" onclick="vocabClick(this.dataset.w)">painted</span>
+          <span class="vocab-meaning">彩绘的，涂了颜色的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">paint 是「画、涂颜色」。painted windows = 窗户上绘着图案、涂了颜色<br>paint 名词：油漆、颜料。painter 画家</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="visitors" onclick="vocabClick(this.dataset.w)">visitors</span>
+          <span class="vocab-meaning">游客，参观者</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">visit 是「参观」，visitor = 来参观的人。visitors from all over the world = 来自世界各地的游客<br>和 tourist 差不多，visitor 更通用，也指来做客的人</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="underground springs" onclick="vocabClick(this.dataset.w)">spring</span>
+          <span class="vocab-meaning">泉水；春天</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">spring 大家熟悉是春天，这里是另一个意思：从地下冒出来的泉水。underground 就是 under（下面）+ ground（地面）。<br>hot spring 温泉 &nbsp;·&nbsp; spring 春天</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="protected" onclick="vocabClick(this.dataset.w)">protected</span>
+          <span class="vocab-meaning">受保护的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">protect 是「保护」，加 -ed 变形容词 protected = 被保护的。protected species = 受保护的物种<br>同一家：protect → protection 保护 → protected 受保护的。作文常用：protect the environment</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="endangered" onclick="vocabClick(this.dataset.w)">endangered</span>
+          <span class="vocab-meaning">濒危的</span>
+          <span class="vocab-tag tag-core">高频</span>
+        </div>
+        <div class="vocab-extra">danger 是「危险」，en- = 使处于，endanger = 使陷入危险，endangered = 濒临灭绝的。endangered animals = 快要灭绝的动物<br>同一家：danger → dangerous 危险的 → endanger → endangered。作文好用：protect endangered animals</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="official" onclick="vocabClick(this.dataset.w)">official</span>
+          <span class="vocab-meaning">官方的，正式的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">office 是办公室，official = 办公室里（官方机构）定下来的，正式的。the official title = 正式的名称<br>official language 官方语言，official website 官方网站。名词 official 还可以指「官员」</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="committee" onclick="vocabClick(this.dataset.w)">committee</span>
+          <span class="vocab-meaning">委员会</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">一群人组成的小组，专门负责决定某件事。这里的 committee 就是负责评选遗产的那个小组<br>高考阅读里常见：the school committee，the organizing committee 组委会</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="narrow" onclick="vocabClick(this.dataset.w)">narrow</span>
+          <span class="vocab-meaning">窄的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">反义词 wide 宽的。narrow road 窄路，narrow river 窄窄的河<br>narrow 还能表示「勉强的」：a narrow escape 九死一生</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="unique" onclick="vocabClick(this.dataset.w)">unique</span>
+          <span class="vocab-meaning">独一无二的，独特的</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">uni- 表示「一」，unique = 只有一个，没有别的和它一样。a unique natural wonder = 独一无二的自然奇观<br>同一家：unit 单位，united 联合的，uniform 校服。作文好用：a unique experience</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="admire" onclick="vocabClick(this.dataset.w)">admire</span>
+          <span class="vocab-meaning">欣赏，钦佩</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">这里是「欣赏」：admire the mountains = 欣赏群山。也可以是「佩服」：I admire her. 我很佩服她<br>名词 admiration。admire sb for sth 因某事钦佩某人，高考写作常考</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="outstanding" onclick="vocabClick(this.dataset.w)">outstanding</span>
+          <span class="vocab-meaning">杰出的，非常出色的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">out（外面）+ standing（站着），站在人群之外、比别人都突出 = 杰出的。outstanding examples = 突出的好例子<br>outstanding students 优秀学生，outstanding performance 出色的表现。作文好用，比 very good 高级</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="memorial" onclick="vocabClick(this.dataset.w)">memorial</span>
+          <span class="vocab-meaning">纪念物，纪念馆</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">memory 是「记忆」，memorial = 为了让人们记住而建的东西。a memorial to Confucius = 纪念孔子的地方<br>同一家：memory 记忆 → memorial 纪念物。memorial hall 纪念馆</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="stone tablets" onclick="vocabClick(this.dataset.w)">tablet</span>
+          <span class="vocab-meaning">石碑；药片；平板</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">tablet 本来是平平的一块板，古人刻字的石碑也叫 tablet。<br>stone tablet 石碑 &nbsp;·&nbsp; tablet computer 平板电脑</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="streams" onclick="vocabClick(this.dataset.w)">streams</span>
+          <span class="vocab-meaning">小溪</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">比 river 小得多的水流。pretty streams = 好看的小溪<br>stream 也用于「一股」：a stream of people 一股人流</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="carved" onclick="vocabClick(this.dataset.w)">carved</span>
+          <span class="vocab-meaning">雕刻的</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">carve 是「雕刻」，用刀在木头或石头上刻出花纹。houses with carved doors = 门上有雕花的房子<br>carve a name on a tree 在树上刻名字</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
+          <span class="vocab-word" data-w="species" onclick="vocabClick(this.dataset.w)">species</span>
+          <span class="vocab-meaning">物种</span>
+          <span class="vocab-tag tag-extend">拓展</span>
+        </div>
+        <div class="vocab-extra">生物学上分「种类」的说法：一种鸟、一种花，就是一个 species。单数和复数一样，都是 species<br>超纲词。前面 protected species of plants = 受保护的植物种类</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="reviewPanel">
+  <div class="panel-header" onclick="togglePanel('reviewPanel')">本篇复盘<span class="arrow">&#9660;</span></div>
+  <div class="panel-body"><div class="review-section"><h3>我这篇的卡点：</h3><div class="review-checks"><label><input type="checkbox" id="rev1"> 长难句看不懂</label><label><input type="checkbox" id="rev2"> 生词太多</label><label><input type="checkbox" id="rev3"> 说不出三个景点各有什么</label></div><h3 style="margin-top:16px">标记：</h3><div class="review-checks"><label><input type="checkbox" id="rev5"> 待复习</label><label><input type="checkbox" id="rev6"> 已掌握</label></div></div></div>
+</div>
+
+<div class="panel" id="tipPanel">
+  <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：介绍景点的文章怎么读<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这篇是「一个总说 + 三个景点」的介绍文章。高考阅读、写作里常有这种「介绍某地」的文字。读的时候抓 3 件事：</p>
+    <p style="margin-bottom:6px;"><strong>① 每个景点：在哪里、有什么、特别在哪？</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">曲阜：<em>is located in</em> 山东，有900多间大殿、1000多块石碑；丽江：离大理几小时车程，像一块砚台，被称为“东方威尼斯”；九寨沟：在四川北部，山水泉瀑，还有保护动物。数据和位置，是细节题最爱问的地方。</p>
+    <p style="margin-bottom:6px;"><strong>② 小标题里的生词，不用慌。</strong></p>
+    <p style="margin-bottom:14px; padding-left:16px; color:#555;">书里的小标题有 <em>cemetery</em>（墓地）和 <em>mansion</em>（宅邸）两个词，课本注释给了意思：Temple and Cemetery of Confucius = 孔庙和孔林，Kong Family Mansion = 孔府。合起来就是曲阜著名的“三孔”。</p>
+    <p style="margin-bottom:6px;"><strong>③ 夸景色的词，拿来写作文。</strong></p>
+    <p style="margin-bottom:0; padding-left:16px; color:#555;">outstanding、unique、natural wonder、pretty、narrow、be home to，都是描写地方的好词。写介绍家乡、介绍校园的作文时，换上这些，比 beautiful、very good 好很多。</p></div>
+</div>
+
+<div class="panel" id="writingPanel">
+  <div class="panel-header" onclick="togglePanel('writingPanel')">作文拓展：好句式 &amp; 连接词速查<span class="arrow">&#9660;</span></div>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;">
+    <div class="writing-block">
+      <div class="writing-block-title">从课文偷来的好句式</div>
+      <div class="writing-phrase-list"><div class="writing-phrase"><div class="writing-phrase-en">... is located in ...</div><div class="writing-phrase-cn">……位于……</div><div class="writing-phrase-src">原句：<em>This site is located in Qufu, Shandong Province, and is a memorial to Confucius.</em></div><div class="writing-phrase-use">作文套用：My school <em>is located in</em> the east of Haidian District. 介绍学校、家乡位置的开头句，比 is in 正式。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Up to ..., there are ...</div><div class="writing-phrase-cn">截至……，有……</div><div class="writing-phrase-src">原句：<em>Up to 2023, there are 57 world heritage sites in China.</em></div><div class="writing-phrase-use">作文套用：<em>Up to now</em>, there are over 1,000 students in our school. 引出数据时用，让介绍更具体。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Besides ..., visitors can also ...</div><div class="writing-phrase-cn">除了……，游客还能……</div><div class="writing-phrase-src">原句：<em>Besides the temple, visitors can enjoy the grounds outside, where there are ...</em></div><div class="writing-phrase-use">作文套用：<em>Besides</em> the classroom, you can also visit the library. 介绍一处地方，先说主要的，再用 Besides 补充别的。</div></div><div class="writing-phrase"><div class="writing-phrase-en">..., where there are ...</div><div class="writing-phrase-cn">……，那里有……</div><div class="writing-phrase-src">原句：<em>..., where there are more than 1,000 stone tablets and over 100,000 tombs.</em></div><div class="writing-phrase-use">作文套用：We went to the garden, <em>where there are</em> many beautiful flowers. 说完地点，用 where 一句话补出那里有什么。</div></div><div class="writing-phrase"><div class="writing-phrase-en">Surrounded by ..., ... looks like ...</div><div class="writing-phrase-cn">被……环绕，……看起来像……</div><div class="writing-phrase-src">原句：<em>Surrounded by fields, mountains and rivers, the Old Town of Lijiang looks like a jade ink stone.</em></div><div class="writing-phrase-use">作文套用：<em>Surrounded by</em> trees, our school looks like a park. 先写环境，再写感觉，用打比方让描写更生动。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... come to admire ...</div><div class="writing-phrase-cn">来欣赏……</div><div class="writing-phrase-src">原句：<em>visitors from all over the world come to admire the mountains, lakes, ...</em></div><div class="writing-phrase-use">作文套用：Visitors from all over the world <em>come to admire</em> the Great Wall. 写景点吸引力的万能句。</div></div><div class="writing-phrase"><div class="writing-phrase-en">... be home to ...</div><div class="writing-phrase-cn">……是……的家园</div><div class="writing-phrase-src">原句：<em>The valley is also home to many protected species of plants and endangered animals.</em></div><div class="writing-phrase-use">作文套用：China <em>is home to</em> many rare animals. 介绍一个地方有什么特别，用 be home to，句子立刻高级。</div></div></div>
+    </div>
+    <div class="writing-block">
+      <div class="writing-block-title">连接词速查（按功能分）</div>
+      <div class="conn-grid">
+        <div class="conn-card c-add"><div class="conn-card-title">这篇里出现过的</div><span class="conn-item">Besides</span><span class="conn-item">Each year</span><span class="conn-item">Every year</span><span class="conn-item">also</span><span class="conn-item">where</span><div class="conn-note">Besides 加一件事，Each year / Every year 说「每年都这样」，where 补充地点。写介绍性文字时用它们来串句子</div></div>
+        <div class="conn-card c-add">
+          <div class="conn-card-title">递进 / 补充</div>
+          <span class="conn-item">furthermore</span>
+          <span class="conn-item">moreover</span>
+          <span class="conn-item">in addition</span>
+          <span class="conn-item">what's more</span>
+          <span class="conn-item">not only...but also</span>
+          <div class="conn-note">比 "also" 和 "and" 正式，议论文首选</div>
+        </div>
+
+        <div class="conn-card c-contrast">
+          <div class="conn-card-title">转折 / 对比</div>
+          <span class="conn-item">however</span>
+          <span class="conn-item">yet</span>
+          <span class="conn-item">while</span>
+          <span class="conn-item">in contrast</span>
+          <span class="conn-item">on the other hand</span>
+          <div class="conn-note">yet 用在句子中间（不另起段）；however 另起用</div>
+        </div>
+
+        <div class="conn-card c-result">
+          <div class="conn-card-title">结果 / 因此</div>
+          <span class="conn-item">as a result</span>
+          <span class="conn-item">therefore</span>
+          <span class="conn-item">consequently</span>
+          <span class="conn-item">thus</span>
+          <div class="conn-note">thus 最简洁，thus + 分词短语直接高分</div>
+        </div>
+
+        <div class="conn-card c-example">
+          <div class="conn-card-title">举例说明</div>
+          <span class="conn-item">for instance</span>
+          <span class="conn-item">for example</span>
+          <span class="conn-item">take...for example</span>
+          <span class="conn-item">such as</span>
+          <div class="conn-note">for instance 比 for example 更口语化一点点，两者都可用</div>
+        </div>
+
+        <div class="conn-card c-conclude">
+          <div class="conn-card-title">总结 / 结尾</div>
+          <span class="conn-item">in conclusion</span>
+          <span class="conn-item">to sum up</span>
+          <span class="conn-item">in short</span>
+          <span class="conn-item">overall</span>
+          <span class="conn-item">in a word</span>
+          <div class="conn-note">结尾段第一句用，考官扫一眼就知道你会写结论</div>
+        </div>
+
+        <div class="conn-card c-add">
+          <div class="conn-card-title">顺序 / 衔接</div>
+          <span class="conn-item">first of all</span>
+          <span class="conn-item">secondly</span>
+          <span class="conn-item">finally</span>
+          <span class="conn-item">meanwhile</span>
+          <span class="conn-item">at the same time</span>
+          <div class="conn-note">列举多个原因/步骤时用，让文章结构清晰</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<script>
+// ── Theme toggle ──
+const THEMES = ['yellow', 'green'];
+const THEME_LABELS = { yellow: '📄 书本黄', green: '🌿 护眼绿' };
+let themeIdx = parseInt(localStorage.getItem('theme') || '0');
+function applyTheme() {
+  document.body.classList.remove('theme-yellow', 'theme-green');
+  const t = THEMES[themeIdx % THEMES.length];
+  document.body.classList.add('theme-' + t);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.textContent = THEME_LABELS[t];
+}
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  localStorage.setItem('theme', themeIdx);
+  applyTheme();
+}
+applyTheme();
+
+const sentences = [
+  "The official title of “World Heritage Site” is given by the United Nations Educational, Scientific and Cultural Organisation (UNESCO) committee to places in the world that are outstanding examples of cultural or natural history.",
+  "Up to 2023, there are 57 world heritage sites in China.",
+  "Here are three of them.",
+  "This site is located in Qufu, Shandong Province and is a memorial to Confucius.",
+  "The site is huge.",
+  "On the ground, there are more than 900 halls and rooms.",
+  "The building that people visit most is the Temple of Confucius.",
+  "Besides the temple, visitors can enjoy the grounds outside, where there are more than 1,000 stone tablets and over 100,000 tombs.",
+  "This site is a few hours bus-ride away from the ancient city of Dali in Yunnan Province.",
+  "Surrounded by fields, mountains and rivers, the Old Town of Lijiang looks like a jade ink stone in spring and summer.",
+  "Each year, many foreign tourists visit the Old Town, and the place is like “Venice in the East” to them.",
+  "There are narrow alleys, pretty streams, small stone bridges and houses with carved doors and painted windows.",
+  "This area, north of Sichuan Province, is a unique natural wonder.",
+  "Every year, visitors from all over the world come to admire the mountains, lakes, streams, trees, underground springs and waterfalls, which make Jiuzhaigou Valley an area of outstanding natural beauty.",
+  "The valley is also home to many protected species of plants and endangered animals."
+];
+
+// ── Tooltip system ──
+let activeTooltip = null;
+
+const ANALYSIS_AUDIO = {
+};
+let analysisPlayer = null;
+let analysisBtn = null;
+
+function playAnalysis(id, btn) {
+  if (analysisPlayer) {
+    analysisPlayer.pause();
+    analysisPlayer = null;
+    if (analysisBtn) { analysisBtn.textContent = '🔊 听讲解'; analysisBtn.classList.remove('playing'); }
+    if (analysisBtn === btn) { analysisBtn = null; return; }
+  }
+  const src = ANALYSIS_AUDIO[id];
+  if (!src) return;
+  analysisPlayer = new Audio(src);
+  analysisBtn = btn;
+  btn.textContent = '⏹ 停止';
+  btn.classList.add('playing');
+  analysisPlayer.onended = () => { btn.textContent = '🔊 听讲解'; btn.classList.remove('playing'); analysisPlayer = null; analysisBtn = null; };
+  analysisPlayer.play();
+}
+
+const ZH_AUDIO = {};
+let zhPlayer = null;
+
+function phraseToSlug(phrase) {
+  return phrase.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function playZhAudio(slug, btn) {
+  if (zhPlayer) {
+    zhPlayer.pause();
+    zhPlayer = null;
+    btn.textContent = '🔊 听讲解';
+    return;
+  }
+  const src = ZH_AUDIO[slug];
+  if (!src) return;
+  zhPlayer = new Audio(src);
+  btn.textContent = '⏹ 停止';
+  zhPlayer.onended = () => { btn.textContent = '🔊 听讲解'; zhPlayer = null; };
+  zhPlayer.play();
+}
+
+function showTooltip(tipEl) {
+  hideTooltip();
+  const raw = tipEl.getAttribute('data-tip');
+  const [phrase, explain] = raw.split('|');
+  const parts = explain.split('｜');
+  const slug = phraseToSlug(phrase);
+  const hasAudio = ZH_AUDIO[slug];
+  const lv = tipEl.dataset.pn ? '' : (tipEl.dataset.level || '高频');
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+  tooltip.innerHTML = '<div class="tip-scroll">' +
+    `<div class="tip-phrase">${phrase}${lv ? `<span class="level-badge badge-${lv}">${lv}</span>` : ''}<span class="tip-speak" data-w="${phrase.replace(/"/g, '&quot;')}" onclick="speakWord(this.dataset.w)">&#9654;</span></div>` +
+    parts.map(p => `<div>${p.trim()}</div>`).join('') +
+    (hasAudio ? `<button class="tip-zh-play" onclick="playZhAudio('${slug}', this)">🔊 听讲解</button>` : '') + '</div>';
+  document.body.appendChild(tooltip);
+  activeTooltip = tooltip;
+  tooltip._tip = tipEl;
+  positionTooltip();
+  if (!activeTooltip) return;
+  speakWord(phrase);
+}
+
+// Visible frame for tooltips: viewport minus safe areas, sticky header and fixed playbar.
+let _safeProbe = null;
+function tooltipFrame() {
+  if (!_safeProbe) {
+    _safeProbe = document.createElement('div');
+    _safeProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+      'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+    document.body.appendChild(_safeProbe);
+  }
+  const cs = getComputedStyle(_safeProbe);
+  const M = 8;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let minY = M + (parseFloat(cs.paddingTop) || 0);
+  let maxY = vh - M - (parseFloat(cs.paddingBottom) || 0);
+  const hdr = document.querySelector('.header');
+  if (hdr) { const b = hdr.getBoundingClientRect().bottom; if (b > 0) minY = Math.max(minY, b + 4); }
+  const pb = document.getElementById('playbar');
+  if (pb && getComputedStyle(pb).display !== 'none') { maxY = Math.min(maxY, pb.getBoundingClientRect().top - 4); }
+  return { minX: M + (parseFloat(cs.paddingLeft) || 0), maxX: vw - M - (parseFloat(cs.paddingRight) || 0), minY, maxY };
+}
+
+function positionTooltip() {
+  const tooltip = activeTooltip;
+  if (!tooltip) return;
+  const tipEl = tooltip._tip;
+  const rects = tipEl.getClientRects();
+  const f = tooltipFrame();
+  if (!rects.length) { hideTooltip(); return; }
+  const first = rects[0], last = rects[rects.length - 1];
+  // Anchor gone (scrolled out of the visible band): close instead of floating in the wrong place.
+  if (last.bottom < f.minY - 4 || first.top > f.maxY + 4) { hideTooltip(); return; }
+
+  const GAP = 10, PAD = 16;           // arrow + gap; tooltip vertical padding
+  const body = tooltip.firstElementChild;
+  tooltip.style.maxWidth = Math.max(120, Math.min(520, f.maxX - f.minX)) + 'px';
+  body.style.maxHeight = 'none';
+  tooltip.style.left = '0px'; tooltip.style.top = '0px';
+  const tw = tooltip.offsetWidth, naturalH = tooltip.offsetHeight;
+  const spaceAbove = first.top - f.minY - GAP;
+  const spaceBelow = f.maxY - last.bottom - GAP;
+  let below;
+  if (naturalH <= spaceAbove) below = false;
+  else if (naturalH <= spaceBelow) below = true;
+  else below = spaceBelow > spaceAbove;
+  const avail = Math.max(60, below ? spaceBelow : spaceAbove);
+  const th = Math.min(naturalH, avail);
+  if (naturalH > avail) body.style.maxHeight = Math.max(30, avail - PAD) + 'px';
+
+  const r = below ? last : first;
+  const cx = r.left + r.width / 2;
+  const left = Math.max(f.minX, Math.min(cx - tw / 2, f.maxX - tw));
+  let top = below ? last.bottom + GAP : first.top - GAP - tooltip.offsetHeight;
+  top = Math.max(f.minY, Math.min(top, f.maxY - tooltip.offsetHeight));
+  tooltip.classList.toggle('below', below);
+  tooltip.style.setProperty('--arrow-left', Math.max(14, Math.min(cx - left, tw - 14)) + 'px');
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+(function () {
+  let raf = 0;
+  const re = () => { if (!activeTooltip || raf) return; raf = requestAnimationFrame(() => { raf = 0; positionTooltip(); }); };
+  window.addEventListener('scroll', re, { passive: true });
+  window.addEventListener('resize', re);
+  window.addEventListener('orientationchange', re);
+  if (window.visualViewport) { visualViewport.addEventListener('resize', re); visualViewport.addEventListener('scroll', re); }
+})();
+
+function hideTooltip() {
+  if (zhPlayer) { zhPlayer.pause(); zhPlayer = null; }
+  if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.sentence.highlighted') && !e.target.closest('.locate')) {
+    document.querySelectorAll('.sentence.highlighted').forEach(s => s.classList.remove('highlighted'));
+  }
+  const tipEl = e.target.closest('.tip');
+  if (tipEl) {
+    e.stopPropagation();
+    if (activeTooltip && activeTooltip._source === tipEl) {
+      hideTooltip();
+    } else {
+      showTooltip(tipEl);
+      if (activeTooltip) activeTooltip._source = tipEl;
+    }
+    return;
+  }
+  if (e.target.closest('.tooltip')) return;
+  hideTooltip();
+});
+
+let enPlayer = null;
+
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const sentence = e.target.closest('.sentence.complex');
+  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
+});
+
+// ── Other UI ──
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const src = 'audio/X1U3RC1/' + slug + '.mp3';
+  enPlayer = new Audio(src);
+  enPlayer.onerror = function() {
+    const utter = new SpeechSynthesisUtterance(word);
+    const voices = speechSynthesis.getVoices();
+    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+    utter.rate = 0.8;
+    speechSynthesis.speak(utter);
+  };
+  enPlayer.play();
+}
+
+function highlightWord(phrase) {
+  const tips = document.querySelectorAll('.tip');
+  const matches = [];
+  const lc = phrase.toLowerCase();
+  tips.forEach(el => {
+    const tipPhrase = (el.dataset.tip || '').split('|')[0].toLowerCase();
+    if (tipPhrase === lc) matches.push(el);
+  });
+  if (!matches.length) return;
+  matches.forEach(el => {
+    el.classList.remove('tip-flash');
+    void el.offsetWidth;
+    el.classList.add('tip-flash');
+    setTimeout(() => el.classList.remove('tip-flash'), 1700);
+  });
+  matches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function vocabClick(phrase) {
+  speakWord(phrase);
+}
+
+function initAnnotations() {
+  document.querySelectorAll('sup.ann-sup, .para-ann').forEach(el => el.remove());
+
+  document.querySelectorAll('.passage .paragraph').forEach(para => {
+    const seen = new Set();
+    const items = [];
+    let idx = 1;
+
+    para.querySelectorAll('.tip').forEach(el => {
+      const tip = el.dataset.tip || '';
+      const parts = tip.split('|');
+      if (parts.length < 2) return;
+      const phrase = parts[0].trim();
+
+      if (seen.has(phrase)) {
+        const prevIdx = items.findIndex(i => i.phrase === phrase) + 1;
+        const sup = document.createElement('sup');
+        sup.className = 'ann-sup';
+        sup.textContent = prevIdx;
+        el.after(sup);
+        return;
+      }
+      seen.add(phrase);
+
+      const sup = document.createElement('sup');
+      sup.className = 'ann-sup';
+      sup.textContent = idx;
+      el.after(sup);
+
+      const contentParts = parts[1].split('｜');
+      const cn = contentParts[0].trim();
+      const det = contentParts.slice(1).map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+      items.push({ num: idx, phrase, cn, det, level: (el.dataset.level === '超纲' && !el.dataset.pn) ? '超纲' : '' });
+      idx++;
+    });
+
+    if (items.length === 0) return;
+
+    const ann = document.createElement('div');
+    ann.className = 'para-ann';
+    ann.innerHTML = items.map(i =>
+      `<div class="pan-row">
+        <div class="pan-head">
+          <span class="pan-num">${i.num}</span>
+          <span class="pan-en">${i.phrase}</span>
+          <span class="pan-cn">${i.cn}</span>
+          ${i.level ? `<span class="pan-lv lv-${i.level}">${i.level}</span>` : ''}
+        </div>
+        ${i.det.length ? `<div class="pan-det">${i.det.map(d => `<div>${d}</div>`).join('')}</div>` : ''}
+      </div>`
+    ).join('');
+
+    const trans = para.querySelector('.translation-inline');
+    if (trans) trans.after(ann);
+    else para.appendChild(ann);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initAnnotations);
+
+function toggleAnalysis(idx) {
+  const el = document.getElementById('analysis-' + idx);
+  if (el) el.classList.toggle('open');
+}
+
+function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+
+function setMode(mode) {
+  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');
+  if (mode !== 'study') document.body.classList.add('mode-' + mode);
+  document.querySelectorAll('.mode-step').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  hideTooltip();
+}
+
+// ── LocalStorage review ──
+function saveReview() {
+  const state = {};
+  document.querySelectorAll('.review-checks input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem('review-srs_xuanbi1_x1u3rc1_', JSON.stringify(state));
+}
+function loadReview() {
+  try {
+    const state = JSON.parse(localStorage.getItem('review-srs_xuanbi1_x1u3rc1_'));
+    if (state) Object.keys(state).forEach(id => { const cb = document.getElementById(id); if (cb) cb.checked = state[id]; });
+  } catch(e) {}
+}
+document.querySelectorAll('.review-checks input').forEach(cb => cb.addEventListener('change', saveReview));
+loadReview();
+
+// ── Spaced Repetition (SRS) ──
+const SRS_PREFIX = 'srs_xuanbi1_x1u3rc1_';
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+
+function srsLoad(word) {
+  const raw = localStorage.getItem(SRS_PREFIX + word);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function srsSave(word, knew) {
+  const state = srsLoad(word) || { streak: 0 };
+  if (knew) {
+    state.streak = (state.streak || 0) + 1;
+    state.interval = SRS_INTERVALS[Math.min(state.streak - 1, SRS_INTERVALS.length - 1)];
+  } else {
+    state.streak = 0;
+    state.interval = 1;
+  }
+  state.nextReview = Date.now() + state.interval * 86400000;
+  localStorage.setItem(SRS_PREFIX + word, JSON.stringify(state));
+  return state;
+}
+
+function srsIsDue(state) {
+  return !state || Date.now() >= state.nextReview;
+}
+
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  card.classList.remove('srs-due', 'srs-known');
+  if (!state) return;
+  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+}
+
+function srsUpdateBadge() {
+  const badge = document.getElementById('srs-badge');
+  if (!badge) return;
+  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
+  let due = 0;
+  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
+  if (due === 0) {
+    badge.textContent = '全掌握 ✓';
+    badge.className = 'srs-badge all-done';
+  } else {
+    badge.textContent = due + '个待复习';
+    badge.className = 'srs-badge';
+  }
+}
+
+function srsClick(word, knew, btn) {
+  srsSave(word, knew);
+  const card = btn.closest('.vocab-card');
+  srsUpdateCard(card);
+  srsUpdateBadge();
+  btn.style.opacity = '0.4';
+  setTimeout(() => btn.style.opacity = '', 600);
+}
+
+function srsInit() {
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    const wordEl = card.querySelector('.vocab-word');
+    if (!wordEl) return;
+    const word = wordEl.textContent.trim();
+    card.dataset.srsWord = word;
+    const btns = document.createElement('div');
+    btns.className = 'srs-btns';
+    const esc = word.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    btns.innerHTML =
+      `<button class="srs-btn srs-btn-know"   onclick="srsClick('${esc}',true,this)">认识 ✓</button>` +
+      `<button class="srs-btn srs-btn-forget" onclick="srsClick('${esc}',false,this)">还不会 ✗</button>`;
+    card.querySelector('.vocab-card-head').appendChild(btns);
+    srsUpdateCard(card);
+  });
+  srsUpdateBadge();
+}
+srsInit();
+</script>
+</body>
+</html>
