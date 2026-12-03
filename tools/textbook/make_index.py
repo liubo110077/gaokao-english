@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, HERE)
 import manifest as M
 
-TEMPLATE = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+TEMPLATE = open(os.path.join(HERE, 'template_index.html'), encoding='utf-8').read()   # 固化的旧首页模板
 COUNTS_P = os.path.join(HERE, 'counts.json')
 counts = json.load(open(COUNTS_P, encoding='utf-8')) if os.path.exists(COUNTS_P) else {}
 

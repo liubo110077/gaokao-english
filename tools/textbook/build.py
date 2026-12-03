@@ -14,7 +14,7 @@ import mark_levels
 sys.path.insert(0, HERE)
 import manifest
 
-SRC = os.path.join(ROOT, '2023-甲卷-A-Bangkok.html')
+SRC = os.path.join(HERE, 'template_A.html')   # 固化的 A 篇模板（真题页面以后怎么改都不影响课本构建）
 COUNTS = os.path.join(HERE, 'counts.json')
 EXPANDED = {r['word']: r['level'] for r in csv.DictReader(open(os.path.join(ROOT, '词表', '高考词表_含变形.csv'), encoding='utf-8'))}
 LV2G = {'': 'core', '*': 'exam', '**': 'extend'}
