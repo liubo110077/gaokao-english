@@ -128,7 +128,7 @@ PARAS = [
 ]
 
 TIP_TITLE = '阅读技巧：个人简介是怎么搭起来的'
-TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇范文，也是你以后写作文的样子。北京卷里常有「给社团/俱乐部写自我介绍」「给笔友写信」这类应用文，这篇的顺序可以直接借来用。读的时候问自己 3 件事：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇范文，也是你以后写作文的样子。应用文里常见「写自我介绍」「给笔友写信」这类题，这篇的顺序可以直接借来用。读的时候问自己 3 件事：</p>
     <p style="margin-bottom:6px;"><strong>① 简介一共填了哪几块？</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">用户名、年龄、所在地、关于我、喜欢的书的类型、喜欢的书、加入俱乐部的理由。从「我是谁」到「我喜欢什么」再到「我为什么来」，由近到远，对方读完就认识你了。</p>
     <p style="margin-bottom:6px;"><strong>② 观点后面有没有跟理由？</strong></p>

@@ -20,7 +20,7 @@ T = {
  'physics': ("physics", "物理｜physical 你可能在 PE（体育）里见过，physics 是「物理学」，研究物体怎么运动的学科。注意 physics 以 s 结尾，但是是一门学科，不是复数｜chemistry 化学，biology 生物"),
  'clubs': ("clubs", "社团，俱乐部｜club 是大家有共同爱好聚在一起的团体。school clubs 学校社团。join a club 加入社团，be in the Dancing Club 在舞蹈社团｜高考作文常见：join a club 是校园活动话题的高频词"),
  'atthemoment': ("At the moment", "目前，此刻｜moment 是「片刻」，at the moment = 在此刻 = 现在、目前。At the moment, we meet twice a week = 目前我们一周见两次｜同义：now，at present。作文好用的时间短语"),
- 'twiceaweek': ("twice a week", "一周两次｜twice = 两次，a week = 每周。once a week 一周一次，three times a week 一周三次。次数 + a + 时间｜北京卷常考：描述频率：I practise twice a week."),
+ 'twiceaweek': ("twice a week", "一周两次｜twice = 两次，a week = 每周。once a week 一周一次，three times a week 一周三次。次数 + a + 时间｜作文里描述频率很常用：I practise twice a week."),
  'attend': ("attend", "参加，出席｜attend a competition = 参加比赛，attend a meeting 开会，attend school 上学。attend 后面直接接名词，不加 to｜注意：attend 是「到场参加」。名词 attendance 出勤。作文好用：attend a class，attend a lecture 参加讲座"),
  'competition': ("competition", "比赛，竞赛｜compete 是「竞争」，competition 是它的名词，指比赛。take part in a competition 参加比赛，win a competition 赢得比赛｜同一家：compete → competition → competitor（选手）。作文常用：a singing competition"),
  'chance': ("a chance", "机会｜a chance to do sth = 做某事的机会。give me a chance to ... = 给我一个机会去……｜同义：opportunity。作文好用：It is a great chance to improve my English. 还有 by chance 偶然"),
@@ -123,7 +123,7 @@ PARAS = [
 ]
 
 TIP_TITLE = '阅读技巧：书信怎么拆'
-TIP_PANEL = '''<p style="margin-bottom:14px;">这封邮件是北京卷作文最常见的体裁「书信」的样子。读的时候不用逐句抠，先看它分成几块，每块干什么：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">这封邮件就是作文里常见的「书信」体裁的样子。读的时候不用逐句抠，先看它分成几块，每块干什么：</p>
     <p style="margin-bottom:6px;"><strong>① 从上到下是哪几块？</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">主题 <em>Subject</em> → 称呼 <em>Hi Fang Lan,</em> → 问对方 <em>How's your life in Canada?</em> → 说自己（新学校、社团） → 找理由结束 <em>Well, I must go now.</em> → 期待回信 <em>I look forward to ...</em> → 祝福 <em>All the best!</em> → 署名。你写信时按这个顺序搭就行。</p>
     <p style="margin-bottom:6px;"><strong>② 哪些是「聊天腔」？</strong></p>
@@ -138,7 +138,7 @@ PHRASES = [
  ('At the moment, we ... and we are preparing to ...', '目前我们……并且正准备……', 'At the moment, we meet twice a week and we\'re preparing to attend a competition.', 'At the moment, we <em>practise twice a week</em> and are preparing to <em>take part in the school show</em>. 写「现在在做什么」的万能句，频率 + 计划一次说清。'),
  ('... gives me a chance to ...', '……给了我一个机会去……', 'my new school gives me a chance to become a different person', 'The activity gave me a chance to <em>talk with foreign students</em>. 写活动的收获、意义时好用，比 I learned a lot 具体。'),
  ('Well, I must go now. I need to ...', '好了，我得走了，我还要……', 'Well, I must go now. I\'ve got a presentation tomorrow and I need to finish my slides.', 'I must stop here. I have <em>an exam tomorrow</em>. 写信收尾时给一个理由，不会显得突然结束。'),
- ('I look forward to hearing from you soon.', '我期待很快收到你的回信。', 'I look forward to hearing all about what\'s new with you soon.', 'I look forward to <em>your reply</em>. 注意 to 后面接 doing 或名词。书信结尾的万能句，北京卷作文几乎必用。'),
+ ('I look forward to hearing from you soon.', '我期待很快收到你的回信。', 'I look forward to hearing all about what\'s new with you soon.', 'I look forward to <em>your reply</em>. 注意 to 后面接 doing 或名词。书信结尾的万能句，写信类作文很常用。'),
 ]
 CONN_FIRST = (['Guess what', 'You know', 'Well', 'At the moment', 'also', 'so'],
               'Guess what 和 You know 是聊天腔，Well 引出结束，At the moment 说「目前」，so 说结果。写给朋友的信里用它们，语气亲近')

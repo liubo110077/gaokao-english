@@ -43,7 +43,7 @@ T = {
  'airconditioning': ("air conditioning", "空调｜air 空气 + conditioning（调节）= 调节空气的东西 = 空调。the use of air conditioning = 空调的使用｜也说 air conditioner。夏天开空调耗电多，所以是节能话题里的常客"),
  'turnoff': ("turning off", "关掉｜turn off the lights = 关灯。turn 是转，转到「关」的位置｜反义 turn on 打开。节能话题常用：turn off the lights when you leave the room 离开房间时关灯"),
  'reducing': ("reducing", "减少，降低｜reduce pollution 减少污染，reducing the use of air conditioning = 减少空调的使用｜名词 reduction 减少。同义 cut back on，cut down on。环保作文高频"),
- 'tosumup': ("To sum up", "总之，总结起来｜sum 是「总数」，sum up 是把前面说的合起来总结一下。To sum up = 总的来说，放在结尾段的开头｜同义 In short，In conclusion。作文结尾段第一句好用，北京卷要有总结句"),
+ 'tosumup': ("To sum up", "总之，总结起来｜sum 是「总数」，sum up 是把前面说的合起来总结一下。To sum up = 总的来说，放在结尾段的开头｜同义 In short，In conclusion。作文结尾段第一句好用，有了总结句，文章更完整"),
  'seems': ("it seems that", "看起来，似乎｜it seems that + 一整句话 = 看起来……。比直接下结论更客观、更有分寸｜It seems that most students ... 写调查结论、不想说得太绝对时好用。同义 it appears that"),
  'takecare': ("take care of", "照顾，爱护｜take care of 你认识（照顾）。take care of the environment = 爱护环境｜同义 look after。高考作文：take care of the environment 比 protect 更口语、更亲切"),
  'indicate': ("indicates", "表明，显示｜indicate 是「指出、显示」。This indicates that ... = 这说明……，用来从数据得出结论｜同义 show，suggest。写数据分析的结论句时用：The data indicates that ...，比 shows 更像报告"),
@@ -155,7 +155,7 @@ PARAS = [
 ]
 
 TIP_TITLE = '写作技巧：调查报告三步走，数据怎么说'
-TIP_PANEL = '''<p style="margin-bottom:14px;">这篇是调查报告的标准范文。北京卷的应用文、说明文常要你根据图表或调查数据写一段话，这篇几乎就是现成的模板。拆成 3 步看：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">这篇是调查报告的标准范文。写应用文、说明文时，常要根据图表或调查数据写一段话，这篇几乎就是现成的模板。拆成 3 步看：</p>
     <p style="margin-bottom:6px;"><strong>① 开头交代「调查」：谁、什么时候、问了谁、为什么。</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一段就一句：<em>Last August, city officials interviewed about 500 residents to find out ...</em>。时间、谁做的、多少人、目的，全在里面。然后用 <em>Here are the results:</em> 引到结果。</p>
     <p style="margin-bottom:6px;"><strong>② 中间用「数据 + 变化词」写发现，好消息一段、坏消息一段。</strong></p>

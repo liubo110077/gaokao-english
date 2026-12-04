@@ -94,7 +94,7 @@ A = {
   steps=[("Humpty Dumpty looked thoroughly offended","先读前半句：Humpty Dumpty 看上去彻底生气了"),
          ("and she began to wish","and 后面换了主语 she：她开始希望……"),
          ("she hadn't chosen that subject","希望什么：希望自己没选那个话题（后悔）")],
-  tip="and 前后主语不一样时要看清：前面是 Humpty Dumpty，后面是 she。wish 后面直接跟一整句，就是「希望的内容」，用 had + 过去分词表示后悔。"),
+  tip="and 前后主语不一样时要看清：前面是 Humpty Dumpty，后面是 she。wish 后面直接跟一整句，就是「希望的内容」，用 had + done（如 had chosen）表示后悔。"),
  'provoking': dict(
   panel=["这句话 Humpty Dumpty 说得一顿一顿的，因为他在压着火。主干：It is a most provoking thing，这是一件极其气人的事。中间的破折号只是停顿。",
          "when 后面是在说「什么时候气人」：when a person doesn't know a scarf from a belt，当一个人分不清围巾和腰带的时候。"],

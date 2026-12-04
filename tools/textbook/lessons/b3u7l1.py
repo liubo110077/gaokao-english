@@ -88,7 +88,7 @@ A = {
   steps=[("His unusual use of colour has led experts to think", "先读主干：他不寻常的用色，让专家们认为……"),
          ("that Van Gogh's mental illness", "that 后面是想到的内容：梵高的精神疾病"),
          ("may have affected his sense of sight", "也许影响了他的视觉（是猜测，不是肯定）")],
-  tip="A has led experts to think that ... = A 使专家们想到……。that 后面一整句就是「想到的内容」。may have + 过去分词 = 也许当时已经……，是猜测。"),
+  tip="A has led experts to think that ... = A 使专家们想到……。that 后面一整句就是「想到的内容」。may have + done（如 may have led）= 也许当时已经……，是猜测。"),
  'striking': dict(
   panel=["开头 What makes it striking 是在说「让这幅画抓人眼球的地方」，整个这一段是句子的开头，后面 is that 才是答案，要往后读。",
          "答案：it shows a thin figure with an expression of fear，它画了一个瘦瘦的人影，脸上带着恐惧的表情。破折号后面补充细节：嘴张得大大的，喊出一声强烈的尖叫。"],

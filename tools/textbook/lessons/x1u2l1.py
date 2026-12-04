@@ -210,7 +210,7 @@ PHRASES = [
  ('Whenever ..., ... would ...', '每当……，……总会……', 'Whenever he had more than two thousand dollars, he would give away small bank notes', '<em>Whenever</em> I was in trouble, my teacher <em>would</em> help me. 写回忆过去的习惯，比 often 好看。'),
  ('not ... but ...', '不是……而是……', 'Success is not measured by how much money you have but by how you understand the true meaning of life.', 'Happiness comes <em>not</em> from money <em>but</em> from <em>the people around us</em>. 作文里表达观点，一句话说明白，有说服力。'),
  ('according to my values', '按照我的价值观', 'I am living according to my values', 'I try to live <em>according to my values</em>. 谈人生观、选择时好用；也可写 according to the rules。'),
- ('give up ...', '放弃……', 'He is pleased to give up the lifestyle of a rich man.', 'Never <em>give up</em> your dream. give up 后面接名词或 doing。北京卷常考的励志主题，随手就能用。'),
+ ('give up ...', '放弃……', 'He is pleased to give up the lifestyle of a rich man.', 'Never <em>give up</em> your dream. give up 后面接名词或 doing。写励志主题时，随手就能用。'),
 ]
 CONN_FIRST = (['But', 'However', 'Therefore', 'Whenever', 'while', 'Sure'],
               'But / However 转弯，Therefore 说结果，while 做对比，Sure ... But ... 先承认再反驳。作文里把 so / but 换成它们')

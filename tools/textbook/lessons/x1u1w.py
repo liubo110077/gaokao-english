@@ -129,7 +129,7 @@ PARAS = [
 ]
 
 TIP_TITLE = '阅读技巧：邀请信一段一件事'
-TIP_PANEL = '''<p style="margin-bottom:14px;">邀请信（也是北京卷应用文最常见的题型之一）有固定的套路：每一段只管一件事。读这封信时，可以边读边给每段贴个小标签：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">邀请信（北京卷作文里出现过邀请信）有固定的套路：每一段只管一件事。读这封信时，可以边读边给每段贴个小标签：</p>
     <p style="margin-bottom:6px;"><strong>① 第 1 段：我是谁、为什么写</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">先说代表谁（<em>on behalf of the Student Union</em>），再交代活动的时间地点，最后一句 <em>I am writing to ask whether ...</em> 点明来意。来意放在第一段，对方一眼就知道你要干嘛。</p>
     <p style="margin-bottom:6px;"><strong>② 第 2、3 段：活动是什么、要你做什么</strong></p>

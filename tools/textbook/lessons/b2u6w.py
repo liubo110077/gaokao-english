@@ -104,7 +104,7 @@ PARAS = [
 ]
 
 TIP_TITLE = '写作技巧：摘要怎么写'
-TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇「摘要」：把原文压成短短四段。北京卷的概要写作、读后续写也是类似的思路：抓主线，砍枝节。对着这篇范文，可以问自己 3 个问题：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇「摘要」：把原文压成短短四段。概要类的写作也是类似的思路：抓主线，砍枝节。对着这篇范文，可以问自己 3 个问题：</p>
     <p style="margin-bottom:6px;"><strong>① 每一段只说一件事，是哪四件？</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段：得了什么奖（获奖）。第 2 段：学什么出身（背景）。第 3 段：怎么做出来的（任务和研究）。第 4 段：对名声的态度。四段正好是「结果、背景、过程、态度」，一句话一个要点。</p>
     <p style="margin-bottom:6px;"><strong>② 哪些东西被砍掉了？</strong></p>

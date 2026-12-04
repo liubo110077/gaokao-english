@@ -99,7 +99,7 @@ A = {
   tip="逗号 + which 后面，多半是在补充说明前面那个名词，像加个括号。先读主干，再回头看括号里说了什么。"),
  'scrap': dict(
   panel=["这句的主语很长：Waste that can't be burnt，不能烧的垃圾。后面两个破折号之间 scrap metal, plastic, glass and food scraps 是在举例，告诉你哪些东西烧不了：废金属、塑料、玻璃、剩饭剩菜。",
-         "真正的谓语在最后：is reused or recycled，被重复使用或回收。读的时候把破折号中间的例子当成括号，主干就是：不能烧的垃圾，被再用或回收。"],
+         "真正的动词在最后：is reused or recycled，被重复使用或回收。读的时候把破折号中间的例子当成括号，主干就是：不能烧的垃圾，被再用或回收。"],
   chunks=[('core','谁','Waste that can\'t be burnt'),
           ('ins','举例 · 先跳过','— scrap metal, plastic, glass and food scraps —'),
           ('core','怎么处理','is reused or recycled.')],

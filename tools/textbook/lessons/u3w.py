@@ -43,7 +43,7 @@ T = {
  'excitedly': ("excitedly", "兴奋地｜excited（兴奋的）加 -ly 变副词 excitedly = 兴奋地，修饰 said。said excitedly = 兴奋地说｜同一家：excite → excited → excitedly → excitement。作文里把 said 换成 said excitedly，人物立刻活了"),
  'celebration': ("celebration", "庆祝，庆祝活动｜celebrate 是「庆祝」，加 -tion 变名词 celebration = 庆祝（活动）。birthday celebration 生日庆典｜同一家：celebrate → celebration。课本这个单元的主题就是 Celebrations"),
  'received': ("received", "收到｜receive 是「收到」，I have ever received = 我收到过的｜receive a gift 收到礼物，receive a letter 收到信。高考常考拼写：i 在 e 前面，除非在 c 后面，receive 就是 ei。比 get 书面"),
- 'lookingforward': ("looking forward to", "期待，盼望｜look forward to + 名词或 doing = 期待做某事。注意 to 是介词，后面接 doing：I am looking forward to seeing you. 期待见到你｜北京卷书信类作文结尾必备：I look forward to your reply. 期待你的回信"),
+ 'lookingforward': ("looking forward to", "期待，盼望｜look forward to + 名词或 doing = 期待做某事。注意 to 是介词，后面接 doing：I am looking forward to seeing you. 期待见到你｜书信类作文结尾很常用：I look forward to your reply. 期待你的回信"),
  'eightieth': ("eightieth, ninetieth and even one hundredth", "第八十、第九十，甚至第一百个｜eighty 变序数词，把 y 变成 ie 再加 th：eighty → eightieth，ninety → ninetieth，hundred → hundredth｜爷爷高兴到希望一直活到一百岁。even 是「甚至」，把最想说的放最后"),
 }
 
@@ -139,7 +139,7 @@ PARAS = [
 META = dict(desc='写作范文：爷爷七十岁生日——开头点题、准备、最精彩的部分、感受，四段讲清一次活动')
 
 TIP_TITLE = '写作技巧：怎么写一次活动'
-TIP_PANEL = '''<p style="margin-bottom:14px;">这是课本里的写作范文，没有练习。北京卷的描写类、记叙类作文，写法和它几乎一样。读的时候留意 3 件事：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">这是课本里的写作范文，没有练习。描写类、记叙类的作文，写法和它很接近。读的时候留意 3 件事：</p>
     <p style="margin-bottom:6px;"><strong>① 四段各管一件事</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">第一段交代活动（<em>It was Grandpa's 70th birthday</em>）；第二段是活动前的准备；第三段是最精彩的部分（<em>The best part came when ...</em>）；第四段写感受（爷爷的话）。自己写的时候，按这四步搭架子就不会乱。</p>
     <p style="margin-bottom:6px;"><strong>② 顺序靠时间词</strong></p>

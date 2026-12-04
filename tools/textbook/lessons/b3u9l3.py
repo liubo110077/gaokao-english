@@ -99,7 +99,7 @@ A = {
          ("during this period","补一句：在最开始那段时间里"),
          ("with a few revisits to what is learnt","再补一句：对学过的东西回头看几遍"),
          ("This means","回头看开头：这是上一句遗忘曲线给出的结论")],
-  tip="主语和谓语之间被两段话隔开时，先看逗号夹住的部分，把它们先跳过：timely review ..., ..., can help。找到了主语和 can 后面的动词就稳了。"),
+  tip="主语和后面的动词之间被两段话隔开时，先看逗号夹住的部分，把它们先跳过：timely review ..., ..., can help。找到了主语和 can 后面的动词就稳了。"),
  'example': dict(
   panel=["这句是两个人，两个例子，用 and 连在一起。前一个：Daniel Tammet can remember the first 22,514 digits of pi，丹尼尔能记住圆周率前 22514 位数。",
          "后一个：Stephen Wiltshire can draw a detailed picture of a city from memory after flying over it in a helicopter，斯蒂芬坐直升机从城市上空飞过之后，能凭记忆画出一幅细致的城市图。after flying over it 在说什么时候画：飞过之后。读的时候先抓两个人的名字，每个人后面各有一个 can，就是各自能做到的事。"],

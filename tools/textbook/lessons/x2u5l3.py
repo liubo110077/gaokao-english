@@ -137,7 +137,7 @@ A = {
          ("and people like Galileo Galilei ... were often punished by the church","and 后面是第二件事，主干隔得远：像伽利略这样的人常常被教会惩罚"),
          ("who proved the idea that “the Earth is not the centre of the universe”","中间插进来介绍伽利略：他证明了地球不是宇宙的中心"),
          ("with no one coming to their defence","最后补充：没有人出来替他们说话")],
-  tip="主语和谓语中间被 who ... 插进一大段时，先把「who 那一段」用括号圈起来，直接连上 people like Galileo ... were punished，主干立刻就出来了。"),
+  tip="主语和它的动词中间被 who ... 插进一大段时，先把「who 那一段」用括号圈起来，直接连上 people like Galileo ... were punished，主干立刻就出来了。"),
  'owe': dict(
   panel=["主干是 We owe so much of our knowledge and understanding of the world to people like Bacon and Galileo，我们的知识和对世界的理解，有太多要归功于培根、伽利略这样的人。",
          "后面 who 开头的一段是在夸这些人：他们勇敢，敢于走出旧思想的阴影。in order to 是目的：为了找到知识的王国。最后 that today's civilisation is built upon 补充说明这个王国是什么：今天的文明就是建立在它上面的。"],

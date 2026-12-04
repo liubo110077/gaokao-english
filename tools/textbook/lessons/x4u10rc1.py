@@ -96,7 +96,7 @@ A = {
   steps=[("Hutongs ... are a feature of ancient Chinese architecture","先读主干：胡同是中国古建筑的特色"),
          ("the many little alleys that connect the rectangular courtyards of traditional houses","回头看破折号里：胡同就是连着传统房屋长方形院子的许多小巷"),
          ("that connect the rectangular courtyards","that 后面说这些小巷的作用：把院子连起来")],
-  tip="两个破折号 — — 夹着的部分，就像括号，是在解释前面那个词。读不懂的时候，先把它跳过去，找主语和谓语。"),
+  tip="两个破折号 — — 夹着的部分，就像括号，是在解释前面那个词。读不懂的时候，先把它跳过去，找主语和动词。"),
  'guards': dict(
   panel=["这句话先说皇帝们能做什么：They were then able to place guards at the entrances of hutongs，这样就能在胡同口安排守卫。逗号后面 which made it easier to keep an eye on people's movements，which 指的是前面「在胡同口安排守卫」这整件事。",
          "意思是：这么做让他们更容易监视人们的行动。it 先占位，真正的内容是后面 to keep an eye on people's movements。"],

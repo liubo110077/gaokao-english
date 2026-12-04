@@ -146,7 +146,7 @@ A = {
          ("requires getting on well with other people","需要的第一件事：和别人相处得好"),
          ("and being able to understand and react to situations","第二件事：能理解、应对各种情况"),
          ("in the best way possible","最后补上方式：用最好的方式")],
-  tip="to do ... 放在句首当主语，意思是「想要做到……」，后面的动词（requires）才是真正的谓语。读到 requires 别慌，它前面一大串就是「想做到的事」。"),
+  tip="to do ... 放在句首当主语，意思是「想要做到……」，后面的动词（requires）才是真正的动词。读到 requires 别慌，它前面一大串就是「想做到的事」。"),
  'fact': dict(
   panel=["主干其实不长：the fact means that schools need to make sure...，这个事实意味着，学校得确保……。the fact 后面的 that it might be possible to raise EQs 是在说这个事实是什么：EQ 可能是可以提高的。",
          "means 后面又跟 that schools need to make sure that their students are receiving an education they really need：学校得确保学生接受的是他们真正需要的教育。an education 后面的 they really need 是「他们真正需要的」。最后 not solely based on IQ but on developing the entire character：不是只看 IQ，而是培养整个人的品格。"],

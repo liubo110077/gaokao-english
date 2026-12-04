@@ -96,8 +96,12 @@ def build(key):
         (an if n.startswith('analysis-') else zh)[n] = AUDIO_REL + '/' + n + '.mp3'
 
     # ── 正文 ──
+    seen_proper = set()
     def tipspan(m):
         phrase, expl = T[m.group(1)]
+        if phrase in PROPER:                     # 专有名词只在首次出现处加 tooltip（记忆规则），之后就是普通文字
+            if phrase in seen_proper: return m.group(2)
+            seen_proper.add(phrase)
         pn = ' data-pn="1"' if phrase in PROPER else ''
         return '<span class="tip" data-tip="%s|%s"%s>%s</span>' % (phrase, expl, pn, m.group(2))
 

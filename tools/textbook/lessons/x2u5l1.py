@@ -101,7 +101,7 @@ A = {
   steps=[("Helen’s parents got a superb teacher recommended to them","先读主干：父母得到别人推荐的一位出色老师"),
          ("got ... recommended","got 和 recommended 隔开了，中间是 a superb teacher：「老师被推荐给他们」"),
          ("a woman named Anne Sullivan","最后补充：这位老师叫安妮·沙利文")],
-  tip="get + 东西 + 过去分词（recommended）= 让某物被怎样。这里是 get a teacher recommended，老师是「被推荐」的。"),
+  tip="get + 东西 + done（如 recommended）= 让某物被怎样。这里是 get a teacher recommended，老师是「被推荐」的。"),
  'realised': dict(
   panel=["先抓主干：Helen suddenly realised that ...，海伦突然明白了……。that 后面是她明白的内容：the movement of the fingers meant the cool liquid flowing over her hand，手指的动作，指的就是手上流过的那种凉凉的液体，也就是水。",
          "开头 As Anne wrote on Helen's hand 是在说「就在安妮在海伦手上写字的时候」，交代当时的情景。"],

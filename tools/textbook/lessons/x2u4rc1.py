@@ -118,7 +118,7 @@ A = {
           ('rest', '结果', 'producing a series of box office hits.')],
   steps=[("Chaplin wrote, directed, starred in and edited all his own films", "先读主干：卓别林写、导、演、剪，自己的电影全包了"),
          ("producing a series of box office hits", "逗号后面是结果：做出了一部接一部的票房大热之作")],
-  tip="一串动词用逗号和 and 连起来，后面共用同一个宾语（这里是 all his own films）。逗号后面 -ing 开头的一段，常常是在说前面做的结果。"),
+  tip="一串动词用逗号和 and 连起来，后面共用同一样东西（这里是 all his own films）。逗号后面 -ing 开头的一段，常常是在说前面做的结果。"),
  'definition': dict(
   panel=["这句话外面一层是：In an interview in 1950, Chaplin stated，1950 年的一次采访里，卓别林说。引号里面才是他说的话，分两小段。",
          "第一段是他对幽默的定义：The best definition of humour I ever heard is that it's getting people in and out of trouble，我听过最好的幽默定义是：让人陷进麻烦，再从麻烦里出来。I ever heard 是补充说明「我听过的」。第二段是他对自己的看法：他对大多数事情都很动感情，但对自己的作品却很冷静，做完不觉得满足，只觉得松了口气。"],
@@ -201,7 +201,7 @@ REVIEW_CHECKS = ['长难句看不懂', '生词太多', '说不出卓别林的时
 PHRASES = [
  ('..., so it was natural for sb to do sth', '……，所以某人做某事是很自然的', 'Both his father and mother were successful actors and singers, so it was natural for him to follow in their footsteps.', 'My mother is a teacher, so it was natural for <em>me</em> to <em>love books</em>. 作文里讲「为什么我会喜欢/选择……」，先说家人，再用 so it was natural for ... 收一句。'),
  ('follow in sb\'s footsteps', '追随某人的脚步，走某人的路', 'so it was natural for him to follow in their footsteps', 'I hope to <em>follow in my teacher\'s footsteps</em> and help others. 写偶像、理想职业的作文很好用，比 learn from 有画面感。'),
- ('In order to ..., sb did ...', '为了……，某人做了……', 'In order to have greater control over his work, Chaplin set up his own studio', '<em>In order to</em> improve my spoken English, I joined the English club. 北京卷作文几乎每篇都要说「为什么这样做」，in order to 放句首，一句话交代目的。'),
+ ('In order to ..., sb did ...', '为了……，某人做了……', 'In order to have greater control over his work, Chaplin set up his own studio', '<em>In order to</em> improve my spoken English, I joined the English club. 作文里常常要说「为什么这样做」，in order to 放句首，一句话交代目的。'),
  ('Aside from ..., ...', '除了……，还……', 'Aside from the physical comedy, the film shines a light on the exploitation of workers', '<em>Aside from</em> study, I enjoy playing the guitar. 介绍活动、爱好时，先说第一件，再用 aside from 引出第二件，句子立刻丰富。'),
  ('sth was part of one\'s genius / strength', '……是某人天赋/特点的一部分', 'Making the joke look effortless and simple was part of his genius.', '<em>Being patient</em> was part of her charm. 夸人、写人物特点时，用 was part of ... 比 She was patient 更有味道。'),
  ('much more than just ...', '远不只是……', 'Chaplin\'s films were much more than just a series of slapstick scenes loosely woven together.', 'Reading is <em>much more than just</em> a way to pass time. 想反驳「只是……」的想法，用这个句型，立场一下子立起来。'),

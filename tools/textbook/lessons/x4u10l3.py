@@ -159,7 +159,7 @@ A = {
   chunks=[('core','前半句','The hall was perfectly clean;'),
           ('core','后半句主语','the little room'),
           ('ins','先跳过','in which she found herself'),
-          ('core','后半句谓语','seemed still cleaner.')],
+          ('core','后半句动作','seemed still cleaner.')],
   steps=[("The hall was perfectly clean","先读前半：门厅干净极了"),
          ("the little room ... seemed still cleaner","后半主干：小房间看起来更干净"),
          ("in which she found herself","中间插进来的：她发现自己所在的那间")],
