@@ -48,7 +48,7 @@ T = {
  'gowns': ("gowns", "（女式）长礼服｜参加舞会、晚宴时穿的漂亮长裙。a ball gown 舞会礼服（后文会出现）｜超纲词，和 jewellery 并列，一看就知道是贵重的衣服"),
  'jewellery': ("jewellery", "珠宝首饰｜项链、戒指、耳环合起来叫 jewellery，不可数名词，不加 s｜英式拼写（美式 jewelry）。同一家：jeweller 珠宝商（后面第七段会出现）→ jewellery 首饰"),
  'insteadof': ("instead of", "而不是……｜instead of + doing/名词 = 不做……反而做……。instead of enjoying the life she has = 不去享受她已有的生活，反而盯着没有的｜高考常考：Let us walk instead of taking a bus. 我们步行，不坐公交"),
- 'jealous': ("jealous", "嫉妒的｜be jealous of sb = 嫉妒某人。She becomes jealous of her friend = 她开始嫉妒她的朋友｜envious 同义。注意：jealous of 后面是人或他人拥有的东西。高考常考搭配 be jealous of"),
+ 'jealous': ("jealous", "嫉妒的｜be jealous of sb = 嫉妒某人。She becomes jealous of her friend = 她开始嫉妒她的朋友｜envious（嫉妒的，认识就好）也是同义词。注意：jealous of 后面是人或他人拥有的东西。高考常考搭配 be jealous of"),
  'pn_madame': ("Madame Forestier", "福雷斯蒂埃夫人｜玛蒂尔德的同学，嫁了有钱人。Madame 是法语里对已婚女士的称呼，相当于 Mrs"),
  # ───── 第二段 ─────
  'pn_monsieur': ("Monsieur Loisel", "路瓦赛尔先生｜玛蒂尔德的丈夫。Monsieur 是法语里的「先生」，相当于 Mr"),
@@ -61,7 +61,7 @@ T = {
  'throws': ("throws the invitation onto the floor", "把请柬扔到地上｜throw 是「扔」，throw sth onto the floor = 扔到地板上。这个动作说明她很生气，不在乎请柬｜throw 的变形：throw → threw → thrown。throw away 扔掉"),
  'upset': ("upset", "心烦意乱的，不高兴的｜She gets upset = 她心里不痛快、发火。upset 是「被弄得心烦」，不一定是大哭｜be upset about sth 对某事心烦。upset 也可当动词：Do not upset her. 别惹她心烦"),
  'cannotpossibly': ("cannot possibly attend", "怎么也不可能去参加｜possibly 放在 cannot 后面，加强语气：I cannot possibly do it. = 我怎么都不可能做到。cannot possibly attend the ball = 她说无论如何不能去舞会｜attend 是「参加」，attend a meeting 参加会议，attend school 上学。高考常考 attend"),
- 'reluctantly': ("reluctantly", "不情愿地｜reluctant 是「不情愿的」，加 -ly 变副词。agree reluctantly = 勉强同意，嘴上答应，心里不乐意｜be reluctant to do sth 不愿意做某事。同义 unwillingly。高考写作里常用来写心理描写"),
+ 'reluctantly': ("reluctantly", "不情愿地｜reluctant 是「不情愿的」，加 -ly 变副词。agree reluctantly = 勉强同意，嘴上答应，心里不乐意｜be reluctant to do sth 不愿意做某事。同义 unwillingly（不情愿地，认识就好）。高考写作里常用来写心理描写"),
  'francs': ("francs", "法郎｜当时法国的钱，就像我们的元。four hundred francs = 400 法郎｜书里的钱数是故事关键：400 法郎买礼服，36,000 法郎买项链。数字要记住，后面要用"),
  'afford': ("afford", "买得起，负担得起｜can afford sth = 有钱买。will not be able to afford the hunting gun = 他以后就买不起那支猎枪了｜afford 常用在 can / cannot 后面：I cannot afford a new phone. 我买不起新手机。afford to do sth 经得起做某事。高考常考"),
  'huntinggun': ("hunting gun", "猎枪｜hunt 是「打猎」，hunting 是「打猎的」，gun 是枪。hunting gun = 打猎用的枪｜一支他存了很久钱想买的东西，而这笔钱现在要拿去买裙子了"),
@@ -177,6 +177,11 @@ T = {
  'mere': ("mere", "仅仅的，只不过的｜mere 强调「才这么一点」。mere costume jewellery = 只不过是假首饰｜a mere child 只是个孩子，mere 放在名词前面。这句话是故事的转折：她拼了十年命去还的，竟然是一条假项链"),
  'costume': ("costume jewellery", "仿制首饰，假首饰｜costume 是「戏服、服装」，costume jewellery = 配衣服戴的、不值钱的仿制首饰。worth only five hundred francs = 只值 500 法郎｜对比前面 36,000 法郎：差了几十倍。读到这里，故事的反转就出来了"),
  'worth': ("worth only", "只值……｜worth + 钱数 = 值多少钱。worth only five hundred francs = 只值 500 法郎｜worth doing 值得做，be worth it 值得。高考常考：be worth doing 的用法（不加 to）"),
+ 'mirror': ("mirror", "镜子｜每天早上你照的那个就是 mirror。look in the mirror 照镜子，look at herself in the mirror 看镜子里的自己｜这里她在镜子前最后看一眼自己，才发现项链没了，一下子从开心掉到害怕"),
+ 'route': ("route", "路线，路程｜从一个地方走到另一个地方所走的那条路。the whole route = 整条路线，从头到尾｜a bus route 公交线路，the shortest route 最短的路线。读 /ruːt/，注意拼写别和 root（根）混了"),
+ 'unable': ("unable", "不能的，做不到的｜able 你认识（能够），前面加 un- 表示「不」，un + able = 做不到。be unable to do sth = 没能做成某事｜同一家：able 能 → ability 能力 → unable 不能。比 can not 书面，作文里写「没办法」时好用"),
+ 'thirtysix': ("thirty-six-thousand", "三万六千｜thirty-six 是 36，thousand 是千，用连字符连成一个数：36,000。thirty-six-thousand francs = 三万六千法郎｜franc 是当时法国用的钱（法郎）。这笔钱对这对夫妻来说是个天文数字，故事后面都围着它转"),
+ 'regarding': ("regarding", "关于，至于｜regarding 在这里就是 about 的意思。the truth regarding her loss = 关于她丢项链的真相｜regarding 比 about 正式，写信、写通知时常见：I am writing regarding... 我写信是关于……。高考写作的书信开头可以用"),
 }
 
 PROPER = {'Guy de Maupassant', 'Normandy', 'Gustave Flaubert', 'Turganev', 'Zola', 'Mathilde Loisel', 'Madame Forestier', 'Monsieur Loisel', 'Ministry of Public Instruction', 'Seine', 'Rue des Martyrs'}
@@ -288,17 +293,17 @@ PARAS = [
          ("At last on the {quay:quay side} they find “one of those {ancient:ancient} night {cab:cabs} which, as though they were {ashamed:ashamed} to show their {shabbiness:shabbiness} during the day, are never seen round Paris until {darkafter:after dark}”.", None)]),
 
  dict(id='s6', head=None, zh="路瓦赛尔夫妇回到殉道者街的家里，玛蒂尔德再次对着镜子欣赏自己时，发现项链不见了，她的快乐变成了惊恐。她和路瓦赛尔先生发疯似地到处找，却找不到项链。路瓦赛尔先生甚至沿着整条路线原路走了一遍，然后又花了第二天一整天到处打听、设法找项链。最后，他无计可施，建议玛蒂尔德给福雷斯蒂埃夫人写封信，说项链修好后就还回去，谎称是搭扣坏了。这个说法给他们争取到了继续寻找的时间。",
-  sents=[("The Loisels arrive home at the {pn_rue:Rue des Martyrs}, and Mathilde’s happiness turns to {horror:horror} as she sees that the {necklace:necklace} is {missing:missing} when she looks in the mirror to {admire:admire} herself one more time.", None),
+  sents=[("The Loisels arrive home at the {pn_rue:Rue des Martyrs}, and Mathilde’s happiness turns to {horror:horror} as she sees that the {necklace:necklace} is {missing:missing} when she looks in the {mirror:mirror} to {admire:admire} herself one more time.", None),
          ("She and Monsieur Loisel search {frantically:frantically}, but they cannot find the {necklace:necklace}.", None),
-         ("Monsieur Loisel even {retraces:retraces their steps} back along the whole route and then spends the next day {enquiring:enquiring} and trying to find the {necklace:necklace}.", None),
+         ("Monsieur Loisel even {retraces:retraces their steps} back along the whole {route:route} and then spends the next day {enquiring:enquiring} and trying to find the {necklace:necklace}.", None),
          ("Finally, {defeat:in defeat}, he {suggests:suggests Mathilde writes} a letter to Madame Forestier, explaining she will return the {necklace:necklace} after {repair:repair}, {lying:lying} that the {clasp:clasp} had broken.", 'suggests'),
          ("This story {allowsthem:allows them time} to continue the search.", None)]),
 
  dict(id='s7', head=None, zh="路瓦赛尔夫妇找不到项链，就拿着项链的首饰盒，去找当初卖项链的珠宝商。珠宝商提出，卖给这对夫妇一条类似的项链，价钱是36,000法郎，并约定：如果他们在二月底之前找到了原来那条项链，他就把这条买回去。然而，他们没有找到项链，还背上了巨额债务，这笔债永远改变了他们的生活。路瓦赛尔先生害怕将要到来的麻烦，害怕那即将降临到他头上的“黑暗的苦难”，害怕想到要吃的一切身体上的苦，以及他将要承受的“精神折磨”，最后还是去付给珠宝商36,000法郎，把那条钻石项链取了回来。",
-  sents=[("When the Loisels are unable to find the {necklace:necklace}, they use its {jewellery:jewellery} box to search for the {jeweller:jeweller} where it was {purchased:purchased}.", None),
-         ("The {jeweller:jeweller} offers the {couple:couple} a {similar:similar} {necklace:necklace} for thirty-six-thousand {francs:francs} {understanding:with the understanding that} he will {buyback:buy it back} if they find the {necklace:necklace} before the end of February.", None),
+  sents=[("When the Loisels are {unable:unable} to find the {necklace:necklace}, they use its {jewellery:jewellery} box to search for the {jeweller:jeweller} where it was {purchased:purchased}.", None),
+         ("The {jeweller:jeweller} offers the {couple:couple} a {similar:similar} {necklace:necklace} for {thirtysix:thirty-six-thousand} {francs:francs} {understanding:with the understanding that} he will {buyback:buy it back} if they find the {necklace:necklace} before the end of February.", None),
          ("However, they do not find the {necklace:necklace}, and they {takeon:take on} huge {debt:debt} that {forever:forever} changes their lives.", None),
-         ("Monsieur Loisel, {frightened:frightened} by the trouble {yetto:yet to come}, by the “{misery:black misery}” that is about to fall upon him, by the {prospect:prospect} of all the {physical:physical} {sacrifices:sacrifices} and the “{tortures:moral tortures}” he is about to suffer, goes to pay the {jeweller:jeweller} thirty-six-thousand {francs:francs} and {collects:collects} the {diamond:diamond} {necklace:necklace}.", 'misery')]),
+         ("Monsieur Loisel, {frightened:frightened} by the trouble {yetto:yet to come}, by the “{misery:black misery}” that is about to fall upon him, by the {prospect:prospect} of all the {physical:physical} {sacrifices:sacrifices} and the “{tortures:moral tortures}” he is about to {suffering:suffer}, goes to pay the {jeweller:jeweller} {thirtysix:thirty-six-thousand} {francs:francs} and {collects:collects} the {diamond:diamond} {necklace:necklace}.", 'misery')]),
 
  dict(id='s8', head=None, zh="玛蒂尔德把新买的项链送到福雷斯蒂埃夫人那里时，担心朋友会发现这条项链是顶替的，会把自己当成小偷。福雷斯蒂埃夫人虽然责备玛蒂尔德还项链还得太晚，却始终没有打开盒子看一眼。",
   sents=[("When Mathilde takes the newly {purchased:purchased} {necklace:necklace} to Madame Forestier, she {fears:fears} her friend will {discover:discover} that the {necklace:necklace} is a {replacement:replacement} and consider her a {thief:thief}.", None),
@@ -318,7 +323,7 @@ PARAS = [
   sents=[("One day on the street, Mathilde meets Madame Forestier, still looking {lovely:lovely}.", None),
          ("At first not {recognising:recognising} Mathilde, Madam Forestier is {shocked:shocked} by her friend’s {haggard:haggard} {appearance:appearance}.", None),
          ("Mathilde explains that her life has been hard {because:because of} Madame Forestier.", None),
-         ("Mathilde shares the truth regarding her {loss:loss} and {replacement:replacement} of the {necklace:necklace} that she had {borrowed:borrowed}.", None),
+         ("Mathilde shares the truth {regarding:regarding} her {loss:loss} and {replacement:replacement} of the {necklace:necklace} that she had {borrowed:borrowed}.", None),
          ("She explains that it was {purchased:purchased} with ten years of {labour:hard labour}.", None),
          ("She {proudly:proudly} describes how she met her {obligation:obligation} both to Madame Forestier and to {society:society}.", None)]),
 

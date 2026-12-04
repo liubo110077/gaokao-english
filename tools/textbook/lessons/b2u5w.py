@@ -19,7 +19,7 @@ T = {
  'ifpossible': ("If possible", "如果可能的话｜possible 是「可能的」，If possible = 如果有办法的话，用来给建议留余地：能做到就做，做不到别勉强｜同义：if you can。作文好用：Please reply as soon as possible."),
  'shelter': ("shelter", "遮蔽处，避难所｜能挡住东西、让人躲起来的地方。a strong shelter = 结实的、能躲的地方（比如结实的桌子下面）｜shelter 也可作动词：shelter from the rain 躲雨，a bus shelter 公交站的候车亭"),
  'nearby': ("nearby", "附近的｜near（近）+ by（旁边）= 在旁边近处。find a strong shelter nearby = 找一个在附近的结实的躲避处｜nearby 作形容词也可：a nearby shop 附近的商店"),
- 'whole': ("whole", "整个的｜your whole body = 你整个身体，一点也不露在外面｜the whole day 一整天，the whole class 全班。同义：all the，entire。高考常考 whole 的用法：the whole world"),
+ 'whole': ("whole", "整个的｜your whole body = 你整个身体，一点也不露在外面｜the whole day 一整天，the whole class 全班。同义词 entire（整个的，认识就好）。高考常考 whole 的用法：the whole world"),
  'holdon': ("HOLD ON", "抓牢，抓住不放｜hold 是「拿着、抓着」，hold on = 一直抓着不松手。hold on to your shelter = 抓住你的躲避处不放，这样桌子晃动时你不会被甩开｜口语里 Hold on! 还有「等一下」的意思，打电话常说"),
  'shaking': ("shaking", "摇晃，震动｜shake 是「摇」，shaking = 摇晃（的状态）。until the shaking stops = 一直到摇晃停下来｜shake hands 握手，shake your head 摇头。地震时「摇」得厉害，就是 shake"),
  'openareas': ("open areas", "开阔的地方｜open 是「开着的」，area 是「地区、一片地方」，open areas = 空旷的、没有房子和树的地方，比如操场、空地｜你在室外时，要走到这样的地方"),
@@ -102,7 +102,7 @@ PARAS = [
          ("DROP down onto your hands and {knees:knees}.", None),
          ("COVER your head and {neck:neck} with your hands, arms or hard {objects:objects}.", None),
          ("{ifpossible:If possible}, find a strong {shelter:shelter} {nearby:nearby} which will cover your {whole:whole} body.", 'shelterwhich'),
-         ("HOLD ON to your shelter until the {shaking:shaking} stops.", None)]),
+         ("HOLD ON to your {shelter:shelter} until the {shaking:shaking} stops.", None)]),
 
  dict(id='h2', head=None, zh="如果你在室外。",
   sents=[("If you’re {outdoors:outdoors}", None)]),
@@ -114,7 +114,7 @@ PARAS = [
 
  dict(id='out2', head=None, zh="找一个能待的躲避处。如果你在会掉下东西的物体附近，就找一个躲避处，保护自己不被它们砸到。",
   sents=[("Find a {shelter:shelter} where you can stay.", None),
-         ("If you are near {objects:objects} that can fall, find a shelter to {protect:protect} yourself from them.", 'objectsfall')]),
+         ("If you are near {objects:objects} that can fall, find a {shelter:shelter} to {protect:protect} yourself from them.", 'objectsfall')]),
 
  dict(id='out3', head=None, zh="先等一等，再去别处。地震之后东西也可能掉下来，而且总会有强烈的余震。离开前要仔细观察。",
   sents=[("Wait before moving to another place.", None),

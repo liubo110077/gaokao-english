@@ -5,6 +5,12 @@
 META = dict(desc='DNA 侦探怎么破案：一桩 31 年前的命案靠凶手女儿的 DNA 找到了凶手，天文学家哥白尼的墓地靠一本旧书里的头发确认了身份。')
 
 T = {
+ 'nowadays': ("Nowadays", "现在，如今｜now 是现在，days 是日子，Nowadays = 现在这些日子，说的是和过去不一样的「如今」｜常放在句首，后面加逗号：Nowadays, ... 作文里对比过去和现在、写变化很好用，同义 these days。读到它，就知道后面说的是眼下的情况"),
+ 'detectives': ('detectives', '侦探，调查员｜detect 是「发现」，加 -ive 变成「专门发现线索的人」= detective。DNA detectives = 靠 DNA 找线索的「侦探」｜同一家：detect → detective。a detective story 侦探小说'),
+ 'policemen': ('policemen', '警察（复数）｜police 是「警方」，man 是「人」，policeman 是「男警察」，复数 policemen（man 变 men）｜现在常说 police officers，男女都能用。call the police 报警'),
+ 'cases': ('cases', '案件，案子｜case 是「一件事例」，警察办的一个案子就是 a case。unsolved cases = 没有破的案子｜a court case 法庭案件，in case 以防万一，in this case 在这种情况下'),
+ 'yearold': ('year-old', '……岁的｜数字 + year-old 是「几岁的」，year 后面不加 s。a 17-year-old girl = 一个 17 岁的女孩｜a 70-year-old man 一个 70 岁的男人。注意：说 She is 17 years old 才有 s。作文描述人物年龄好用'),
+ 'bones': ('bones', '骨头（复数）｜bone 是「骨头」，人身体里一根根的就是 bones。the bones found at Frombork = 在那里发现的骨头｜a broken bone 骨折。同一家：skeleton 是整副骨架'),
  # ── 专有名词 ──
  'pn_melanie': ("Melanie Road", "梅拉妮·罗德，一位 17 岁的英国女孩｜下面第一个案子里的人"),
  'pn_bath': ("Bath", "巴斯，英国西南部的一座古城｜后面括号里的 UK 就是英国（the United Kingdom）"),
@@ -162,17 +168,17 @@ A = {
 # ───────── 正文 ─────────
 PARAS = [
  dict(id='intro', head=None, zh="DNA 侦探可以用来识别基因信息，以便发现疾病。但是随着科技的发展，DNA 侦探已经被用到了其他方面。例如，DNA 侦探可以弄清一个人的身份，以及人们之间是什么亲属关系。",
-  sents=[("DNA detectives can be used to {identify:identify} {genetic:genetic} information {inorder:in order to} {detect:detect} {disease:disease}.", None),
-         ("But with the {development:development} of {technology:technology}, the DNA detective has been used in other {aspects:aspects}.", None),
-         ("For example, DNA detectives can {figureout:figure out} a person's {identity:identity} and how people were {related:related}.", None)]),
+  sents=[("DNA {detectives:detectives} can be used to {identify:identify} {genetic:genetic} information {inorder:in order to} {detect:detect} {disease:disease}.", None),
+         ("But with the {development:development} of {technology:technology}, the DNA {detectives:detective} has been used in other {aspects:aspects}.", None),
+         ("For example, DNA {detectives:detectives} can {figureout:figure out} a person's {identity:identity} and how people were {related:related}.", None)]),
 
  dict(id='c1', head='Criminal Found After 31 Years', zh="如今，DNA 侦探可以帮助警察抓捕罪犯。它已经成为侦破悬案的重要手段之一。DNA 被存放在数据库中，警察可以在里面找到相同或相似的 DNA，来追查嫌疑人和受害者。",
-  sents=[("Nowadays, DNA detectives can help policemen catch {criminals:criminals}.", None),
-         ("It has been one of the {keyweapons:key weapons} for {unsolved:unsolved} cases.", None),
-         ("The DNA is {stored:stored} in a {database:database}, where policemen can find the same or {similar:similar} DNA to {trackdown:track down} {suspects:suspects} and {victims:victims}.", 'database')]),
+  sents=[("{nowadays:Nowadays}, DNA {detectives:detectives} can help {policemen:policemen} catch {criminals:criminals}.", None),
+         ("It has been one of the {keyweapons:key weapons} for {unsolved:unsolved} {cases:cases}.", None),
+         ("The DNA is {stored:stored} in a {database:database}, where {policemen:policemen} can find the same or {similar:similar} DNA to {trackdown:track down} {suspects:suspects} and {victims:victims}.", 'database')]),
 
  dict(id='c2', head=None, zh="1984 年 6 月 8 日夜里，17 岁的女孩梅拉妮·罗德独自走在回家的路上，地点是英国的巴斯。第二天，人们发现她倒在一滩血泊中。",
-  sents=[("A 17-year-old girl, {pn_melanie:Melanie Road}, was on her way home alone at night in {pn_bath:Bath} (UK) on 8 June, 1984.", None),
+  sents=[("A {yearold:17-year-old} girl, {pn_melanie:Melanie Road}, was on her way home alone at night in {pn_bath:Bath} (UK) on 8 June, 1984.", None),
          ("Her body was found the next day in a {pool:pool of blood}.", None)]),
 
  dict(id='c3', head=None, zh="警察询问了几个嫌疑人，但他们无法确认杀害女孩的人是谁。从梅拉妮的遗体上，警方提取到了凶手完整的 DNA 资料。他们在一个有 12000 个男性姓名的数据库里逐个排查，这些人当时要么是目击者，要么是嫌疑人，但是没有找到吻合的。",
@@ -181,36 +187,36 @@ PARAS = [
          ("They {workedthrough:worked through} a {database:database} of 12,000 male names who were either {witnesses:witnesses} or {suspects:suspects} at the time; but no {match:match} was found.", None)]),
 
  dict(id='c4', head=None, zh="30 年过去了，凶手仍然没有被找到。梅拉妮的母亲给当地的一家报纸写信说：“我知道这是很久以前的事了，但对我来说就像昨天一样。有些人说……让它过去吧，可我做不到。”",
-  sents=[("After 30 years, the criminal had still not been found.", None),
+  sents=[("After 30 years, the {criminals:criminal} had still not been found.", None),
          ("Melanie's mother wrote to a {local:local} newspaper: “I know it's a long time ago — to me it's only yesterday. Some people say ... {letitrest:let it rest}, but I can't.”", None)]),
 
  dict(id='c5', head=None, zh="2014 年，一名女子因一起小事件被捕，她的 DNA 也被检测并建档。2015 年 7 月，她的 DNA 与梅拉妮案凶手的 DNA 比对吻合。警方发现，这名女子是凶手克里斯托弗·汉普顿的女儿。31 年后，罪犯终于被找到了。",
   sents=[("In 2014, a woman was {arrested:arrested} for a {minor:minor} {incident:incident} and her DNA was {profiled:profiled}.", None),
          ("In July 2015, a {match:match} was found between her DNA and the DNA of Melanie's killer.", None),
          ("The police found the woman was the daughter of the killer, {pn_hampton:Christopher Hampton}.", None),
-         ("The criminal was {finally:finally} found 31 years later.", None)]),
+         ("The {criminals:criminal} was {finally:finally} found 31 years later.", None)]),
 
  dict(id='k1', head="Copernicus' Grave Found", zh="哥白尼是波兰天文学家，大约 500 年前去世，到了 21 世纪才通过 DNA 证据确认了他的身份。2005 年，人们在波兰的弗龙堡发现了一个头骨和一副不完整的骨架，哥白尼 1543 年 5 月 24 日就葬在那里。",
   sents=[("{pn_copernicus:Copernicus}, the {pn_polish:Polish} {astronomer:astronomer} who died nearly 500 years ago, was {identify:identified} by DNA {evidence:evidence} in the 21st century.", 'copernicus'),
          ("In 2005, a {skull:skull} and an {incomplete:incomplete} {skeleton:skeleton} were found in {pn_frombork:Frombork}, {pn_poland:Poland}, where Copernicus was {buried:buried} on 24 May, 1543.", None)]),
 
  dict(id='k2', head=None, zh="这个头骨被用来确认身份，专家发现它属于一位 70 岁的男性，鼻子断过，左眼上方有一道伤口。哥白尼 70 岁去世，因童年时的一次意外鼻子断过，在一幅自画像里他把自己画成左眼上方有一道疤。专家们能够还原这个人的脸，而且和哥白尼的画像吻合。",
-  sents=[("The skull was used for {identification:identification} and {experts:experts} found that it had {belonged:belonged} to a 70-year-old man with a broken nose and a cut above his left eye.", None),
+  sents=[("The {skull:skull} was used for {identification:identification} and {experts:experts} found that it had {belonged:belonged} to a {yearold:70-year-old} man with a broken nose and a cut above his left eye.", None),
          ("Copernicus died at seventy, had a broken nose {result:as a result of} a {childhood:childhood} {accident:accident} and in a {selfportrait:self-portrait} painted himself with a {scar:scar} above the left eye.", 'selfportrait'),
-         ("Experts were able to {reconstruct:reconstruct} the man's face and it {matched:matched} Copernicus' {portraits:portraits}.", None)]),
+         ("{experts:Experts} were able to {reconstruct:reconstruct} the man's face and it {matched:matched} Copernicus' {portraits:portraits}.", None)]),
 
  dict(id='k3', head=None, zh="然而，他们还得做 DNA 检测，来确认头骨主人的身份。他们不容易找到哥白尼近亲的遗传物质，但是找到了他拥有过几十年的一本书，书存放在乌普萨拉大学。他们没花多少时间就在书页间找到了九根头发，其中一些带有良好的 DNA 样本。头发里的 DNA 和在弗龙堡发现的骨头里的 DNA 一样。有意思的是，分析显示哥白尼很可能是蓝眼睛，尽管他在画像里通常是深色眼睛。",
   sents=[("However, they had to {perform:perform} DNA tests to {confirm:confirm} the {identity:identity} of the skull's owner.", None),
          ("They couldn't easily find {geneticmaterial:genetic material} from Copernicus' close {relatives:relatives}, but they were able to find a book he had owned for {decades:decades} at {pn_uppsala:Uppsala University}.", 'relatives'),
          ("They didn't have to look long to find nine {hairs:hairs} within the pages, some with good DNA {samples:samples}.", None),
-         ("The DNA from the hair was {sameasthat:the same as that} from the bones found at Frombork.", None),
-         ("{interestingly:Interestingly}, the {analysis:analysis} {revealed:revealed} that Copernicus {probably:probably} had blue eyes, {although:although} he usually has dark eyes in his portraits.", None)]),
+         ("The DNA from the hair was {sameasthat:the same as that} from the {bones:bones} found at Frombork.", None),
+         ("{interestingly:Interestingly}, the {analysis:analysis} {revealed:revealed} that Copernicus {probably:probably} had blue eyes, {although:although} he usually has dark eyes in his {portraits:portraits}.", None)]),
 
  dict(id='k4', head=None, zh="一些科学家说，这个团队不该这么早就公布他们的发现，应该更仔细地去找哥白尼的母亲或她亲属的 DNA 来核对结果，因为传给孩子、保持原样不变的，正是母亲的 DNA。",
   sents=[("Some scientists say the team {shouldnot:should not have announced} their {findings:findings} so early — they {shouldhave:should have looked} more carefully for the DNA from Copernicus' mother or her {relatives:relatives} to check the results, as it is the mother's DNA that is {passed:passed on} {intact:intact} to her child.", 'shouldhave')]),
 
  dict(id='k5', head=None, zh="尽管有这些争议，这位伟大的天文学家还是于 2010 年 5 月 22 日在弗龙堡被正式重新安葬。对他母亲 DNA 的寻找仍在继续。",
-  sents=[("{despite:Despite} these {controversies:controversies}, the great astronomer was {officially:officially} {buried:buried} again on 22 May, 2010 in Frombork.", None),
+  sents=[("{despite:Despite} these {controversies:controversies}, the great {astronomer:astronomer} was {officially:officially} {buried:buried} again on 22 May, 2010 in Frombork.", None),
          ("The search for his mother's DNA still {continues:continues}.", None)]),
 ]
 

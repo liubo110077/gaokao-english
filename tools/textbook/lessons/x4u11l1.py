@@ -4,10 +4,11 @@
 META = dict(desc='两篇邻里冲突的报道：鼓手半夜打鼓被邻居联合赶走；爷爷被楼上的鱼缸水浇得忍无可忍')
 
 T = {
+ 'definitely': ("Definitely", "肯定地，绝对是｜definite 是明确的，加 -ly，就是一点不含糊。Definitely the most exciting birthday ever = 绝对是有史以来最刺激的生日｜回答问题时 Definitely! = 当然！一定！比 yes 语气重。同一家：definite → definitely。作文表达坚定态度：I will definitely ..."),
  'storm': ("Storm", "暴风雨｜这里是一支摇滚乐队的名字，storm 本来是「暴风雨」"),
  'drummer': ("drummer", "鼓手｜drum 是「鼓」，加 -er 表示做这件事的人，和 teacher、singer 一个路数：drummer = 打鼓的人｜同一家：drum 鼓 / 敲鼓 → drummer 鼓手 → drumming 打鼓这个动作，这篇文章里反复出现"),
  'rockband': ("rock band", "摇滚乐队｜rock 在这里是音乐类型「摇滚」，band 是「乐队」。rock band = 玩摇滚的乐队｜band 还能指「带子、一伙人」，这里只看乐队"),
- 'packbags': ("pack his bags", "收拾行李走人｜pack 是「打包、装箱」，pack your bags = 把行李收拾好。这里不是出去旅游，是被赶走、不得不离开，比 leave 有画面感｜pack a suitcase 收拾行李箱，unpack 把东西拿出来"),
+ 'packbags': ("pack his bags", "收拾行李走人｜pack 是「打包、装箱」，pack your bags = 把行李收拾好。这里不是出去旅游，是被赶走、不得不离开，比 leave 有画面感｜pack a bag 收拾包，反过来 unpack 就是把东西拿出来"),
  'rented': ("rented", "租来的｜rent 是「租」，rent a flat = 租一套房。rented flat = 租来的房子，不是自己买的｜rent 也可以是名词「租金」：pay the rent 付房租"),
  'flat': ("flat", "公寓，一套房子｜flat 常见意思是「平的」，但英国人把「住在一栋楼里的一套房」也叫 flat。美国人说 apartment｜rented flat 租的公寓，a flat above us 我们楼上那套"),
  'complaints': ("complaints", "投诉，抱怨｜complain 是「抱怨」，complain about sth = 对某事不满、去投诉。名词是 complaint，复数 complaints｜同一家：complain → complaint。after complaints from his neighbours = 邻居们一直投诉之后｜高考写建议信、投诉信常用"),
@@ -83,7 +84,7 @@ T = {
  'blowout': ("blow them out", "把它们吹灭｜blow 是「吹」，blow out = 吹灭。过生日许愿后吹灭蜡烛：blow out the candles｜blow up 吹起来、炸掉，blow out 吹熄。短语动词，out 表示「熄灭」"),
  'sight': ("sight", "景象，景色｜sight 是「看见」，看到的那幅画面就是 sight。a great sight = 一幅美好的景象。the candles were a great sight = 点着的蜡烛很好看｜sight 也有「视力」：lose sight of 看不见了"),
  'emptied': ("emptied", "倒空｜empty 是「空的」，也是动词「倒空」：empty the bin 倒垃圾。emptied one of his larger tanks over his balcony = 把一个大鱼缸里的水全倒出了阳台｜empty 的过去式 emptied，y 变 i 加 ed"),
- 'wetthrough': ("wet through", "湿透｜wet 是「湿」，wet through = 从外湿到里。both the McKays and the cake were wet through = 夫妇俩和蛋糕都湿得透透的｜soaked 也是湿透，但 wet through 更简单"),
+ 'wetthrough': ("wet through", "湿透｜wet 是「湿」，wet through = 从外湿到里。both the McKays and the cake were wet through = 夫妇俩和蛋糕都湿得透透的｜意思就是「湿得透透的」，作文里写 very wet 也行"),
  'inaflash': ("in a flash", "一瞬间，眨眼之间｜flash 是「闪光」，in a flash = 像闪电一样快。He was up there in a flash. = 他一下子就冲到楼上了｜like a flash 像闪电一样。形容动作很快，作文好用"),
  'supporters': ("supporters", "支持者｜support 是「支持」，加 -er 就是「支持的人」：a supporter。a crowd of supporters = 一大群支持他的人｜同一家：support → supporter。足球里的 supporter 指球迷"),
  'cheerful': ("cheerful", "高兴的，开朗的｜cheer 是「欢呼；使高兴」，加 -ful 变成「充满欢乐的」。the cheerful old man = 乐呵呵的老头｜同一家：cheer → cheerful → cheerfully。cheer up 振作起来，cheers 干杯！"),
@@ -96,6 +97,7 @@ T = {
  'smith': ("Keith Smith", "基思·史密斯｜第二篇报道里的另一个人"),
  'laurene': ("Laurene", "劳伦｜詹姆斯·麦凯的妻子"),
  'maming': ("Ma Ming", "马明｜第一篇报道里的男主角，一名鼓手"),
+ 'yearold': ("year-old", "……岁的｜数字 + year-old 连在一起，当成一个词放在人前面说年龄。Eighty-year-old = 八十岁的，30-year-old = 三十岁的｜注意 year 不加 s：a 15-year-old boy = 十五岁的男孩。写人物介绍时很好用"),
 }
 
 PROPER = {'Ma Ming', 'Storm', 'Shanghai', 'James McKay', 'Keith Smith', 'Laurene'}
@@ -174,7 +176,7 @@ PARAS = [
   sents=[("In the end, the {council:community council} {tookaction:took action}.", None),
          ("“We {vote:took a vote}, and {resolution:came to a resolution}.", None),
          ("We gave Ma Ming a {warning:warning}.", None),
-         ("We told him that he {ought:ought to} {cease:cease} {drum:drumming} or leave the {property:property},” a council member said.", None),
+         ("We told him that he {ought:ought to} {cease:cease} {drum:drumming} or leave the {property:property},” a {council:council} member said.", None),
          ("“Getting enough sleep is important for people's health and, after such a {chorus:chorus} of {complaints:complaints}, we had to take action.”", None)]),
  dict(id='r1-4', head=None, zh="马明走了，邻居们很高兴。他们说：“生活现在会恢复正常了。”",
   sents=[("Ma Ming's {departure:departure} has {pleased:pleased} his neighbours.", None),
@@ -188,7 +190,7 @@ PARAS = [
          ("{anyhow:Anyhow}, I'm now looking for a {remote:remote} house on the {edge:edge} of the city.”", None)]),
 
  dict(id='r2-1', head='Grandpa Arrested After One Shower Too Many', zh="【标题：爷爷被捕，因为又被浇了一次“淋浴”】80岁的退休裁缝詹姆斯·麦凯用拐杖打了30岁的基思·史密斯的头，在牢房里度过了星期六晚上。麦凯的妻子劳伦说，麦凯平时是个温和随和的人，但因为被淋湿的次数实在太多，多这一次就把他逼得动了手。他再也忍不下去了。",
-  sents=[("Eighty-year-old {retired:retired} {tailor:tailor}, {mckay:James McKay}, spent Saturday night in a {cell:cell} after {hitting:hitting} 30-year-old {smith:Keith Smith} over the head with his {walkingstick:walking stick}.", None),
+  sents=[("{yearold:Eighty-year-old} {retired:retired} {tailor:tailor}, {mckay:James McKay}, spent Saturday night in a {cell:cell} after {hitting:hitting} {yearold:30-year-old} {smith:Keith Smith} over the head with his {walkingstick:walking stick}.", None),
          ("McKay's wife, {laurene:Laurene} said that, while McKay is usually a {peaceful:peaceful} and {pleasant:pleasant} person, he had been driven to this act of {violence:violence} by {literally:literally} getting wet just {toooften:once too often}.", 'laurene'),
          ("He could no longer {tolerate:tolerate} it.", None)]),
  dict(id='r2-2', head=None, zh="史密斯住在麦凯夫妇楼上。他是个热衷园艺的人，也喜欢收集鱼。不幸的是，他每天从阳台上泼出来的水，最后都落在了麦凯家的地面上，甚至常常落到毫无防备的麦凯夫妇身上。",
@@ -205,7 +207,7 @@ PARAS = [
          ("“It was James' birthday,” Laurene {recalled:recalled}, “and it was such a beautiful night to enjoy the {starry:starry} night outside.", None),
          ("I made him a birthday cake.", None),
          ("The {candles:candles} were a great {sight:sight} as you can imagine, but James didn't get to {blowout:blow them out}.”", None),
-         ("Instead, Smith {emptied:emptied} one of his larger tanks over his {balcony:balcony} and both the McKays and the cake were {wetthrough:wet through}.", None),
+         ("Instead, Smith {emptied:emptied} one of his larger {fishtank:tanks} over his {balcony:balcony} and both the McKays and the cake were {wetthrough:wet through}.", None),
          ("“I have never seen him move so fast and I couldn't stop him.", None),
          ("He was up there {inaflash:in a flash}.”", None)]),
  dict(id='r2-5', head=None, zh="史密斯不打算再报警追究，他还保证从今以后改掉自己的做法。那詹姆斯·麦凯呢？他走出警察局时，一大群支持者给他唱起了《生日快乐》。“绝对是我过得最刺激的一个生日！”这位乐呵呵的老人说，“我想说，是我年轻以来最棒的一个！”",
@@ -213,7 +215,7 @@ PARAS = [
          ("He has also promised to {ways:change his ways} from now on.", None),
          ("And what of James McKay?", None),
          ("As he left the police station, a large {crowd:crowd} of {supporters:supporters} sang him “Happy Birthday”.", None),
-         ("“Definitely the most exciting birthday ever!” said the {cheerful:cheerful} old man.", None),
+         ("“{definitely:Definitely} the most exciting birthday ever!” said the {cheerful:cheerful} old man.", None),
          ("“The best since my {youth:youth}, I'd say!”", None)]),
 ]
 

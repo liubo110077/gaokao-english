@@ -105,6 +105,8 @@ T = {
  'odd': ("odd", "奇怪的｜odd 和 strange 差不多，是「不对劲的」。an odd cry 一声怪叫，odd behaviour 古怪的行为｜还有「奇数」的意思：odd numbers，和 even（偶数）相对"),
  'noiselessly': ("noiselessly", "无声无息地｜noise 是声音，加 -less（没有）= noiseless 无声的，再加 -ly 变副词 = noiselessly。-less 表示「没有」：hopeless 没希望，helpless 无助｜同一家：noise → noiseless → noiselessly"),
  'machine': ("machine", "机器｜这里是「潜水艇」，教授还不知道，就只好叫它「这台机器」｜washing machine 洗衣机，sewing machine 缝纫机｜同一家：machine → machinery（机械）"),
+ 'chest': ('chest', '胸，胸口｜身体的一块：脖子下面、肚子上面，装着心和肺的那一块。my chest collapsed = 我的胸口一下子塌了，喘不上气，是缺氧的感觉｜chest pain 胸口疼。注意：chest 还可以是「大箱子」，这里是身体的胸'),
+ 'immediately': ('immediately', '立刻，马上｜一发生就紧跟着做，中间不停顿。I immediately recognised = 我一眼就认出来了；disappeared immediately = 一下子就不见了｜同义：at once，right away。作文里写反应快很好用：She immediately called the police.'),
 }
 
 PROPER = {'Jules Verne', 'Journey to the Centre of the Earth', '20,000 Leagues Under the Sea',
@@ -226,9 +228,9 @@ PARAS = [
 
  dict(id='p10', head=None, zh="就在这时，一个坚硬的东西撞到了我。我抓住它；接着我觉得自己正被拉上去，被带到了水面，我的胸口一松——眼睛闭着，失去了知觉。不久我醒了过来，半睁开眼睛。我看见一张脸，立刻认出来了。“内德！”我叫道。",
   sents=[("At this {moment:moment} a hard body {struck:struck} me.", None),
-         ("I held onto it; then I felt that I was being {draw:drawn} up, that I was brought to the {surface:surface} of the water, that my chest {collapsed:collapsed} — my eyes closed, {unconscious:unconscious}.", 'felt'),
+         ("I held onto it; then I felt that I was being {draw:drawn} up, that I was brought to the {surface:surface} of the water, that my {chest:chest} {collapsed:collapsed} — my eyes closed, {unconscious:unconscious}.", 'felt'),
          ("I soon woke up, and half opened my eyes.", None),
-         ("I saw a face which I immediately {recognised:recognised}.", None),
+         ("I saw a face which I {immediately:immediately} {recognised:recognised}.", None),
          ("“{ned:Ned}!” I cried.", None)]),
 
  dict(id='d5', head=None, zh="“正是我，先生！”那位加拿大人回答。",
@@ -236,7 +238,7 @@ PARAS = [
  dict(id='d6', head=None, zh="“船撞的时候，你也被扔进海里了吗？”",
   sents=[("“Were you thrown into the sea when the boat {crash:crashed}?”", None)]),
  dict(id='d7', head=None, zh="“是的，教授。不过我比您幸运，几乎一下子就在海里这座“岛”上找到了安全的地方。或者说得更准确些，是在这头大鲸鱼身上。只是我很快就发现了为什么我的武器没有刺进它的皮，反而弹开了。”",
-  sents=[("“Yes, {professor:Professor}, but more {fortunate:fortunate} than you, I was able to find {safety:safety} almost immediately {upon:upon} this {island:island} in the sea.", 'safety'),
+  sents=[("“Yes, {professor:Professor}, but more {fortunate:fortunate} than you, I was able to find {safety:safety} almost {immediately:immediately} {upon:upon} this {island:island} in the sea.", 'safety'),
          ("Or, {correctly:more correctly speaking}, on this large {whale:whale}.", None),
          ("{only:Only} I soon found out why my {weapon:weapon} had not entered its skin, but {bounced:bounced off}.”", None)]),
  dict(id='d8', head=None, zh="“为什么，内德，为什么？”",
@@ -254,8 +256,8 @@ PARAS = [
          ("At last this long night passed.", None),
          ("{daybreak:Daybreak} {appear:appeared}.", None),
          ("Suddenly a {noise:noise} came from inside the boat.", None),
-         ("One {iron:iron} plate was moved, a man {appear:appeared}, {uttered:uttered} an {odd:odd} cry, and disappeared immediately.", None),
-         ("Some moments after, eight strong men, their faces covered, {appear:appeared} {noiselessly:noiselessly}, and {draw:drew} us down into their {incredible:incredible} {machine:machine}.", 'eight')]),
+         ("One {iron:iron} {plates:plate} was moved, a man {appear:appeared}, {uttered:uttered} an {odd:odd} cry, and disappeared {immediately:immediately}.", None),
+         ("Some {moment:moments} after, eight strong men, their faces covered, {appear:appeared} {noiselessly:noiselessly}, and {draw:drew} us down into their {incredible:incredible} {machine:machine}.", 'eight')]),
 ]
 
 TIP_TITLE = '阅读技巧：小说选段怎么读'

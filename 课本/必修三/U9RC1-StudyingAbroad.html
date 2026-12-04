@@ -604,7 +604,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
   <div class="restaurant-name">Li Ni</div>
   <div class="paragraph" id="para-lini">
     <span class="sentence" data-idx="6">“I like many things about <span class="tip" data-tip="American|美国的｜America（美国）加 -n 变形容词。American culture 美国文化，American food 美国饭｜同一类变化：Australia → Australian" data-pn="1">American</span> <span class="tip" data-tip="culture|文化｜一个地方的人的生活方式、习惯和想法。Chinese culture 中国文化，American culture 美国文化｜形容词 cultural，culture shock 文化冲击（到了新地方一下子不适应）。高考话题常客">culture</span>, but I don't like American food.</span>
-    <span class="sentence" data-idx="7"><span class="tip" data-tip="At first|起初，一开始｜at first = 刚开始的时候，后面通常会有变化。At first ..., but after a couple of days ... = 起初……，过了几天……｜别和 first（首先）混：first 用来列举，at first 是和后来对比。高考常考">At first</span>, I had <span class="tip" data-tip="cornflakes|玉米片｜corn 是玉米，flakes 是薄片，泡上牛奶当早饭吃的东西｜课本页下注释写的就是「玉米片」。超纲词，认识就好。后面 hamburger、pizza 你认识：她一天三顿吃的都是西式快餐" data-level="超纲">cornflakes</span> for breakfast, a hamburger for lunch, and pizza for dinner.</span>
+    <span class="sentence" data-idx="7"><span class="tip" data-tip="At first|起初，一开始｜at first = 刚开始的时候，后面通常会有变化。At first ..., but after a couple of days ... = 起初……，过了几天……｜别和 first（首先）混：first 用来列举，at first 是和后来对比。高考常考">At first</span>, I had <span class="tip" data-tip="cornflakes|玉米片｜corn 是玉米，flakes 是薄片，泡上牛奶当早饭吃的东西｜课本页下注释写的就是「玉米片」。超纲词，认识就好。后面 hamburger、pizza 你认识：她一天三顿吃的都是西式快餐" data-level="超纲">cornflakes</span> for breakfast, a hamburger for lunch, and <span class="tip" data-tip="pizza|比萨饼｜意大利来的圆饼，上面铺奶酪和肉，你肯定吃过，读音近似「皮萨」｜和 hamburger 一样，是西餐里最常见的快餐。order a pizza 订一份比萨，a pizza restaurant 比萨店" data-level="超纲">pizza</span> for dinner.</span>
     <span class="sentence" data-idx="8">The food tasted good, but after <span class="tip" data-tip="a couple of|几个，两三个｜couple 本来是「一对」，a couple of days = 两三天｜a couple of 后面接复数，说不确定的小数目。after a couple of days = 过了几天">a couple of</span> days, I felt <span class="tip" data-tip="sick|不舒服，想吐｜sick 在这里不是病倒了，是吃得太腻、胃里难受。felt sick = 觉得恶心｜sick 的另一个常见意思是「生病的」：a sick child 生病的孩子。高考两个意思都要认识">sick</span>.</span>
     <span class="sentence" data-idx="9">Now I cook at home or have dinner in a <span class="tip" data-tip="local|当地的｜local students 当地学生，a local restaurant 本地的餐馆｜local 说的是「这个地方的」，和 foreign（外国的）是一对。高考阅读高频，local people 当地人">local</span> Chinese restaurant.”</span>
     <div class="translation-inline">“美国文化里有很多东西我喜欢，但我不喜欢美国的食物。起初，我早餐吃玉米片，午餐吃汉堡，晚餐吃披萨。这些食物尝起来不错，但过了几天，我就觉得难受了。现在我在家做饭，或者在当地的中餐馆吃晚饭。”</div>
@@ -1204,20 +1204,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-a-couple-of","en-word-abroad","en-word-actually","en-word-american","en-word-at-first","en-word-australian","en-word-beijing","en-word-boring","en-word-c-pop","en-word-cornflakes","en-word-culture","en-word-debates","en-word-discussions","en-word-exciting","en-word-expect","en-word-fit-in","en-word-foreign","en-word-found-it-difficult","en-word-improving","en-word-insisted-on","en-word-interest","en-word-kept-telling","en-word-kind","en-word-language-college","en-word-local","en-word-maths","en-word-more-interested-in","en-word-noticed","en-word-pay-the-bill","en-word-pizza","en-word-practise","en-word-putonghua","en-word-seafood","en-word-seem","en-word-shared","en-word-shares","en-word-shy","en-word-sick","en-word-split-the-bill","en-word-spoken","en-word-struggle-with","en-word-study-tour","en-word-surfing","en-word-surprised","en-word-their-own-share","en-word-uk","en-word-used-to-ordering","en-word-walked-me-to","en-word-whenever"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/B3U9RC1/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

@@ -72,6 +72,8 @@ T = {
  'improve': ("improve", "改善，提高｜im- 往里 + prove 变好，improve = 变得更好。improve our environment = 改善我们的环境｜improve your English 提高英语，improvement 进步（名词）。作文里写「提高、改善」第一选择"),
  'pickup': ("pick up", "接（人），开车去接｜pick 是「拿起」，pick up my daughter = 去把女儿接回来。pick up 是个高考高频短语，不同场景意思不同：pick up a pen 拿起笔，pick up English 学会一点英语，pick up sb 接人。这里是接人"),
  'horrible': ("horrible", "糟糕的，可怕的｜horror 是恐怖，horrible 是它的形容词，意思是「让人受不了的」。The traffic is going to be horrible = 路上又要堵得一塌糊涂｜terrible 一家，意思相近。口语里用来夸张地抱怨"),
+ 'stress': ("stress", "压力｜心里绷得很紧、喘不过气的感觉。anger and stress = 愤怒和压力｜under stress 在压力之下，reduce stress 减压。同一家：stress → stressed out（前面出现过，压力大到撑不住）。作文写压力、心情很常用"),
+ 'type': ("types", "种类，类型｜type 就是「一类东西」。some types of cancer = 某几种癌症｜different types of ... 各种不同的……，what type of music 什么类型的音乐。作文写分类、列举时好用：There are three types of ..."),
 }
 
 PROPER = {'A10', 'M11'}
@@ -141,7 +143,7 @@ PARAS = [
          ("How often do we {stuck:get stuck} in {trafficjams:traffic jams}?", None),
          ("How often do we arrive at work or school, {stressedout:stressed out}, tired and angry?", None),
          ("For many people, the answer is every day.", None),
-         ("But {personal:personal} {anger:anger} and stress are nothing {compared:compared to} the real {costs:costs} {socially:socially}.", 'costs'),
+         ("But {personal:personal} {anger:anger} and {stress:stress} are nothing {compared:compared to} the real {costs:costs} {socially:socially}.", 'costs'),
          ("Here are some {figures:figures} about Britain:", None)]),
 
  dict(id='p1-figures', head=None, zh="过去 20 年里，路上的汽车数量增加了 25%，现在有 3200 万辆汽车。过去十年里，平均每年有 2500 人死于车祸。交通是全球变暖和气候变化的主要原因之一，因为汽车发动机会排放各种温室气体。每年有近 30000 人的死亡是空气污染造成的。某些种类的癌症与交通污染有关。",
@@ -150,7 +152,7 @@ PARAS = [
          ("Over the last {decade:decade}, an {average:average of} 2,500 people have died every year in {vehicle:vehicle accidents}.", None),
          ("Traffic is one of the {major:major} causes of {globalwarming:global warming} and {climate:climate change}, as car {engines:engines} produce {various:various types of} {greenhouse:greenhouse gases}.", None),
          ("Almost 30,000 {deaths:deaths} per year are caused by {airpollution:air pollution}.", None),
-         ("Some types of {cancer:cancer} are {relatedto:related to} traffic pollution.", None)]),
+         ("Some {type:types} of {cancer:cancer} are {relatedto:related to} traffic pollution.", None)]),
 
  dict(id='p2-intro', head="Part 2", zh="我们都知道汽车对我们有害。但我们总是找借口：“公共汽车太糟糕了”；“火车总是晚点”；“我没有时间走路”。我说的也包括我自己。老实说，我对自己的车上了瘾。当我向一位在绿色生活组织工作的朋友请教怎样戒掉开车时，她告诉了我五件事：",
   sents=[("We know that cars are bad for us.", None),

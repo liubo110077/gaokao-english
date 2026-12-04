@@ -3,6 +3,10 @@
 META = dict(desc='范文《The Final Sprint》：自行车赛终点前爆胎的选手，和一个主动慢下来让他先过线的对手')
 
 T = {
+ "sprint": ("sprint", "冲刺｜比赛最后一小段，所有人拼尽全力往终点冲，就是 sprint。the final sprint = 最后的冲刺｜也能当动词：sprint to the finish 冲向终点。短跑 100 米也叫 sprint"),
+ "cycling": ("cycling", "骑自行车，自行车运动｜cycle 是「骑车」，加 -ing 就是骑车这件事。go cycling 去骑车，cycling race 自行车赛｜同一家：cycle 骑车，cyclist 骑车的人，bicycle 自行车。高考话题：绿色出行 go cycling"),
+ "cyclists": ("cyclists", "骑自行车的人，自行车运动员｜cycle 是「骑车」，加 -ist 变成「做这件事的人」，和 artist 画家、scientist 科学家一个套路｜同一家：cycle 骑车，cycling 骑车运动，cyclist 骑车的人"),
+ "medal": ("medal", "奖牌，奖章｜比赛得了名次，挂在脖子上的那块金属牌。win a gold medal = 赢得金牌｜gold medal 金牌，silver medal 银牌，bronze medal 铜牌。课文里 Esteban 把自己的奖牌给了对手"),
  'santa': ("Santa Barbara XV Grand Prix", "圣巴巴拉第十五届大奖赛｜一场自行车比赛的名字。Grand Prix 本来是「大奖」，常用来给大型比赛起名，XV 是罗马数字 15"),
  'cyclocross': ("cyclo-cross race", "越野自行车赛｜cycle 是骑自行车，cross 是越过：骑着车翻山越岭、过泥地的比赛，路面不平，有时还得把车扛起来跑｜超纲词，认识就好，看后面的情节就能猜"),
  'spain': ("Spain", "西班牙｜欧洲西南部的国家，足球和自行车运动都很有名"),
@@ -113,12 +117,12 @@ PARAS = [
   sents=[("The Final Sprint", None)]),
 
  dict(id='s1', head=None, zh="这是西班牙圣巴巴拉第十五届大奖赛越野自行车赛的最后冲刺阶段。粉丝们沿着通往终点线的道路站成一排，为选手们加油。",
-  sents=[("It was the final sprint of the {santa:Santa Barbara XV Grand Prix} {cyclocross:cyclo-cross race} in {spain:Spain}.", None),
+  sents=[("It was the final {sprint:sprint} of the {santa:Santa Barbara XV Grand Prix} {cyclocross:cyclo-cross race} in {spain:Spain}.", None),
          ("{fans:Fans} {lined:lined} the road to the {finishing:finishing line}, {cheering:cheering on} the {competitors:competitors}.", None)]),
 
  dict(id='s2', head=None, zh="排在第三位的伊斯梅尔·埃斯特班，刚好领先他的对手阿古斯丁·纳瓦罗，离终点线只有 300 米。埃斯特班已经拼尽全力骑了好几个小时，眼看终点线就在前面，所有骑手都开始加速冲线。这时，埃斯特班突然爆胎了。他该怎么办？放弃还是继续？埃斯特班把自行车甩到肩上，朝终点线飞奔而去。",
   sents=[("{ismael:Ismael Esteban}, in third place, was {ahead:just ahead of} his {competitors:competitor}, {agustin:Agustin Navarro}, with only 300 {metres:metres} to the {finishing:finishing line}.", 'ismael'),
-         ("Esteban had been cycling as hard as he could for hours and with the {finishing:finishing line} {insight:in sight} all the cyclists began to {speedup:speed up} to cross it.", 'hard'),
+         ("Esteban had been {cycling:cycling} as hard as he could for hours and with the {finishing:finishing line} {insight:in sight} all the {cyclists:cyclists} began to {speedup:speed up} to cross it.", 'hard'),
          ("Then, suddenly Esteban got a {puncture:puncture}.", None),
          ("What should he do?", None),
          ("{giveup:Give up} or continue?", None),
@@ -127,8 +131,8 @@ PARAS = [
  dict(id='s3', head=None, zh="仅仅几秒钟后，排第四的纳瓦罗追上了他。毫无疑问，他完全可以直接超过埃斯特班，拿下第三名。但纳瓦罗放慢了速度，让埃斯特班跑在自己前面。两位骑手抵达终点线时，埃斯特班靠两条腿跑在前面，纳瓦罗紧随其后。纳瓦罗让埃斯特班获得第三名，自己则是第四。观众被他的体育精神惊呆了，欢呼并鼓掌。比赛结束后，纳瓦罗说：“我不想那样赢。”后来，获得铜牌的埃斯特班想把自己的奖牌送给纳瓦罗。然而，纳瓦罗拒绝了，他的回答是：“你把奖品给我，比我为你做的事更有价值。”",
   sents=[("Just a few seconds later, {fourthplaced:fourth-placed} Navarro {caughtup:caught up with} him.", None),
          ("{surely:Surely}, he could simply {overtake:overtake} Esteban and come third.", None),
-         ("But Navarro {slowed:slowed down} and let Esteban run ahead of him.", None),
-         ("The two cyclists reached the {finishing:finishing line} with Esteban ahead {onfoot:on foot}, Navarro just behind him.", 'reached'),
+         ("But Navarro {slowed:slowed down} and let Esteban run {ahead:ahead of} him.", None),
+         ("The two {cyclists:cyclists} reached the {finishing:finishing line} with Esteban {ahead:ahead} {onfoot:on foot}, Navarro just behind him.", 'reached'),
          ("Navarro {let:had let} Esteban finish in third place, while he came fourth.", None),
          ("The {audience:audience} was {amazed:amazed} at his show of {sportsmanship:sportsmanship} and cheered and {clapped:clapped}.", None),
          ("After the race, Navarro said, “I didn't want to win that way.”", None),
@@ -136,7 +140,7 @@ PARAS = [
          ("However, Navarro {refused:refused}, and his {response:response} was: “{offering:Offering} me the {prize:prize} {worthmore:was worth more than} what I did for him.”", 'response')]),
 
  dict(id='s4', head=None, zh="两位骑手都做出了令人惊叹的体育之举——纳瓦罗是因为不肯趁埃斯特班遇到麻烦而占便宜，埃斯特班是因为把自己的奖牌送给纳瓦罗。这是体育精神最好的体现。",
-  sents=[("The two cyclists made {amazing:amazing} {sporting:sporting} {gestures:gestures} — Navarro for {refused:refusing} to {advantage:take advantage of} Esteban's {troubles:troubles}, and Esteban for {offering:offering} Navarro his medal.", 'gestures'),
+  sents=[("The two {cyclists:cyclists} made {amazing:amazing} {sporting:sporting} {gestures:gestures} — Navarro for {refused:refusing} to {advantage:take advantage of} Esteban's {troubles:troubles}, and Esteban for {offering:offering} Navarro his {medal:medal}.", 'gestures'),
          ("This was {sportsmanship:sportsmanship} {verybest:at its very best}.", None)]),
 ]
 

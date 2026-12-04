@@ -30,7 +30,7 @@ T = {
  'afterawhile': ("After a while", "过了一会儿｜while 是「一段时间」，a while = 一小会儿。After a while = 过了一小会儿，用来推进故事，不用说具体几点｜同义：later。写故事（读后续写）很好用"),
  'reached': ("reached", "到达，抵达｜reach = 走到某地，后面直接接地方，不加 to：reached the Pole，reach home 到家。arrive 后面要加 at/in｜reach 还能指「够得到」：reach the top 够到顶，reach a goal 达成目标"),
  'flag': ("flag", "旗，旗帜｜national flag 国旗。put a flag there = 在那儿插上一面旗，表示「我到过这儿，我是第一个」｜登山、探险插旗，是在宣告到达"),
- 'returnj': ("return journey", "返程｜return 是「返回」，return journey = 回来的那段旅程，去的路程叫 outward journey｜return ticket 往返票，return home 回家"),
+ 'returnj': ("return journey", "返程｜return 是「返回」，return journey = 回来的那段旅程，去的路程叫 outward journey（去程，认识就好）｜return ticket 往返票，return home 回家"),
  'safely': ("safely", "安全地｜safe 是「安全的」，加 -ly 变成副词，说明动作怎么做的。arrived safely = 平安到达｜同一家：safe → safely → safety（安全，名词）。作文好用：Take care and travel safely."),
  'aheadof': ("ahead of", "比……提前；在……前面｜ahead 是「在前面」。ten days ahead of = 比……早十天。ahead of time 提前，ahead of schedule 比计划提前｜go ahead 请便，往前走。作文好用：finish ahead of time"),
  'schedule': ("planned schedule", "计划好的时间表｜schedule 是「日程表，时间安排」。planned schedule = 事先排好的时间表。on schedule 按时，behind schedule 落后于计划｜学校的 school schedule = 课程表"),
@@ -101,9 +101,11 @@ T = {
  'failed': ("failed to win", "没能赢｜fail 是「失败」，fail to do sth = 没能做成某事。had failed to win = 没能赢下｜高考常考：fail to do。反义：succeed in doing 成功做成。同一家：fail → failure 失败（名词）"),
  'courage': ("courage", "勇气｜courage 是不怕困难危险的那股劲，面对事情敢上。great courage = 很大的勇气｜show courage 表现出勇气，have the courage to do sth 有勇气做某事（作文好用）"),
  'heroes': ("heroes", "英雄｜hero 是「英雄」，复数加 es → heroes。made them heroes = 让他们成了英雄｜虽然输了比赛，但勇敢让他们成了人们心中的英雄｜heroine 女英雄"),
+ 'death': ('death', '死亡，死｜die 是「死」，death 是它的名词，die → death。Scott recorded his death = 斯科特记下了他的死｜walk to his death 走向死亡，the news of his death 他的死讯｜同一家：die 死 → dead 死了的 → death 死亡'),
 }
 
 PROPER = {'Robert Falcon Scott', 'London', 'Antarctica', 'Roald Amundsen', 'Edgar Evans', 'Captain Oates', 'Kathleen'}
+
 
 A = {
  'received': dict(
@@ -208,9 +210,9 @@ PARAS = [
   sents=[("Then {disaster:disaster} came.", None),
          ("{evans:Edgar Evans} had a {terrible:terrible} {disease:disease} and died after {badfall:a bad fall}.", None),
          ("{nexttogo:The next to go} was {oates:Captain Oates}, who was having great {difficulty:difficulty walking}.", None),
-         ("Scott {recorded:recorded} his death:", None),
+         ("Scott {recorded:recorded} his {death:death}:", None),
          ("“He said, ‘I am just going outside and {maybesome:may be some time}.’...", None),
-         ("We knew that {poor:poor} Oates was walking to his death, but though we tried to {dissuade:dissuade} him, we knew it was the {act:act} of a {brave:brave} man and an English {gentleman:gentleman}.", 'oates'),
+         ("We knew that {poor:poor} Oates was walking to his {death:death}, but though we tried to {dissuade:dissuade} him, we knew it was the {act:act} of a {brave:brave} man and an English {gentleman:gentleman}.", 'oates'),
          ("We all hope to {meetend:meet the end} with a {similar:similar} {spirit:spirit}, and {assuredly:assuredly} the end is not far.”", None)]),
 
  dict(id='p9', head=None, zh="斯科特和另外两名队员继续往前走，到了离他们的一个食物基地不到十一英里的地方。可是一场可怕的暴风雪开始了，他们没法离开帐篷。斯科特用他生命最后的几个小时中的一部分来写字。他给妻子凯瑟琳写了一封充满悲伤的信：“这一路的事，我有多少多少话想告诉你啊……你将来能给孩子讲多少故事啊。可是，这代价多么大。”斯科特的日记也讲述了他们的结局：“……我们当然是越来越虚弱了，终点不会远了。似乎有点遗憾，但我想我不能再多写了。”",
@@ -225,8 +227,8 @@ PARAS = [
          ("It seems a {pity:pity}, but I do not think I can write more.”", None)]),
 
  dict(id='p10', head=None, zh="斯科特去世的消息震惊了世界。连阿蒙森也被斯科特的死感动，他说：“斯科特队长留下了一份记录：为了诚实，为了真诚，为了勇敢，为了一切造就一个男子汉的东西。”斯科特没能赢得抵达南极点的竞赛，但是斯科特和他的队员们表现出的巨大勇气让他们成了英雄。",
-  sents=[("The news of Scott’s death {shocked:shocked} the world.", None),
-         ("Even Amundsen was {moved:moved} by Scott’s death saying “{captain:Captain} Scott left a {record:record}, for {honesty:honesty}, for {sincerity:sincerity}, for {bravery:bravery}, for everything that makes a man”.", None),
+  sents=[("The news of Scott’s {death:death} {shocked:shocked} the world.", None),
+         ("Even Amundsen was {moved:moved} by Scott’s {death:death} saying “{captain:Captain} Scott left a {record:record}, for {honesty:honesty}, for {sincerity:sincerity}, for {bravery:bravery}, for everything that makes a man”.", None),
          ("Scott had {failed:failed to win} the race to the Pole, but the great {courage:courage} shown by Scott and his men made them {heroes:heroes}.", None)]),
 ]
 

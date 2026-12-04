@@ -3,6 +3,7 @@
 META = dict(desc='外向者和内向者有什么不同：怎么做事、怎么给自己充电、适合什么工作，以及性格是天生的还是环境塑造的')
 
 T = {
+ 'thinking': ("thinking", "思考，想法｜think 你认识，这里 thinking 当名词用，指「思考这件事本身」。enjoy ideas and thinking = 喜欢各种想法，也喜欢琢磨｜thinking 还可以指「思路、想法」：creative thinking 有创意的思路。同一家：think → thinking"),
  'personality': ("personality", "性格，个性｜person 是「人」，加上 -ality 变成名词：一个人是什么样的人 = 性格。a strong personality 个性很强｜personal 个人的，也是 person 一家：person → personal → personality。作文描写人物很常用：a cheerful personality 开朗的性格"),
  'individual': ("individual", "单个的，独特的｜在这里 individual = 每个人都和别人不一样、自成一个。an individual 也可以是名词「个人」｜individual 的反面是「一群人」。高考阅读常见：individual differences 个体差异"),
  'unique': ("unique", "独一无二的｜uni- 是「一」（uniform 校服，大家穿一样的；unit 单元）。unique = 只有一个的 = 独一无二。individual and unique 是近义词连用，加强语气｜作文好用：Everyone is unique. 每个人都是独一无二的"),
@@ -149,7 +150,7 @@ PARAS = [
 
  dict(id='p3', head=None, zh="另一方面，内向者是眼睛向内看的人。他们独处时感觉更自在，喜欢思想和思考。他们含蓄、安静、爱思考，也可能害羞。他们喜欢先想一想、掂量一下再行动，而且常常在开口之前先分析一遍。和外向者不同，他们看重的是数量更少但更深入的体验。心情不好或压力大的时候，内向者会向自己的内心寻找精力和动力。内向者常常从事艺术家、作家、工程师和发明家的工作。",
   sents=[("{introvert:Introverts}, {ontheother:on the other hand}, look {inwards:inwards}.", None),
-         ("They feel more {comfortable:comfortable} alone and enjoy ideas and thinking.", None),
+         ("They feel more {comfortable:comfortable} alone and enjoy ideas and {thinking:thinking}.", None),
          ("They are {reserved:reserved}, quiet, {thoughtful:thoughtful} and may be {shy:shy}.", None),
          ("They like to think and {consider:consider} before {takeaction:taking action}, and will often {analyse:analyse} before speaking.", None),
          ("{incontrast:In contrast to} {extrovert:extroverts}, they {value:value} {fewer:fewer}, but {deeper:deeper} {experiences:experiences}.", None),
@@ -163,7 +164,7 @@ PARAS = [
          ("Others believe that the {environment:environment} is more important in {shaping:shaping} one’s {personality:personality}.", None)]),
 
  dict(id='p5', head=None, zh="不同文化对内向者和外向者的态度各不相同。例如，美国人看重外向的品质。然而，像中欧和东南亚这样的文化，则更看重内向的特点。有意思的是，研究表明，住在岛上的人往往更内向。研究还发现，外向者的幸福感比内向者更高。",
-  sents=[("Attitudes {towards:towards} {introvert:introverts} and {extrovert:extroverts} {vary:vary} in different {cultures:cultures}.", None),
+  sents=[("{attitude:Attitudes} {towards:towards} {introvert:introverts} and {extrovert:extroverts} {vary:vary} in different {cultures:cultures}.", None),
          ("For example, Americans {value:value} {extrovert:extrovert} {qualities:qualities}.", None),
          ("However, {cultures:cultures} such as those in {central:central Europe} and {asia:southeast Asia} {regard:regard} {introvert:introvert} {characteristics:characteristics} more highly.", None),
          ("{interestingly:Interestingly}, {research:research} shows that people who live on {islands:islands} {tend:tend to} be more {introverted:introverted}.", 'island'),

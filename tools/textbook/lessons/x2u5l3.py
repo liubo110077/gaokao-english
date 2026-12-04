@@ -81,7 +81,7 @@ T = {
  'wisdom': ("wisdom", "智慧｜wise 是「聪明的、有智慧的」，加 -dom 变名词 wisdom。thank them for their wisdom = 感谢他们的智慧｜同一家：wise → wisdom。a wise choice 明智的选择。作文好用：words of wisdom"),
  'probably': ("probably", "很可能，大概｜probable 是「很可能的」，probably 说的是「十有八九」。probably never will = 大概永远也不会（知道一切）｜注意 never will 后面省略了 know everything，别当成动词不见了"),
  'owe': ("owe", "欠，把……归功于｜owe money to sb 欠某人钱。We owe so much to them = 我们欠他们太多了，意思是现在的知识很大程度上要感谢他们｜owe sth to sb 把……归功于……。作文表示感谢好用：I owe my success to my parents."),
- 'brave': ("brave", "勇敢的｜brave enough to do sth = 勇敢到敢去做某事。想到的是「不怕危险、不怕压力」｜高考常考 enough to：He was brave enough to speak out. 同义 courageous"),
+ 'brave': ("brave", "勇敢的｜brave enough to do sth = 勇敢到敢去做某事。想到的是「不怕危险、不怕压力」｜高考常考 enough to：He was brave enough to speak out. 同义 courageous（也是勇敢，认识就好）"),
  'stepout': ("step out from", "走出来，摆脱｜step 是「迈一步」，step out from the shadows = 从阴影里迈步走出来。画面感：别人都躲在老观念的阴影下，他们敢迈出来｜step out of 也可以这么说"),
  'shadows': ("shadows", "阴影，影子｜太阳下，人身后黑黑的那一块就是 shadow。the shadows of conventional thought = 老思想的阴影，被它罩着就看不清｜这是比喻：旧观念像阴影一样罩着人"),
  'conventional': ("conventional", "传统的，守旧的｜convention 是「惯例、习俗」，conventional thought = 大家一直这么想的老套想法｜超纲词，靠上下文猜：它和 step out from（走出来）对着说，说明是被走出来的那种旧想法"),
@@ -96,6 +96,9 @@ T = {
  'discovered': ("discovered", "发现｜dis-（去掉）+ cover（盖子）= 把盖子拿开 = 发现本来藏着的东西。once they are discovered = 一旦被发现｜同一家：cover 盖 → discover 发现 → discovery 发现（名词）。高考常考：discover that..."),
  'once': ("once they are discovered", "一旦被发现之后｜once + 一整句话 = 一旦……就……，这里 once 不是「曾经」。Once you start, you will love it. 一旦开始，你就会爱上它｜高考常考 once 引出条件"),
  'thepoint': ("the point is to", "关键在于去……｜point 在这里是「要点、重点」。the point is to discover them = 重点是去发现它们｜What is the point? 意义是什么？point 还可以是「观点」：point of view"),
+ 'typing': ('typing', '打字，敲键盘｜type 是「敲键盘」，加 -ing 是「打字这件事」。more used to typing a few key words = 更习惯敲几个关键词｜be used to doing sth 习惯做某事（和 used to do 过去常常做 不一样，高考常考）。同一家：type → typing'),
+ 'thinking': ('thinking', '思考，思维方式｜think 加 -ing 当名词用，意思是「想的方式、想的过程」。this type of thinking = 这种思考方式｜同一家：think → thinking → thinker（思想家）。高考常见：positive thinking 积极的想法'),
+ 'style': ('style', '方式，风格｜做事、穿衣、写字的「样子」。working style = 工作方式｜fashion style 穿衣风格，writing style 写作风格，lifestyle 生活方式。高考常见：in the style of 以……的风格'),
 }
 
 PROPER = {'Francis Bacon', 'King James', 'England', 'Galileo Galilei', 'Aristotle'}
@@ -174,14 +177,14 @@ PARAS = [
          ("{tostart:To start with}, we need questions.", None),
          ("Then, to find answers, we {observe:observe} the world around us and study {facts:the facts}.", None),
          ("After that, we {consider:consider} possible answers and {test:test} each to find the right ones.", None),
-         ("Although today we {usedto:are more used to} typing a few {keywords:key words} into a {searchengine:search engine} and waiting for the Internet to give us an answer, modern scientists and {thinkers:thinkers} are still solving the world's problems with this type of {analysis:analysis} — {luckily:luckily} for us.", 'although')]),
+         ("Although today we {usedto:are more used to} {typing:typing} a few {keywords:key words} into a {searchengine:search engine} and waiting for the Internet to give us an answer, modern scientists and {thinkers:thinkers} are still solving the world's problems with this type of {analysis:analysis} — {luckily:luckily} for us.", 'although')]),
 
  dict(id='p2', head=None, zh="然而，在17世纪，当弗朗西斯·培根（1561–1626）提出这种思维方式才是获得知识的途径时，他是在和当时的主流看法唱反调。虽然培根在英格兰国王詹姆斯的宫廷里担任要职，但他真正的兴趣并不在政府那种日复一日、缓慢又低效的办事作风，而在值得去做的求知探索。这当然不是当时大多数人的兴趣。那时候，人们相信教会胜过相信事实，像伽利略·伽利莱（1564–1642）这样的人，他证明了“地球不是宇宙的中心”这一观点，却常常因此被教会惩罚，没有人出来为他们辩护。教会和许多人往往无视事实，不愿质疑他们一直安心相信的东西。事实上，当伽利略证明地球不是宇宙的中心时，人们不相信他，反而选择去相信那些已经有将近2000年历史的观点！",
-  sents=[("However, in the 17th {century:century} when Francis Bacon (1561–1626) {suggested:suggested} that this type of thinking was the way to {gain:gain} {knowledge:knowledge}, he was {goingagainst:going against} {views:the views of the day}.", None),
-         ("Although Bacon held an important {rank:rank} in {kingjames:King James'} {royalcourt:royal court} of {england:England}, his true interest was not the {daytoday:day-to-day}, slow and {inefficient:inefficient} working style of the {government:government}, but the {worthy:worthy} {searchfor:search for} {knowledge:knowledge}.", 'bacon'),
+  sents=[("However, in the 17th {century:century} when Francis Bacon (1561–1626) {suggested:suggested} that this type of {thinking:thinking} was the way to {gain:gain} {knowledge:knowledge}, he was {goingagainst:going against} {views:the views of the day}.", None),
+         ("Although Bacon held an important {rank:rank} in {kingjames:King James'} {royalcourt:royal court} of {england:England}, his true interest was not the {daytoday:day-to-day}, slow and {inefficient:inefficient} working {style:style} of the {government:government}, but the {worthy:worthy} {searchfor:search for} {knowledge:knowledge}.", 'bacon'),
          ("This was {certainly:certainly} not the interest of most people in his days.", None),
          ("At that time, people believed more in {church:the church} than in facts, and people like {galileo:Galileo Galilei} (1564 –1642), who {proved:proved} the idea that “the Earth is not {centre:the centre of} the {universe:universe}”, were often {punished:punished} by the church with no one coming to their {defence:defence}.", 'galileo'),
-         ("The church and many people {tendto:tended to} {ignore:ignore} the facts and didn't want to {challenge:challenge} what they had always {comfortably:comfortably} believed.", None),
+         ("The {church:church} and many people {tendto:tended to} {ignore:ignore} the facts and didn't want to {challenge:challenge} what they had always {comfortably:comfortably} believed.", None),
          ("{infact:In fact}, when Galileo {proved:proved} that the Earth was not {centre:the centre of} the {universe:universe}, {instead:instead of believing him}, people {chose:chose to believe} views that were almost 2,000 years old!", None)]),
 
  dict(id='p3', head=None, zh="人们愿意相信这些原始的观念并不奇怪，因为它们是由伟大的哲学家亚里士多德（公元前384–前322）提出的。他说，地球一定是宇宙的中心，因为感觉上地球是静止不动的。伽利略不同意。起初，人们认可他的研究，还催促他继续；但后来当他证明亚里士多德是错的时，他们就愤怒了，把他关进了监狱。他们不愿意放弃自己一直认为是真的东西。而这在今天也常常如此。人们会想当然地认为：如果某个重要而受人尊敬的人说某件事是对的，那它就一定是对的。但是，即使亚里士多德是一位伟大的人，启发了他之后许多伟大的科学家和哲学家，他有时也会犯错。伽利略同样也犯过错误。他如今被称为“天文学之父”，但他相信地球是沿着一个完美的圆绕太阳转的。他错了。",

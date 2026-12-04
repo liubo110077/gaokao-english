@@ -8,6 +8,8 @@
 META = dict(desc='莎士比亚的《李尔王》开场：老国王要分国土，让三个女儿比谁爱他多；最小的女儿说不出漂亮话，被一气之下赶走。')
 
 T = {
+ 'reallife': ("real-life", "现实中的，真实的｜real（真的）+ life（生活），连成一个词当形容词：real-life kings and wars = 历史上真有过的国王和战争，不是编出来的｜a real-life story 真实的故事。电影里的是编的，real-life 就是现实里确实发生过的"),
+ 'death': ("death", "死亡｜die 是「死」，death 是名词「死亡」，dead 是「死了的」。同一家：die 死 → dead 死了的 → death 死亡。a story of madness, death and suffering = 讲疯狂、死亡和痛苦的故事｜death rate 死亡率，高考阅读里常见"),
  # ── 专有名词 ──
  'pn_shakespeare': ("William Shakespeare", "威廉·莎士比亚（1564—1616）｜英国最著名的剧作家，也写诗。他的剧本四百多年来一直在世界各地演出，这一页读的就是他的作品之一"),
  'pn_stratford': ("Stratford-upon-Avon", "斯特拉特福（埃文河畔）｜英格兰中部的一座小镇，莎士比亚的老家。现在每年都有很多人去那里看他的戏"),
@@ -94,7 +96,7 @@ T = {
  'government': ("government", "统治权，管理国家的权力｜平常是「政府」。这里 the government of all my lands = 管理所有土地的权力｜govern 是「统治」，government 是名词。Lear 的意思：国王名号还给我，但实际的统治权全交给你们两个"),
  # ── France 登场 ──
  'greatking': ("Great King", "伟大的国王陛下｜对国王的客气称呼。今天对国王的敬称是 Your Majesty（陛下）｜Lear 对 France 国王说话，用了敬称。Great 在这里不是「很大」，是「尊贵的，伟大的」"),
- 'hate': ("hate", "恨，讨厌｜love 的反义词。a person that I hate = 我恨的人｜that 在这里是「我恨的」，插进来介绍这个 person。hate 比 dislike 强得多：I hate noise. 我讨厌噪音｜名词 hatred"),
+ 'hate': ("hate", "恨，讨厌｜love 的反义词。a person that I hate = 我恨的人｜that 在这里是「我恨的」，插进来介绍这个 person。hate 比 dislike 强得多：I hate noise. 我讨厌噪音｜名词 hatred 仇恨"),
  'confused': ("confused", "困惑的，糊涂的｜舞台提示：France 国王听懵了。Five minutes ago she was your favourite daughter = 五分钟前她还是你最爱的女儿，怎么一下子就这样了？｜confused 说人，confusing 说事情。confuse A with B 把 A 和 B 搞混"),
  'favourite': ("favourite", "最喜欢的｜favourite daughter = 最宠爱的女儿｜英式拼写 favourite，美式写 favorite。my favourite colour 我最喜欢的颜色。名词也用，一件事你最喜欢的就是 favourite"),
  'terrible': ("terrible", "糟糕的，可怕的｜很坏的。done something terrible = 做了件很糟的事｜这一页里 terrible 出现好几次，前面 a terrible mistake 是大错误。terrible weather 糟糕的天气，I feel terrible. 我感觉很糟"),
@@ -177,12 +179,12 @@ PARAS = [
          ("He was born in {pn_stratford:Stratford-upon-Avon}, in {pn_england:England}.", None),
          ("By 1592, he had become famous in {pn_london:London} as an actor and writer.", None),
          ("Over the next 20 years, he wrote 37 plays and many famous poems.", None),
-         ("Most of Shakespeare’s early plays were {historyplays:history plays} (plays about real-life kings and {wars:wars}) and {comedies:comedies} (funny plays often about {marriage:marriage} and love).", None),
-         ("In his later years, he wrote many of his most famous {tragedies:tragedies}, which {dealtwith:dealt with} darker {themes:themes} like {evil:evil}, death and {betrayal:betrayal}.", None)]),
+         ("Most of Shakespeare’s early plays were {historyplays:history plays} (plays about {reallife:real-life} kings and {wars:wars}) and {comedies:comedies} (funny plays often about {marriage:marriage} and love).", None),
+         ("In his later years, he wrote many of his most famous {tragedies:tragedies}, which {dealtwith:dealt with} darker {themes:themes} like {evil:evil}, {death:death} and {betrayal:betrayal}.", None)]),
 
  dict(id='bio-2', head=None, zh="很多人认为《李尔王》是莎士比亚最好的剧作之一。这是一个关于疯狂、死亡和苦难的故事。李尔王年事已高却不明智。他爱他的两个女儿，可她们暗地里恨他。他恨那个真正爱他的唯一的女儿。随着故事的展开，他渐渐意识到自己犯了一个可怕的错误……",
   sents=[("Many people think that {pn_lear:King Lear} is one of Shakespeare’s best plays.", None),
-         ("It is a story of {madness:madness}, death and {suffering:suffering}.", None),
+         ("It is a story of {madness:madness}, {death:death} and {suffering:suffering}.", None),
          ("King Lear is old but not {wise:wise}.", None),
          ("He loves his two daughters who {secretly:secretly} hate him.", None),
          ("He hates the only daughter who really loves him.", None),
@@ -191,7 +193,7 @@ PARAS = [
  dict(id='stage', head='Act 1 · Scene 1', zh="第一幕 第一场：李尔王宫殿里的一间大厅。〔李尔王走进来，后面跟着康沃尔公爵、奥尔巴尼公爵、高纳里尔、里根、考狄利娅和一个拿着地图的仆人。〕〔仆人把地图摊开在桌子上，李尔、康沃尔和奥尔巴尼围着桌子站着。〕",
   sents=[("A large room in King Lear’s {palace:palace}", None),
          ("[King Lear comes in, followed by {pn_cornwall:the Duke of Cornwall}, {pn_albany:the Duke of Albany}, {pn_goneril:Goneril}, {pn_regan:Regan}, {pn_cordelia:Cordelia} and a {servant:servant} {carrying:carrying} a {map:map}.]", None),
-         ("[The servant opens the map on a table and Lear, Cornwall and Albany stand around it.]", None)]),
+         ("[The {servant:servant} opens the map on a table and Lear, Cornwall and Albany stand around it.]", None)]),
 
  dict(id='lear-1', head='Lear', zh="我把王国分成了三份，因为我渐渐老了。我亲爱的康沃尔和奥尔巴尼，我要告诉你们，我打算把什么给你们的妻子，也就是我的女儿们。法兰西国王想娶我最小的女儿，他在宫里耐心地等着我的答复。〔对三个女儿〕亲爱的女儿们，我打算把我所有的土地和烦恼都留给你们。但在那之前——你们当中谁最爱我？我要把王国最大的一份，给那个最能表现出对我最深的爱的女儿。高纳里尔，我的大女儿，你先说。",
   sents=[("I have {brokeninto:broken my kingdom into} three parts because I am {gettingold:getting old}.", None),

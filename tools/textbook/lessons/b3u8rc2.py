@@ -215,14 +215,14 @@ PARAS = [
 
  dict(id='lf2', head=None, zh="过去十年里，中国垃圾填埋场中的垃圾量呈指数级增长。例如，2005年上海的填埋场里有620多万吨垃圾，现在却有790万吨，增加了近30%。据预测，香港现有的三个垃圾填埋场将在未来十年内装满。政府现在正努力寻找其他的垃圾处理办法。包括北京和上海在内的一些城市正在带头行动，并承诺到2025年实现“垃圾零填埋”。",
   sents=[("The amount of waste in {landfills:landfills} in {china:China} has risen {exponentially:exponentially} over the last {decades:decade}.", None),
-         ("In 2005, {forinstance:for instance}, landfills in {shanghai:Shanghai} {contained:contained} {alittleover:a little over} 6.2 million {tonnes:tonnes} of waste, but they now contain 7.9 million tonnes — {increaseof:an increase of nearly 30%}.", None),
-         ("In {hongkong:Hong Kong}, it is {predicted:predicted} that the three {existing:existing} landfills will be full within the next decade.", None),
+         ("In 2005, {forinstance:for instance}, {landfills:landfills} in {shanghai:Shanghai} {contained:contained} {alittleover:a little over} 6.2 million {tonnes:tonnes} of waste, but they now {contained:contain} 7.9 million tonnes — {increaseof:an increase of nearly 30%}.", None),
+         ("In {hongkong:Hong Kong}, it is {predicted:predicted} that the three {existing:existing} {landfills:landfills} will be full within the next {decades:decade}.", None),
          ("The government is now trying to find {alternative:alternative} waste {disposal:disposal} {methods:methods}.", None),
          ("Some cities, such as {beijing:Beijing} and Shanghai, among others, are {leadingway:leading the way} and have {promised:promised} to send “{zerowaste:zero waste to landfill}” by 2025.", None)]),
 
  dict(id='lf3', head=None, zh="除了三个R（减少、重复使用和回收）之外，一些专家已开始倡导第四个R——责任。他们认为，尽管回收垃圾是有效的，但解决垃圾填埋场爆满问题最有效的办法，是鼓励人们为减少自己产生的垃圾负起责任。",
   sents=[("{apartfrom:Apart from} the three Rs ({reducereuse:Reduce, Reuse and Recycle}), some {experts:experts} have begun {advocating:advocating} the fourth R — {responsibility:Responsibility}.", None),
-         ("They believe that, {although:although} {recycling:recycling} waste is {effective:effective}, the most {effective:effective} way of solving the problem of {overflowing:overflowing} {landfills:landfills} is to {encourage:encourage} people to {takeresp:take responsibility for} reducing the waste they produce {themselves:themselves}.", 'believe')]),
+         ("They believe that, {although:although} {recycling:recycling} waste is {effective:effective}, the most {effective:effective} way of solving the problem of {overflowing:overflowing} {landfills:landfills} is to {encourage:encourage} people to {takeresp:take responsibility for} {reducing:reducing} the waste they produce {themselves:themselves}.", 'believe')]),
 ]
 
 TIP_TITLE = '阅读技巧：「分类介绍」的文章怎么读'

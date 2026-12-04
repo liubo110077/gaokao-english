@@ -75,7 +75,7 @@ T = {
  'obtained': ("obtained", "获得，取得｜obtain 和 attain 差不多，都是「靠努力得到」。obtained his master's degree = 拿到了硕士学位｜obtain 常搭 degree、information、permission。同义：get，gain。高考常考"),
  'masters': ("master", "硕士学位｜master's degree 是硕士学位，degree 是大学学位。bachelor 学士（本科），master 硕士，doctor 博士｜这三个按顺序记：学士、硕士、博士。master's degree in ... = ……专业的硕士学位"),
  'electrical': ("electrical engineering", "电气工程｜electric 是「电」，electrical 是「与电有关的」；engineering 是「工程」。电力、电路、电机方面的专业｜engineer 工程师，engine 发动机，engineering 工程学。电气工程是造机器、造电的学问"),
- 'stutter': ("stutter", "口吃，结巴｜说话时同一个音重复，说不顺。have a stutter = 有口吃｜同义：stammer。动词也可：He stutters. 他口吃。这个小时候的经历，课文说是他后来角色说话方式特别的原因"),
+ 'stutter': ("stutter", "口吃，结巴｜说话时同一个音重复，说不顺。have a stutter = 有口吃｜同义：stammer（也是结巴，认识就好）。动词也可：He stutters. 他口吃。这个小时候的经历，课文说是他后来角色说话方式特别的原因"),
  'speech': ("speech", "说话，言语｜speak 是「说」，speech 是说话的方式或一次演讲。to make his speech clearer = 让他说话更清楚｜同一家：speak → speech。give a speech 做演讲，freedom of speech 言论自由"),
  'characters': ("characters", "（作品里的）人物，角色｜character 平时是「性格、字」，这里是剧中的人物。some of his characters = 他演的几个角色｜同一家：character 人物 → characteristic 特点。高考常考：the main character 主角"),
  'asearly': ("As early as", "早在……｜as early as primary school = 早在小学的时候。强调「那么早就已经」｜as early as 1990 早在 1990 年。后面常用过去完成时，说明比那时更早。作文里强调「那么早就」很好用"),
@@ -91,6 +91,11 @@ T = {
  'rarely': ("rarely", "很少，难得｜rare 是「稀少的」，加 -ly 变副词。one rarely meets such genius = 很少会遇到这样的天才｜同义：seldom。注意：rarely 本身就含否定，所以不能再加 not。高考常考：rarely 放句首要倒装"),
  'convinced': ("convinced", "确信的，被说服了｜be convinced that... = 对……深信不疑。he became convinced that Rowan would be more famous... = 他变得深信：罗恩会比……更有名｜动词 convince 说服，同一家：convince → convinced → convincing 有说服力的。高考常考：convince sb of sth 使某人相信某事"),
  'chaplin': ("Charlie Chaplin", "查理·卓别林｜英国喜剧大师，默片时代最出名的演员。他演的小流浪汉，戴小圆帽，留小胡子，拿着手杖，一副笨手笨脚的样子，靠动作逗人笑。这一课的标题 The Contemporary Chaplin = 当代的卓别林"),
+ 'waiters': ("waiters", "服务员｜在餐厅里给你端菜的人。wait 是「等」，waiter 本来就是「等着你招呼的人」，-er 表示做这件事的人：teacher、driver 同理｜男服务员 waiter，女服务员 waitress，复数 waiters。the waiters 就是餐厅里的那几个人"),
+ 'plate': ("plate", "盘子｜吃饭时装菜的圆盘子。a plate of fried rice 一盘炒饭，a paper plate 纸盘子｜under a plate = 压在盘子底下，是憨豆藏生肉的又一个地方"),
+ 'unusual': ("unusual", "不寻常的，特别的｜usual 是「平常的」（as usual 像往常一样），前面加 un- 表示「不」，unusual = 不平常的。unusual ways of speaking = 不一般的说话方式｜同一家：usual → usually 通常 → unusual。un- 表示否定：unhappy、unable。作文里夸人或事特别：an unusual idea"),
+ 'mirror': ("mirror", "镜子｜每天早上你照的那个就是 mirror。in the mirror 在镜子里，look in the mirror 照镜子｜pull a face in the mirror = 对着镜子做鬼脸。他就是这样玩着玩着，碰上了关键的一天"),
+ 'actually': ("actually", "其实，实际上｜actual 是「真实的」，加 -ly 变副词。steak tartare is actually raw hamburger = 听名字像牛排，其实是生的肉饼｜actually 用来说出和想象不一样的真相：I actually like it. 其实我挺喜欢。同一家：actual → actually"),
 }
 
 PROPER = {'Mr Bean', 'Rowan Atkinson', 'Newcastle University', 'Oxford', 'John Lloyd', 'BBC Television', 'Charlie Chaplin'}
@@ -165,14 +170,14 @@ A = {
 
 PARAS = [
  dict(id='t1p1', head='Text 1 · Mr Bean', zh="憨豆先生是电影和电视剧里一个享誉国际的喜剧角色。他以总是碰上尴尬的场面出名，这让各国、各种文化背景的观众都乐不可支。他的幽默总是通过一连串简单而搞笑的表演来表现，这些表演完全依靠全世界通用的肢体语言。",
-  sents=[("{mrbean:Mr Bean} is an {internationally:internationally} {recognised:recognised} {comedy:comedy} character in films and TV {series:series}.", None),
+  sents=[("{mrbean:Mr Bean} is an {internationally:internationally} {recognised:recognised} {comedy:comedy} {characters:character} in films and TV {series:series}.", None),
          ("He has a {reputation:reputation} for {constantly:constantly} {encountering:encountering} {awkward:awkward} situations, which greatly {amuses:amuses} {audiences:audiences} of all {nationalities:nationalities} and {cultures:cultures}.", 'rep'),
-         ("His {humour:humour} is always made clear through a series of simple and funny acts that {actsrely:rely} {purely:purely} on {bodylanguage:body language} that is {universal:universal}.", None)]),
+         ("His {humour:humour} is always made clear through a {series:series} of simple and funny acts that {actsrely:rely} {purely:purely} on {bodylanguage:body language} that is {universal:universal}.", None)]),
 
  dict(id='t1p2', head=None, zh="我最喜欢的一集，是憨豆先生在一家高级餐厅里。被领到座位上之后，憨豆先生拿出一张卡片，在上面写了几个字，把它装进信封，放在桌上。过了一会儿，他回头看那个信封，但这次他一脸惊讶，好像不知道它在那里一样。他打开信封，发现里面是一张生日贺卡，就高高兴兴地把它摆在桌上，给大家看。",
   sents=[("One of my favourite {episodes:episodes} was {mrbean:Mr Bean} in a {fancy:fancy} restaurant.", None),
          ("After being {seated:seated} at his table, Mr Bean takes out a card, writes a few words on it, puts it in an {envelope:envelope} and {places:places} it on the table.", None),
-         ("After a moment, he looks back at the envelope but this time he looks surprised, {asif:as if} he did not know it was there.", None),
+         ("After a moment, he looks back at the {envelope:envelope} but this time he looks surprised, {asif:as if} he did not know it was there.", None),
          ("He opens it to find a birthday card and very happily puts it on the table for everyone to see.", None)]),
 
  dict(id='t1p3', head=None, zh="他看菜单的时候，脸上很快露出吃惊的神色。他把钱包里所有的钱都掏出来，数了数，放进一个小碟子里。然后他带着担忧，目光在菜单和钱之间来回看，直到发现一样让他露出笑容的东西。接着他点了一道名叫“鞑靼牛排”的菜。菜端上来，他吃惊地发现，“鞑靼牛排”其实是生的汉堡肉。他试着去吃，但从他嚼着的时候脸上的表情可以清楚地看出，他觉得味道糟透了。他没法掩饰自己的感受，除了服务员问他是不是一切都好的时候。这时他会微笑着点头，表示一切都很好。可是服务员不看的时候，他就忙着把生肉藏在手能够得着的任何地方——糖罐里、小花瓶里、面包里、盘子底下。最后他绝望到甚至把一些藏进了坐在他旁边的一位女士的小钱包里，还把一些扔进了餐厅小提琴手的裤子里！",
@@ -180,11 +185,11 @@ PARAS = [
          ("He takes all the money out of his {wallet:wallet}, counts it and puts it in a {saucer:saucer}.", None),
          ("He then looks from the menu to the money with {concern:concern} until he finds one thing that makes him smile.", None),
          ("Then he {orders:orders} a dish called “{steaktartare:steak tartare}”.", None),
-         ("When the dish arrives, he is {shocked:shocked} to discover that “steak tartare” is actually {raw:raw} hamburger.", None),
+         ("When the dish arrives, he is {shocked:shocked} to discover that “{steaktartare:steak tartare}” is {actually:actually} {raw:raw} hamburger.", None),
          ("He makes an {attempt:attempt} to eat it, but it is clear from the look on his face as he is {chewing:chewing} that he finds the taste truly {awful:awful}.", 'attempt'),
-         ("He cannot hide his feelings, except when the waiters ask if everything is all right.", None),
+         ("He cannot hide his feelings, except when the {waiters:waiters} ask if everything is all right.", None),
          ("When this happens, he smiles and {nods:nods}, {indicating:indicating} that everything is fine.", None),
-         ("When the waiters are not looking, however, he {busies:busies himself} hiding the {raw:raw} meat anywhere he can reach — the {sugarbowl:sugar bowl}, the {tiny:tiny} {vase:flower vase}, inside a {breadroll:bread roll} and under a plate.", 'hide'),
+         ("When the {waiters:waiters} are not looking, however, he {busies:busies himself} hiding the {raw:raw} meat anywhere he can reach — the {sugarbowl:sugar bowl}, the {tiny:tiny} {vase:flower vase}, inside a {breadroll:bread roll} and under a {plate:plate}.", 'hide'),
          ("He becomes so {desperate:desperate} in the end that he even hides some inside the {purse:purse} of a woman sitting near him and throws some down the {trousers:trousers} of the restaurant's {violinist:violinist}!", None)]),
 
  dict(id='t1p4', head=None, zh="我喜欢在电视上看憨豆先生，但我不想在现实生活中遇到像他这样的人，我更不想和他一起吃饭！",
@@ -210,11 +215,11 @@ PARAS = [
 
  dict(id='t2p4', head=None, zh="罗恩小时候口吃，为了让自己说话更清楚，他开始说得非常小心。这也许就是他的一些角色说话方式很特别的原因。",
   sents=[("When Rowan was young, he had a {stutter:stutter} and to make his {speech:speech} clearer, he began to speak very carefully.", None),
-         ("This may be why some of his {characters:characters} have unusual ways of speaking.", None)]),
+         ("This may be why some of his {characters:characters} have {unusual:unusual} ways of speaking.", None)]),
 
  dict(id='t2p5', head=None, zh="早在小学，罗恩就已经显示出表演的天赋，但直到后来上了大学，他才决定当演员。1976年的一天，发生了一件关键的事：他当时在镜子前玩耍，做着鬼脸。“我发现了我的脸，”他后来说。",
   sents=[("{asearly:As early as} primary school, Rowan had already shown a {talent:talent} for acting, but it was only later at university that he decided to become an actor.", 'onlylater'),
-         ("A {key:key event} {occurred:occurred} one day in 1976 when he was playing around and {pullingface:pulling a face} in the mirror.", None),
+         ("A {key:key event} {occurred:occurred} one day in 1976 when he was playing around and {pullingface:pulling a face} in the {mirror:mirror}.", None),
          ("“I {discovered:discovered} my face,” he said later.", None)]),
 
  dict(id='t2p6', head=None, zh="曾在英国广播公司电视台担任制作人的约翰·劳埃德说，人们很少会遇到有这样天赋的人，而且他和阿特金森合作时，他深信罗恩会比查理·卓别林更有名。",

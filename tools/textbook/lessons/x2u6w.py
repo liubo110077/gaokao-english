@@ -183,7 +183,7 @@ PARAS = [
 ]
 
 TIP_TITLE = '阅读技巧：影评四段，每段在干什么'
-TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇「写给别人看」的范文，读的时候可以顺便学它怎么搭架子。北京卷作文里要介绍、评价一件事、一个作品，这个四段结构可以直接借用。读的时候问自己三个问题：</p>
+TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇「写给别人看」的范文，读的时候可以顺便学它怎么搭架子。写作文要介绍、评价一件事、一个作品时，这个四段结构可以直接借用。读的时候问自己三个问题：</p>
     <p style="margin-bottom:6px;"><strong>① 四段各写什么？</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段只交代基本信息：片名、年份、导演、改编自什么、谁演（<em>directed by</em>、<em>is based on</em>）。第 2 段讲故事梗概。第 3 段评价：夸什么、挑什么。第 4 段总评加推荐。每段只干一件事，读起来特别清楚。</p>
     <p style="margin-bottom:6px;"><strong>② 讲故事用什么时态？</strong></p>

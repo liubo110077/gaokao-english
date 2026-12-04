@@ -7,7 +7,7 @@ T = {
  'justme': ("Just-me-ism", "「反正只是我一个人」的想法｜just me = 只是我一个人而已，-ism 表示「……的想法、主义」。课文自己造的词，第一段马上就解释它｜读不懂就往后看：How can it matter if I ... 就是它的样子"),
  'suffer': ("suffer from", "受……之苦，患有｜suffer 是「受苦」，suffer from sth = 为某事所苦、得了某种毛病：suffer from a headache 头疼。这里把「总觉得自己一个人没关系」比作一种毛病｜高考常考 suffer from"),
  'knownas': ("is known as", "被称为，被叫做｜be known as = 以……的名字被人知道。what is known as = 所谓的｜别混：be known for 因……出名，be known to 为……所熟知，高考常考这三个"),
- 'tap': ("tap", "水龙头｜英式说法，美式多说 faucet。turn on / off the tap 开/关水龙头｜leave the tap running = 让水龙头一直流着"),
+ 'tap': ("tap", "水龙头｜英式说法，美式另有说法叫 faucet（认识就好）。turn on / off the tap 开/关水龙头｜leave the tap running = 让水龙头一直流着"),
  'leaverun': ("leave", "让……保持（某状态）｜leave + 东西 + 状态：leave the tap running 让水龙头一直开着，leave the light on 让灯一直亮着，leave the door open 让门一直开着｜不是「离开」，是「放着不管」"),
  'litter': ("litter", "垃圾（乱丢在地上的）｜不是垃圾桶里的 rubbish，而是被人随手扔在路上的纸、瓶子。drop litter 乱扔垃圾，No litter 禁止乱扔垃圾｜不可数名词：a piece of litter 一片垃圾"),
  'bothered': ("be bothered to", "愿意费事去｜bother 是「麻烦、打扰」。cannot be bothered to do = 嫌麻烦、懒得做：cannot be bothered to pick it up = 懒得捡起来｜Do not bother me! 别烦我。bother to do sth 特意费心去做"),
@@ -64,6 +64,7 @@ T = {
  'involve': ("involve", "使参与，使卷入｜involve sb in sth = 让某人参与某事。we can involve thousands of people = 我们能让成千上万的人参与进来｜be involved in 参与（高考常考）"),
  'jane': ("Dr. Jane Goodall", "珍·古道尔博士，英国科学家｜长期在非洲研究野生黑猩猩，也是环保人士｜Dr. 是「博士」的缩写"),
  'rs': ("Roots & Shoots", "「根与芽」，一个组织的名字｜英文直译「根和芽」，后面一段会解释为什么叫这个名字"),
+ 'bestknown': ("best-known", "最出名的｜well-known 是「出名的」，best 是「最好的」，best-known = 最出名的。the world’s best-known expert = 世界上最出名的专家｜known 就是「被人知道的」，be known as 被称为，be known for 因……而出名。同一家：well-known → best-known"),
 }
 PROPER = {'Dr. Jane Goodall', 'Roots & Shoots'}
 
@@ -143,7 +144,7 @@ PARAS = [
 
  dict(id='p2', head=None, zh="为了鼓舞年轻人为环境、动物和他们的社区采取行动，“根与芽”成立了。这个机构是由简·古道尔博士于20世纪90年代初创办的，她是一位科学家，也是世界上最著名的野生黑猩猩专家。除了研究之外，她还全心全意地致力于环境保护。“根与芽”的全部目的，就是教育从学龄前儿童到大学生的年轻人，让他们能帮助建设一个安全的未来，并与自然和平共处。",
   sents=[("To {inspire:inspire} young people to {takeaction:take action} for the {environment:environment}, animals and their {community:community}, {rs:Roots & Shoots} was {established:established}.", 'inspire'),
-         ("This {institute:institute} was {setup:set up} in the early 1990s by {jane:Dr. Jane Goodall}, a scientist who was the world’s best-known {expert:expert} on {wild:wild} {chimpanzees:chimpanzees}.", None),
+         ("This {institute:institute} was {setup:set up} in the early 1990s by {jane:Dr. Jane Goodall}, a scientist who was the world’s {bestknown:best-known} {expert:expert} on {wild:wild} {chimpanzees:chimpanzees}.", None),
          ("{inaddition:In addition to} her {research:research}, she was {whole:whole-heartedly} {committed:committed to} {environment:environmental} {protection:protection}.", None),
          ("The whole {purpose:purpose} of Roots & Shoots is to {educate:educate} young people, from {preschoolers:pre-schoolers} to university students, so they can help to build a future that is {secure:secure} and live together {inpeace:in peace with nature}.", 'purpose')]),
 

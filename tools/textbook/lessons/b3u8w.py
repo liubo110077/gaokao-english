@@ -53,8 +53,10 @@ T = {
  'older': ("and older", "及以上｜15 years of age and older = 15 岁及以上。older 在这里是「年纪更大的」｜表示年龄范围时用 ... and older / and above，如 aged 18 and over"),
  'twothirds': ("two thirds", "三分之二｜two thirds = 2/3。分数的写法：分子用基数词 two，分母用序数词 third（复数加 s）｜a third 三分之一，three quarters 四分之三。more than two thirds (70%) = 超过三分之二"),
  'morethan': ("More than half", "超过一半｜more than + 数 = 比……多。More than half of those who ... = 在……的人当中超过一半｜对应 less than half 不到一半。写数据时常用的一组：more than half，just over half，around half"),
- 'around': ("Around", "大约，大概｜around 90% = 大约百分之九十，是不精确的数。同义 about，approximately｜写数据时的几个说法：around / about / nearly / almost，数字不一定要精确"),
+ 'around': ("Around", "大约，大概｜around 90% = 大约百分之九十，是不精确的数。同义 about，approximately（也是「大约」，认识就好）｜写数据时的几个说法：around / about / nearly / almost，数字不一定要精确"),
  'almost': ("almost all", "几乎所有的｜almost 是「差不多」，almost all = 差一点就是全部。almost all who took part = 几乎所有参加的人｜注意 almost 不能直接修饰名词，要说 almost all of the people 或 nearly all"),
+ 'butter': ("butter", "黄油｜用牛奶里的油脂做成，涂在面包上吃。butter and yoghurt containers = 装黄油和酸奶的盒子｜bread and butter 面包和黄油。butter 也能当动词「涂黄油」，这里是名词"),
+ 'saving': ("saving", "节约，节省｜save 除了「救」，还有「节省」的意思。saving water and energy = 节约水和能源｜同一家：save → saving（节约）→ savings（存款）。作文写环保常用：save water 节约用水，save energy 节约能源"),
 }
 PROPER = {'Summer Fun Festival'}
 
@@ -132,7 +134,7 @@ PARAS = [
   sents=[("As the {diagram:diagram} shows, the {percentage:percentage} of those who felt that they needed to help {protect:protect} the {environment:environment} is {ashigh:as high as} 96%.", 'diagram'),
          ("{veryfew:Very few} (4%) felt it was not {necessary:necessary}.", None),
          ("{morethan:More than half} of those who {takepart:took part in} the {survey:survey} had done four of the five activities in the past month.", None),
-         ("{around:Around} 90% had tried to {recycle:recycle} {waste:waste} such as {glass:glass}, {metal:metal} and paper; and more than {twothirds:two thirds} (70%) had tried to {cutback:cut back on} the use of {disposable:disposable} {packaging:packaging}, such as {plastic:plastic} {honey:honey} bottles, and butter and {yoghurt:yoghurt} {container:containers}.", 'around'),
+         ("{around:Around} 90% had tried to {recycle:recycle} {waste:waste} such as {glass:glass}, {metal:metal} and paper; and more than {twothirds:two thirds} (70%) had tried to {cutback:cut back on} the use of {disposable:disposable} {packaging:packaging}, such as {plastic:plastic} {honey:honey} bottles, and {butter:butter} and {yoghurt:yoghurt} {container:containers}.", 'around'),
          ("Also, {majority:the majority of} {resident:residents} had {cycled:cycled} or walked.", None)]),
 
  dict(id='cap', head='图表说明',
@@ -150,7 +152,7 @@ PARAS = [
   zh="总之，似乎几乎所有参加调查的人都明白需要帮助爱护环境。他们中的大多数试过回收废物、骑自行车或步行，以及减少一次性包装的使用。不过，节约水和能源的人没有那么多。这表明居民需要对这两项活动多加关注。",
   sents=[("{tosumup:To sum up}, it {seems:seems that} {almost:almost all} who took part understood the need to help {takecare:take care of} the {environment:environment}.", 'sumup'),
          ("Most of them tried to {recycle:recycle} {waste:waste}, ride bikes or walk, and {reducing:reduce} the use of {disposable:disposable} {packaging:packaging}.", None),
-         ("However, {asmany:not as many} were saving water and {energy:energy}.", None),
+         ("However, {asmany:not as many} were {saving:saving} water and {energy:energy}.", None),
          ("This {indicate:indicates} that the {resident:residents} needed to {payattention:pay more attention to} these two activities.", None)]),
 ]
 

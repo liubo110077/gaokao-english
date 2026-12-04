@@ -83,6 +83,8 @@ T = {
  'funeral': ("funeral", "葬礼｜课文注释：n. 葬礼。人去世后大家聚在一起告别的仪式。attend a funeral 参加葬礼｜超纲词，课本给了注释"),
  'celebrate': ("celebrate", "庆祝，颂扬｜celebrate your birthday 庆祝生日。这里 celebrate a life = 赞颂一段人生，是在纪念一个人活过的光彩，不是开庆祝会｜celebration 庆祝（名词）｜同义：praise 赞美"),
  'burned': ("burned so bright", "燃烧得那么明亮｜burn 燃烧，bright 明亮：像火焰烧得特别亮。a life that burned so bright, but was so short = 活得像火一样耀眼，但生命很短｜是一种比喻，意思是这一生很精彩、很有光彩，但时间太短了。burned 也可以写 burnt"),
+ 'madman': ("madman", "疯子，狂人｜man 你认识（人），mad 是「发疯的」，madman = 发疯的人。这里是括号里的解释：把前面的 lunatic 换个说法讲一遍｜mad 还有「很生气」的意思：be mad at sb 对某人发火。同一家：mad → madman"),
+ 'position': ("position", "位置，地位｜position 先想成「站的位置」：put sth in the right position 放对位置。这里是「排名上的位置」：a world-leading position = 世界领先的地位｜高考还常见「职位」：a position in a company 公司里的一个职位。同一家：put → position 不是一家，记住整词就行"),
 }
 
 PROPER = {'Huang Danian', 'Guangxi', 'UK', 'Thousand Talent', 'Jilin University', 'Changchun',
@@ -158,7 +160,7 @@ PARAS = [
   zh="黄大年被任命为中国深地探测项目的首席科学家，研制能穿过地壳进行观察的先进相机，这样不必往里挖，就可以对地下进行分析。他建起了一个一流的实验室，有时还自己掏钱买设备。有人说他是“疯子”（一个狂人），但正是这股热情和干劲，使黄大年得以把中国的深地探测技术推到世界领先的地位。黄大年的奉献，促成了中国月球探测器“玉兔号”2013 年在月球着陆，以及 2016 年“神舟十一号”和“天宫二号”航天器的发射。",
   sents=[("Huang was {named:named lead scientist} on China's deep earth {explore:exploration} {programme:programme}, {develop:developing} {advanced:advanced} cameras that can {seethrough:see through} the Earth's {crust:crust} so that it can be {analysed:analysed} without having to {dig:dig into} it.", 'crust'),
          ("He {setup:set up} a {sota:state-of-the-art} {lab:lab}, sometimes paying for {equipment:equipment} with his own money.", None),
-         ("Some {describe:described} him as a “{lunatic:lunatic}” (a madman), but this {passion:passion} and {drive:drive} {enable:enabled} Huang to {propel:propel} China's deep earth {explore:exploration} {tech:technology} into a {worldleading:world-leading} position.", 'propel'),
+         ("Some {describe:described} him as a “{lunatic:lunatic}” (a {madman:madman}), but this {passion:passion} and {drive:drive} {enable:enabled} Huang to {propel:propel} China's deep earth {explore:exploration} {tech:technology} into a {worldleading:world-leading} {position:position}.", 'propel'),
          ("Huang's {dedication:dedication} {contributedto:contributed to} China's {lunarprobe:lunar probe} {yutu:Yutu} being {landed:landed} on the moon in 2013 and the {launch:launch} of the {spacecraft:spacecrafts} {shenzhou:Shenzhou-11} and {tiangong:Tiangong-2} in 2016.", 'dedication')]),
  dict(id='p4', head=None,
   zh="黄大年的健康也为他对工作的全身心投入付出了代价。2012 年他开始出现昏厥，但几乎没有理会，说自己没有时间去看医生——工作永远排第一。2016 年 11 月，黄大年倒下了，被送往医院，在那里被诊断出患有癌症。病情已经发展得很严重，他只剩下几个月的生命。",

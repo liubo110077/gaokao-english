@@ -22,7 +22,7 @@ T = {
  'foreign': ("foreign cultures", "外国文化｜foreign 是「外国的」，foreign language 外语，foreign friends 外国朋友。culture 是「文化」，cultures 是复数，指不同国家的各种文化｜形容词 cultural 文化的。作文好用：learn about foreign cultures"),
  'imaginary': ("imaginary worlds", "想象出来的世界｜imagine 动词是「想象」，imaginary = 想象出来的、不是真的。imaginary worlds 就是故事里编出来的世界，比如哈利·波特的魔法世界｜同一家：imagine → imaginary → imagination（想象力）。超纲词，认识就好"),
  'fantasy': ("Fantasy", "奇幻类，幻想故事｜fantasy 是魔法、巨龙、魔法学校这类不会在现实里出现的故事。fantasy book = 奇幻小说｜这里是书的类型，和后面的 travel（旅行）并列，就像 science fiction（科幻）也是一种类型"),
- 'travel': ("travel", "旅行｜这里是名词，指旅行类的书，travel books = 讲到处旅游见闻的书。动词也是 travel：travel around the world 环游世界｜作文常写：travel broadens the mind 旅行开阔眼界"),
+ 'travel': ("travel", "旅行｜这里是名词，指旅行类的书，travel books = 讲到处旅游见闻的书。动词也是 travel：travel around the world 环游世界｜作文常写：travel broadens the mind 旅行开阔眼界（broad 是「宽」，broaden = 变宽）"),
  'series': ("series", "系列，丛书｜单复数同形：a series（一套）, two series（两套）。the Harry Potter series = 哈利·波特系列｜a TV series 电视连续剧，a series of 一系列的（高考常考）"),
  'however': ("However", "然而，但是｜用来转折，比 but 书面。前面说「系列里的书我都喜欢」，However 一转：「不过我认为第一本最好」｜用法：However 放句首，后面接逗号。作文里把 but 换成 However 是很好的小升级，高考作文常考"),
  'opinion': ("In my opinion", "依我看，在我看来｜opinion 是「看法、意见」，In my opinion, ... = 在我看来，……。后面直接跟一整句话，常放在句首｜注意：只能说 in my opinion，不能说 in my opinion that；也不能 according to me。作文表达观点的万能开头"),

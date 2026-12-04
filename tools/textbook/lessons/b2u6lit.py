@@ -6,6 +6,7 @@
 META = dict(desc='两位诗人和四首短诗：风看不见却能被看见、一只小鸟飞出角落、梦想断了生活就飞不起来，用画面讲道理。')
 
 T = {
+ 'unfortunately': ("Unfortunately", "不幸的是，遗憾的是｜fortune 是好运，fortunate 是走运的，前面加 un- 就反过来：unfortunate 不走运，再加 -ly 变成 unfortunately｜同一家：fortunately 幸运的是 ↔ unfortunately 不幸的是。放句首引出坏消息：Unfortunately, I missed the bus. 作文写遗憾的事常用"),
  # ── 诗人简介：Rossetti ──
  'pn_rossetti': ("Christina Rossetti", "克里斯蒂娜·罗塞蒂（1830—1894）｜英国女诗人，下面第一首诗《谁见过风？》的作者"),
  'pn_england': ("England", "英格兰｜英国的一部分，首都伦敦就在这里"),
@@ -85,7 +86,7 @@ T = {
  'scottish': ("Scottish", "苏格兰的｜Scotland 是英国北部的一块地方，Scottish 是形容词，苏格兰人的｜英国分四个部分：England 英格兰，Scotland 苏格兰，Wales 威尔士，Northern Ireland 北爱尔兰"),
  'travelwriter': ("travel writer", "旅行作家｜travel 是旅行，writer 是作家，travel writer = 专门写旅行见闻的人｜travel book 游记"),
  'grownabout': ("Grown about by", "被……围着，长满了……｜grow 是「长」，grown about = 在周围长出来，被……环绕。山谷四周长满了灌木｜这是倒过来写的句子，意思是：山谷被灌木丛围着。读诗时，先把这句理解成：被灌木丛围起来的"),
- 'fragrant': ("fragrant", "香的，芬芳的｜fragrance 是「香气」，fragrant 是形容词。fragrant flowers 芬芳的花｜近义：sweet-smelling。画面：走在山谷里，到处都是花草的香味｜同一家：fragrance → fragrant"),
+ 'fragrant': ("fragrant", "香的，芬芳的｜fragrance 是「香气」，fragrant 是形容词。fragrant flowers 芬芳的花｜近义：sweet-smelling（闻起来甜甜的）。画面：走在山谷里，到处都是花草的香味｜同一家：fragrance → fragrant"),
  'bushes': ("bushes", "灌木丛｜比树矮、一丛一丛长在地上的植物，像花园里修剪的绿篱。a rose bush 一丛玫瑰｜bush 单数，bushes 是很多丛。这里的灌木是有香味的"),
  'sunken': ("Sunken", "凹下去的，沉下去的｜sink 是「沉」，sunken = 沉下去的、凹进去的。sunken in a winding valley = 山谷像一个凹下去的坑，藏在群山里｜sunken eyes 凹陷的眼睛｜同一家：sink → sank → sunk → sunken"),
  'winding': ("winding", "弯弯曲曲的｜wind 当动词读 /waɪnd/，是「蜿蜒」，和「风」wind /wɪnd/ 长得一样但读音不同。a winding road 弯弯曲曲的路，winding river 蜿蜒的河｜画面：山谷里的路绕来绕去"),
@@ -102,6 +103,12 @@ T = {
  'brief': ("brief", "短暂的｜brief 是「简短的」，a brief talk 简短的谈话。our brief life = 我们短短的一生｜life 在两个「无限」之间，只是很短的一段。高考常考：in brief 简而言之"),
  'flashes': ("Flashes", "闪现，一闪而过｜flash 是「闪光」，手机闪光灯就是 flash。flashes a moment = 闪一下｜画面：一道闪电、一朵火花，亮一下，又灭了。人生就像这样｜flash 在这里是动词，主语是 our brief life"),
  'goesout': ("goes out", "熄灭｜go out 平时是「出去」，对灯、火来说，go out = 灭了。The light went out. 灯灭了｜诗里 flashes a moment and goes out = 一闪，然后灭了，把人生比作一团小火花｜go out 的两层意思：出门，熄灭"),
+ 'images': ('images', '意象，形象的画面｜image 平时是「图像、照片」，诗里指读了以后脑子里出现的画面。intense feelings and images = 强烈的感情和一幅幅画面｜诗人不直接说「我很难过」，而是给你一幅画面，你自己感受。self-image 自我形象'),
+ 'inspired': ('inspired', '激励，启发｜inspire sb to do sth = 让某人有劲儿去做某事。this inspired her to write = 这件事让她想写儿童诗｜inspiring 令人鼓舞的，inspiration 灵感。作文好用：His story inspired me to work hard.'),
+ 'suffered': ('suffered', '受苦，遭受（病痛）｜suffer from = 被某种痛苦或疾病折磨。she suffered from a long-term illness = 她长期被一种病折磨着｜suffer from headache 头疼，suffer a loss 遭受损失。高考阅读里写病、灾难常见'),
+ 'career': ('career', '职业生涯，事业｜一个人一辈子做的那份事。Early in her career = 在她事业刚开始的时候｜a successful career 成功的事业，career choice 职业选择。作文写将来的工作常用：my future career'),
+ 'explored': ('explored', '探讨，探索｜explore 本来是去没去过的地方探险，这里是把一个话题深入想一想、写出来。explored the theme = 在作品里反复写这个主题｜explore new ideas 探索新想法。同一家：explore → explorer 探险家 → exploration 探索'),
+ 'power': ('power', '力量，能力｜power 是一股能推动事情的劲儿。with power = 带着力量｜the power of words 文字的力量，have the power to do sth 有能力做某事。同一家：powerful 有力的，强大的'),
 }
 
 # 专有名词（只在首次出现处加 tooltip，不进词汇卡）
@@ -149,20 +156,20 @@ PARAS = [
  dict(id='bio1', head='Two Poets · Christina Rossetti', zh="克里斯蒂娜·罗塞蒂（1830—1894）出生在英国，父母是意大利人。她的父亲是诗人，哥哥是诗人兼画家。罗塞蒂的诗以强烈的感情和意象为特点。她做过保姆，照顾孩子，这启发她写下了儿童诗和故事。她最著名的作品是1862年出版的《妖精集市及其他诗》。不幸的是，她长期患病，不得不放弃工作。1894年她在伦敦去世。",
   sents=[("{pn_rossetti:Christina Rossetti} (1830–1894) was born in {pn_england:England} to {italian:Italian} parents.", None),
          ("Her father was a poet and her brother was a poet and painter.", None),
-         ("Rossetti’s poems are {characterised:characterised} by {intense:intense} feelings and images.", None),
-         ("She worked as a {nanny:nanny}, {takingcare:taking care of} children and this inspired her to write children’s poems and stories.", None),
-         ("Her most famous work was {pn_goblin:Goblin Market and Other Poems} which was published in 1862.", None),
-         ("Unfortunately, she suffered from a {longterm:long-term illness} and had to {givingup:give up} her work.", None),
+         ("Rossetti’s poems are {characterised:characterised} by {intense:intense} feelings and {images:images}.", None),
+         ("She worked as a {nanny:nanny}, {takingcare:taking care of} children and this {inspired:inspired} her to write children’s poems and stories.", None),
+         ("Her most famous work was {pn_goblin:Goblin Market and Other Poems} which was {published:published} in 1862.", None),
+         ("{unfortunately:Unfortunately}, she {suffered:suffered} from a {longterm:long-term illness} and had to {givingup:give up} her work.", None),
          ("She died in {pn_london:London} in 1894.", None)]),
 
  dict(id='bio2', head='Two Poets · Georgia Douglas Johnson', zh="乔治亚·道格拉斯·约翰逊（1880—1966）是一位非裔美国诗人、剧作家和记者。她出生在美国乔治亚州的亚特兰大。她的父母有非洲裔、美洲原住民和英国血统。职业生涯早期，她学过音乐，还在一所学校担任副校长。她的第一首诗于1905年发表，1918年，她的作品集《一个女人的心》拥有了广泛的读者。她的许多诗写的是与当时妇女生活有关的问题，包括她们经历的困难和社会对她们的种种限制。她还是争取美国种族平等的直言不讳的倡导者，在许多作品中探讨了这一主题。约翰逊1966年去世，但她的作品至今仍受称赞。",
   sents=[("{pn_johnson:Georgia Douglas Johnson} (1880–1966) was an African-American poet, {playwright:playwright} and {journalist:journalist}.", None),
          ("She was born in {pn_atlanta:Atlanta, Georgia} in the United States.", None),
          ("Her parents had African American, Native American and English {backgrounds:backgrounds}.", None),
-         ("Early in her career, she studied music and worked in a school as an {principal:Assistant Principal}.", None),
+         ("Early in her {career:career}, she studied music and worked in a school as an {principal:Assistant Principal}.", None),
          ("Her first poem was {published:published} in 1905 and in 1918, a {collection:collection} of her works {entitled:entitled} {pn_heart:The Heart of a Woman} reached {wideaudience:a wide audience}.", None),
          ("Many of her poems {dealwith:deal with} {issues:issues} {relatedto:related to} women’s lives at the time, including the difficulties they experienced and the {limitations:limitations} placed on them by {society:society}.", None),
-         ("She was also an {outspoken:outspoken} {advocate:advocate} for {racial:racial equality} in America and explored the {theme:theme} in much of her work.", None),
+         ("She was also an {outspoken:outspoken} {advocate:advocate} for {racial:racial equality} in America and {explored:explored} the {theme:theme} in much of her work.", None),
          ("Johnson died in 1966 but her work remains {celebrated:celebrated} to this day.", None)]),
 
  dict(id='wind-1', poem=True, head='Who Has Seen the Wind?（Christina Rossetti）', zh="谁见过风？我没见过，你也没见过。可当树叶颤抖着挂在枝头，风正从中穿过。",
@@ -193,7 +200,7 @@ PARAS = [
   sents=[("I {battered:battered} the {cordons:cordons} around me", None),
          ("And {cradled:cradled} my wings on the {breeze:breeze},", None),
          ("Then {soared:soared} to the {uttermost:uttermost reaches}", 'soared'),
-         ("With {rapture:rapture}, with power, with {ease:ease}!", None)]),
+         ("With {rapture:rapture}, with {power:power}, with {ease:ease}!", None)]),
 
  dict(id='bio-more', head='More Poems', zh="兰斯顿·休斯（1902—1967），美国诗人、社会活动家、小说家、剧作家和专栏作家。罗伯特·路易斯·斯蒂文森（1850—1894），苏格兰诗人、小说家和旅行作家。",
   sents=[("{pn_hughes:Langston Hughes} (1902–1967), an American poet, {activist:social activist}, {novelist:novelist}, {playwright:playwright} and {columnist:columnist}.", None),

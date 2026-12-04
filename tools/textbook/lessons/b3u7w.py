@@ -37,6 +37,7 @@ T = {
  'appreciate': ("appreciate", "感激，感谢｜I appreciate your help = 谢谢你的帮助，比 thank you 更正式、更诚恳。注意 appreciate 后面接帮助这类东西，不直接接人｜书信结尾常用：I would appreciate it if you could ... 或 I appreciate your help"),
  'lookforward': ("look forward to hearing from you", "期待收到你的回信｜look forward to + 名词或 doing，to 是介词，所以后面是 hearing，不是 hear。hear from you = 收到你的消息｜书信结尾的万能句，高考写信几乎必用。口语里也能说 I look forward to seeing you."),
  'yourfaith': ("Yours faithfully", "此致敬礼（信的结尾）｜正式信的结尾客套话，写在署名上面。你不知道收信人名字（开头写的是 Dear Sir / Madam）时，按英式习惯，结尾配 Yours faithfully｜知道对方名字时开头写 Dear Mr Li，结尾就写 Yours sincerely"),
+ 'types': ("types", "种类，类型｜type 就是「一类」。different types of films = 不同种类的电影｜同义 kind：different kinds of films。type 还能当动词「打字」。作文里 different types of 很常用，可以换掉 different kinds of，别总用同一个说法"),
 }
 PROPER = {'No. 1 Senior Secondary School', 'Liu Ze'}
 
@@ -93,14 +94,14 @@ PARAS = [
  dict(id='p2', head=None, zh="我想问一问你们电影节收什么样的片子。你们接受体育纪录片吗？我目前正在和一位同校朋友一起拍一部体育纪录片。在过去的几个月里，我们一直在采访和拍摄年轻球员，了解他们对篮球的兴趣。你们能告诉我这类片子是否可以接受吗？我想知道您能否也给我更多关于怎样报名参加这次电影节的信息。团体和个人都可以参赛吗？我们能否同时把片子送去参加另一个电影节？另外，您能否告诉我奖项的情况？不同年龄组和不同类型的片子都有奖项吗？",
   sents=[("I {wouldlike:would like to ask about} the films for your festival.", None),
          ("Do you {accept:accept} sport {documentary:documentaries}?", None),
-         ("I am {currently:currently} {workingon:working on} a sport documentary with a school friend.", None),
+         ("I am {currently:currently} {workingon:working on} a sport {documentary:documentary} with a school friend.", None),
          ("{pastfew:For the past few months}, we have been {interviewing:interviewing} and {filming:filming} young players about their {interestin:interest in basketball}.", 'pastfew'),
          ("{tellme:Could you tell me} if this kind of film would be {acceptable:acceptable}?", 'tellme'),
          ("{wonder:I wonder if you could} also give me more information about how to {apply:apply} to {partof:be part of} this festival.", 'wonder'),
          ("Can groups {aswell:as well as} {individuals:individuals} enter?", None),
          ("Can we {enter2:enter our film into} another film festival {atthesametime:at the same time}?", None),
          ("{inaddition:In addition}, would it be {possible:possible} to tell me about the {prizes:prizes}?", None),
-         ("Are there {prizes:prizes} for different {agegroups:age groups} and for different types of films?", None)]),
+         ("Are there {prizes:prizes} for different {agegroups:age groups} and for different {types:types} of films?", None)]),
  dict(id='p3', head=None, zh="感谢您的帮助，期待收到您的回信。",
   sents=[("I {appreciate:appreciate} your help and {lookforward:look forward to hearing from you}.", None)]),
  dict(id='close', head=None, zh="此致敬礼，",

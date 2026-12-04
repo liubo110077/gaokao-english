@@ -69,9 +69,11 @@ T = {
  'hardon': ("hard on us", "对我们很难，让我们吃苦头｜be hard on sb = 对某人苛刻，或给某人带来困难。Protecting the grassland is hard on us = 保护草原对我们人类来说不容易，要付出代价｜My teacher is hard on me. 我的老师对我很严"),
  'fewer': ("fewer", "更少的｜few 是「几乎没有」，fewer 是比较级「更少」，修饰能数的东西：fewer people 更少的人。there will be fewer of us = 我们人会越来越少｜less 修饰不可数：less water。even fewer = 更少得多"),
  'even': ("even fewer", "还要更少｜even 放在比较级前面，加强语气，意思是「更加」：even better 更好，even worse 更糟。there will be even fewer = 人会减少得更多｜别用 very 修饰比较级，用 much、even、a lot"),
+ 'wolves': ('wolves', '狼（两只以上）｜一只叫 wolf，两只以上叫 wolves，像 leaf 变 leaves 那样 f 变 v 再加 es｜the wolves 就是文中被盯上的那群狼｜wolf pack 狼群，wolf cubs 小狼崽，Wolf Totem 里的 Wolf 就是同一个词'),
 }
 
 PROPER = {'Wolf Totem', 'Jean-Jacques Annaud', 'Inner Mongolia'}
+
 
 A = {
  'tooeasy': dict(
@@ -132,7 +134,7 @@ PARAS = [
          ("I just watched the film {wolftotem:Wolf Totem}.", None),
          ("It was {directedby:directed by} a French {director:director} called {annaud:Jean-Jacques Annaud} — I hope I've {spelt:spelt} that right!", None),
          ("It's about a young student who went to {innermongolia:Inner Mongolia} in the 1960s.", None),
-         ("He became interested in wolves.", None),
+         ("He became interested in {wolves:wolves}.", None),
          ("I enjoyed the film and I {wondered:wondered if} other people liked it, too.", None),
          ("Some things I liked were:", None)]),
  dict(id='t1b', head=None, zh="独创性；刺激的场景——尤其是马群被狼群袭击的那一幕；很棒的镜头——内蒙古的草原看起来真美；强烈的环保信息（主角很快就明白，人类要打乱环境的自然平衡是多么容易。）",
@@ -148,12 +150,12 @@ PARAS = [
 
  dict(id='j1', head='Josie55', zh="电影里的特效怎么样？我是说，那些狼都是用电脑特效做出来的吗？",
   sents=[("What were the {specialeffects:special effects} like in the film?", None),
-         ("{imean:I mean}, were the wolves all {created:created} by {cgi:CGI}?", None)]),
+         ("{imean:I mean}, were the {wolves:wolves} all {created:created} by {cgi:CGI}?", None)]),
 
  dict(id='t2', head='TomTom', zh="@Josie55 不，《狼图腾》里没有多少电脑特效——几乎所有的镜头拍的都是真狼！我在杂志上读到，制作公司选阿诺来当导演，是因为他以前和动物合作过很多次。阿诺实际上专门请人训练了小狼崽来拍这部电影。训练它们花了好几年——它们要学会信任人类，不怕摄像机。我很佩服剧组照顾动物的那种方式。对我来说，这进一步突出了这部电影的环保信息。",
-  sents=[("@Josie55 No, there's not a lot of {cgi:CGI} in Wolf Totem — {almostall:almost all of} the {shots:shots} are of real wolves!", None),
+  sents=[("@Josie55 No, there's not a lot of {cgi:CGI} in Wolf Totem — {almostall:almost all of} the {shots:shots} are of real {wolves:wolves}!", None),
          ("I read in a magazine that the {production:production company} chose Annaud to {direct:direct} the film because he had worked with animals many times.", 'magazine'),
-         ("Annaud actually had {cubs:wolf cubs} {specially:specially} trained for the film.", None),
+         ("Annaud {actually:actually} had {cubs:wolf cubs} {specially:specially} trained for the film.", None),
          ("It took several years to train them — they had to learn to {trust:trust} humans and not to be {afraidof:afraid of} cameras.", None),
          ("I {admire:admire} {theway:the way} the film {crew:crew} {goodcare:took such good care of} the animals.", 'way'),
          ("For me, this {further:further} {highlights:highlights} the {environmental:environmental} message of the film.", None)]),
@@ -165,16 +167,16 @@ PARAS = [
  dict(id='t3', head='TomTom', zh="@Josie55 也许我可以举一个电影里的例子来帮助解释……有一次，一些贪心的人从狼群那里偷走了大量的肉。这让狼群没有东西可吃，于是它们开始攻击农民的牲畜。结果，人们决定杀掉狼，却无视了一个警告：狼保护着草原，使野兔、老鼠和其他动物不会大批入侵。狼的消失给草原带来了灾难，也不可避免地对农民产生了负面影响。",
   sents=[("@Josie55 Maybe I can give you an example from the film to help explain ...", None),
          ("{atonepoint:At one point}, some {greedy:greedy} people {steal:steal} a lot of meat from the {wolfpack:wolf pack}.", None),
-         ("That {leaves:leaves the wolves with nothing to eat} so they start attacking the farmers' animals.", None),
-         ("{asaresult:As a result}, {decisionmade:a decision is made to kill} the wolves, {ignoring:ignoring} the {warning:warning} that wolves {protectfrom:protect the grassland from} the {invasion:invasion} of {hares:hares}, rats and other animals.", 'decision'),
-         ("The {disappearance:disappearance} of the wolves brings {disaster:disaster} to the grassland and has {inevitable:inevitable} {negative:negative} {effectson:effects on} the farmers.", None)]),
+         ("That {leaves:leaves the wolves with nothing to eat} so they start {attacked:attacking} the farmers' animals.", None),
+         ("{asaresult:As a result}, {decisionmade:a decision is made to kill} the {wolves:wolves}, {ignoring:ignoring} the {warning:warning} that {wolves:wolves} {protectfrom:protect the grassland from} the {invasion:invasion} of {hares:hares}, rats and other animals.", 'decision'),
+         ("The {disappearance:disappearance} of the {wolves:wolves} brings {disaster:disaster} to the {grasslands:grassland} and has {inevitable:inevitable} {negative:negative} {effectson:effects on} the farmers.", None)]),
  dict(id='t3b', head=None, zh="如果当初人们没有拿走那些肉，狼就不会去招惹农民的羊了。这说明，人类一个小小的举动，就可能给许多其他物种造成重大问题。",
-  sents=[("If people {hadnt:hadn't taken the meat}, the wolves would have {leavealone:left the farmers' sheep alone}.", 'ifhadnt'),
+  sents=[("If people {hadnt:hadn't taken the meat}, the {wolves:wolves} would have {leavealone:left the farmers' sheep alone}.", 'ifhadnt'),
          ("This shows how one small human {action:action} can cause {major:major} problems for many other {species:species}.", None)]),
 
  dict(id='r2', head='Rubicon', zh="是的，这本书和这部电影都清楚地表明，保护环境对人类有多重要。这里有一句书里很贴切的话：“保护草原对我们来说很不容易。如果我们不杀狼，我们人会变少。但如果我们杀了太多的狼，人会变得更少。”",
   sents=[("Yes, the book and the film really show how important it is for humans to protect the environment.", None),
-         ("Here's a {relevant:relevant} {quote:quote} from the book, “Protecting the grassland is {hardon:hard on us}. If we don't kill wolves, there'll be {fewer:fewer} of us. But if we kill too many of them, there'll be {even:even fewer}.”", None)]),
+         ("Here's a {relevant:relevant} {quote:quote} from the book, “Protecting the {grasslands:grassland} is {hardon:hard on us}. If we don't kill {wolves:wolves}, there'll be {fewer:fewer} of us. But if we kill too many of them, there'll be {even:even fewer}.”", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：网络留言体怎么读'

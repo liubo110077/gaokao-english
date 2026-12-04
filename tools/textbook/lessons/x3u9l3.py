@@ -3,6 +3,11 @@
 META = dict(desc='什么叫「流行病」？从罗马帝国的瘟疫、黑死病，到西班牙流感、SARS 和埃博拉，看人类怎样一次次面对大疫')
 
 T = {
+ 'diseases': ('diseases', '疾病｜disease 是「病」，比 illness 更正式，常指有名字、能说出原因的病，比如心脏病、流感。diseases 是好几种病｜a rare disease 罕见的病，prevent diseases 预防疾病。高考健康话题高频词'),
+ 'recent': ('recent', '最近的，近来的｜recent 就是「离现在不远的」。in recent years = 近几年，recent news = 最近的新闻｜同一家：recent → recently（副词，最近）。作文开头 In recent years, ... 很好用，高考高频'),
+ 'major': ('major', '主要的，重大的｜major 和 big 有点像，但更正式，说的是「分量重、影响大」。a major loss of life = 重大的生命损失｜a major problem 重大问题，a major city 大城市。反义词 minor（次要的，认识就好）。作文好用'),
+ 'actual': ('actual', '实际的，真实的｜actual 是「摆在眼前、真正的」。the actual number = 真实的数字，和官方记录的数字对比｜in actual fact 事实上。同一家：actual → actually（其实，事实上）。高考阅读里常表示「和想的不一样」'),
+ 'faced': ('faced', '面对过（face 的过去式）｜face 你认识，是「脸」，脸朝着一件事 = 面对。the epidemics the world has faced = 世界面对过的疫情｜face a problem 面对问题，be faced with 面临……。作文好用：face difficulties'),
  'epidemic': ("epidemic", "流行病，疫情大暴发｜一种病在短时间里传给很多人，就是 epidemic。第一句就是它的定义：An epidemic is the name given to ...｜同一家：epidemic（一个地区的大流行）→ pandemic（pan- = 全部，全球大流行，如新冠）。作文里写疫情会用到"),
  'epidemics': ("epidemics", "流行病（复数）｜epidemic 的复数，是一次次疫情。这篇文章讲的就是历史上几次有名的疫情｜同一家：epidemic → epidemics；更大范围的叫 pandemic（全球大流行）"),
  'infectious': ("infectious", "会传染的，传染性强的｜infect 是「传染」，infection 是「感染」，infectious 是「能传染的」。an infectious disease = 会传染的病｜同一家：infect → infection → infectious → infected（被感染的）。高考健康话题高频词"),
@@ -22,7 +27,7 @@ T = {
  'baseline': ("baseline", "基准线，基准数｜base 是「底部、基础」，line 是线。baseline = 打底的那条线：死多少人才算 epidemic，这个数字对每种病不一样。罕见病基准线低，常见病基准线高｜超纲词，靠后面 low baseline / higher baseline 的对照就能猜出来"),
  'cases': ("cases", "病例，案例｜case 是「一例」，a case of the flu = 一例流感。just a few cases = 才几个病例｜in case 以防万一，in this case 在这种情况下，case 还有「案件」的意思：a court case"),
  'asopposed': ("as opposed to", "与……相对，而不是……｜oppose 反对，opposite 相反的。as opposed to = 和……形成对照。A as opposed to B = 是 A，而不是 B｜在这里：罕见病（基准线低）和常见病（基准线高）放在一起对比"),
- 'flu': ("flu", "流感｜flu 是 influenza 的缩写，我们说的「流行性感冒」。the flu 流感，catch the flu 得了流感｜bird flu 禽流感，Spanish Flu 西班牙流感，都是这一家"),
+ 'flu': ("flu", "流感｜flu 就是我们说的「流感」，是「流行性感冒」的简称。the flu 流感，catch the flu 得了流感｜bird flu 禽流感，Spanish Flu 西班牙流感，都是这一家"),
  'widespread': ("widespread", "普遍的，广泛的｜wide 宽 + spread 传播，widespread = 传得很宽很广的。a widespread virus = 到处都有的病毒｜widespread concern 普遍关注，the most widespread outbreak 范围最广的一次大暴发"),
  'affects': ("affects", "影响，感染｜affect 是「对……产生影响」，在这里指感冒这种病会落到很多人身上。affect millions of people = 影响数百万人｜注意：affect 是动词，effect 是名词（效果），高考常考区分"),
  'deserve': ("deserve", "值得，应得｜deserve 是「应该得到」。deserve the classification of an epidemic = 配得上「流行病」这个称呼｜deserve a rest 应该休息一下，You deserve it! 你值得拥有。作文好用"),
@@ -166,11 +171,11 @@ PARAS = [
  dict(id='p2', head=None, zh="每一种疾病，只有在由它造成的死亡达到一定数量之后，才能被正式认定为 epidemic。不同的疾病，这个死亡人数是不一样的。所以，一种非常罕见的疾病，基准线很低，在一个地方只要出现几个病例，就会被认定为 epidemic；而像流感这样更常见的疾病，基准线就高得多。普通感冒是一种传播很广的病毒，影响着数以百万计的人，但它并不被看作严重到足以被称为 epidemic 的病症。",
   sents=[("Each disease can only {officially:officially} be {classified:classified} as an {epidemic:epidemic} once {certainnumber:a certain number of} deaths have {occurred:occurred} from the disease.", None),
          ("The number of deaths is different for every disease.", None),
-         ("So a very {rare:rare} disease will have a low {baseline:baseline} and just a few {cases:cases} of it in one place will be {classified:classified} as an {epidemic:epidemic}; {asopposed:as opposed to} more common diseases, such as the {flu:flu}, that have a higher {baseline:baseline}.", 'baseline'),
+         ("So a very {rare:rare} disease will have a low {baseline:baseline} and just a few {cases:cases} of it in one place will be {classified:classified} as an {epidemic:epidemic}; {asopposed:as opposed to} more common {diseases:diseases}, such as the {flu:flu}, that have a higher {baseline:baseline}.", 'baseline'),
          ("The common cold is a {widespread:widespread} {virus:virus} that {affects:affects} millions of people, but it is not seen as being a serious enough condition to {deserve:deserve} the {classification:classification} of an {epidemic:epidemic}.", None)]),
 
  dict(id='p3', head=None, zh="近来新闻报道把禽流感与过去的致命疫情作了类比。吉姆·史密斯回顾了疫情那段有时令人沮丧的历史，想从中找到线索：我们怎样才能创造一个没有疫情的、更美好的未来。",
-  sents=[("With recent {pressreports:press reports} {parallels:drawing parallels} between {birdflu:bird flu} and {killer:killer} {epidemics:epidemics} of the past, {jimsmith:Jim Smith} looks at the sometimes {depressing:depressing} history of {epidemics:epidemics} for {clues:clues} about how we can create a more {positive:positive} future without {epidemics:epidemics}.", 'jim')]),
+  sents=[("With {recent:recent} {pressreports:press reports} {parallels:drawing parallels} between {birdflu:bird flu} and {killer:killer} {epidemics:epidemics} of the past, {jimsmith:Jim Smith} looks at the sometimes {depressing:depressing} history of {epidemics:epidemics} for {clues:clues} about how we can create a more {positive:positive} future without {epidemics:epidemics}.", 'jim')]),
 
  dict(id='p4', head=None, zh="自 1997 年禽流感首次出现以来，已经夺走了一百多人的生命。许多人担心它可能成为下一次全球性的疫情，尤其是因为那些详细研究过 1918 年西班牙流感死者尸体组织样本的科学家，已经证明禽流感是那种病毒的现代变种。",
   sents=[("Since {birdflu:bird flu} first appeared in 1997, it has taken more than a hundred lives.", None),
@@ -198,12 +203,12 @@ PARAS = [
          ("Since the end of the SARS {epidemic:epidemic}, scientists have been doing {trials:trials} on {treatment:treatments} to {prevent:prevent} any future {outbreak:outbreaks}.", None)]),
 
  dict(id='p8', head=None, zh="然后，从 2013 年到 2016 年，西非发生了范围最广的一次埃博拉病毒病（EVD）疫情，在西非多个国家造成了重大的生命损失。官方记录的死亡人数是 11,310 人，但实际死亡人数可能高得多。这种病毒传染性极强，在一些地区存活率低至 30%，这说明很少有人能挺过来。",
-  sents=[("Then, from 2013 to 2016, there was the most {widespread:widespread} {outbreak:outbreak} of {ebola:the Ebola Virus Disease} (EVD) in {westafrica:West Africa}, which {resultedin:resulted in} a major {lossoflife:loss of life} in a number of west African countries.", None),
-         ("11,310 deaths were {officially:officially} {recorded:recorded}, but the actual number of deaths is probably much higher.", None),
+  sents=[("Then, from 2013 to 2016, there was the most {widespread:widespread} {outbreak:outbreak} of {ebola:the Ebola Virus Disease} (EVD) in {westafrica:West Africa}, which {resultedin:resulted in} a {major:major} {lossoflife:loss of life} in a number of west African countries.", None),
+         ("11,310 deaths were {officially:officially} {recorded:recorded}, but the {actual:actual} number of deaths is probably much higher.", None),
          ("The {virus:virus} was {extremely:extremely} {infectious:infectious} and the {survival:survival rate} was {asaslow:as low as} 30% in some areas, {indicating:indicating} that very few people {getover:got over} it.", None)]),
 
  dict(id='p9', head=None, zh="尽管近年来世界面临过各种疫情（也许正是因为这些疫情），各国政府都强调：希望对疫情开展全面、系统的医学研究，以便查明病因，并尽快找到治疗办法。各国需要为此携手合作，因为世界各国之间的团结协作可以拯救生命。",
-  sents=[("{despite:Despite}, or perhaps because of, the {epidemics:epidemics} the world has faced in recent years, governments worldwide have {underlined:underlined} the fact that they want {thorough:thorough} and {systematic:systematic} {medical:medical} research on {epidemics:epidemics} to {getat:get at} the causes and {comeupwith:come up with} {cures:cures} as soon as possible.", None),
+  sents=[("{despite:Despite}, or perhaps because of, the {epidemics:epidemics} the world has {faced:faced} in {recent:recent} years, governments worldwide have {underlined:underlined} the fact that they want {thorough:thorough} and {systematic:systematic} {medical:medical} research on {epidemics:epidemics} to {getat:get at} the causes and {comeupwith:come up with} {cures:cures} as soon as possible.", None),
          ("Countries will need to work together to do this because {teamwork:teamwork} among {nations:nations} {acrossglobe:across the globe} can save lives.", None)]),
 ]
 

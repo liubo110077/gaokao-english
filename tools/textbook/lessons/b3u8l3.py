@@ -70,6 +70,7 @@ T = {
  'fortunately': ("Fortunately", "幸运的是，幸好｜fortune 是好运，fortunate 是幸运的，加 -ly 变副词 fortunately。放句首说「好在……」｜同一家：fortune → fortunate → fortunately；反义 unfortunately（un- 是「不」，不幸的是）。作文写转折很好用"),
  'solve': ("solving", "解决｜solve a problem 解决问题。solving those problems = 解决那些问题｜名词 solution 解决办法（solve → solution）。高考作文高频：find a solution to ...，solve the problem"),
  'amsterdam': ("Amsterdam", "阿姆斯特丹｜荷兰的首都和最大城市，在欧洲西北部"),
+ 'bicycles': ("bicycles", "自行车（复数）｜bike 你认识，bicycle 是它的完整说法：bi- 是「二」，cycle 是轮子，bicycle = 两个轮子的车。bicycles = 好几辆自行车｜同一家：cycle → cyclist → bicycle。bike 是口语短称，作文里两个都能用"),
 }
 
 PROPER = {'Amsterdam'}
@@ -140,16 +141,16 @@ PARAS = [
          ("The idea began about 50 years ago, and was first known as “white bikes”.", None),
          ("{amsterdam:Amsterdam} is a good city for {cycling:cycling} because it’s {flat:flat} and {therefore:therefore} {convenient:convenient} for bikes.", None),
          ("There are also {plenty:plenty of} places for bicycle {park:parking} and most streets in the {centre:city centre} have a {path:bicycle path}.", None),
-         ("Because of its {convenience:convenience} for bicycles, {amsterdam:Amsterdam} has become very {popular:popular with} {cyclist:cyclists} — an {amazing:amazing} 38% of all {trip:trips} are made by bike.", None),
+         ("Because of its {convenience:convenience} for {bicycles:bicycles}, {amsterdam:Amsterdam} has become very {popular:popular with} {cyclist:cyclists} — an {amazing:amazing} 38% of all {trip:trips} are made by bike.", None),
          ("Some people even call {amsterdam:Amsterdam} “the City of Bicycles”.", None)]),
 
  dict(id='p2', head=None,
   zh="“白色自行车”的想法是从哪儿来的？20 世纪 60 年代，一群骑行爱好者想出了一个主意。他们相信，如果市中心不让汽车进入、只允许自行车通行，对每个人都更好。他们满怀希望，认为这会有助于节约能源、减少污染，并提供免费的公共交通。这群人把数百辆自行车漆成白色，放在阿姆斯特丹周围的许多地方供人们使用。任何人都可以拿走它们，用于短途出行。人们会把车留在骑行结束的地方，这样别人就可以接着拿去用。然而不久之后，问题出现了，“白色自行车”全部消失了——小偷在几周之内就把它们全偷光了！",
   sents=[("Where did the idea of “white bikes” come from?", None),
          ("In the 1960s, a group of {cycling:cycling} {fan:fans} {comeup:came up with} an idea.", None),
-         ("They believed that it would be better for everybody if cars weren’t {allowed:allowed} in the {centre:city centre} and only bicycles were.", 's9'),
+         ("They believed that it would be better for everybody if cars weren’t {allowed:allowed} in the {centre:city centre} and only {bicycles:bicycles} were.", 's9'),
          ("They were {hopeful:hopeful} that this would help to {saveenergy:save energy}, {reduce:reduce} {pollution:pollution} and {provide:provide} free {transport:public transport}.", None),
-         ("The group {painted:painted} {hundreds:hundreds of} bicycles white and {placed:placed} them in many {area:areas} around {amsterdam:Amsterdam} for people to use.", None),
+         ("The group {painted:painted} {hundreds:hundreds of} {bicycles:bicycles} white and {placed:placed} them in many {area:areas} around {amsterdam:Amsterdam} for people to use.", None),
          ("Anyone was {allowed:allowed} to take them and use them for short {journey:journeys}.", None),
          ("People would leave the bike in the place where they finished their {journey:journey}, {sothat:so that} someone else could then take it and use it from there.", 's13'),
          ("{soonafter:Soon after}, {however:however}, problems {cameup:came up} and the “white bikes” all {disappear:disappeared} — {thief:thieves} {stole:stole} them all {matter:in a matter of weeks}!", None)]),

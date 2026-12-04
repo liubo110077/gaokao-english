@@ -95,7 +95,7 @@ PARAS = [
   sents=[("The most fun you'll have on a bike!", None),
          ("{spin:Spin} classes are a {safe:safe} and {effective:effective} way to {workout:work out} — it {matter:doesn't matter} how much you {weigh:weigh}, how old you are, or how {fit:fit} you are.", 'matter'),
          ("You decide how hard you want to work!", None),
-         ("Every spin class is a great {cardio:cardio} workout — it {burn:burns} {fat:fat} fast!", None),
+         ("Every spin class is a great {cardio:cardio} {workout:workout} — it {burn:burns} {fat:fat} fast!", None),
          ("It's great for {beginners:beginners} or people {recovering:recovering from} an {injury:injury} because of its {impact:low impact} — that means it won't {hurt:hurt} your {joints:joints}.", 'injury'),
          ("{jenny:Jenny} is a {certified:certified} spin {instructor:instructor} who'll {inspire:inspire} you to {best:do your best} in every class.", None)]),
 ]

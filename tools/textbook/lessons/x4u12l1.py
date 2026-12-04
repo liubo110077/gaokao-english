@@ -4,6 +4,10 @@
 META = dict(desc='回望 20 世纪：爱因斯坦、弗莱明、第一台电脑和互联网，几项改变世界的科学突破')
 
 T = {
+ 'mobile': ("mobile", "移动的，手机｜mobile = 能动、能带着走的。mobile phone 手机 = 能带着走的电话｜英国人常说 mobile phone，美国人常说 cell phone。mobile 单独说也可以指手机：a mobile。作文里写 mobile phones 很准确"),
+ 'oneyearold': ("one-year-old", "一岁的｜one 一 + year 年 + old 老，连起来就是「一岁大的」。a one-year-old baby 一个一岁的宝宝｜这种「数字-单位-old」放在名词前面，year 不加 s：a ten-year-old boy 一个十岁的男孩。作文写人物年龄很好用"),
+ 'length': ("length", "长度｜long 你认识，加 -th 变成「有多长」这个量，length 就是长度。the length of the river 这条河的长度｜同一家：long 长 → length 长度，wide 宽 → width 宽度，high 高 → height 高度。课文里 time、mass、length 并排，是物理里的几个量"),
+ 'kilograms': ("kilograms", "千克，公斤｜kilo- 是「一千」，gram 是「克」，kilogram = 一千克，也就是 1 公斤，常缩写成 kg｜30,000 kilograms 约等于 30 吨，大概是好几头大象的重量。说体重也用它：weigh 60 kilograms 重 60 公斤"),
  'single': ("single", "唯一的，单独的一个｜single 你见过：single room 单人间。the single most important = 唯一最重要的那一个，把「最」说得更狠｜高考常考：not a single = 一个都没有（not a single word 一个字都没有）"),
  'discover': ("discovery", "发现｜discover 是动词「发现」：dis-（去掉）+ cover（盖子）= 把盖子拿掉，藏着的东西就露出来了。discovery 是名词（discoveries 是复数），discovering 是动词加 -ing｜同一家：cover 盖住 → discover 发现 → discovery 发现（名词）。高考话题常见：make a discovery 有所发现"),
  'century': ("century", "世纪，一百年｜the 20th century = 20 世纪（1901–2000）。century 里的 cent- 是「一百」，和 percent（百分之）是同一个来源｜in the 21st century 在 21 世纪，作文常用"),
@@ -88,7 +92,7 @@ T = {
  'effort': ("effort", "努力，力气｜make an effort 努力一下，in a joint effort 共同努力。effort 说的是花力气去做，不说结果｜make every effort to do sth 竭尽全力做某事（作文好用）"),
  'although': ("Although", "虽然，尽管｜Although they only finished after the war = 虽然他们战后才做完。注意：中文说「虽然……但是……」，英文用了 although 就不再用 but｜although 后面的话是让步，重点在逗号后面（it did not matter）"),
  'matter_v': ("matter", "要紧，有关系｜it did not matter = 这没关系，不要紧。matter 作动词常用在否定里：It doesn't matter. 没关系。What's the matter? 怎么了？｜no matter what/how... 不管什么……（高考常考）"),
- 'huge': ("huge", "巨大的｜huge = very big，比 big 更大。a huge machine 一台巨大的机器，a huge network 一张巨大的网络｜近义：enormous，giant。作文里把 very big 换成 huge 就升级了"),
+ 'huge': ("huge", "巨大的｜huge = very big，比 big 更大。a huge machine 一台巨大的机器，a huge network 一张巨大的网络｜近义：enormous（巨大的），giant（巨人般的）。作文里把 very big 换成 huge 就升级了"),
  'measured': ("measured", "长（宽、高）……，测量｜measure 平时是「量一量」。这里是说「这台机器量起来有……」：It measured 100 feet long = 它有 100 英尺长｜measure 还可以是「措施」：take measures 采取措施（高考常考，作文好用）"),
  'feet': ("feet", "英尺（长度单位）｜一英尺约 30 厘米，100 feet 大约 30 米，所以这台机器像一间大教室那么长。feet 是 foot（脚）的复数，因为英尺最早就是照脚长定的｜foot 单数，feet 复数"),
  'weighed': ("weighed", "重……，称重｜weigh 是「称重量」，名词是 weight 重量。it weighed over 30,000 kilograms = 它的重量超过三万公斤，相当于几头大象｜同一家：weigh → weight。lose weight 减肥，gain weight 增重"),
@@ -202,7 +206,7 @@ PARAS = [
          ("In just 100 years, the world has changed {completely:completely}.", None),
          ("{amazing:Amazing} {discover:discoveries} were made in {medicine:medicine}, {communications:communications} and {transport:transport}, {notmention:not to mention} our {knowledge:knowledge} of the world and {space:space}.", None),
          ("{medical:Medical} {advances:advances} {ranged:ranged from} {discover:discovering} the {causes:causes} of {disease:diseases} under {microscopes:microscopes} to {staging:staging} {operations:operations} to {replace:replace} {disease:diseased} {organs:organs} with {donated:donated} ones.", 'medical'),
-         ("{communications:Communications} changed with the {introduction:introduction} of mobile phones, and the way we {correspond:correspond} went from writing letters to emailing and sending {instant:instant} messages.", None),
+         ("{communications:Communications} changed with the {introduction:introduction} of {mobile:mobile} phones, and the way we {correspond:correspond} went from writing letters to emailing and sending {instant:instant} messages.", None),
          ("We started flying around the world, {launching:launching} {satellites:satellites} into {orbit:orbit} and, {sametime:at the same time}, scientists {figuredout:figured out} how to {split:split} the {atom:atom}, {previously:previously} thought to be the smallest {particle:particle} of {matter_n:matter} in the {universe:universe}.", 'atom')]),
 
  dict(id='p2', head=None, zh="虽然不可能选出最重要的那一项发现，但可以挑出 20 世纪的几位先驱。下面就是其中几位。",
@@ -211,19 +215,19 @@ PARAS = [
 
  dict(id='einstein', head=None, zh="20 世纪最杰出的科学家之一是阿尔伯特·爱因斯坦。1905 年夏天，这位直言不讳的年轻人正抱着一岁的孩子轻轻摇晃，忽然灵感闪现。随后，“E=mc²”诞生了。它说明了一小块物质如何能产生难以置信的巨大能量。接着爱因斯坦在他的“相对论”中指出：就连时间、质量或长度都不是固定不变的——它们会随着我们的感受而变化。",
   sents=[("One of the 20th {century:century}'s {premier:premier} scientists was {einstein:Albert Einstein}.", None),
-         ("In the summer of 1905, this {outspoken:outspoken} young man was {rocking:rocking} his one-year-old baby when he was suddenly {inspired:inspired}.", None),
+         ("In the summer of 1905, this {outspoken:outspoken} young man was {rocking:rocking} his {oneyearold:one-year-old} baby when he was suddenly {inspired:inspired}.", None),
          ("{subsequently:Subsequently}, “{emc:E=mc²}” was born.", None),
          ("It showed how a small piece of {mass:mass} could {produce:produce} an {unbelievable:unbelievable} amount of {energy:energy}.", None),
-         ("Einstein then showed in his “{relativity:theory of relativity}” that not even time, {mass:mass} or length are {constant:constant} — they change {accordingto:according to} our experience of them.", None)]),
+         ("Einstein then showed in his “{relativity:theory of relativity}” that not even time, {mass:mass} or {length:length} are {constant:constant} — they change {accordingto:according to} our experience of them.", None)]),
 
  dict(id='fleming', head=None, zh="1928 年，生物学家亚历山大·弗莱明又做出了另一项重要发现。度假之前，弗莱明在实验室里留下了一碟细菌。回来以后，他注意到有些奇怪的现象。他又仔细查看了一遍，发现培养皿里有一团蓝色的霉，霉的周围，细菌都被消灭了。这团蓝霉其实就是青霉素的天然形态，弗莱明意识到它可以用来杀死细菌。几年后，青霉素开始被大批量生产，并且帮助挽救了千百万人的生命。对于自己发现带来的惊人成果，弗莱明依然很谦虚。“青霉素是大自然造出来的，”他说，“我只是发现了它。”",
   sents=[("In 1928, another important {finding:finding} was made by {biologist:biologist} {fleming:Alexander Fleming}.", None),
          ("Before he went on {holiday:holiday}, Fleming left a dish of {bacteria:bacteria} in his {laboratory:laboratory}.", None),
          ("When he came back, he {noticed:noticed} something {strange:strange}.", None),
-         ("He {doublechecked:double-checked} and saw a blue {mould:mould} in the dish {aroundwhich:around which} the bacteria had been {destroyed:destroyed}.", 'dish'),
+         ("He {doublechecked:double-checked} and saw a blue {mould:mould} in the dish {aroundwhich:around which} the {bacteria:bacteria} had been {destroyed:destroyed}.", 'dish'),
          ("This blue {mould:mould} was {infact:in fact} the {natural:natural} form of {penicillin:penicillin}, which Fleming {perceived:perceived} could be used to kill {bacteria:bacteria}.", None),
          ("A few years later, {penicillin:penicillin} was being {massproduced:mass-produced} and helping to {save:save} the lives of {millions:millions}.", None),
-         ("Fleming {remained:remained} {humble:humble} about the amazing {outcome:outcome} of his {discover:discovery}.", None),
+         ("Fleming {remained:remained} {humble:humble} about the {amazing:amazing} {outcome:outcome} of his {discover:discovery}.", None),
          ("“Nature made {penicillin:penicillin},” he said, “I just found it.”", None)]),
 
  dict(id='computer', head=None, zh="第二次世界大战期间，弗莱明的发现刚开始用来治病，而美国海军正在想办法提高导弹的准确度。海军找到了工程师埃克特和物理学家莫奇利，请他们共同努力，解决这个问题，造出一台机器来干这件事。虽然他们直到战后的 1946 年才完成，但这并不要紧。这台庞然大物就是世界上第一台电脑，但它和我们今天的电脑完全不一样。它长 100 多英尺，高 10 多英尺，重 3 万多公斤。它有 18,000 根真空管、成千上万条电路和 6,000 个开关，用电量大得惊人，一开机，当地小镇的灯就全灭了！",
@@ -231,7 +235,7 @@ PARAS = [
          ("The {navy:navy} turned to {eckert:Eckert}, an {engineer:engineer}, and {mauchly:Mauchly}, a {physicist:physicist}, to {dealwith:deal with} the problem and {produce:produce} a machine to do the job in a {joint:joint} {effort:effort}.", None),
          ("{although:Although} they only finished after the war in 1946, it did not {matter_v:matter}.", None),
          ("This {huge:huge} machine was the world's first computer, but it was nothing like our computers today.", None),
-         ("It {measured:measured} 100 {feet:feet} long by over 10 {feet:feet} high and {weighed:weighed} over 30,000 kilograms.", None),
+         ("It {measured:measured} 100 {feet:feet} long by over 10 {feet:feet} high and {weighed:weighed} over 30,000 {kilograms:kilograms}.", None),
          ("With 18,000 {tubes:tubes}, thousands of {circuits:circuits} and 6,000 {switches:switches}, it used so much {energy:energy} that when it was turned on, the lights in the {local:local} town {wentout:went out}!", 'energy')]),
 
  dict(id='internet', head=None, zh="随着电脑的发展，人们希望能更高效地把更多事情办成。冷战期间，两位美国科学家提出了建立一个由电脑组成的“庞大网络”。电脑之间可以互相交流，政府领导人就能彼此沟通。到 20 世纪 60 年代末，一些小型网络建立起来了，但只有少数电脑能连上它们。1990 年，蒂姆·伯纳斯-李发明了万维网，使全世界的电脑可以互相通信。如今，对大多数人来说，没有互联网的生活简直无法想象。",

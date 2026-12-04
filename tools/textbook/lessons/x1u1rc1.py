@@ -3,7 +3,9 @@
 META = dict(desc='什么是同伴压力、它怎样影响青少年、会不会引出欺凌，以及怎样抵挡它')
 
 T = {
- 'peer': ("peer", "同龄人，同伴｜和你年纪差不多、地位差不多的人，比如同班同学、同龄朋友，就是你的 peer。peer group = 同龄人的圈子｜注意：读音像 pier，不是 pea-r。课本在页面下方的注释里单独解释了它"),
+ 'teenager': ("teenager", "青少年｜thirteen、nineteen 里都带 teen，十三到十九岁这个阶段就叫 teens，teenager = 十几岁的人，就是你这个年纪。teens 是复数口语说法，意思一样｜同一家：teen → teens → teenager。高考阅读和作文很常见：teenagers problems 青少年的烦恼"),
+ 'unlikely': ("unlikely", "不太可能的｜likely 是「有可能的」，un- 是「不」，unlikely = 不太可能。be unlikely to do sth = 不太会做某事。the group is unlikely to defend = 大家不太可能出面保护｜同一家：like → likely → unlikely。It is unlikely that ... 不大可能……"),
+ 'peer': ("peer", "同龄人，同伴｜和你年纪差不多、地位差不多的人，比如同班同学、同龄朋友，就是你的 peer。peer group = 同龄人的圈子｜注意读音：像「皮耳」。课本在页面下方的注释里单独解释了它"),
  'pressure': ("pressure", "压力｜pressure 是「压」，像有人在你背后推着你走。peer pressure = 来自同龄人的压力，别人都这么做，你就不好意思不跟着｜under pressure 在压力下，put pressure on sb 给某人施压。高考话题常见"),
  'belong': ("belong to", "属于｜belong to + 团体 = 是这个团体里的一员。feel like we belong to our community = 觉得自己是这个圈子里的人，有归属感｜This book belongs to me. 这本书是我的。名词 belongings 是「属于你的东西」（随身物品）"),
  'community': ("community", "群体，社区｜common（共同的）→ community = 有共同点、生活在一起的一群人。可以是小区，也可以是班级、学校这样的圈子｜the school community 学校这个大家庭，the local community 当地社区。高考话题常见"),
@@ -141,21 +143,21 @@ PARAS = [
  dict(id='p2', head=None, zh="同伴压力会怎样影响人？它能影响人们怎么穿衣、怎么说话、听什么音乐、持什么态度和怎样行事。青少年想被喜欢、想合群、想被接纳，这意味着同伴压力可能很强大，很难抵挡。自信心低、对自己没把握的人，更可能通过顺从有风险的提议，或选择“错误”的道路，来寻求同龄人的认可。在一项研究中，一名学生明明知道一道题的正确答案，却给出了错误答案，因为班里其他人都答错了，而他不想与众不同。",
   sents=[("How does {peer:peer} {pressure:pressure} {affect:affect} people?", None),
          ("{peer:Peer} {pressure:pressure} can {influence:influence} how people {dress:dress}, how they talk, what music they listen to, what {attitudes:attitudes} they {adopt:adopt} and how they {behave:behave}.", None),
-         ("Teenagers want to be liked, to {fitin:fit in} and to be {accepted:accepted}, which means {peer:peer} {pressure:pressure} can be {powerful:powerful} and hard to {resist:resist}.", None),
+         ("{teenager:Teenagers} want to be liked, to {fitin:fit in} and to be {accepted:accepted}, which means {peer:peer} {pressure:pressure} can be {powerful:powerful} and hard to {resist:resist}.", None),
          ("People who are low in {confidence:confidence} and {unsure:unsure of themselves} may be {likely:more likely to} {seek:seek} their {peer:peers}’ {approval:approval} by {goalong:going along with} {risky:risky} suggestions or choosing the “wrong” {path:path}.", 'lowconf'),
          ("In one {study:study}, a student who knew the {correct:correct} answer to a question {actually:actually} gave the {wrong:wrong} answer because all the others in the class gave the {wrong:wrong} answer and he didn’t want to be different.", 'study')]),
 
  dict(id='p3', head=None, zh="同伴压力会导致欺凌吗？同伴压力在欺凌中肯定起着作用。如果一个青少年被大多数同龄人看作软弱或与众不同，他就可能成为欺凌者的目标。欺凌者专挑好欺负的对象下手——那些在同龄人圈子之外、圈子里的人又不太可能出面保护的人。不幸的是，有些欺凌者很受欢迎，甚至可能是同龄人圈子的带头人，这意味着其他人更不敢质疑他们的行为。",
   sents=[("Can {peer:peer} {pressure:pressure} {leadto:lead to} {bullying:bullying}?", None),
          ("{peer:Peer} {pressure:pressure} {definitely:definitely} {playarole:plays a role in} {bullying:bullying}.", None),
-         ("If a teenager is seen as {weak:weak} or different by the {majority:majority of} their {peer:peers}, they can become a {target:target} for {bullies:bullies}.", None),
-         ("{bullies:Bullies} {pick:pick} easy {target:targets} — people who are {outside:outside the peer group} and whom the group is unlikely to {defend:defend}.", 'bullies'),
+         ("If a {teenager:teenager} is seen as {weak:weak} or different by the {majority:majority of} their {peer:peers}, they can become a {target:target} for {bullies:bullies}.", None),
+         ("{bullies:Bullies} {pick:pick} easy {target:targets} — people who are {outside:outside the peer group} and whom the group is {unlikely:unlikely} to {defend:defend}.", 'bullies'),
          ("{unfortunately:Unfortunately}, some {bullies:bullies} are {popular:popular} and may even {lead:lead} the {peer:peer} group, which means others are less {likely:likely} to {challenge:challenge} their {behaviour:behaviour}.", None)]),
 
  dict(id='p4', head=None, zh="学生可以怎样避免同伴压力？最重要的是增强自信，这样对同伴群体说“不”就更容易。学生可以通过明智地选择朋友来做到这一点：让自己身边有积极的榜样是个好主意——这些人不取笑他们，而是接纳他们，而且自己也很自信。年轻人想一想自己行为的后果也很重要。如果他们屈服于同伴压力（也许还做了心里知道不对的事），结果会怎样？如果他们停下来想一想后果，也许就会作出不同的决定。",
   sents=[("What can students do to {avoid:avoid} {peer:peer} {pressure:pressure}?", None),
          ("The most important thing is to {buildup:build up} {selfconfidence:self-confidence}, {sothat:so that} it is easier to say “no” to the {peer:peer} group.", None),
-         ("Students can do this by choosing their friends {wisely:wisely}: It’s a good idea for teens to {surround:surround} themselves with {positive:positive} {rolemodels:role models} — people who don’t {makefun:make fun of} them, but {accepted:accept} them and are {confident:confident} themselves.", None),
+         ("Students can do this by choosing their friends {wisely:wisely}: It’s a good idea for {teenager:teens} to {surround:surround} themselves with {positive:positive} {rolemodels:role models} — people who don’t {makefun:make fun of} them, but {accepted:accept} them and are {confident:confident} themselves.", None),
          ("It’s also important for young people to think about the {consequences:consequences} of their actions.", None),
          ("If they {giveinto:give in to} {peer:peer} {pressure:pressure} (and perhaps do something that they know {deepdown:deep down} is {wrong:wrong}), what could be the {result:result}?", 'givein'),
          ("If they stop and think about the {consequences:consequences}, they might make a different {decision:decision}.", None)]),

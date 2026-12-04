@@ -49,7 +49,7 @@ T = {
  'self': ("self-teaching and self-correction", "自学和自我纠正｜self 是「自己」，self-teaching = 自己教自己 = 自学，self-correction = 自己改错。correct 是「改正」，correction 是名词｜同一家：correct 对的/改正 → correction 纠正。孩子自己发现错、自己改，不用老师一直说"),
  'approach': ("approach", "方法，途径｜approach 这里是名词，指处理一件事的方式。an approach to teaching = 一种教学的路子。注意 approach to 后面的 to 是介词，后面接名词或 doing｜approach 还是动词「靠近」。高考常考：an approach to sth"),
  'experiment': ("experimenting", "做实验，尝试｜experiment 是「实验」，experimenting = 动手试、做实验。learn through doing and experimenting = 通过做和试来学习｜名词 experiment 实验，高考阅读常见。do an experiment 做实验"),
- 'typical': ("typical", "典型的，有代表性的｜type 是「类型」，typical = 属于这个类型里最典型的。a typical room = 一间有代表性的教室｜a typical day 平常的一天。反义词 untypical。高考常考"),
+ 'typical': ("typical", "典型的，有代表性的｜type 是「类型」，typical = 属于这个类型里最典型的。a typical room = 一间有代表性的教室｜a typical day 平常的一天。反义词 untypical（不典型的，认识就好）。高考常考"),
  'furniture': ("furniture", "家具｜桌子、椅子、床这些东西合起来叫 furniture。注意 furniture 不可数，不能说 a furniture，要说 a piece of furniture 一件家具｜high-quality furniture 高质量的家具"),
  'arrange': ("arrange", "布置，安排，摆放｜arrange 是「把东西摆好、安排好」。arrange it as they wish = 按自己想要的样子摆放｜arrange flowers 插花，arrange a meeting 安排会议。名词 arrangement 安排。高考常考"),
  'cabinets': ("cabinets", "柜子｜课本注释：cabinet n. 柜子。the cabinets are low = 柜子矮矮的，孩子够得着拿东西｜kitchen cabinet 橱柜。后面 so the children can reach them 说的是低的原因"),
@@ -82,6 +82,12 @@ T = {
  'nobel': ("Nobel Peace Prize", "诺贝尔和平奖｜诺贝尔奖中的一个，奖给为世界和平做出贡献的人｜Nobel 是创立这个奖的瑞典人的名字，其他还有物理学奖、文学奖等"),
  'netherlands': ("the Netherlands", "荷兰｜欧洲西北部的国家，首都阿姆斯特丹｜the Netherlands 要加 the。荷兰人和荷兰语是 Dutch"),
  'ageof': ("at the age of 82", "在 82 岁时｜at the age of + 数字 = 在……岁时。at the age of 82 = 82 岁那年｜高考写人物经历时常用：He died at the age of 80. 同 when she was 82"),
+ 'style': ("style", "风格，方式｜你认识 fashion style（穿衣风格）。style 就是做一件事的「样子、路子」。an informal style of teaching = 轻松随意的教学方式｜搭配：a style of writing 写作风格，my own style 我自己的风格，lifestyle 生活方式。作文里描述方式、风格时好用"),
+ 'instance': ("for instance", "例如，比如｜for instance = for example，后面跟着就是一个例子。For instance, one of its principles is ... = 比如，它的一条原则是……｜作文好用：写完观点后用 For instance, ... 引出例子，比 for example 更换口味。高考常考"),
+ 'topic': ("topic", "话题，主题｜一堂课、一次聊天、一篇文章讲的是什么，就是它的 topic。the pace, topic and lessons = 进度、话题和课程内容｜搭配：a hot topic 热门话题，the topic of the talk 谈话主题。作文常用：choose a topic 选题目"),
+ 'nowadays': ("nowadays", "现在，如今｜now（现在）+ days（日子），nowadays = 现在这些日子 = 如今，常拿来和过去对比。many people nowadays = 如今很多人｜同义：these days。作文好用：Nowadays, more and more people ... 开头句型"),
+ 'fully': ("fully", "完全地，充分地｜full 是「满的」，加 -ly 变成「满满地」= 完全地。do not understand fully = 没有完全理解｜同一家：full 满的 → fully 完全地。搭配：fully understand 完全理解，fully prepared 充分准备好"),
+ 'teachertraining': ("teacher-training", "师资培训的｜teacher 是老师，train 是「训练」（前面 trained 刚见过），-ing 把它变成「训练的」。teacher-training centres = 培训老师的中心｜这类连起来的词很常见：well-known 著名的，high-quality 高质量的，一拆就懂"),
 }
 
 PROPER = {'Maria Montessori', 'Ancona', 'Italy', 'Rome', 'Casa dei Bambini', 'Nobel Peace Prize', 'the Netherlands'}
@@ -147,13 +153,13 @@ PARAS = [
  dict(id='p1', head=None, zh="1870 年，蒙台梭利出生在意大利安科纳省。1896 年她从医学院毕业后，成了她所在国家的第一位女医生。后来，她和贫困的孩子们一起工作，在罗马创办了一所“儿童之家”（Casa dei Bambini）。就是在这里，她创立了蒙台梭利教学法：一套提倡随意教学风格的教育体系。孩子们通过动手摆弄日常用品来学习，并按自己的节奏成长。",
   sents=[("Born in the {province:province} of {ancona:Ancona}, {italy:Italy}, in 1870, Montessori became the first {female:female} doctor in her country after she {graduate:graduated from} {medical:medical school} in 1896.", 'born'),
          ("Later, working with {deprived:deprived} children, she {setup:set up} a “Children’s House” ({casa:Casa dei Bambini}) in {rome:Rome}.", None),
-         ("This was the place where she {develop:developed} {method:the Montessori Method}, an {system:educational system} that {encourage:encourages} an {informal:informal} style of teaching.", 'place'),
+         ("This was the place where she {develop:developed} {method:the Montessori Method}, an {system:educational system} that {encourage:encourages} an {informal:informal} {style:style} of teaching.", 'place'),
          ("Children learn from {handle:handling} everyday {materials:materials}, and they {develop:develop} at their own {pace:pace}.", None)]),
 
  dict(id='p2', head=None, zh="蒙台梭利的教育理念很简单。比如，它的原则之一是：孩子是独一无二的个体，必须能自由学习，而不被批评或限制。是孩子在控制进度、话题和课程，而不是班里的其他人或老师。因此，孩子们喜欢学习，这给了他们自信，也让他们快乐。",
   sents=[("The Montessori {philosophy:philosophy} is simple.", None),
-         ("For instance, one of its {principle:principles} is that children are {unique:unique} {individuals:individuals} who must be free to learn without being {criticise:criticised} or {restrict:restricted}.", 'principles'),
-         ("It is the child that {control:controls} the {pace:pace}, topic and lessons, not the rest of the class or the teacher.", 'cleft'),
+         ("{instance:For instance}, one of its {principle:principles} is that children are {unique:unique} {individuals:individuals} who must be free to learn without being {criticise:criticised} or {restrict:restricted}.", 'principles'),
+         ("It is the child that {control:controls} the {pace:pace}, {topic:topic} and lessons, not the rest of the class or the teacher.", 'cleft'),
          ("{result:As a result}, children enjoy learning, and this gives them {confidence:confidence} and makes them happy.", None)]),
 
  dict(id='p3', head=None, zh="蒙台梭利教学法还教孩子们一些技能，帮助他们独立。很小的孩子学着自己穿衣服、做饭，把玩具和衣服收好。孩子们被鼓励想重复多少次活动就重复多少次，并且通过做不同的活动来培养观察能力。",
@@ -175,12 +181,12 @@ PARAS = [
          ("Because the {environment:environment} offers {arange:a range of} activities, children like to work together, and they {develop:develop} a social life based on {cooperation:cooperation} {ratherthan:rather than} {competition:competition}.", None)]),
 
  dict(id='p7', head=None, zh="但现在很多人在学校里实施蒙台梭利教学法时，并没有完全理解她的理念，所以它的效果受到质疑。而且，因为这种方法提倡非正式的教学，正式的教学和老师的作用，在孩子的社会化过程中可能被忽视。",
-  sents=[("But many people nowadays do not understand fully the {belief:belief} of Montessori when they {practise:practise} it at school so the {effects:effects} are {questioned:questioned}.", 'butmany'),
+  sents=[("But many people {nowadays:nowadays} do not understand {fully:fully} the {belief:belief} of Montessori when they {practise:practise} it at school so the {effects:effects} are {questioned:questioned}.", 'butmany'),
          ("And because the method {encourage:encourages} {informal:informal} teaching, the {formal:formal teaching} and the {role:role} of teacher may be {neglect:neglected} in children’s {socialisation:socialisation}.", None)]),
 
  dict(id='p8', head=None, zh="玛丽亚·蒙台梭利走遍了世界，比如遍及整个欧洲、到美国，甚至到印度，她还培训老师如何使用她的方法。晚年，她建立了教师培训中心，使她的工作得以向前推进。现在亚洲、欧洲和北美有很多学校使用蒙台梭利的课程和方法。她写了很多关于教育的书和文章。她的两部重要著作是 1912 年写的《蒙台梭利教学法》和 1936 年写的《童年的秘密》。她的作品被翻译成许多种语言，使世界各地的人们都能更多地了解蒙台梭利的理念。晚年，她专注于用教育来促进世界和平。因为她的工作，她在几个国家获得了许多奖项，并在三个不同的年份被提名诺贝尔和平奖。1952 年，她在荷兰去世，享年 82 岁。",
-  sents=[("Maria Montessori {travelled:travelled} all over the world, for instance, {throughout:throughout} Europe, to the United States, and even to India, and she {train:trained} teachers how to use her method.", None),
-         ("In her later years, she {established:established} teacher-training centres, which {forward:took her work forward}.", None),
+  sents=[("Maria Montessori {travelled:travelled} all over the world, {instance:for instance}, {throughout:throughout} Europe, to the United States, and even to India, and she {train:trained} teachers how to use her method.", None),
+         ("In her later years, she {established:established} {teachertraining:teacher-training} centres, which {forward:took her work forward}.", None),
          ("There are now many schools in Asia, Europe and North America which use the Montessori {curriculum:curriculum} and methods.", None),
          ("She wrote many books and articles about education.", None),
          ("Two of her important works include {method:The Montessori Method}, written in 1912, and The Secret of Childhood, written in 1936.", None),

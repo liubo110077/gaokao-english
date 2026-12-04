@@ -4,6 +4,8 @@
 META = dict(desc='为什么外国游客爱逛北京胡同？胡同怎么来的、邻里怎么互相帮忙、后来怎么变化，以及今天为什么既古老又现代。')
 
 T = {
+ 'hutong': ("hutong", "胡同｜北京老城里一条条窄窄的小巷，两边是灰墙灰瓦的老房子，是老北京人生活的地方。这个词来自中文，英语里直接借过去用｜hutongs 就是很多条胡同，是这篇的主角"),
+ 'facing': ("facing", "面对着，朝着｜face 是「脸」，也能当「面向」用，facing each other = 脸对着脸，互相面对着。houses facing the street 朝着街的房子｜houses built facing each other = 房子一座座面对面地盖"),
  'flock': ("flock", "成群结队地去｜flock 本来是「一群鸟/一群羊」。thousands of tourists flock to China = 成千上万的游客像一群鸟一样涌向中国｜flock to + 地方 = 蜂拥而至，常和 tourists, fans 搭配（作文写景点人多：Tourists flock to the Great Wall.）"),
  'grand': ("grand sights", "壮观的景色｜grand 是「宏大的、壮丽的」，a grand building 宏伟的建筑。sight 是「看到的东西」，sights = 景点、名胜。the grand sights of ... = ……的壮丽景观｜see the sights 观光，sightseeing 观光（sight + see）"),
  'greatwall': ("the Great Wall", "长城｜中国最有名的古代建筑之一"),
@@ -131,34 +133,34 @@ A = {
 PARAS = [
  dict(id='p1', head=None, zh="每年都有成千上万的游客涌向中国。他们来看长城、紫禁城这样壮观的景点，但给他们留下最深印象的，往往是胡同，因为胡同让旅行者得以一窥北京难得一见的过去。胡同，就是连接传统房屋中那些长方形院子的许多小巷，是中国古代建筑的一大特色。如今，“胡同”这个词的意思已经不只是连接院子的小巷了，它也指院子本身，甚至指住在那里的社区。",
   sents=[("Every year thousands of tourists {flock:flock} to China.", None),
-         ("They come to see the {grand:grand sights} of {greatwall:the Great Wall} and {forbidden:the Forbidden City}, but often it is the hutongs that leave {impression:the strongest impression}, as they offer travellers a {rare:rare} view into Beijing’s past.", 'impress'),
-         ("Hutongs — the many little {alleys:alleys} that connect the {rectangular:rectangular} {courtyards:courtyards} of {traditional:traditional} houses — are {feature:a feature of} {ancient:ancient} Chinese {architecture:architecture}.", 'dash'),
-         ("{nowadays:Nowadays}, the word “hutong” {meanmore:has come to mean} more than just the alleys that connect the {courtyards:courtyards}.", None),
+         ("They come to see the {grand:grand sights} of {greatwall:the Great Wall} and {forbidden:the Forbidden City}, but often it is the {hutong:hutongs} that leave {impression:the strongest impression}, as they offer travellers a {rare:rare} view into Beijing’s past.", 'impress'),
+         ("{hutong:Hutongs} — the many little {alleys:alleys} that connect the {rectangular:rectangular} {courtyards:courtyards} of {traditional:traditional} houses — are {feature:a feature of} {ancient:ancient} Chinese {architecture:architecture}.", 'dash'),
+         ("{nowadays:Nowadays}, the word “{hutong:hutong}” {meanmore:has come to mean} more than just the {alleys:alleys} that connect the {courtyards:courtyards}.", None),
          ("It also {refersto:refers to} the {courtyards:courtyards} themselves and even to the {communities:communities} that live there.", None)]),
 
  dict(id='p2', head=None, zh="北京的大多数胡同建于13世纪到19世纪之间，也就是元、明、清三个朝代。为了帮助自己控制这座城市，皇帝们把北京的不同区域划分成整齐的街区，房子都围着院子而建。这样他们就能在胡同口安排守卫，更容易留意人们的行动。皇帝的住所紫禁城位于北京中心，贵族和富有市民的住宅就在离皇宫最近的胡同里。普通市民则住在更远的胡同里。",
-  sents=[("{majority:The majority of} Beijing’s hutongs were built between the 13th and 19th centuries during the {dynasties:Yuan, Ming and Qing Dynasties}.", None),
+  sents=[("{majority:The majority of} Beijing’s {hutong:hutongs} were built between the 13th and 19th centuries during the {dynasties:Yuan, Ming and Qing Dynasties}.", None),
          ("To help them keep control over the city, the {emperors:Emperors} {arranged:arranged} different areas of Beijing in {neat:neat blocks} of houses built around {courtyards:courtyards}.", None),
-         ("They were then able to place {guards:guards} at the {entrances:entrances} of hutongs, which made it easier to {eyeon:keep an eye on} people’s {movements:movements}.", 'guards'),
-         ("The Emperor’s home, {forbidden:the Forbidden City}, was in the {centre:centre} of Beijing and the homes of the {nobles:nobles} and {wealthy:wealthy} {citizens:citizens} were in the hutongs closest to {palace:the royal palace}.", None),
-         ("{ordinary:Ordinary} {citizens:citizens} lived in the hutongs {furtheraway:further away}.", None)]),
+         ("They were then able to place {guards:guards} at the {entrances:entrances} of {hutong:hutongs}, which made it easier to {eyeon:keep an eye on} people’s {movements:movements}.", 'guards'),
+         ("The Emperor’s home, {forbidden:the Forbidden City}, was in the {centre:centre} of Beijing and the homes of the {nobles:nobles} and {wealthy:wealthy} {citizens:citizens} were in the {hutong:hutongs} closest to {palace:the royal palace}.", None),
+         ("{ordinary:Ordinary} {citizens:citizens} lived in the {hutong:hutongs} {furtheraway:further away}.", None)]),
 
  dict(id='p3', head=None, zh="通过连接人们的家，胡同其实也连接了人们的生活，不论是富人的生活，还是普通市民的生活。因为房子都围着院子相对而建，住在那里的家庭成了彼此生活中重要的一部分。需要帮助时他们互相扶持，也一同分享日常生活中的悲喜，想必也会一起分享菜谱、借拖把、点着香。因为有了胡同，方圆数英里的院子连在一起，形成了一张由人们一起工作、玩耍、生活组成的网络，一个真正的社区。",
-  sents=[("By connecting people’s homes, the hutongs in fact connected people’s lives, whether the lives of the rich or the lives of the {ordinary:ordinary} {citizens:citizens}.", None),
-         ("Because the houses were built facing each other around {courtyards:courtyards}, the families who lived there were an important part of each other’s lives.", None),
+  sents=[("By connecting people’s homes, the {hutong:hutongs} in fact connected people’s lives, whether the lives of the rich or the lives of the {ordinary:ordinary} {citizens:citizens}.", None),
+         ("Because the houses were built {facing:facing} each other around {courtyards:courtyards}, the families who lived there were an important part of each other’s lives.", None),
          ("They {support:supported each other} when help was needed and shared {joysorrow:the joy and sorrow} of everyday life, {nodoubt:no doubt} sharing {recipes:recipes}, borrowing {mops:mops}, and {burning:burning} {fragrant:fragrant} {incense:incense} together.", 'supported'),
-         ("Because of the hutongs, {courtyards:courtyards} were {joined:joined together} for miles around creating {network:a network of} people working, playing and living together — a real community.", None)]),
+         ("Because of the {hutong:hutongs}, {courtyards:courtyards} were {joined:joined together} for miles around creating {network:a network of} people working, playing and living together — a real community.", None)]),
 
  dict(id='p4', head=None, zh="清朝末年，随着政治局势给中国经济蒙上一层阴影，北京胡同的状况变差了。为了给不断增加的人口提供住处，许多新胡同很快建了起来，但建得很粗糙。转折点出现在中华人民共和国成立之时。状况大大改善，政府还承担起了保护许多最古老胡同的工作。",
-  sents=[("Towards the end of the Qing Dynasty, the {conditions:conditions} in Beijing’s hutongs {wentdown:went down} as the {political:political situation} {cast:cast a dark cloud on} China’s {economy:economy}.", None),
-         ("Many new hutongs were quickly built to {house:house} the {increasing:increasing} population but these were {poorlymade:poorly made}.", None),
+  sents=[("Towards the end of the Qing Dynasty, the {conditions:conditions} in Beijing’s {hutong:hutongs} {wentdown:went down} as the {political:political situation} {cast:cast a dark cloud on} China’s {economy:economy}.", None),
+         ("Many new {hutong:hutongs} were quickly built to {house:house} the {increasing:increasing} population but these were {poorlymade:poorly made}.", None),
          ("The {turningpoint:turning point} came when the People’s Republic of China {setup:was set up}.", None),
-         ("{conditions:Conditions} were {improved:improved} {agreatdeal:a great deal} and the government {undertook:undertook} the {preservation:preservation} of many of the oldest hutongs.", None)]),
+         ("{conditions:Conditions} were {improved:improved} {agreatdeal:a great deal} and the government {undertook:undertook} the {preservation:preservation} of many of the oldest {hutong:hutongs}.", None)]),
 
  dict(id='p5', head=None, zh="胡同依然是北京生活的重要部分，游客们喜欢胡同也就不足为奇。他们可以走上有900年历史的三庙街，闲逛东交民巷——最长的胡同，约1.6公里，或者挤过钱市胡同——最窄的，只有40厘米宽！胡同不仅连接着北京的街道和社区，也连接着它的过去和现在，说明北京真正是一座古老而又现代的城市。",
-  sents=[("Hutongs are still an important part of Beijing’s life and it is not {surprising:surprising} that tourists love the hutongs.", None),
-         ("They can walk up {sanmiao:Sanmiao Street}, which {datesback:dates back} 900 years, {wander:wander down} {dongjiao:Dongjiaominxiang} — the longest hutong at about 1.6 km, or {squeeze:squeeze through} {qianshi:Qianshi} — the {narrowest:narrowest} at only 40 cm wide!", 'walkup'),
-         ("The hutongs not only {link:link} Beijing’s streets and communities, but also its past and present, {showing:showing that} Beijing is {truly:truly} an {ancient:ancient} {yet:yet} modern city.", None)]),
+  sents=[("{hutong:Hutongs} are still an important part of Beijing’s life and it is not {surprising:surprising} that tourists love the {hutong:hutongs}.", None),
+         ("They can walk up {sanmiao:Sanmiao Street}, which {datesback:dates back} 900 years, {wander:wander down} {dongjiao:Dongjiaominxiang} — the longest {hutong:hutong} at about 1.6 km, or {squeeze:squeeze through} {qianshi:Qianshi} — the {narrowest:narrowest} at only 40 cm wide!", 'walkup'),
+         ("The {hutong:hutongs} not only {link:link} Beijing’s streets and communities, but also its past and present, {showing:showing that} Beijing is {truly:truly} an {ancient:ancient} {yet:yet} modern city.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：说明文里怎么抓「变化」'

@@ -3,6 +3,8 @@
 META = dict(desc='钟、冰箱、电梯：三个看起来很简单的发明，怎样悄悄改变了我们的生活')
 
 T = {
+ 'actually': ("actually", "其实，实际上｜用来说「真实情况和你想的不一样」。Early refrigerators were actually ice-boxes = 早期的冰箱其实就是冰盒子｜actual 是「真实的」，加 -ly 就是「真实地」。in fact 意思差不多。作文里 It is actually … 可以引出真相"),
+ 'metal': ("metal", "金属｜铁、铜、铝这类又硬又亮的东西。a metal coil 金属线圈，a metal box 金属盒子｜metal 放在名词前面直接用，不用变形。metals 指各种金属。同一家：metal 金属 → metallic 金属般的（认识就好）"),
  # ── 专有名词 ──
  'pn_egypt': ("The ancient Egyptians", "古埃及人｜生活在几千年前尼罗河边的人，在非洲东北部，金字塔就是他们建的"),
  'pn_evans': ("Oliver Evans", "奥利弗·埃文斯｜美国发明家，下文说他造出了第一台制冷机器"),
@@ -185,12 +187,12 @@ PARAS = [
          ("The Chinese were {among:among the first} people to begin {collecting:collecting} and {storing:storing} ice {specifically:specifically} {purpose:for the purpose of} {preserving:preserving} food.", None)]),
 
  dict(id='p7', head=None, zh="早期的冰箱其实是冰盒，也就是装满冰的容器。这种方法需要每天把新鲜的冰送到家里。我们今天所熟知的冰箱，工作方式非常不同：它们用气体给容器内部降温。奥利弗·埃文斯在1805年发明了第一台制冷机。现代冰箱的工作方式和埃文斯最初那台差不多。冰箱里金属线圈中的压缩气体，在膨胀时把周围空气里的热量吸走。",
-  sents=[("Early {refrigerator:refrigerators} were actually {iceboxes:ice-boxes} — {container:containers} filled with ice.", None),
+  sents=[("Early {refrigerator:refrigerators} were {actually:actually} {iceboxes:ice-boxes} — {container:containers} filled with ice.", None),
          ("This method {required:required} fresh ice to be {delivered:delivered} to homes daily.", None),
          ("{refrigerator:Refrigerators} {asweknow:as we know them today} work very differently: they use {gases:gases} to {cool:cool} the inside of the {container:container}.", None),
          ("{pn_evans:Oliver Evans} {invented:invented} the first {refrigeration:refrigeration} machine in 1805.", None),
          ("Modern {refrigerator:refrigerators} work much the same way as Evans’ {original:original}.", None),
-         ("{compressed:Compressed} {gases:gases} in a metal {coil:coil} inside the {refrigerator:refrigerator} {suck:suck} the heat out of the {surrounding:surrounding} air as the {gases:gases} {expand:expand}.", 'compressed')]),
+         ("{compressed:Compressed} {gases:gases} in a {metal:metal} {coil:coil} inside the {refrigerator:refrigerator} {suck:suck} the heat out of the {surrounding:surrounding} air as the {gases:gases} {expand:expand}.", 'compressed')]),
 
  dict(id='p8', head=None, zh="20年前的中国，冰箱还在“三大件”的清单上，是人们为改善生活而想买的东西。现在它是大多数家庭里的常见物品，人们很难想象没有它的生活。",
   sents=[("In China, 20 years ago, {refrigerator:refrigerators} were on the list of “{pn_three:Three New Big Things}” for people to buy to {improve:improve} their lives.", None),
@@ -200,7 +202,7 @@ PARAS = [
   sents=[("{unlike:Unlike} {refrigerator:refrigerators}, {elevator:elevators} are {generally:generally} not found in people’s homes, but they have helped change the {environment:environment} that {millions:millions of} people live in.", None)]),
 
  dict(id='p10', head=None, zh="古代文明里的科学家和工程师用绳子来举起重物，但直到1857年，一位名叫伊莱沙·奥的斯的人，才设计并造出了一台利用液压在楼层之间载人的机器。1880年，德国发明家维尔纳·冯·西门子推出了第一台电动电梯，我们今天所知道的电梯就这样诞生了。",
-  sents=[("Scientists and {engineers:engineers} from {ancient:ancient} {civilisations:civilisations} used {ropes:ropes} to {lift:lift} heavy objects, but {notuntil:it wasn’t until 1857 that} a man called {pn_otis:Elisha Otis} designed and built a machine that used {hydraulics:hydraulics} to carry people between the {floors:floors} of a building.", 'wasntuntil'),
+  sents=[("Scientists and {engineers:engineers} from {ancient:ancient} {civilisations:civilisations} used {ropes:ropes} to {lift:lift} heavy objects, but {notuntil:it wasn’t until 1857 that} a man called {pn_otis:Elisha Otis} {designed:designed} and built a machine that used {hydraulics:hydraulics} to carry people between the {floors:floors} of a building.", 'wasntuntil'),
          ("In 1880, a German {inventor:inventor}, {pn_siemens:Werner von Siemens}, {introduced:introduced} the first {electric:electric powered} {elevator:elevator} — and the {lift:lift}, {asweknow:as we know it today}, {wasborn:was born}.", None)]),
 
  dict(id='p11', head=None, zh="电梯不但通过让人们住进更大更高的楼房而改变了我们的生活，也改变了城市的天际线。要是没有发明电梯，北京、上海和香港这样的现代中国城市，看起来会非常不同。",

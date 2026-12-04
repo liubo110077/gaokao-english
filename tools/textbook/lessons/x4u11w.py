@@ -53,6 +53,7 @@ T = {
  'beneficial': ("beneficial", "有益的，有好处的｜benefit 是「好处」，加 -ial 变形容词 beneficial。be beneficial to sb / sth = 对……有好处｜同一家：benefit 好处 → beneficial 有益的。作文好用，比 good 高级"),
  'society': ("society", "社会｜beneficial to society = 对社会有好处。society 说的是「大家一起生活的这个群体」｜social 社会的，同一家：society → social → socially"),
  'nation': ("a nation", "国家，民族｜the health of a nation = 一个国家的健康水平。nation 说的是「全国的人」，country 更像地图上的国土｜national 国家的，national health 全民健康"),
+ 'death': ("death", "死亡｜die 是「死」，death 是它的名词：die → death。a cause of death = 死亡的原因｜同一家：die 死 → dead 死了的 → death 死亡。the death rate 死亡率"),
 }
 
 PROPER = {'PubNet'}
@@ -103,14 +104,14 @@ A = {
 
 PARAS = [
  dict(id='p1', head='Should TV Advertisements For Unhealthy Products Be Banned?', zh="在许多国家，已经有法律不允许为香烟这类烟草产品做广告。在我看来，我们应该更进一步，禁止为任何不健康的产品做广告，比如酒和油炸食品。",
-  sents=[("In many countries, there are already {laws:laws} which do not {allow:allow} advertising for {tobacco:tobacco} products like {cigarettes:cigarettes}.", None),
+  sents=[("In many countries, there are already {laws:laws} which do not {allow:allow} {advert:advertising} for {tobacco:tobacco} products like {cigarettes:cigarettes}.", None),
          ("{inmyopinion:In my opinion}, we should {furthergo:go further} and {ban:ban} {advert:advertisements} for any {unhealthy:unhealthy} products such as {alcohol:alcohol} and {fried:fried} food.", None)]),
 
  dict(id='p2', head=None, zh="毫无疑问，不健康的产品会伤害我们的健康。限制快餐的电视广告显然是值得做的。肥胖率已经大幅上升。在一些国家，肥胖仅次于吸烟，是导致死亡的原因之一。此外，喝酒会导致各种各样的疾病。如果孩子们在电视上看到更少的、有人做这些事的广告，他们就不太可能去模仿这些行为。",
   sents=[("{undoubtedly:Undoubtedly}, {unhealthy:unhealthy} products {harm:harm} our health.", None),
          ("It is {clearly:clearly} {desirable:desirable} to {limit:limit} TV {advert:advertisements} for fast food.", None),
          ("The {rate:rate} of {obesity:obesity} has {increased:increased} greatly.", None),
-         ("In some countries, it is {secondonly:second only to} smoking as a {cause:cause} of death.", 'secondonly'),
+         ("In some countries, it is {secondonly:second only to} smoking as a {cause:cause} of {death:death}.", 'secondonly'),
          ("{inaddition:In addition}, drinking {alcohol:alcohol} {resultsin:results in} {range:a wide range of} {diseases:diseases}.", None),
          ("If children see {fewer:fewer} {advert:advertisements} on TV of people doing these {activities:activities}, they are {lesslikely:much less likely to} try to {copy:copy} their {behaviour:behaviour}.", 'ifchild')]),
 

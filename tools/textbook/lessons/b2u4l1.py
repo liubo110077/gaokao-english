@@ -59,7 +59,7 @@ T = {
  'relaxing': ("relaxing", "放松｜relax 是放松，relaxing 说的是放松这件事。I like relaxing = 我喜欢放松放松｜relaxed 是人感觉放松，relaxing 是事情让人放松（和 excited / exciting 同理）：a relaxing weekend 轻松的周末"),
  'wellknown': ("Well-known", "著名的，众所周知的｜well + known：被很多人了解 = 出名。well-known cartoon characters = 大家都认识的卡通人物｜同义 famous，作文里写「著名的」都能用"),
  'cartoon': ("cartoon characters", "卡通人物｜cartoon 是动画片、漫画。character 在这里是「角色」，不是「汉字」也不是「性格」，米老鼠就是 a cartoon character｜character 有好几个意思，看上下文"),
- 'similar': ("similar features", "相似的特点｜similar 是「相似的」，和 same 差不多但不完全一样，similar to = 和……相似。feature 是「特征」，脸上的五官也叫 facial features｜a main feature 主要特点"),
+ 'similar': ("similar features", "相似的特点｜similar 是「相似的」，和 same 差不多但不完全一样，similar to = 和……相似。feature 是「特征」，脸上的五官也叫 facial features（facial = 脸部的）｜a main feature 主要特点"),
  'moreorless': ("more or less", "或多或少，差不多｜more 更多，less 更少，放一起 = 大致上、不多不少。look more or less like them = 看上去多多少少像他们本人｜高考常考，同义 almost，roughly"),
  'nearly': ("nearly", "几乎，差不多｜nearly all = 几乎所有。near 是近，nearly = 离「全部」只差一点点。注意不是「最近」｜同义 almost。作文里 nearly all 比 most 说得更满"),
  'nicelooking': ("nice-looking", "好看的｜nice + looking：看起来好 = 好看，和前面的 good-looking 是一家。tall, young and nice-looking = 又高又年轻又好看｜说人的外貌，别说 beautiful boy，男生常说 good-looking"),

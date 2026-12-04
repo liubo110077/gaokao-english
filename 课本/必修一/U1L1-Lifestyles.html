@@ -1312,20 +1312,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-a-wide-range-of","en-word-according-to","en-word-achieve","en-word-active","en-word-actively","en-word-actually","en-word-aim","en-word-all-i-want","en-word-all-the-time","en-word-any-possible-time","en-word-as-the-popular-saying-goes","en-word-at-the-beginning-of","en-word-attentive","en-word-besides","en-word-biology","en-word-compare","en-word-computer-hardware","en-word-convenient","en-word-counts","en-word-daily","en-word-daily-news","en-word-danger","en-word-definitely","en-word-degree","en-word-digital-native","en-word-do-know","en-word-do-well-in","en-word-drag-myself-away-from","en-word-especially","en-word-find-me-sitting","en-word-from-time-to-time","en-word-get-ahead","en-word-go-getter","en-word-in-person","en-word-instead","en-word-internet-addict","en-word-it-usually-takes-me-20-minutes-to","en-word-just-as-interesting","en-word-keep-it-updated","en-word-keeps-telling","en-word-laptop","en-word-living-room","en-word-london","en-word-long-distance","en-word-makes-me-excited","en-word-meanwhile","en-word-necessities","en-word-of-all-kinds","en-word-online","en-word-prepare-myself-for","en-word-quality","en-word-reading-list","en-word-review","en-word-revise","en-word-schoolwork","en-word-screen","en-word-senior-secondary-school","en-word-set-goals","en-word-set-out-to","en-word-shop-for","en-word-since-i-was-a-kid","en-word-so-that","en-word-social-media","en-word-spare-time","en-word-subject","en-word-target","en-word-teens","en-word-tell-whether","en-word-tend-to","en-word-tennis","en-word-term","en-word-various","en-word-volunteering","en-word-worried"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/U1L1/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

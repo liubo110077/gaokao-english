@@ -3,6 +3,7 @@
 META = dict(desc='中国古代四大发明：造纸、火药、印刷术、指南针，各是怎么来的、又怎样改变了世界')
 
 T = {
+ 'position': ("position", "位置，姿势｜position = 东西摆着的那个地方或方向。in a north to south position = 摆成南北方向｜in position 在位置上，change position 换个位置。人也有 position：sleeping position 睡姿，sitting position 坐姿。高考还会碰到「职位、立场」这个意思"),
  'ancient': ("ancient", "古代的，古老的｜ancient Chinese = 古代的中国人。ancient 说的是很久很久以前，比 old 还早得多｜ancient Egypt 古埃及，ancient city 古城。反义：modern 现代的"),
  'associated': ("associated with", "和……联系在一起｜associate A with B = 一提到 A 就想到 B。The ancient Chinese are associated with many inventions = 一说起古代中国人，就会想到许多发明｜高考常考：be associated with 与……有关。作文好用：Chinese tea is associated with ..."),
  'inventions': ("inventions", "发明（invention 的复数）｜invent 是「发明」，加 -ion 变名词 = 发明出来的东西｜同一家：invent 发明 → inventor 发明家 → invention 发明（物）。后面 invented 也是这一家"),
@@ -150,8 +151,8 @@ PARAS = [
          ("Because books became more {widely:widely available} to {public:the public}, general {literacy:literacy} in China was {alotbetter:a lot better than} anywhere else in the world.", None)]),
 
  dict(id='compass', head='The Compass（指南针）', zh="古代中国人注意到，某些种类的金属通常会排成南北方向。到三世纪时，他们已经开始制作最早的简易指南针：把磁性金属做的小针漂在碗里的水上。到 11 世纪，中国人已经在用高度发达的指南针在海上为船只导航。在西方，直到 15 世纪才发现磁力。在这之前，欧洲水手仍然靠星星航行。",
-  sents=[("The {ancient:ancient} Chinese {noticed:noticed} that {certain:certain kinds of} {metals:metals} usually {linedup:lined up} in a north to south position.", None),
-         ("By the third {century:century}, they had started making the first simple {compasses:compasses} by {floating:floating} small {pins:pins} of {magnetic:magnetic} metal in {bowls:bowls} of water.", 'floating'),
+  sents=[("The {ancient:ancient} Chinese {noticed:noticed} that {certain:certain kinds of} {metals:metals} usually {linedup:lined up} in a north to south {position:position}.", None),
+         ("By the third {century:century}, they had started making the first simple {compasses:compasses} by {floating:floating} small {pins:pins} of {magnetic:magnetic} {metals:metal} in {bowls:bowls} of water.", 'floating'),
          ("By the 11th {century:century}, the Chinese were using {highlydeveloped:highly developed} {compasses:compasses} to {navigate:navigate} their ships {atsea:at sea}.", None),
          ("In {west:the West}, {magnetism:magnetism} was {notuntil:not discovered until} the 15th {century:century}.", 'notuntil'),
          ("Until this time, {european:European} {sailors:sailors} were still {navigating:navigating} by the stars.", None)]),

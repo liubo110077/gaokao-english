@@ -4,6 +4,7 @@
 META = dict(desc='涂鸦是什么？它怎么从被人痛恨的「破坏公物」变成被美术馆收藏的「街头艺术」，两派观点和两个真人例子')
 
 T = {
+ 'nowadays': ("Nowadays", "现在，如今｜now 是现在，days 是日子，Nowadays = 现在这些日子，说的是和过去不一样的「如今」｜常放在句首，后面加逗号：Nowadays, ... 作文里对比过去和现在、写变化很好用，同义 these days。读到它，就知道后面说的是眼下的情况"),
  'g': ("graffiti", "涂鸦｜喷在墙上、地铁车厢上的字和图。想象一面五颜六色、乱中有序的墙，整篇文章都在讲它｜graffiti 单复数都是这个词，不加 s。讲它的人叫 graffiti artist 涂鸦艺术家"),
  'public': ("public", "公共的，公开的｜public place 公共场所，public transport 公共交通。a public protest 就是当着大家的面公开表示不满｜反义：private 私人的"),
  'spraypaint': ("spray paint", "喷漆｜spray 是「喷」，paint 是油漆。装在罐子里，一按就喷出来的那种漆，画涂鸦就靠它｜spray water 喷水；后面还会看到 spray 单独作动词"),
@@ -81,6 +82,10 @@ T = {
  'benefit': ("benefit from", "从……中受益｜benefit 名词是「好处」，动词是「受益」。benefit from your work = 从自己的作品里得到好处，比如收入｜高考常考：benefit from sth"),
  'spoiling': ("spoiling", "破坏，弄坏｜spoil 是「弄坏」：spoil the fun 扫兴。without spoiling public property = 不弄坏公共财物｜spoil a child 是「把孩子宠坏」"),
  'publicprop': ("public property", "公共财物｜public 是「公共的」，property 是「财产」。属于大家的东西，如公园长椅、地铁车厢｜和第一段的 property owner 前后呼应：涂鸦伤害的是公共的墙，还是自己的画布"),
+ 'cases': ("in most cases", "在大多数情况下｜case 是「一种情况」，in most cases = 在大多数情况下，说的是一般规律，不是百分之百｜in this case 在这种情况下；in any case 无论如何。作文里 In most cases 放在句首，引出一个常见的现象"),
+ 'further': ("further", "更进一步，更广地｜far 是「远」，further 是「更远」。helped further spread = 帮忙把它传得更远更广｜further 放在 spread 前面，说明传播的范围又扩大了。further study 进一步学习，further information 更多信息。高考常考，比 more 更书面"),
+ 'companies': ("companies", "公司（复数）｜company 是「公司」，变复数要把 y 改成 i 再加 es。Large international companies = 大型国际公司｜company 还有「陪伴」的意思：keep sb company 陪着某人。读到 company 先想「公司」，不对再想「陪伴」"),
+ 'designing': ("designing", "设计｜design 是「设计」，designing = 正在做设计。designing and marketing clothes = 设计并销售衣服｜同一家：design → designer 设计师 → designing。fashion designer 服装设计师，作文里写职业、爱好时能用上"),
 }
 
 PROPER = {'New York', 'New Yorkers', 'Manhattan', 'Kel Rodriguez', 'Leonard McGurr'}
@@ -153,7 +158,7 @@ A = {
 PARAS = [
  dict(id='p1', head=None, zh="涂鸦是画在公共场所墙上的文字、图画或记号。在大多数情况下，它是用颜料或喷漆创作的。有时它只是某个人的名字或一句脏话。有时它被看作一种公开的抗议。如今，涂鸦往往是文字和图画的混合，通常署有一个“tag”，也就是某位艺术家或某个团体独有的签名。涂鸦现在在世界各地都很流行，甚至艺术博物馆和画廊也在收藏街头艺术家的作品。然而，人们对涂鸦有很多争议。有些人认为，如果没有经过物主的同意就画，那就是犯罪；而另一些人则把它看作一种丰富的、非传统的文化表达形式。",
   sents=[("{g:Graffiti} is writing, drawings or marks made on walls in {public:public} places.", None),
-         ("In most cases, it is created with {spraypaint:paint or spray paint}.", None),
+         ("In most {cases:cases}, it is created with {spraypaint:paint or spray paint}.", None),
          ("Sometimes it is just a person’s name or a {rude:rude} word.", None),
          ("Sometimes it is {regarded:regarded as} a {public:public} {protest:protest}.", None),
          ("Today, {g:graffiti} is often a {mixture:mixture} of writing and pictures, usually {signed:signed} with a {tag:tag}, which is a {signature:signature} {unique:unique} to an artist or group.", 'tag'),
@@ -176,17 +181,17 @@ PARAS = [
  dict(id='p4', head=None, zh="后来，涂鸦和涂鸦艺术家的形象发生了很大变化，涂鸦不再只出现在地铁里和城市的贫困地区。20世纪80年代初，涂鸦艺术掀起了一股热潮，连曼哈顿的艺术界也在画廊里展出街头艺术。20世纪80年代后期嘻哈音乐的流行，进一步推动了涂鸦文化的传播，先是在美国，然后传到了世界各地。",
   sents=[("Later, the {image:image} of {g:graffiti} and {g:graffiti} artists changed a lot and {g:graffiti} was {nolonger:no longer} only found in the {subway:subway}s and the poor areas of cities.", None),
          ("In the early 1980s, there was {craze:a craze for} {g:graffiti} art and even the {manhattan:Manhattan} art world had {displays:displays} of street art in its {galleries:galleries}.", None),
-         ("The {popularity:popularity} of {hiphop:hip-hop} music in the late 1980s helped further {spread:spread} the culture of {g:graffiti}, first in the United States and then {internationally:internationally}.", None)]),
+         ("The {popularity:popularity} of {hiphop:hip-hop} music in the late 1980s helped {further:further} {spread:spread} the culture of {g:graffiti}, first in the United States and then {internationally:internationally}.", None)]),
 
  dict(id='p5', head=None, zh="如今，涂鸦已经有了“街头艺术”的地位，成为了一场独立的运动，表达着生活在大城市里的年轻人的街头文化。你在最意想不到的地方也能找到涂鸦——广告里、衣服上、玩具上，甚至报纸和其他媒体里。大型的国际公司现在也意识到了涂鸦在广告中的吸引力。",
-  sents=[("Nowadays, {g:graffiti} has the {status:status} of “street art” and has become a {separate:separate} {movement:movement} {express:expressing} the street culture of young people living in big cities.", None),
+  sents=[("{nowadays:Nowadays}, {g:graffiti} has the {status:status} of “street art” and has become a {separate:separate} {movement:movement} {express:expressing} the street culture of young people living in big cities.", None),
          ("You can find {g:graffiti} in places where you’d {expect:least expect} it — in {advertisements:advertisements}, on clothes, on toys, and even in newspapers and other {media:media}.", 'places'),
-         ("Large {internationally:international} companies now {realise:realise} the {appeal:appeal} of {g:graffiti} in {advertising:advertising}.", None)]),
+         ("Large {internationally:international} {companies:companies} now {realise:realise} the {appeal:appeal} of {g:graffiti} in {advertising:advertising}.", None)]),
 
  dict(id='p6', head=None, zh="凯尔·罗德里格斯以前常在纽约的地铁车厢上画画，如今在美国最大的报纸之一担任艺术总监。他还为其他一些报纸和杂志工作。伦纳德·麦格尔做了25年街头艺术家，后来从在地铁车厢上作画，转向设计和营销受涂鸦启发的青年服装。“涂鸦一直是一个关于生存的故事，”他说，“有办法在不破坏公共财物的前提下，从你的作品中获益。”",
   sents=[("{kel:Kel Rodriguez}, who {usedto:used to} paint New York {subway:subway} trains, now works as an {artdirector:art director} for one of the biggest newspapers in the United States.", 'kel'),
          ("He also works for {numberof:a number of} other newspapers and magazines.", None),
-         ("{leonard:Leonard McGurr}, a street artist for 25 years, went from painting {subway:subway} trains to designing and {marketing:marketing} {inspired:graffiti-inspired} clothes for young people.", None),
+         ("{leonard:Leonard McGurr}, a street artist for 25 years, went from painting {subway:subway} trains to {designing:designing} and {marketing:marketing} {inspired:graffiti-inspired} clothes for young people.", None),
          ("“{g:Graffiti} has been a story of {survival:survival},” he says.", None),
          ("“There’s a way to {benefit:benefit from} your work without {spoiling:spoiling} {publicprop:public property}.”", None)]),
 ]

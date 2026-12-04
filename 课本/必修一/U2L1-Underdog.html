@@ -1281,20 +1281,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-a-single-game","en-word-actually","en-word-agree","en-word-agreed","en-word-although","en-word-anymore","en-word-anyway","en-word-behind-by-10-points","en-word-big-guy","en-word-champions","en-word-chance","en-word-charlotte-hornets","en-word-clapping-and-cheering","en-word-clearly","en-word-competitors","en-word-court","en-word-crashed-into","en-word-crowd","en-word-desire","en-word-earned-your-place","en-word-energy","en-word-ever","en-word-extra","en-word-gathered-around","en-word-give-him-a-shot","en-word-guess-what","en-word-guy","en-word-hit-paul-on-the-shoulder","en-word-however","en-word-huge-fans","en-word-hurt-badly","en-word-ice-pack","en-word-inspiration","en-word-jump-shots","en-word-keep-up-with","en-word-knee","en-word-lebron-james","en-word-let-you-down","en-word-make-it","en-word-making-the-team","en-word-metres-tall","en-word-nba","en-word-no-way","en-word-not-so-sure","en-word-on-his-own","en-word-on-the-bench","en-word-paid-off","en-word-pain-raced-through","en-word-perfect","en-word-practise","en-word-quarter","en-word-quietly","en-word-record","en-word-replacement","en-word-replied","en-word-rushed-onto","en-word-season","en-word-sharply","en-word-shot-after-shot","en-word-suggested","en-word-that-is-right","en-word-the-bears","en-word-the-lions","en-word-time-to-shine","en-word-tough","en-word-tough-on-him","en-word-try-out","en-word-tyrone-bogues","en-word-was-about-to-begin","en-word-what-have-we-got-to-lose","en-word-why-not-me","en-word-won-by-two-points","en-word-worried"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/U2L1/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

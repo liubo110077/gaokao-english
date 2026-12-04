@@ -3,6 +3,7 @@
 META = dict(desc='一篇人物报道：大学毕业生张天没去大城市，而是去山村当志愿老师，一年里遇到困难、带来改变')
 
 T = {
+ "villagers": ("villagers", "村民，村里的人｜village 是「村子」，加 -er 就是「住在村子里的人」，和 teacher（教书的人）、driver（开车的人）一个套路。the villagers = 村里的人们｜同一家：village 村庄，villager 村民。作文写乡村生活、支教、公益都用得上"),
  'prepare': ("prepare", "准备｜prepare lessons = 备课，为明天的课做准备。prepare for sth = 为某事做准备，prepare sth = 把某物准备好｜preparation 是名词（准备）。高考作文常用：prepare for the exam"),
  'following': ("following", "接下来的，下一个的｜follow 是「跟在后面」，following 就是「跟在后面的」。the following day = 第二天｜the following 还能直接指「下面这些」：Please read the following. 请读下面的内容"),
  'typical': ("typical", "典型的，一贯如此的｜a typical day = 平时每天都差不多的一天，不是特殊的一天。后面一整段都是在讲张天的「平常」｜名词是 type（类型），typical = 像这一类的标准样子。高考阅读常见"),
@@ -18,7 +19,7 @@ T = {
  'inspired': ("inspired", "受到鼓舞的，受到启发的｜be inspired by sb = 被某人激励了。be inspired to do sth = 受到激励而去做某事。受到好老师的影响，所以想成为同样的人｜名词 inspiration 灵感、启发；形容词 inspiring 鼓舞人心的。作文好用：I was inspired by my teacher."),
  'applied': ("applied", "申请｜apply for + 工作/学校 = 申请……。apply for a job 申请工作，apply for a visa 申请签证。原形 apply，过去式 applied（y 变 ied）｜application 申请（名词）。注意：apply to 也可以是「适用于」，这里是申请这个岗位"),
  'volunteer': ("volunteer", "志愿者；自愿的｜volunteer teacher = 志愿老师，不是为了工资，是自愿去教的。volunteer 也可以当动词：volunteer to do sth 自愿做某事｜volunteer work 志愿工作，voluntary 志愿的（形容词）。作文话题常见"),
- 'trainers': ("trainers", "运动鞋（英国英语）｜train 是「训练」，trainers = 训练时穿的鞋 = 运动鞋。two pairs of trainers = 两双运动鞋｜美国人说 sneakers。pair 是「一双/一对」：a pair of shoes，a pair of glasses"),
+ 'trainers': ("trainers", "运动鞋（英国英语）｜train 是「训练」，trainers = 训练时穿的鞋 = 运动鞋。two pairs of trainers = 两双运动鞋｜美国人说 sneakers（运动鞋，认识就好）。pair 是「一双/一对」：a pair of shoes，a pair of glasses"),
  'eager': ("eager", "渴望的，热切的｜an eager heart = 一颗急着要去的心。be eager to do sth = 迫不及待想做某事｜同义：keen。作文好用：I am eager to learn more. 我渴望学到更多"),
  'imagined': ("imagined", "想象｜image 是「图像」，imagine = 在脑子里画出图像 = 想象。imagine doing sth 想象做某事｜imagination 想象力。注意：想象的事和后面 However 真实的情况对比着看"),
  'allsorts': ("all sorts of", "各种各样的｜sort 是「种类」，all sorts of = 各种种类的，和 all kinds of 一样。all sorts of exciting things = 各种令人兴奋的事｜同义：various，of all kinds。作文里比 many 好"),
@@ -170,8 +171,8 @@ PARAS = [
          ("It has been a {tough:tough} year, but he has enjoyed working with the children.", None),
          ("What made him feel {satisfied:satisfied} was that his students were able to read, speak and write in English, and they became more {confident:confident} in learning.", 'whatmade'),
          ("{besides:Besides} teaching, Zhang Tian also brought changes to the village.", None),
-         ("He {contacted:contacted} {charity:charity organisations} about {rebuilding:rebuilding} the playground and {settingup:setting up} a library, and helped the villagers sell {local:local} {products:products} online.", None),
-         ("The {contribution:contribution} he made to the village was great, so he became very {popular:popular among} the villagers and they {treated:treated him as} one of them.", None),
+         ("He {contacted:contacted} {charity:charity organisations} about {rebuilding:rebuilding} the playground and {settingup:setting up} a library, and helped the {villagers:villagers} sell {local:local} {products:products} online.", None),
+         ("The {contribution:contribution} he made to the village was great, so he became very {popular:popular among} the {villagers:villagers} and they {treated:treated him as} one of them.", None),
          ("The village is like his second home now.", None),
          ("Although he had only {intended:intended} to stay for one year, he now feels ready to stay for another year.", None),
          ("He feels so happy that he {followheart:followed his heart} when choosing what to do with his life, {eventhough:even though} it may not be what others {expected:expected} of him.", 'followed')]),

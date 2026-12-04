@@ -1021,7 +1021,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 
 <div class="panel" id="tipPanel">
   <div class="panel-header" onclick="togglePanel('tipPanel')">阅读技巧：影评四段，每段在干什么<span class="arrow">&#9660;</span></div>
-  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一篇「写给别人看」的范文，读的时候可以顺便学它怎么搭架子。北京卷作文里要介绍、评价一件事、一个作品，这个四段结构可以直接借用。读的时候问自己三个问题：</p>
+  <div class="panel-body" style="font-size:15px; line-height:1.8;"><p style="margin-bottom:14px;">这是一篇「写给别人看」的范文，读的时候可以顺便学它怎么搭架子。写作文要介绍、评价一件事、一个作品时，这个四段结构可以直接借用。读的时候问自己三个问题：</p>
     <p style="margin-bottom:6px;"><strong>① 四段各写什么？</strong></p>
     <p style="margin-bottom:14px; padding-left:16px; color:#555;">第 1 段只交代基本信息：片名、年份、导演、改编自什么、谁演（<em>directed by</em>、<em>is based on</em>）。第 2 段讲故事梗概。第 3 段评价：夸什么、挑什么。第 4 段总评加推荐。每段只干一件事，读起来特别清楚。</p>
     <p style="margin-bottom:6px;"><strong>② 讲故事用什么时态？</strong></p>
@@ -1317,20 +1317,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-a-bit","en-word-abnormal","en-word-all-things-considered","en-word-although","en-word-appearances","en-word-at-times","en-word-awful","en-word-beautiful","en-word-beauty","en-word-beauty-and-the-beast","en-word-castle","en-word-characters","en-word-clever","en-word-conveys","en-word-creature","en-word-cruel","en-word-cute","en-word-deals-with","en-word-directed-by","en-word-discovers","en-word-does","en-word-either-or","en-word-fairy-tale","en-word-faults","en-word-felicie-and-adelaide","en-word-forest","en-word-french","en-word-frightening","en-word-furniture","en-word-gets-lost","en-word-half-man-half-beast","en-word-handsome","en-word-however","en-word-in-fact","en-word-in-the-end","en-word-is-based-on","en-word-jean-cocteau","en-word-jean-marais","en-word-josette-day","en-word-judge-a-book-by-its-cover","en-word-lovers","en-word-madame-le-prince-de-beaumont","en-word-manner","en-word-message","en-word-mirror","en-word-modern","en-word-moving-painting","en-word-must-be","en-word-neither-nor","en-word-of-all-ages","en-word-offers-to","en-word-one-of-the-most","en-word-owner","en-word-prisoner","en-word-rather","en-word-recommend","en-word-replace","en-word-scene","en-word-seem","en-word-servant","en-word-silly","en-word-speaks-to","en-word-special-effects","en-word-splendid","en-word-strange","en-word-striking","en-word-the-beast","en-word-the-whole-family","en-word-theme","en-word-trader","en-word-transformed-into","en-word-trapped","en-word-treat-a-as-b","en-word-version","en-word-vivid","en-word-whispering"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/X2U6W/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

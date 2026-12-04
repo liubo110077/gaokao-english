@@ -3,6 +3,8 @@
 META = dict(desc='下午茶的两种玩法：英国公爵夫人发明的 Afternoon Tea，和中国南方的 Yum Cha（饮茶）')
 
 T = {
+ "teatime": ("teatime", "茶点时间，喝茶的时候｜tea（茶）+ time（时间），一看就懂：喝茶、吃点小点心的那段时间。afternoon teatime 下午茶时间｜这个词是 tea 和 time 拼在一起的，认识这两个词就能认出它"),
+ "plates": ("plates", "盘子，碟子｜吃饭时装菜、装蛋糕的圆形餐具。a plate of cakes = 一盘蛋糕｜cups and plates 杯子和盘子，是餐桌上的好搭档。高考常见：plate 也能指「一盘菜」"),
  'culture': ("cultures", "文化｜culture 是一个地方的人长期形成的生活方式：吃什么、怎么过节、怎么待客。different cultures = 不同地方的人各有各的习惯｜形容词 cultural 文化的。高考作文常用：Chinese culture 中国文化，culture shock 文化冲击"),
  'combine': ("combine", "把……结合起来，搭配｜com-（一起）+ bine（两个）：把两样东西放到一起。combine tea with snacks = 茶和点心搭着来｜combine A with B 把 A 和 B 结合；combination 组合（名词）。作文好用：combine study with play"),
  'snacks': ("snacks", "小吃，点心，零食｜两顿正餐之间随手吃的小东西，比如饼干、薯片、小蛋糕。have a snack 吃点零食｜snack 不是正餐，所以文章里 snacks 和 food 并排放"),
@@ -126,8 +128,8 @@ A = {
 
 PARAS = [
  dict(id='intro', head=None, zh="喝茶不只是喝一杯暖暖的好饮料。不同文化把茶和不同的食物或小点心搭配在一起，让下午茶、喝茶的时光变成社交场合。",
-  sents=[("There's more to teatime than just a nice warm drink.", None),
-         ("Different {culture:cultures} {combine:combine} tea with different food or {snacks:snacks}, turning teatime into a {occasion:social occasion}.", None)]),
+  sents=[("There's more to {teatime:teatime} than just a nice warm drink.", None),
+         ("Different {culture:cultures} {combine:combine} tea with different food or {snacks:snacks}, turning {teatime:teatime} into a {occasion:social occasion}.", None)]),
 
  dict(id='at-1', head='Afternoon Tea', zh="人们相信，是一位英国公爵夫人最先带来了下午茶这个主意。她叫安娜·罗素（1783–1857），是第七代贝德福德公爵夫人。",
   sents=[("People believe that an English {duchess:Duchess} first {introduced:introduced} the idea of afternoon tea.", None),
@@ -142,7 +144,7 @@ PARAS = [
          ("She invited some of her friends to join her for an afternoon meal.", None),
          ("The meal was {held:held} between four and five o'clock.", None),
          ("It {include:included} cakes and sandwiches, and tea was {served:served} to {washdown:wash down} the food.", None),
-         ("To make the afternoon meal more important, she used cups and plates made of {china:fine china}, and {teapot:teapots}, knives, forks and spoons made of {silver:silver}.", 'fine')]),
+         ("To make the afternoon meal more important, she used cups and {plates:plates} made of {china:fine china}, and {teapot:teapots}, knives, forks and spoons made of {silver:silver}.", 'fine')]),
 
  dict(id='at-4', head=None, zh="下午茶聚会很快成了受欢迎的社交场合，这种潮流一直延续到今天。它们在现代英国的社交生活中仍然占有重要地位。",
   sents=[("Afternoon tea parties soon became popular {occasion:social occasions}, which is a {trend:trend} that continues today.", 'trend'),
@@ -159,7 +161,7 @@ PARAS = [
 
  dict(id='yc-3', head=None, zh="据说这种习俗开始于几千年前，当时丝绸之路沿线开始冒出茶馆，为疲惫的旅行者提供休息的地方。后来，人们发现茶有助于消化，于是茶馆老板开始在供茶的同时提供小点心，yum cha 就这样诞生了。",
   sents=[("It is believed that the {custom:custom} began thousands of years ago when {teahouses:teahouses} started {cropping:cropping up} along the {silkroad:Silk Road} to {provide:provide} {rest:rest} for {weary:weary} {travellers:travellers}.", 'believed'),
-         ("Later, it was {discovered:discovered} that tea {aids:aids} {digestion:digestion}, so {teahouses:teahouse} {owners:owners} started {offering:offering} snacks with their tea and {yumcha:yum cha} was born.", None)]),
+         ("Later, it was {discovered:discovered} that tea {aids:aids} {digestion:digestion}, so {teahouses:teahouse} {owners:owners} started {offering:offering} {snacks:snacks} with their tea and {yumcha:yum cha} was born.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：介绍两种习俗的说明文怎么读'

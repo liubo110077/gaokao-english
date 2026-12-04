@@ -3,6 +3,9 @@
 META = dict(desc='Jeremy 总生病、体育考试不及格，向 Dr. Martin 请教：长跑有什么好处，怎么跑才安全，附“跑步三原则”')
 
 T = {
+ "thirtymin": ("thirty-minute", "三十分钟的｜thirty（三十）+ minute（分钟）用连字符连起来，就能放在名词前面当形容词用：a thirty-minute run = 一次三十分钟的跑步｜这时 minute 不加 s：a ten-minute walk 十分钟的步行，a two-hour class 两小时的课。写作文很常用"),
+ "click": ("click", "点击，单击｜用鼠标「咔哒」按一下，就是 click。click here = 点这里｜网页上常见：click on the link 点这个链接，double-click 双击。名词也是 click，指「咔哒一声」"),
+ "goals": ("goals", "目标｜你想要达到的东西。set goals = 设定目标，achieve your goals = 实现目标｜goal 在足球里是「进球」，score a goal 进一个球。作文好用：My goal is to ... 我的目标是……"),
  'fedup': ("fed up with", "受够了，烦透了｜fed 是 feed（喂）的过去式：被喂得太饱，再也吃不下了，就是「受够了」。be fed up with sth = 对某事烦透了。a bit fed up = 有点烦了｜口语很常用，近义 be tired of"),
  'awkward': ("awkward", "尴尬的，不自在的｜feel awkward = 觉得别扭、难为情，比如当众出丑、不知道说什么的时候。feel awkward failing PE exams = 一想到体育考试不及格就觉得难为情｜还能形容事情棘手：an awkward question 让人不好回答的问题"),
  'failing': ("failing", "不及格，没通过｜fail 是 pass（通过）的反面。fail an exam = 考试没过｜fail to do sth 没能做成某事（高考常考）；名词 failure 失败。在这里 failing PE exams 是「体育考试不及格这件事」"),
@@ -175,7 +178,7 @@ PARAS = [
          ("It makes your heart {stronger:stronger} and {allows:allows} more blood to {flow:flow} around your body.", None),
          ("It also {strengthens:strengthens} your {immune:immune system} and {reduces:reduces} the {risk:risk} of {serious:serious} health problems, {aswellas:as well as} more common {illnesses:illnesses} like {colds:colds}.", 'colds'),
          ("{besides:Besides}, anybody who is {feelingdown:feeling down} can go for a run to {cheerup:cheer themselves up}.", None),
-         ("Even a thirty-minute run will provide {relief:relief} from {aches:aches} or {tension:tension} that you may be {suffering:suffering} {dueto:due to} {stress:stress}.", 'tension')]),
+         ("Even a {thirtymin:thirty-minute} run will provide {relief:relief} from {aches:aches} or {tension:tension} that you may be {suffering:suffering} {dueto:due to} {stress:stress}.", 'tension')]),
 
  dict(id='r4', head=None, zh="如果你刚开始跑步，这里有些建议给你——跑步前后都要做好热身和放松，这样才不会弄伤自己，这一点很重要。热身能让你的血液流得更快，让身体在运动前做好准备。长跑之后，你应该先慢跑十分钟，再走五分钟。这种放松运动能让你的身体在运动后松弛下来。",
   sents=[("If you are new to running, here is some {advice:advice} for you — it is important to {warmup:warm up} and {cooldown:cool down} {properly:properly} before and after running, so you do not {hurt:hurt} yourself.", None),
@@ -184,7 +187,7 @@ PARAS = [
          ("Such kind of {warmdown:warm-down} {relaxes:relaxes} your body after exercise.", None)]),
 
  dict(id='r5', head=None, zh="想了解更多跑步指南，请点击这里。希望这些对你有帮助！此致敬礼，马丁医生",
-  sents=[("For more {guidelines:guidelines} on running, click here.", None),
+  sents=[("For more {guidelines:guidelines} on running, {click:click} here.", None),
          ("I hope this will help!", None),
          ("{regards:Best Regards},", None),
          ("{drmartin:Dr. Martin}", None)]),
@@ -195,8 +198,8 @@ PARAS = [
  dict(id='tp1', head=None, zh="量要合适。制定一份适合你的训练计划。没有捷径——没有人能一夜之间成为长跑运动员！设定能够实现的目标。比如，一开始只慢跑二十分钟。要确保你跑的量是你的心脏、肌肉和骨骼承受得了的，不会受伤。",
   sents=[("Do the right {amount:amount}.", None),
          ("{drawup:Draw up} a {trainingplan:training plan} that is right for you.", None),
-         ("There are no {shortcuts:shortcuts} — no one can become a long-distance runner {overnight:overnight}!", None),
-         ("Set {achievable:achievable} goals.", None),
+         ("There are no {shortcuts:shortcuts} — no one can become a {longdist:long-distance} runner {overnight:overnight}!", None),
+         ("Set {achievable:achievable} {goals:goals}.", None),
          ("For example, {jog:jogging} for only twenty minutes {tostart:to start with}.", None),
          ("{makesure:Make sure} you are running the right amount that your heart, {muscles:muscles} and {bones:bones} {cantake:can take} {without:without getting hurt}.", 'rightamount')]),
 

@@ -41,7 +41,7 @@ T = {
  'prosperity': ("prosperity", "繁荣，兴旺｜课本脚注给了意思：繁荣。形容词是 prosperous 兴旺的。这里指日子过得红红火火，不缺钱｜wealth and prosperity 经常一起出现，就是「财源滚滚、日子兴旺」｜作文好用：bring prosperity to the country"),
  'treasure': ("Treasure", "宝贝，珍宝｜treasure 是藏起来的宝贝：pirate 的 treasure（海盗的宝藏）你见过吧？这里指八种珍贵的食材，像宝贝一样｜treasure 也可以当动词：treasure friendship 珍惜友谊"),
  'pudding': ("pudding", "布丁，甜点｜英国人爱吃的软软的甜食。Eight Treasure rice pudding 就是用糯米做的软甜点，八宝饭｜在英国，pudding 也可以泛指饭后甜点"),
- 'ingredients': ("ingredients", "（做菜的）原料，配料｜课本脚注给了意思。做一道菜需要的所有东西：米、肉、菜、糖，都叫 ingredients｜想想 in（里面）+ gredi：都是放进锅里的东西。all eight kinds of ingredients = 八种原料都在里面"),
+ 'ingredients': ("ingredients", "（做菜的）原料，配料｜课本脚注给了意思。做一道菜需要的所有东西：米、肉、菜、糖，都叫 ingredients｜all eight kinds of ingredients = 八种原料都在里面"),
  'luck': ("good luck", "好运｜luck 是运气，good luck = 好运。Good luck! 是祝福语，祝你好运｜bring good luck 带来好运，a good luck charm 带来好运的小饰物"),
  'gather': ("gather", "聚集，收集｜gather 是「把东西聚到一起」。gather fortune = 把财运聚拢来。后面 gathering together 是「大家聚到一起」｜gather 也可以说人聚会：Family members gather for dinner. 一家人聚在一起吃饭"),
  'fortune': ("fortune", "财运，财富，好运｜fortune 本身就是钱财和运气。gather fortune = 把好运和钱财都聚过来｜make a fortune 发大财｜这里 bring fortune（上面的问题里）就是「带来好运和钱财」"),

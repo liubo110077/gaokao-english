@@ -38,6 +38,9 @@ T = {
  'italy': ("Italy", "意大利｜欧洲南部的国家，形状像一只靴子，足球和排球都很强"),
  'cctv': ("CCTV Sports Personality Awards", "央视体育人物奖｜CCTV 是中国中央电视台，Sports Personality Awards = 体育人物颁奖典礼"),
  'touchingchina': ("Touching China Personality", "感动中国人物｜「感动中国」是中国央视每年评选的人物奖，表彰感人的人和事"),
+ 'thirtyfive': ("thirty-five", "三十五｜thirty 是三十，five 是五，连起来就是 35。for more than thirty-five years = 三十五年多｜两位数 21 到 99 都这样用短横线连：twenty-one，forty-six。放在名词前时也连着写：a thirty-five-year career 三十五年的职业生涯"),
+ 'positive': ("positive", "积极的，正面的｜和 negative（消极的）相反。a positive attitude = 遇事往好处想、肯往前冲的态度｜positive thinking 积极的想法，be positive about sth 对某事乐观。作文夸人物品质、写自己的收获时很常用"),
+ 'ability': ("ability", "能力，本事｜able 你认识，be able to 是「能够」，ability 就是「能够做到的本事」。her ability to take on challenges = 她敢接难题的本事｜ability to do sth 做某事的能力。同一家：able → ability。作文写人物品质、写自己的优点好用"),
 }
 
 PROPER = {'Lang Ping', 'China', 'Olympics', 'United States', 'Italy', 'CCTV Sports Personality Awards', 'Touching China Personality'}
@@ -90,16 +93,16 @@ A = {
 PARAS = [
  dict(id='p1', head='Iron Hammer', zh="郎平是中国最知名的运动员之一。三十五年多来，她一直是排球明星，并为这项运动做出了巨大贡献，这使她成为中国排球史上最受欢迎的人物。",
   sents=[("{langping:Lang Ping} is one of {china:China}'s most {recognised:recognised} {athletes:athletes}.", None),
-         ("She has been a {volleyball:volleyball} star for more than thirty-five years and has {contributed:contributed greatly to} the sport, which has made her the most popular {figure:figure} in China's volleyball {history:history}.", 'which')]),
+         ("She has been a {volleyball:volleyball} star for more than {thirtyfive:thirty-five} years and has {contributed:contributed greatly to} the sport, which has made her the most popular {figure:figure} in China's volleyball {history:history}.", 'which')]),
 
  dict(id='p2', head=None, zh="20世纪80年代，郎平效力于中国国家女排。她强劲有力的打法为她赢得了“铁榔头”的称号。球队取得了一系列成功，包括1984年奥运会金牌、1982年世界锦标赛冠军，以及1981年和1985年世界杯冠军，郎平是其中的一员。郎平之所以成为中国的明星，是因为她的成绩、她积极的态度和她敢于迎接挑战的能力。",
   sents=[("Lang Ping played on China's {nationalteam:national volleyball team} during the 1980s.", None),
          ("Her strong and {powerful:powerful} playing {style:style} {earned:earned} her the name “Iron Hammer”.", None),
          ("Lang Ping was a member of the team when they {achieved:achieved} {series:a series of} success including {gold:gold medals} at the 1984 {olympics:Olympics}, the 1982 {worldchamp:World Championship} and the 1981 and 1985 {worldcups:World Cups}.", 'series'),
-         ("Lang Ping became a star in China because of her success, her positive {attitude:attitude} and her ability to {takeon:take on challenges}.", None)]),
+         ("Lang Ping became a star in China because of her success, her {positive:positive} {attitude:attitude} and her {ability:ability} to {takeon:take on challenges}.", None)]),
 
  dict(id='p3', head=None, zh="1986年退役后，她在美国和意大利成为一名成功的排球教练。然而，郎平对中国排球的投入把她带回了家。1995年，她在球队陷入困境时回来执教中国女排。在她的带领下，球队重回巅峰，赢得了2015年世界杯。",
-  sents=[("After {retiring:retiring} as an athlete in 1986, she became a successful volleyball {coach:coach} in the {us:United States} and {italy:Italy}.", None),
+  sents=[("After {retiring:retiring} as an {athletes:athlete} in 1986, she became a successful volleyball {coach:coach} in the {us:United States} and {italy:Italy}.", None),
          ("However, Lang Ping's {commitment:commitment} to Chinese volleyball brought her back home.", None),
          ("In 1995, she returned as {coach:coach} of the women's national team when the team was {struggling:struggling}.", None),
          ("Under her {leadership:leadership}, the team {cameback:came back to the top}, winning the 2015 {worldcups:World Cup}.", 'winning')]),

@@ -1238,20 +1238,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-according-to","en-word-although","en-word-animal-rights","en-word-apart-from","en-word-are-produced","en-word-argument","en-word-beef","en-word-billion","en-word-chemicals","en-word-claim","en-word-control","en-word-costs","en-word-cruel","en-word-despite","en-word-diseases","en-word-drugs","en-word-environment","en-word-factory-farmed","en-word-factory-farming","en-word-factory-farms","en-word-fewer","en-word-for-instance","en-word-hardly","en-word-impact","en-word-in-addition-to-this","en-word-in-my-opinion","en-word-increase","en-word-insects","en-word-institute","en-word-involves","en-word-moreover","en-word-negative","en-word-on-the-other-hand","en-word-opponents","en-word-organic","en-word-planet","en-word-population","en-word-poultry","en-word-producing","en-word-production","en-word-reached","en-word-reduce","en-word-stress","en-word-suffer-from","en-word-terrible","en-word-to-sum-up","en-word-traditional","en-word-treat","en-word-uk-farming-today","en-word-united-nations","en-word-waste-products","en-word-would-have-to"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/X1U3W/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

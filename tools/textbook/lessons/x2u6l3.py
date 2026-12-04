@@ -100,6 +100,12 @@ T = {
  'knowledge': ("knowledge", "知识，了解｜know 加 -ledge 变名词。public knowledge about topics = 公众对这些话题的了解｜knowledge 是不可数名词，不能加 s，也不能说 a knowledge。高考常考：a piece of knowledge, knowledge of 对……的了解"),
  'ignored': ("ignored", "被忽视，不被理会｜ignore 是「忽视」，故意不理。topics that used to be ignored = 过去总被人忽视的话题｜ignore 和 ignorant（无知的）是一家，但意思不同：ignore 动词，ignorant 形容词。高考常考：ignore the advice 无视建议"),
  'society': ("society", "社会｜society 是大家一起生活的整体。make our society a better place = 让我们的社会变得更好｜作文高频词：contribute to society 为社会作贡献。同一家：social 社会的，sociology 社会学"),
+ 'finding': ("finding", "找到，寻找｜find 是「找到」，finding 是它的 -ing 形式，这里当「找到……这件事」用。information about finding certain products = 关于怎么找到某些商品的信息｜搭配：finding a job 找工作，finding a way 找到办法。同一家：find → finding"),
+ 'company': ("company", "公司｜做生意的单位，你可以想成 Apple company、Huawei company。the name of a company = 一家公司的名字｜还有「陪伴」的意思：keep sb company 陪着某人。高考常考：work for a company 在公司工作"),
+ 'normal': ("normal", "正常的，普通的｜你认识 special（特别的），normal 就是反过来：大家都觉得平常的。it is now normal to see advertisements = 现在看到这样的广告很平常｜搭配：a normal day 平常的一天。高考常考：It is normal to do sth."),
+ 'creative': ("creative", "有创意的，创造性的｜create 是「创造」，加 -ive 变成「有创造力的」。creative ways = 有新意的办法｜同一家：create 创造 → creative 有创意的 → creativity 创造力。作文好用：creative ideas 创意想法"),
+ 'improving': ("improving", "改善，提高｜improve 是「变得更好」，improving their neighbourhood = 让自己住的地方变得更好｜搭配：improve your English 提高英语，improve the environment 改善环境。作文常用，同一家：improve → improvement 进步"),
+ 'topics': ("topics", "话题，主题｜每次聊天、写文章讲的是什么，就是 topic。topics that used to be ignored = 过去被大家忽视的话题｜搭配：a hot topic 热门话题，choose a topic 选题目。作文常用"),
 }
 
 PROPER = {'Tsing Tao Beer', 'AIDS'}
@@ -171,24 +177,24 @@ PARAS = [
          ("Such {ad:advertisements} have {gonethrough:gone through} a {process:process} of change over the years {alongwith:along with} social, {economic:economic} and {technological:technological} developments.", None)]),
 
  dict(id='p2', head=None, zh="老式广告过去是用来提供关于寻找某些产品的信息的。它很可能是一家公司的名字，名字的一部分可能包含产品产地的名称。例如，它可能是“上海缝纫机”，或者“青岛啤酒公司”。从这个名字你就会知道这家公司卖什么，它们在哪里，以及产品的名称。",
-  sents=[("{classic:Classic} {ad:advertisements} {usedto:used to} give information about finding {certain:certain} products.", None),
-         ("It was {likely:likely to be} the name of a company, part of which might include the name of the place from which the product {originated:originated}.", 'origin'),
+  sents=[("{classic:Classic} {ad:advertisements} {usedto:used to} give information about {finding:finding} {certain:certain} products.", None),
+         ("It was {likely:likely to be} the name of a {company:company}, part of which might include the name of the place from which the product {originated:originated}.", 'origin'),
          ("For example, it could be “Shanghai {sewing:Sewing Machines}”, or “{tsingtao:Tsing Tao Beer} {corporation:Corporation}”.", None),
-         ("From the name you would know what the company sells, where they are {located:located}, and the name of the product.", None)]),
+         ("From the name you would know what the {company:company} sells, where they are {located:located}, and the name of the product.", None)]),
 
  dict(id='p3', head=None, zh="广告公司过去制作这种广告，它也可能非常有效。但后来他们意识到，它也许不适合商品和服务彼此直接竞争的市场。尤其是在现代，广告需要吸引并抓住公众的注意力。因此，现在常见的广告由图片或专家的话组成，来向人们展示产品有多好。另一些广告则努力做成人们单纯喜欢看的样子。由于如今的广告商常常有庞大的预算，大笔的钱被花在运用现代设计手法上，让这些广告在视觉上尽可能吸引人。然而，即使这样，在一座现代城市里也往往不足以被人注意到。",
   sents=[("{adving:Advertising} {agencies:agencies} {usedto:used to} create this kind of {adving:advertising} and it could be very {effective:effective}.", None),
          ("But then they {realised:realised} that it might not be {suitable:suitable} for a {marketplace:marketplace} where products and {services:services} are in {directcomp:direct competition with} each other.", 'market'),
          ("{particularly:Particularly} now, in modern times, {ad:advertisements} need to {attract:attract} and {hold:hold the attention} of {public:the public}.", None),
-         ("For this reason, it's now normal to see {ad:advertisements} that {consist:consist of} pictures or words from {experts:experts} to show people how good the product is.", None),
+         ("For this reason, it's now {normal:normal} to see {ad:advertisements} that {consist:consist of} pictures or words from {experts:experts} to show people how good the product is.", None),
          ("Others try to create {ad:advertisements} that people {simply:simply} enjoy looking at.", None),
-         ("As {presentday:present-day} {adver:advertisers} often have large {budgets:budgets}, {amount:huge amounts of} money are spent on {applying:applying} modern {design:design} {techniques:techniques} to make these {ad:advertisements} as {visually:visually} attractive as possible.", 'budget'),
+         ("As {presentday:present-day} {adver:advertisers} often have large {budgets:budgets}, {amount:huge amounts of} money are spent on {applying:applying} modern {design:design} {techniques:techniques} to make these {ad:advertisements} as {visually:visually} {attractive:attractive} as possible.", 'budget'),
          ("However, even this is often not enough to be noticed in a modern city.", None)]),
 
  dict(id='p4', head=None, zh="由于广告业的大发展，人们已经习惯了看到很高水准的视觉设计。现代广告需要别的东西来让自己和竞争对手区分开。要在竞争激烈的广告世界里脱颖而出，它们必须把最高水准的设计，和让人相信“必须拥有这个产品”的创意方式结合起来。例如，有些广告可能暗示，买辆车能让你自由。也就是说，它们用“自由”这个观念来卖车。其他常见的主题还有幸福、财富和成功。事实上，在广告的世界里，这类内容和广告本身一样古老。",
   sents=[("Because of the {boost:boost} in {adving:advertising}, people {usedto2:are used to} seeing a high {standard:standard} of {visual:visual} {design:design}.", None),
          ("Modern {ad:advertisements} need something else to {separate:separate} them from their {competitors:competitors}.", None),
-         ("To {standout:stand out} in a world of {competitive:competitive} {adving:advertising}, they must {combine:combine} the highest {standard:standard} of {design:design} with creative ways to make people believe that they “must have the product”.", None),
+         ("To {standout:stand out} in a world of {competitive:competitive} {adving:advertising}, they must {combine:combine} the highest {standard:standard} of {design:design} with {creative:creative} ways to make people believe that they “must have the product”.", None),
          ("For example, some {ad:advertisements} may {suggest:suggest} that buying a car can make you free.", None),
          ("{thatis:That is}, they use the {concept:concept} of {freedom:freedom} to sell the car.", None),
          ("Other common ideas include {happiness:happiness}, {wealth:wealth} and success.", None),
@@ -206,9 +212,9 @@ PARAS = [
  dict(id='p6', head=None, zh="然而，并非所有广告都是为了赢利而推销产品和服务。如今有些广告旨在为社会和福祉作贡献。例如，有公益广告，鼓励市民参与改善自己的社区、保护环境以及帮助他人。在过去十年里，政府出资赞助了一些广告，就防治艾滋病、节约用水、帮助穷人、戒烟等对公众进行教育。这些广告帮助提高了公众对一些话题的了解，这些话题过去大多数人都忽视，这也让我们的社会对每个人来说都变成了一个更好的地方。",
   sents=[("However, {notall:not all} {adving:advertising} is about selling products and {services:services} for a {profit:profit}.", None),
          ("Some {ad:advertisements} {nowadays:nowadays} {aim:aim to} make a {contribution:contribution} to {society:society} and {welfare:welfare}.", None),
-         ("For example, there are {publicad:public advertisements}, which encourage {citizens:citizens} to {participate:participate in} improving their {neighbourhood:neighbourhood}, protecting the {environment:environment}, and helping other people.", None),
+         ("For example, there are {publicad:public advertisements}, which encourage {citizens:citizens} to {participate:participate in} {improving:improving} their {neighbourhood:neighbourhood}, protecting the {environment:environment}, and helping other people.", None),
          ("Over the last {decade:decade}, the {government:government} has {sponsored:sponsored} {ad:advertisements} to {educate:educate} the {public:public} on fighting {aids:AIDS}, {saving:saving} water, helping {poor:the poor}, {givingup:giving up} smoking, etc.", None),
-         ("These {ad:advertisements} have helped to {increase:increase} {public:public} {knowledge:knowledge} about topics that {usedto:used to} be {ignored:ignored} by most people, and this has made our {society:society} a better place for everyone.", None)]),
+         ("These {ad:advertisements} have helped to {increase:increase} {public:public} {knowledge:knowledge} about {topics:topics} that {usedto:used to} be {ignored:ignored} by most people, and this has made our {society:society} a better place for everyone.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：「发展史」类文章怎么读'

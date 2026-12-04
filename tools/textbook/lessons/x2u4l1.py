@@ -79,6 +79,13 @@ T = {
  'grock': ("Grock", "格罗克｜真实存在过的人物，二十世纪最出名的小丑之一，瑞士人。这里是医生推荐的小丑的名字"),
  'iamgrock': ("I am Grock", "我就是格罗克｜笑点在这里：病人自己就是医生推荐的那个小丑！他在台上逗别人笑，自己却愁眉苦脸。医生让他去看小丑的表演，他只能苦笑着承认：我就是那个小丑｜sadly 是「难过地」，这个词也在提示：他心里是真难过。笑话背后有点苦：能逗别人笑的人，自己未必开心"),
  'sadly': ("sadly", "难过地，伤心地｜sad 是「难过的」，加 -ly 变副词。replied the man sadly = 病人难过地回答｜同一家：sad → sadly。高考常考：sadly 有时也表示「遗憾的是」，放句首：Sadly, he failed."),
+ 'billions': ("billions", "数十亿｜million 百万你认识，billion 就是一千个百万 = 十亿。billions of planets = 几十亿颗行星｜和 millions of galaxies 并排，数字一个比一个大。thousands of 几千，millions of 几百万，billions of 几十亿，都是「很多很多」的说法"),
+ 'scientific': ("scientific", "科学的｜science 科学你认识，加 -ific 变形容词 scientific = 科学的。the scientific measurement of time = 用科学方法量出来的时间｜同一家：science 科学 → scientific 科学的；scientist 科学家。scientific research 科学研究，高考常见"),
+ 'current': ("current", "当前的，现在的｜说的是此刻正在发生的：the current atmosphere = 现在的空气状况。current news 当前的新闻，the current situation 目前的形势｜高考阅读常见，作文里写「当前」可以用"),
+ 'badly': ("badly", "厉害地，严重地｜bad 你认识，加 -ly 变副词 badly。play badly 是「打得差」，但 coughing and sneezing badly = 咳嗽打喷嚏得很厉害｜badly 放在表示痛苦、需要的词旁边，表示程度很重：badly hurt 伤得很重，badly need 急需"),
+ 'afterwards': ("afterwards", "后来，之后｜after 你认识，afterwards = 之后，后面不用再跟东西。she announced afterwards = 她事后宣布说｜Let us eat first and talk afterwards. 先吃饭，之后再聊。注意 after 后面要跟东西（after lunch），afterwards 自己就能站着。同义 later"),
+ 'breathing': ("breathing", "呼吸｜breathe 是呼吸（动词，结尾有 e），breathing 是正在呼吸。you are breathing quite heavily = 你呼吸得挺重｜同一家：breath 一口气 → breathe 呼吸 → breathing 呼吸。take a deep breath 深吸一口气，out of breath 上气不接下气"),
+ 'amazing': ("amazing", "了不起的，令人惊叹的｜amaze 是「使惊讶」，加 -ing 变成「让人惊讶的」。an amazing clown = 一个让人惊叹的小丑｜同一家：amaze → amazing 令人惊叹的 → amazed 感到惊讶的（事物是 amazing，人是 amazed）。夸一件事好，用 amazing 比 good 有力，作文好用"),
 }
 
 PROPER = {'Sherlock Holmes', 'Watson', 'Saturn', 'Leo', 'Grock'}
@@ -147,7 +154,7 @@ PARAS = [
          ("He did a {doubletake:double take}.", None)]),
 
  dict(id='a2', head=None, zh="他看出那只碟子是件古董，非常值钱，于是他若无其事地走进店里，一脸天真地提出花20美元买下这只猫。",
-  sents=[("He noticed that the saucer was an {antique:antique} and very {valuable:valuable}, so he walked {casually:casually} into the store and {innocently:innocently} offered to buy the cat for 20 dollars.", 'anotice')]),
+  sents=[("He noticed that the {saucer:saucer} was an {antique:antique} and very {valuable:valuable}, so he walked {casually:casually} into the store and {innocently:innocently} offered to buy the cat for 20 dollars.", 'anotice')]),
 
  dict(id='a3', head=None, zh="店主回答说：“对不起，这只猫不卖。”",
   sents=[("The store owner replied, “I'm sorry, but the cat isn't {forsale:for sale}.”", None)]),
@@ -159,10 +166,10 @@ PARAS = [
   sents=[("The owner said “sold” and {handedover:handed over} the cat.", None)]),
 
  dict(id='a6', head=None, zh="收藏家接着说：“嘿，这200美元，不知你能不能把那只旧碟子也搭给我。这猫已经用惯它了，这样我就不用再去找个盘子了。”",
-  sents=[("The collector continued, “Hey, for the 200 dollars I wonder if you could {throwin:throw in} that old saucer. The cat's {usedto:used to it} and it'll {savefrom:save me from} having to get a {dish:dish}.”", None)]),
+  sents=[("The collector continued, “Hey, for the 200 dollars I wonder if you could {throwin:throw in} that old {saucer:saucer}. The cat's {usedto:used to it} and it'll {savefrom:save me from} having to get a {dish:dish}.”", None)]),
 
  dict(id='a7', head=None, zh="店主说：“对不起，朋友，可那是我的幸运碟子。这个星期到现在，我已经卖掉68只猫了。”",
-  sents=[("And the owner said, “Sorry my friend, but that's my {lucky:lucky} saucer. {sofar:So far} this week I've sold 68 cats.”", None)]),
+  sents=[("And the owner said, “Sorry my friend, but that's my {lucky:lucky} {saucer:saucer}. {sofar:So far} this week I've sold 68 cats.”", None)]),
 
  dict(id='b1', head='Story B', zh="福尔摩斯和华生医生去露营。他们美美吃了一顿晚饭，喝了一瓶酒，就去睡觉了。",
   sents=[("{holmes:Sherlock Holmes} and Dr. {watson:Watson} went on a {camping:camping} trip.", None),
@@ -179,10 +186,10 @@ PARAS = [
 
  dict(id='b5', head=None, zh="华生想了一会儿。“嗯，根据天文学的研究，它告诉我，有几百万个星系，可能有几十亿颗行星。根据星星的位置，我观察到土星在狮子座。根据科学的时间测算，我推断现在大概是三点一刻。根据当前的大气状况，我预测明天会是个好天气。你呢，福尔摩斯，它告诉了你什么？”",
   sents=[("Watson thought for a minute.", None),
-         ("“Well, {according:according to} the studies on {astronomy:astronomy}, it tells me that there are millions of {galaxies:galaxies} and {potentially:potentially} billions of planets.", 'bdeduce'),
+         ("“Well, {according:according to} the studies on {astronomy:astronomy}, it tells me that there are millions of {galaxies:galaxies} and {potentially:potentially} {billions:billions} of planets.", 'bdeduce'),
          ("{according:According to} the {positions:positions} of the stars, I {observe:observe} that {saturn:Saturn} is in {leo:Leo}.", None),
-         ("{according:According to} the scientific {measurement:measurement} of time, I {deduce:deduce} that the time is probably {quarterpast:a quarter past} three.", None),
-         ("{according:According to} the current {atmosphere:atmosphere}, I {forecast:forecast} that we will have a beautiful day tomorrow.", None),
+         ("{according:According to} the {scientific:scientific} {measurement:measurement} of time, I {deduce:deduce} that the time is probably {quarterpast:a quarter past} three.", None),
+         ("{according:According to} the {current:current} {atmosphere:atmosphere}, I {forecast:forecast} that we will have a beautiful day tomorrow.", None),
          ("What does it tell you, Holmes?”", None)]),
 
  dict(id='b6', head=None, zh="福尔摩斯沉默了一会儿。“华生，”他说，“有人把我们的帐篷偷走了！”",
@@ -195,7 +202,7 @@ PARAS = [
          ("He {hadhad:had had} problems at work and his wife had {leftforman:left him for another man}.", None),
          ("So, after he {hadbeen:had been feeling} {depressed:depressed} for over a month, he decided to go to the doctor.", None),
          ("He had to wait for {ages:what seemed like ages} in the doctor's {surgery:surgery}.", None),
-         ("The {bleeding:bleeding} man next to him was looking at his watch {nervously:nervously}; a woman was {coughing:coughing} and {sneezing:sneezing} badly; and a baby was {screaming:screaming}.", 'cwait'),
+         ("The {bleeding:bleeding} man next to him was looking at his watch {nervously:nervously}; a woman was {coughing:coughing} and {sneezing:sneezing} {badly:badly}; and a baby was {screaming:screaming}.", 'cwait'),
          ("Finally, after he {hadbeen:had been waiting} for about half an hour, he was {calledin:called in} for his {consultation:consultation}.", None),
          ("The doctor was writing a note at her desk when he came in.", None),
          ("“Sorry, I'm just finishing something. {imafraid:I'm afraid} we've been very busy this morning.”", None),
@@ -209,8 +216,8 @@ PARAS = [
  dict(id='c3', head=None, zh="“嗯，你看起来脸色很苍白。”医生开始给他检查。“嗯，一切正常，”检查完她宣布说。“你的血压稍微有点高，呼吸也比较重，但除此之外一切都好。”",
   sents=[("“Mmm, you're looking very {pale:pale}.”", None),
          ("The doctor started to {examine:examine} him.", None),
-         ("“Well, everything is working OK,” she {announced:announced} afterwards.", None),
-         ("“You have {slightly:slightly} high {bloodpressure:blood pressure} and you're breathing quite {heavily:heavily}, but {otherwise:otherwise} everything's fine.”", None)]),
+         ("“Well, everything is working OK,” she {announced:announced} {afterwards:afterwards}.", None),
+         ("“You have {slightly:slightly} high {bloodpressure:blood pressure} and you're {breathing:breathing} quite {heavily:heavily}, but {otherwise:otherwise} everything's fine.”", None)]),
 
  dict(id='c4', head=None, zh="“那我该怎么办？”男人问。“我很快要出门了。我要去美国工作三个月。下周这个时候，我就到纽约了。”",
   sents=[("“So what can I do?” asked the man.", None),
@@ -224,7 +231,7 @@ PARAS = [
          ("That would {dolotofgood:do you a lot of good}.", None),
          ("A {circus:circus} is {performing:performing} in town.", None),
          ("Why don't you go to see it?", None),
-         ("I hear there's an amazing {clown:clown} who'll really {makelaugh:make you laugh}.", None),
+         ("I hear there's an {amazing:amazing} {clown:clown} who'll really {makelaugh:make you laugh}.", None),
          ("His name's {grock:Grock}.”", None)]),
 
  dict(id='c6', head=None, zh="“我就是格罗克，”男人难过地回答。",

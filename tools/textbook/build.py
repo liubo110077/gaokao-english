@@ -95,6 +95,12 @@ def build(key):
         if n.startswith('en-word-') or n.startswith('en-s'): continue
         (an if n.startswith('analysis-') else zh)[n] = AUDIO_REL + '/' + n + '.mp3'
 
+    # ── 英文发音：所有课文共用 课本/audio/en-words/（词典真人录音优先，缺的用 TTS，见 en_audio.py） ──
+    EN_DIR = os.path.join(ROOT, '课本', 'audio', 'en-words')
+    def _slug(p): return re.sub(r'[^a-z0-9]+', '-', p.lower()).strip('-')
+    en_have = sorted({_slug(ph) for ph, _ in T.values() if os.path.exists(os.path.join(EN_DIR, 'en-word-%s.mp3' % _slug(ph)))})
+    en_slugs_js = 'new Set(' + json.dumps(['en-word-' + x for x in en_have], ensure_ascii=False, separators=(',', ':')) + ')'
+
     # ── 正文 ──
     seen_proper = set()
     def tipspan(m):
@@ -193,6 +199,34 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     js = cut(js, 'function setMode(mode) {', '// ── LocalStorage review ──',
              "function setMode(mode) {\n  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');\n  if (mode !== 'study') document.body.classList.add('mode-' + mode);\n  document.querySelectorAll('.mode-step').forEach(btn => {\n    btn.classList.toggle('active', btn.dataset.mode === mode);\n  });\n  hideTooltip();\n}\n\n")
     js = js.replace("pbUpdateUI();\n\n// ── Spaced", "\n// ── Spaced")
+    new_speak = """const EN_AUDIO = %s;                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
+function speakWord(word) {
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
+}
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
+
+""" % en_slugs_js
+    js = cut(js, 'function speakWord(word) {', 'function highlightWord', new_speak)
     js = js.replace('review-a-passage', 'review-' + META['srs_prefix']).replace('srs_2023_jia_A_', META['srs_prefix']).replace('audio/2023-甲卷-A/', AUDIO_REL + '/')
     an_js = 'const ANALYSIS_AUDIO = {\n' + ''.join('  "%s": "%s",\n' % kv for kv in an.items()) + '};'
     js = cut(js, 'const ANALYSIS_AUDIO = {', 'let analysisPlayer = null;', an_js + '\n')

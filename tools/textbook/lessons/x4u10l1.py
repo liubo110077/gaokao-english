@@ -3,6 +3,9 @@
 META = dict(desc='“六度分隔”理论：任何两个人之间，最多隔五个人——从米尔格拉姆的包裹实验讲到电影、游戏和社交媒体')
 
 T = {
+ 'theirs': ("theirs", "他们的（东西）｜their 是「他们的」，theirs 就是「他们的那一个」，后面不用再跟名词。a contact of theirs = 他们认识的一个人｜同一家：mine 我的，yours 你的，ours 我们的，hers 她的。This book is mine, that one is yours. 这本是我的，那本是你的"),
+ 'media': ("media", "媒体｜social media = 社交媒体，就是微信、微博这类让人们互相联系的平台。电视、报纸也叫 media｜social media users = 社交媒体的用户。作文常用：the influence of social media 社交媒体的影响"),
+ 'percent': ("percent", "百分之……｜92 percent = 百分之九十二，也可以写成 92%。percent 后面不加 s｜读数据常见：Ninety percent of the students like it. 百分之九十的学生喜欢它。数字放前面，of 后面接整体"),
  'research': ("Research", "研究，调查｜re-（再）+ search（搜寻）= 一遍一遍地找，找出真相 = 研究。Research shows that... = 研究表明……，阅读和作文开头都爱用｜research 不可数，不说 researches；do research on 对……做研究"),
  'average': ("average", "平均的，普通的｜the average person = 普通人、一般人；the average number = 平均数。on average 平均来说｜高考常考：above average 高于平均水平"),
  'regular': ("regular", "经常的，有规律的｜rule（规则）你认识，regular = 按规则来的 = 定时的、经常的。regular communication = 经常保持联系｜同一家：rule → regular → regularly｜反义：irregular 不规则的（ir- = 不）"),
@@ -60,7 +63,7 @@ T = {
  'psychology': ("Psychology Today", "《今日心理学》｜美国的一本杂志，专门介绍心理学（研究人心理的学问）"),
  'inspired': ("inspired", "启发，激发｜inspire = 给人带来灵感。It was this research that inspired the phrase = 就是这项研究，让人想出了这个说法｜inspire sb to do sth 激励某人去做某事；名词 inspiration 灵感｜作文好用：The story inspired me to work harder."),
  'phrase': ("phrase", "短语，说法｜几个词合在一起的说法。the phrase Six Degrees of Separation = 「六度分隔」这个说法｜还可以是「习语」：a useful phrase 一个好用的短语"),
- 'decades': ("decades", "十年，几十年｜decade = 十年（想想 decimal 十进制的 dec-）。the last few decades = 过去几十年，for decades 几十年来｜高考阅读常见：in recent decades 近几十年来"),
+ 'decades': ("decades", "十年，几十年｜decade = 十年，一个 decade 就是 10 年。the last few decades = 过去几十年，for decades 几十年来｜高考阅读常见：in recent decades 近几十年来"),
  'appeared': ("appeared", "出现｜appear = 出现，反义 disappear = 消失（dis- = 不、相反）。appear again = 再一次出现｜高考常考：appear 是不及物动词，不能用被动，不说 was appeared"),
  'title': ("title", "标题，名称｜书、电影、文章的名字。the title of a play = 一部戏剧的名字，He gave the book a title. 他给书起了个名字｜还有「头衔」的意思：the title of champion 冠军称号"),
  'play': ("play", "戏剧，话剧｜play 不光是「玩」，还可以是名词：a play = 一出话剧，在舞台上演的。write a play 写剧本｜这里是名词，不是动词"),
@@ -180,7 +183,7 @@ PARAS = [
          ("He chose a {random:random sample} of people in the middle of America and asked them to send {package:packages} to a {stranger:stranger} in the {state:state} of {massachusetts:Massachusetts}.", None),
          ("The people sending the {package:packages} only knew the name, job and {general:general location} of the {stranger:stranger}.", None),
          ("Milgram told them to send the {package:package} to a person they knew {personally:personally} who they thought might know the {target:target} {stranger:stranger}.", 'person'),
-         ("{once:Once} the {parcel:parcel} had been {received:received} by this person, he / she would {sendon:send the parcel onto} a {contact:contact} of theirs until the {parcel:parcel} could be {personally:personally} {deliver:delivered} to the correct person.", 'once'),
+         ("{once:Once} the {parcel:parcel} had been {received:received} by this person, he / she would {sendon:send the parcel onto} a {contact:contact} of {theirs:theirs} until the {parcel:parcel} could be {personally:personally} {deliver:delivered} to the correct person.", 'once'),
          ("{amazingly:Amazingly}, it only took between five and seven people to get the {parcel:parcels} {deliver:delivered}, and {oncereleased:once released}, the results were {published:published} in the {bimonthly:bimonthly} magazine {psychology:Psychology Today}.", None),
          ("It was this research that {inspired:inspired} the {phrase:phrase} “{sixdeg:Six Degrees of Separation}”.", None)]),
 
@@ -205,7 +208,7 @@ PARAS = [
 
  dict(id='p6', head=None,
   zh="最近的一次是 2011 年米兰大学的一项实验，它分析了 7.21 亿社交媒体用户之间的关系，发现其中 92% 的人只经过四个环节，也就是五度分隔，就连在了一起。",
-  sents=[("{mostrecently:Most recently}, an {experiment:experiment} in 2011 at the {milan:University of Milan} {analysed:analysed} the {relationship:relationship} between 721 million social media users and found that 92 percent were {connect:connected} by only four {stages:stages}, or five degrees of separation.", None)]),
+  sents=[("{mostrecently:Most recently}, an {experiment:experiment} in 2011 at the {milan:University of Milan} {analysed:analysed} the {relationship:relationship} between 721 million social {media:media} users and found that 92 {percent:percent} were {connect:connected} by only four {stages:stages}, or five degrees of separation.", None)]),
 
  dict(id='p7', head=None,
   zh="那么，花一分钟想一想：你和你常坐的那路公交车的司机，或者给你送包裹的人，可能是怎样联系在一起的呢？",

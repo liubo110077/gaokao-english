@@ -88,6 +88,8 @@ T = {
  'boston': ("Boston", "波士顿，美国东北部的大城市｜美国最古老的城市之一，大学很多"),
  'story': ("The Story of My Life", "《我的人生故事》｜海伦·凯勒自己写的自传，下面引用的那些话就出自这本书"),
  'sullivan': ("Miss Sullivan", "沙利文小姐｜就是前面的 Anne Sullivan，海伦的老师"),
+ 'movement': ('movement', '动作，运动｜move 是「动」，加 -ment 变名词 movement = 动一动的那个动作。the movement of the fingers = 手指的动作｜同一家：move → movement。还有「（社会）运动」的意思。描写动作时好用'),
+ 'thinking': ('thinking', '思考，思维｜think 加 -ing 当名词用，意思是「想的过程」。changed her thinking process = 改变了她的思维过程｜同一家：think → thinking → thinker（思想家）。高考常见：positive thinking 积极的想法'),
 }
 
 PROPER = {'Helen Keller', 'Anne Sullivan', 'Boston', 'The Story of My Life', 'Miss Sullivan'}
@@ -169,7 +171,7 @@ PARAS = [
   zh="有一天她们在井边，安妮把海伦的一只手放在水流下面。水从海伦的手上流过，安妮把“W-A-T-E-R”拼写在海伦的另一只手里。就在安妮在她手上写字的时候，海伦突然明白了：手指的动作，指的就是手上流过的那种凉凉的液体。这宝贵的知识给了她希望和快乐。终于，词语的世界向她敞开了。",
   sents=[("When they were at {well:the well} one day, Anne put one of Helen’s hands under the {stream:stream of water}.", None),
          ("As the water {flowed:flowed} over Helen’s hand, Anne {spelltout:spelt out} “W-A-T-E-R” into Helen’s other hand.", None),
-         ("As Anne wrote on Helen’s hand, Helen suddenly {realised:realised} that the movement of the fingers meant the cool {liquid:liquid} {flowed:flowing} over her hand.", 'realised'),
+         ("As Anne wrote on Helen’s hand, Helen suddenly {realised:realised} that the {movement:movement} of the fingers meant the cool {liquid:liquid} {flowed:flowing} over her hand.", 'realised'),
          ("This {precious:precious} knowledge gave her hope and joy.", None),
          ("Finally, she got the world of words {openedup:opened up to her}.", None)]),
 
@@ -182,7 +184,7 @@ PARAS = [
  dict(id='p6', head=None,
   zh="随着海伦的知识和词汇不断增加，她问的问题也越来越多。这很快让她去发现更复杂的词，也改变了她的思考过程。学“love”（爱）这个词，是她记得很清楚的一段经历。她在书里是这样描述的：",
   sents=[("As Helen’s knowledge and {vocabulary:vocabulary} {expanded:expanded}, she asked more and more questions.", None),
-         ("This soon {ledto:led her to discover} more {complex:complex} words and changed her thinking {process:process}.", None),
+         ("This soon {ledto:led her to discover} more {complex:complex} words and changed her {thinking:thinking} {process:process}.", None),
          ("Trying to learn the word “love” was an experience that she remembered well.", None),
          ("This is how she described it in her book:", None)]),
 

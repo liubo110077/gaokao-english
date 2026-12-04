@@ -5,6 +5,7 @@
 META = dict(desc='欧·亨利的短篇小说：病中的女孩数着窗外常春藤的叶子，相信最后一片落下时自己就会死去')
 
 T = {
+ 'someday': ("Someday", "有一天，将来某一天｜some 某个 + day 日子 = 将来的某一天，具体哪天说不准。Someday I will ... 常用来说梦想和打算｜someday 只指将来；说过去的某一天用 one day。作文写理想：Someday I will be a doctor. 也可以拆开写 some day"),
  'greenwich': ("Greenwich Village", "格林尼治村，纽约曼哈顿的一个街区｜名字里有 Village（村），但它其实是大城市里的一片老街区。在故事发生的年代，很多画家、作家爱住在那里，因为房租便宜"),
  'artpeople': ("art people", "搞艺术的人｜art 是艺术，art people 就是画家这类人。故事的背景：一群穷画家都挤到这一带"),
  'hunting': ("hunting for", "寻找，到处找｜hunt 本来是「打猎」，追着猎物跑；hunting for apartments = 像追猎物一样到处找房子。画面感很强：一群人满街找便宜的房子｜hunt for a job 找工作，job hunting 求职。高考常见"),
@@ -66,7 +67,7 @@ T = {
  'hope': ("hope", "希望｜There is no hope for him = 他没有希望了，指救不活。前面的 hopeful 是它的形容词｜同一家：hope → hopeful → hopeless（-less 没有）。give up hope 放弃希望"),
  'janitor': ("janitor", "看门人，管理员｜janitor 是看管大楼的人，负责打扫、修东西，美国说法。这个人发现了 Behrman｜英国多说 caretaker"),
  'helplessly': ("helplessly", "无助地，毫无办法地｜help 是帮助，-less 是「没有」，helpless = 没人帮、没办法；加 -ly 变副词 helplessly = 无助地。lying in bed helplessly with pain = 疼得躺在床上没有办法｜同一家：help → helpless → helplessly"),
- 'wetthrough': ("wet through", "湿透了｜wet 是湿，through 在这里是「从头到尾」，wet through = 从里到外全湿透了｜soaked 是更高级的词，意思一样。His shoes and clothing were wet through and icy cold = 他的鞋子和衣服湿透了，冰冷"),
+ 'wetthrough': ("wet through", "湿透了｜wet 是湿，through 在这里是「从头到尾」，wet through = 从里到外全湿透了｜soaked（湿透的，认识就好）是更高级的词，意思一样。His shoes and clothing were wet through and icy cold = 他的鞋子和衣服湿透了，冰冷"),
  'imagine': ("imagine", "想象，猜想｜image 是「图像」，imagine = 脑子里出现画面。They couldn't imagine where he had been = 他们想不出他去过哪里｜imagine + 疑问词 / doing：Imagine living on the moon. 想象一下住在月球上。同一家：image → imagine → imagination 想象力"),
  'lantern': ("lantern", "提灯，灯笼｜lantern 是手提的灯，以前的人夜里提着走。still lit 是说灯还点着｜春节的 lantern festival 元宵节灯会（灯笼节）"),
  'lit': ("lit", "点着的（light 的过去分词）｜light 是「点燃、照亮」，lit 是 light 的过去分词，still lit = 还亮着。灯是被人点亮的，所以用「被点亮」｜light - lit - lit。高考常考：a lit candle 点着的蜡烛"),
@@ -185,7 +186,7 @@ PARAS = [
          ("Behrman cried with {disbelief:disbelief}.", None),
          ("“Are there people in the world that {foolish:foolish} to think they'll die because leaves {dropoff:drop off} from a vine?", 'foolish'),
          ("This is not a place in which Miss Johnsy {shall:shall} lie sick.", None),
-         ("Someday I will paint a {masterpiece:masterpiece}, and we {shall:shall} all go away.”", None)]),
+         ("{someday:Someday} I will paint a {masterpiece:masterpiece}, and we {shall:shall} all go away.”", None)]),
 
  dict(id='p8', head=None, zh="贝尔曼和苏朝窗外望向那根藤，注意到只剩下一片叶子了。而且，外面正下着冷雨，雨里还夹着雪。",
   sents=[("Behrman and Sue looked out the window at the vine and noticed that there was just one {remaining:remaining} leaf.", None),

@@ -73,6 +73,9 @@ T = {
  'asfor': ("As for", "至于｜换一个话题说起，as for Magritte himself = 至于马格里特本人。前面说的是看画的人，现在转到画家自己｜as for me 至于我。作文里换话题好用"),
  'surprising': ("surprising", "令人惊讶的｜surprise 是「惊讶」，surprising 是「让人惊讶的」。he thought the change was surprising = 他觉得这种变化出人意料｜surprised 是人感到惊讶：I was surprised."),
  'poetry': ("poetry", "诗，诗意｜poem 是一首诗，poetry 是「诗这一类东西」。I call this power: poetry = 我把这种力量叫做诗｜poet 诗人。这里不是真的写诗，而是说画里有一种让人心里一动的力量"),
+ 'amazing': ("amazing", "令人惊叹的，神奇的｜amaze 是「使人大吃一惊」，amazing = 让人忍不住「哇」一声的。Beneath this amazing sky = 在这片神奇的天空下面｜同一家：amaze → amazing（让人惊讶的）→ amazed（感到惊讶的）。作文里夸一场演出、一次旅行，用 amazing 很顺手"),
+ 'orangered': ("orange-red", "橙红色的｜orange 是橙子，也是橙色，red 是红色，两个颜色连起来 = 橙红色，像天边被火烧过。a burning orange-red sky = 火烧一样橙红的天空｜英语常用连字符把两个词拼成一个新形容词：dark-blue 深蓝色的，light-green 浅绿色的"),
+ 'power': ("power", "力量，冲击力｜power 就是「力」，手里有劲、能打动人。I call this power: poetry = 我把这种力量叫做诗，指画面让人心里一动的那股劲｜同一家：power → powerful（有力的，前面见过）。the power of music 音乐的力量，作文里常用"),
 }
 
 PROPER = {'The Starry Night', 'Vincent van Gogh', 'The Scream', 'Edvard Munch', 'Belgian',
@@ -138,7 +141,7 @@ PARAS = [
          ("However, he didn't just paint the clouds.", None),
          ("He also painted the {massive:massive} circles of white and yellow {racing:racing} across the sky.", None),
          ("The stars and the moon {hang:hang} bright in the night sky.", None),
-         ("{beneath:Beneath} this amazing sky, we see a sleeping {village:village} and a dark, {lonely:lonely} tree.", None)]),
+         ("{beneath:Beneath} this {amazing:amazing} sky, we see a sleeping {village:village} and a dark, {lonely:lonely} tree.", None)]),
 
  dict(id='sn-2', head=None, zh="他对颜色不同寻常的运用，使专家们认为，梵高的精神疾病可能影响了他的视觉。他还服用过一种药，这种药会让人看到黄色的斑点，就像《星月夜》里的星星一样。",
   sents=[("His {unusual:unusual} {colour:use of colour} {ledexperts:has led experts to think} that Van Gogh's {illness:mental illness} may have {affect:affected} his {sense:sense of sight}.", 'ledexperts'),
@@ -152,8 +155,8 @@ PARAS = [
  dict(id='sc-1', head="② The Scream", zh="《呐喊》是爱德华·蒙克1893年画的。它引人注目的地方在于：画中是一个瘦削的人影，带着恐惧的表情——这个人影嘴巴张得大大的，发出一声强烈的尖叫。这个人影捂着耳朵（不知是男是女），直直地看着观画的人。这个人影站在一座桥上，桥的下方是漆黑、波涛汹涌的大海，背后是火一般的橙红色天空。",
   sents=[("{scream:The Scream} was painted by {munch:Edvard Munch} in 1893.", None),
          ("What makes it {striking:striking} is that it shows a thin {figure:figure} with an {expression:expression} of {fear:fear} — the figure's mouth is wide open and {letout:letting out} a {powerful:powerful} scream.", 'striking'),
-         ("The figure {covers:covers} his or her ears and looks {directly:directly} at the {viewer:viewer}.", None),
-         ("This figure {setbridge:is set on} a {bridge:bridge} above a dark, {stormy:stormy} sea, and {against:against} a {burning:burning} orange-red sky.", None)]),
+         ("The {figure:figure} {covers:covers} his or her ears and looks {directly:directly} at the {viewer:viewer}.", None),
+         ("This {figure:figure} {setbridge:is set on} a {bridge:bridge} above a dark, {stormy:stormy} sea, and {against:against} a {burning:burning} {orangered:orange-red} sky.", None)]),
 
  dict(id='sc-2', head=None, zh="蒙克在日记里谈到了是什么给了他灵感。“我和两个朋友沿着路走，太阳落山了；突然，天空变得像血一样红……我站在那里，浑身发抖。然后我听到了大自然的尖叫声。”",
   sents=[("In his {diary:diary}, Munch talked about what {inspired:inspired} him.", None),
@@ -168,7 +171,7 @@ PARAS = [
          ("He painted the same {scene:scene} 27 times.", None),
          ("It shows a beautiful house {lit:lit} by lights from inside, {surrounded:surrounded by} the {darkness:darkness} of night.", 'lit'),
          ("What is {strange:strange} is that above the house and the tree, we see a {daytime:daytime} sky full of {brightness:brightness} and {soft:soft} white clouds.", 'strange'),
-         ("It seems like quite a {mysterious:mysterious} scene.", None)]),
+         ("It seems like quite a {mysterious:mysterious} {scene:scene}.", None)]),
 
  dict(id='el-2', head=None, zh="马格里特是一位受自己的思想和想法启发的画家。他的画是视觉实验，他试图拿现实来“玩”。他的看法是：艺术应该让观众震惊，并挑战他们对现实的认识。",
   sents=[("Magritte was a painter {inspired:inspired} by his thoughts and ideas.", None),
@@ -180,7 +183,7 @@ PARAS = [
          ("Some feel that the paintings look dark and {troubling:troubling}.", None),
          ("Others, however, find them {calming:calming}.", None),
          ("{asfor:As for} Magritte himself, he thought that the change between day and night in the paintings was {surprising:surprising}.", None),
-         ("“I call this power: {poetry:poetry},” he said.", None)]),
+         ("“I call this {power:power}: {poetry:poetry},” he said.", None)]),
 ]
 
 META = dict(

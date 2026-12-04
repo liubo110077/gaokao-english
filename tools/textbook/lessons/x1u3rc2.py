@@ -77,6 +77,11 @@ T = {
  'temperatures': ("temperatures", "温度，气温｜temperature = 温度。reduced temperatures by 6℃ = 把气温降低了 6 摄氏度｜high / low temperature 高温 / 低温。注意气温高低用 high / low，不用 hot / cold 来修饰 temperature"),
  'reduce': ("reduced", "降低，减少｜re- 是「往回」，duce 是「引导」，reduce = 往回带 = 减少。这里 It reduced temperatures = 它让气温降低了｜前面 Reduced rainfall 里的 reduced 是同一个词，同一家：reduce → reduction 减少（名词）。反义：increase 增加。作文常用：reduce pollution 减少污染"),
  'sentinto': ("was sent into winter", "被推入冬天｜send 平时是「送」，was sent into winter = 整个星球被送进了冬天，意思是火山灰把阳光挡住，地球变冷，像进入了冬天一样｜send sb into... 把某人送入某种状态：send the audience into laughter 逗得观众大笑"),
+ 'affected': ("affected", "影响｜affect 是「对……产生影响」，后面直接跟人或地方：Reduced rainfall has affected Africa = 降雨减少影响了非洲好多年，这里是坏影响｜be affected by 受……的影响。名词 effect（效果、影响）和它长得像，高考常考两个词的区别：affect 是动词，effect 是名词"),
+ 'amounts': ("amounts", "量，数量｜amount 说的是「有多少」。huge amounts of carbon dioxide = 大量的二氧化碳｜the amount of 后面跟不能数的东西：a large amount of water 大量的水，a small amount of 一点点。说「量很大」用 large / huge amount of，作文好用"),
+ 'disaster': ("disaster", "灾难，灾害｜地震、洪水、大火这类让很多人受苦的坏事，就是 disaster。natural disaster 自然灾害｜第一段的 environmental disasters 就是这个词。disaster experts = 研究灾害的专家。同一家：disaster → disastrous 灾难性的（认识就好）。高考环保话题高频"),
+ 'volcano': ("volcanoes", "火山｜喷出火和烟的山。Professor Hou studies volcanoes = 侯教授研究火山｜复数是 volcanoes，和 potatoes、tomatoes 一样加 es。同一家：volcano 火山 → volcanic 火山的（前面 volcanic eruptions 就是火山喷发）。后面的 the volcano 是同一个词"),
+ 'events': ("events", "事件｜发生的事，尤其是比较大、值得一说的事。a big event 大事，a sports event 体育赛事｜these events = 这样的火山大喷发。高考常考：a major event 重大事件，in the event of 万一发生……"),
 }
 
 PROPER = {'Oceania', 'Indonesia', 'Italy', 'Atlantic', 'Colombia', 'Mocoa', 'Peking University', 'Mt Tambora'}
@@ -141,7 +146,7 @@ PARAS = [
   sents=[("{thunderstorm:Thunderstorms}, {flood:floods}, {earthquake:earthquakes}, {typhoon:typhoons}, {volcanic:volcanic eruptions}, {tsunami:tsunamis}, and forest fires have become {increasingly:increasingly} common.", None),
          ("There have been terrible {flood:floods} in Asia, Africa, America and {oceania:Oceania}.", None),
          ("Storms have been getting worse everywhere too, with more {hurricane:hurricanes} hitting the US and Central America.", None),
-         ("{rainfall:Reduced rainfall} has affected Africa for years, with {severe:severe} {drought:droughts} in Somalia and Kenya in 2017, as well as many other {zones:zones} becoming {drier:drier}.", 'drought'),
+         ("{rainfall:Reduced rainfall} has {affected:affected} Africa for years, with {severe:severe} {drought:droughts} in Somalia and Kenya in 2017, as well as many other {zones:zones} becoming {drier:drier}.", 'drought'),
          ("{rainfall:Reduced rainfall} in Canada {resultedin:resulted in} a huge forest fire in May 2016.", None),
          ("{volcanic:Volcanic eruptions} and {earthquake:earthquakes} have always been a {threat:threat}.", None),
          ("In 2016, there were three {volcanic:volcanic eruptions} at almost the same time in {indonesia:Indonesia}.", None),
@@ -157,7 +162,7 @@ PARAS = [
          ("They build homes from {whatever:whatever} {materials:materials} they can find.", None),
          ("These homes can easily {collapse:collapse} during {earthquake:earthquakes} or {slip:slip and slide downhill} in {landslide:landslides}, especially after heavy rain.", None),
          ("{ontopofthat:On top of that}, there is the added {aspect:aspect} of {globalwarming:global warming}.", None),
-         ("This has mainly been {caused:caused by} the huge amounts of {carbon:carbon dioxide} {produced:produced} by factories and {vehicles:vehicles}.", 'carbon'),
+         ("This has mainly been {caused:caused by} the huge {amounts:amounts} of {carbon:carbon dioxide} {produced:produced} by factories and {vehicles:vehicles}.", 'carbon'),
          ("The {destruction:destruction} of the world’s forests {playpart:plays a part}, too.", None),
          ("{asaresult:As a result}, a hotter {ocean:ocean} causes stronger winds.", None),
          ("{atlantic:Atlantic} {hurricane:hurricanes} are 40% {stronger:stronger now than they were} 30 years ago.", None)]),
@@ -170,14 +175,14 @@ PARAS = [
          ("These have {claimlives:claimed more than 1.6 million lives} in the last hundred years.", None)]),
 
  dict(id='p4', head=None, zh="大多数灾害专家认为，事情可能变得糟得多。北京大学的侯明教授研究火山。他提醒说，世界还没有见过最糟的。人类历史上最猛烈的一次火山喷发，很可能是1815年印度尼西亚的坦博拉火山。火山灰滚过地球的天空。第二年，欧洲和美洲没有夏天。但有证据表明，7.3万年前有过一次大得多的喷发。“它让一些地方的气温降低了大约6摄氏度，整个地球被推入了好几年的冬天。而这样的事件每十万年大约有两次……”",
-  sents=[("Most disaster {expert:experts} {believe:believe that} things could get {alotworse:a lot worse}.", None),
-         ("{professor:Professor} Hou Ming of {peking:Peking University} studies volcanoes.", None),
+  sents=[("Most {disaster:disaster} {expert:experts} {believe:believe that} things could get {alotworse:a lot worse}.", None),
+         ("{professor:Professor} Hou Ming of {peking:Peking University} studies {volcano:volcanoes}.", None),
          ("He {warns:warns} that the world has not seen {worstyet:the worst yet}.", None),
          ("The worst {volcanic:eruption} in human history was {probably:probably} {tambora:Mt Tambora} in 1815, in {indonesia:Indonesia}.", None),
-         ("{dust:Dust} from the volcano {rolled:rolled across} the Earth’s skies.", None),
+         ("{dust:Dust} from the {volcano:volcano} {rolled:rolled across} the Earth’s skies.", None),
          ("There was no summer in Europe and America the following year.", None),
          ("But {evidence:evidence} shows that 73,000 years ago there was a much greater {volcanic:eruption}.", None),
-         ("“It {reduce:reduced} {temperatures:temperatures} by maybe 6℃ in some places, and the whole {planet:planet} {sentinto:was sent into winter} for years. And there are about two of these events every 100,000 years …”", 'quote')]),
+         ("“It {reduce:reduced} {temperatures:temperatures} by maybe 6℃ in some places, and the whole {planet:planet} {sentinto:was sent into winter} for years. And there are about two of these {events:events} every 100,000 years …”", 'quote')]),
 ]
 
 TIP_TITLE = '阅读技巧：灾难报道类文章怎么读'

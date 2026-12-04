@@ -2,6 +2,7 @@
 # 选必三 Unit 7 Lesson 3 "Meet the New Boss: You" —— 只做文章正文（5 段）
 
 T = {
+ 'earn': ("earning", "挣（钱）｜earn 是「挣得」，靠工作拿到钱。earning a decent salary = 挣一份体面的工资，这里的 earning 就是 earn 加 ing｜同一家：earn → earnings 收入。earn a living 谋生；earn money 挣钱。高考读写都常见"),
  'upuntil': ("Up until the 1980s", "直到 20 世纪 80 年代为止｜up until = 一直到……。the 1980s 读作 the nineteen eighties，指 1980 到 1989 这十年｜up to now 到现在为止"),
  'regularly': ("regularly", "经常，普遍地｜regular 是「有规律的」，regularly = 有规律地、经常地。这里是说那时候大多数人都这么做｜regular exercise 经常锻炼，regular customer 常客"),
  'footsteps': ("footsteps", "脚步，足迹｜follow in sb's footsteps = 踩着某人的脚印走 = 走和某人一样的路。follow in their parents footsteps = 做和父母一样的事，子承父业｜footsteps 本义是脚步声：hear footsteps。作文好用：follow in sb's footsteps"),
@@ -153,7 +154,7 @@ PARAS = [
          ("Win {lottery:the lottery}?", None),
          ("{hopebest:Hope for the best}?", None),
          ("You might be lucky.", None),
-         ("These {strategies:strategies} might bring you a nice, {comfortable:comfortable} life: working at a job you like, earning a {decent:decent} {salary:salary} and {retiring:retiring} while you're still young and healthy.", 'colon'),
+         ("These {strategies:strategies} might bring you a nice, {comfortable:comfortable} life: working at a job you like, {earn:earning} a {decent:decent} {salary:salary} and {retiring:retiring} while you're still young and healthy.", 'colon'),
          ("But most of us today have to look {beyond:beyond} the little box called “{career:career}”.", None)]),
  dict(id='p3', head=None, zh="如果你以为每天工作八小时就能打造出事业，那你得再想想。只要完成别人交给你的任务，你也许能保住工作，但这根本算不上事业大获成功的秘诀。相反，你最好不断寻找更聪明的办法来做好工作。你需要成为敢冒险的人、创新者、解决问题的人，还要能吃苦。坚持这样做，总有一天你会成为某方面的专家。你有机会选择去打拼事业，而不是被人告知是去是留。",
   sents=[("If you think you can work eight hours a day and build a {career:career}, {thinkagain:think again}.", None),

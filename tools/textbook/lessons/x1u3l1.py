@@ -93,9 +93,15 @@ T = {
  'removing': ("removing", "移走，清除｜re-（回去）+ move（移动），把东西移走。removing small animals = 把小动物（猫、老鼠）从岛上清走｜remove A from B 把 A 从 B 里移走。remove stains 除掉污渍"),
  'hunt': ("hunt", "捕猎，猎捕｜动物追着另一种动物吃叫 hunt。small animals that hunt them = 会捕食黑知更鸟的小动物｜hunt for 寻找（job hunting 找工作）。猎人 hunter"),
  'mice': ("mice", "老鼠（复数）｜mouse 是老鼠，复数不是 mouses，而是 mice。就像 man → men，foot → feet｜电脑鼠标也叫 mouse，复数 mice。cats and mice 猫和老鼠，这里说它们会吃鸟和蛋"),
+ 'percent': ("percent", "百分之……｜per 是「每」，cent 是「一百」，percent = 每一百个里有几个。over 90 percent = 超过百分之九十｜写数字时：90 percent 或 90%，percent 后面不加 s。作文引用调查数据时必备：about 60 percent of students ..."),
+ 'event': ("event", "事件，大事｜发生了、值得说一说的事就是 event。the fifth event = 第五次（灭绝）事件｜a sports event 体育赛事，a big event 一件大事。同一家：event → eventually 最终（事情一件件发生，到最后）"),
+ 'death': ("death", "死亡｜die 你认识（死），death 是它的名词，意思是「死亡」。the death of the dinosaurs = 恐龙的灭绝｜同一家：die（动词）→ dead（形容词，死了的）→ death（名词）。a matter of life and death 生死攸关的大事"),
+ 'normal': ("normal", "正常的，普通的｜和 usual 差不多，指「大家都觉得该这样的」。faster than normal = 比正常情况更快｜反义词：abnormal 不正常的。作文里：return to normal 恢复正常，normal life 正常生活"),
+ 'improve': ("improve", "改进，提高｜im- 往好里，prove 证明。improve = 让原来的东西变得更好。improve our farming methods = 让耕作方法更好｜improve 后面直接接名词：improve my English 提高英语，名词 improvement 改进。作文高频词，比 make better 高级"),
+ 'destroy': ("destroying", "破坏，毁掉｜de- 是「拆掉」，destroy = 把东西拆坏、毁掉。stop destroying the planet = 别再毁坏地球｜destroy the forest 毁掉森林，名词 destruction 毁灭。环保作文高频词"),
 }
 
-PROPER = {'Great Dying', 'Black robins', 'New Zealand', 'Old Blue'}
+PROPER = {'Great Dying', 'New Zealand', 'Old Blue'}
 
 A = {
  'ext1': dict(
@@ -162,10 +168,10 @@ A = {
 PARAS = [
  dict(id='p1', head=None, zh="物种灭绝，也就是整个物种被彻底消灭，在地球历史上并不少见。事实上，曾经存在过的所有物种中，有超过 90% 如今已经灭绝。在过去的 5 亿年里，地球上的生命曾五次几乎消失。其中包括第三次大灭绝，被称为“大灭绝”（Great Dying），它消灭了 90% 到 96% 的物种。而第五次事件发生在 6600 万年前，导致了恐龙的灭绝。灭绝的原因多种多样。据科学家说，原因包括火山喷发、小行星从太空撞击地球、海平面变化、海洋含氧量下降以及全球变暖。许多科学家说，我们正在进入地球的第六次大灭绝。这一次，人类活动难辞其咎。",
   sents=[("{extinction:Extinctions}, where {entire:entire} {species:species} are {wipedout:wiped out}, are {unusual:not unusual} in our Earth's {inhistory:history}.", 'ext1'),
-         ("{infact:In fact}, over 90 percent of all {species:species} that ever lived are now {extinct:extinct}.", None),
+         ("{infact:In fact}, over 90 {percent:percent} of all {species:species} that ever lived are now {extinct:extinct}.", None),
          ("In the last 500 million years, there have been five times when life on Earth has almost ended.", None),
          ("These include the third {mass:mass extinction}, {knownas:known as} the “{greatdying:Great Dying}”, which killed 90% to 96% of all {species:species}.", None),
-         ("And the fifth event, which {occurred:occurred} 66 million years ago, caused the death of the {dinosaurs:dinosaurs}.", None),
+         ("And the fifth {event:event}, which {occurred:occurred} 66 million years ago, caused the {death:death} of the {dinosaurs:dinosaurs}.", None),
          ("The reasons for {extinction:extinctions} are {varied:varied}.", None),
          ("{accordingto:According to} scientists, they include {volcanic:volcanic eruptions}, {asteroids:asteroids} {hitting:hitting} the Earth from space, changes in {sealevels:sea levels}, the {decrease:decrease} of the {oxygen:oxygen content} of the sea and {globalwarming:global warming}.", 'reasons'),
          ("Many scientists say we are now {entering:entering} the Earth's sixth {mass:mass extinction}.", None),
@@ -174,7 +180,7 @@ PARAS = [
  dict(id='p2', head=None, zh="虽然物种自然灭绝并不稀奇，但现在灭绝发生的速度令人担忧。2015 年，美国布朗大学和杜克大学的科学家做了一项研究，考察了物种因自然原因灭绝的速度有多快，也就是所谓的“背景灭绝率”。他们发现，人类活动正让物种灭绝的速度比正常情况快 1000 倍。这么多物种正在灭绝，原因有长长的一串：空气和水污染、森林被破坏、工厂化养殖和过度捕捞。很明显，人类活动对地球上所有其他物种，包括动物和植物，都造成了不良影响。",
   sents=[("{although:Although} it is not {unusual:unusual} for {species:species} to {dieout:die out} {naturally:naturally}, the {rate:rate} at which this is now happening is {cause:cause for concern}.", 'rate'),
          ("A 2015 {study:study} by scientists who were {basedat:based at} Brown University and Duke University in the US, looked at how quickly {species:species} {dieout:die out} {duetoo:due to} natural causes, {thatis:that is}, the “{background:background extinction rate}”.", 'study'),
-         ("They found that human activity is causing {species:species} to {dieout:die out} {faster:1,000 times faster} than normal.", None),
+         ("They found that human activity is causing {species:species} to {dieout:die out} {faster:1,000 times faster} than {normal:normal}.", None),
          ("There is a long list of {reasonswhy:reasons why} so many {species:species} are dying out: air and water {pollution:pollution}, {forestsbeing:forests being destroyed}, {factoryfarming:factory farming} and {overfishing:overfishing}.", None),
          ("It is {clear:clear} that human activity has {negatively:negatively affected} all other {species:species} on Earth, {including:including} animals and plants.", None)]),
 
@@ -190,17 +196,17 @@ PARAS = [
          ("This would mean we have to {significantly:significantly} change the way we live.", None),
          ("For example, we need to {takesteps:take steps} to save {endangered:endangered} {species:species}, {including:including} {setup:setting up} special areas where plants and animals can be {protected:protected}.", None),
          ("We need to change how we work and travel by using cleaner, more natural {sources:sources of energy}, such as wind and {solar:solar} energy.", None),
-         ("We also need to improve our farming {methods:methods} to {reduce:reduce} water, air and land {pollution:pollution}.", None),
-         ("{inshort:In short}, if we want to survive, we need to stop destroying the {planet:planet} that we live on and start to {protect:protect} it.", None)]),
+         ("We also need to {improve:improve} our farming {methods:methods} to {reduce:reduce} water, air and land {pollution:pollution}.", None),
+         ("{inshort:In short}, if we want to {survive:survive}, we need to stop {destroy:destroying} the {planet:planet} that we live on and start to {protect:protect} it.", None)]),
 
  dict(id='case', head="Case Study: The Black Robin", zh="黑知更鸟是被人类从灭绝边缘救回来的鸟类。1980 年，全世界只剩下五只黑知更鸟，它们全都住在新西兰海岸外的一个小岛上。这些鸟中，只有一只名叫 Old Blue 的雌鸟能下蛋。野生动物保护人员开始实施一个饲养黑知更鸟雏鸟的计划。他们保护 Old Blue 的蛋，帮助蛋孵化，并照顾雏鸟。多亏了他们的努力，现在黑知更鸟已经超过 250 只，种群数量也在扩大。为了帮助它们生存，人们正在修复它们的栖息地，并清除捕食它们的小动物，比如它们所在岛上的老鼠和猫。",
   sents=[("{blackrobin:Black robins} are the birds that humans saved from {extinction:extinction}.", None),
-         ("In 1980, there were only five black robins left in the world.", None),
+         ("In 1980, there were only five {blackrobin:black robins} left in the world.", None),
          ("They all lived on a small island off the {coast:coast} of {newzealand:New Zealand}.", None),
          ("Only one of those birds, a {female:female} called {oldblue:Old Blue}, was able to {layeggs:lay eggs}.", None),
-         ("{wildlife:Wildlife} workers began a {programme:programme} for {raising:raising} black robin {chicks:chicks}.", None),
+         ("{wildlife:Wildlife} workers began a {programme:programme} for {raising:raising} {blackrobin:black robin} {chicks:chicks}.", None),
          ("They {protect:protected} Old Blue's eggs, helped them to {hatch:hatch}, and {takecare:took care of} the {chicks:chicks}.", None),
-         ("{thanksto:Thanks to} their {efforts:efforts}, there are now more than 250 black robins, and the {population:population} is {spreading:spreading}.", None),
+         ("{thanksto:Thanks to} their {efforts:efforts}, there are now more than 250 {blackrobin:black robins}, and the {population:population} is {spreading:spreading}.", None),
          ("To help them {survive:survive}, people are {restoring:restoring} their {habitats:habitats} and {removing:removing} small animals that {hunt:hunt} them, such as {mice:mice} and cats from the islands where they live.", None)]),
 ]
 

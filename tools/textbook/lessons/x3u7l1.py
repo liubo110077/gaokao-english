@@ -2,6 +2,8 @@
 # 选必三 Unit 7 Lesson 1 "Success Comes with a High EQ" —— 只做文章正文（7 段）
 
 T = {
+ 'lower': ("lower", "更低的｜low 你认识，是「低」，lower 就是「更低的」，后面加 er 表示「更……」。their lower EQ = 他们的 EQ 比较低｜同一家：low → lower → lowest 最低的。比较：lower prices 更低的价格；a lower level 更低的水平"),
+ 'exist': ("exist", "存在｜有这么个东西，真的在那儿，就是 exist。This association can exist = 这种联系是可能存在的｜名词 existence 存在；exist 不能用被动。高考阅读常见：Problems exist. 问题是存在的"),
  'iqfull': ("Intelligence Quotient", "智商｜IQ 就是这两个词的头一个字母。intelligence 是「聪明、智力」，quotient 本来是数学里除法的「商」，这里指把聪明程度折算成的一个数。IQ test = 智商测试｜同一家：intelligent 聪明的 → intelligence 智力（-ent 变 -ence）。quotient 超纲，认识就好"),
  'determines': ("determines", "决定｜determine = 决定、左右。what determines how well they are going to do in life = 决定他们将来过得好不好的东西｜同一家：determine → determined。be determined to do 下定决心做，be determined by 由……决定（高考常考）"),
  'situation': ("situation", "情况，处境｜指一个人此刻所处的状态。change their situation = 改变自己的处境。difficult situation 困难的处境｜高考阅读高频词，作文里写「面对困难」常用"),
@@ -72,7 +74,7 @@ T = {
  'disabled': ("disabled", "有残疾的｜able 是「能够的」，dis- 表否定，disabled = 某方面「不能」的。the disabled students = 有残疾的学生｜同一家：able → ability 能力 → disability 残疾 → disabled → non-disabled 没有残疾的"),
  'nondisabled': ("non-disabled", "没有残疾的｜non- 表示「不」，disabled 是「有残疾的」。non-disabled students = 没有残疾的学生｜同一家：able → ability → disability → disabled → non-disabled"),
  'afterwards': ("afterwards", "之后，后来｜after 加 -wards（朝……方向）= 在那以后。afterwards 是副词，后面不接名词｜after 是介词，要接名词：after school。afterwards 单独用：We had dinner and watched TV afterwards."),
- 'willing': ("willing to", "愿意……的｜be willing to do sth = 愿意做某事，比 want 更强调「不勉强，主动」。more willing to help = 更乐意帮助｜反义 unwilling。高考常考 be willing to"),
+ 'willing': ("willing to", "愿意……的｜be willing to do sth = 愿意做某事，比 want 更强调「不勉强，主动」。more willing to help = 更乐意帮助｜反义 unwilling（不情愿的）。高考常考 be willing to"),
  'comparedto': ("Compared to", "和……相比｜compare A with B 是把 A 和 B 放在一起比。Compared to students who had not been involved... = 和那些没参加的学生相比｜compared with 也一样，作文好用"),
  'involved': ("involved in", "参与，卷入｜be involved in sth = 参与某事。students who had not been involved in the study = 没有参加这项研究的学生｜高考常考 be involved in"),
  'obvious': ("obvious", "明显的｜obvious change = 一眼就看得出的变化。obviously 明显地，显然｜同义 clear。作文好用"),
@@ -176,9 +178,9 @@ PARAS = [
  dict(id='p3', head=None, zh="萨洛维教授也许是对的。比如，你有没有想过，为什么班上一些最聪明的同学，明明你觉得他们应该拿高分，却有时考试不及格？也许他们的失败是因为情商较低。人们常常误以为智商高的人情商也总是高。这种关联可能存在，但智商低的人情商高，或智商高的人情商低，也同样有可能。",
   sents=[("Professor Salovey may be correct.", None),
          ("For example, have you ever {wondered:wondered why} some of the smartest students in your class, who you think {deserve:deserve} good {grades:grades}, sometimes {endup:end up failing} exams?", None),
-         ("{perhaps:Perhaps} their {failure:failure} is {because_of:because of} their lower EQ.", None),
+         ("{perhaps:Perhaps} their {failure:failure} is {because_of:because of} their {lower:lower} EQ.", None),
          ("People are often {mistaken:mistaken in thinking} that those with high IQs always have high EQs as well.", None),
-         ("This {association:association} can exist, but it is {justas:just as possible} for someone with a low IQ to have a high EQ or someone with a high IQ to have a low EQ.", None)]),
+         ("This {association:association} can {exist:exist}, but it is {justas:just as possible} for someone with a low IQ to have a high EQ or someone with a high IQ to have a low EQ.", None)]),
  dict(id='p4', head=None, zh="一般认为，情商高的人乐于接受新想法，对生活态度积极。他们也不太容易被内心的问题困扰。另一方面，几乎可以肯定，情商低的人在与人相处、应对困难情况时常常有问题；因此，他们在生活和事业中适应起来更吃力。",
   sents=[("{generally:It is generally believed that} people with high EQs are {openideas:open to new ideas} and have {positive:positive} {attitudes:attitudes} towards life.", None),
          ("They are also {lesslikely:less likely to} be {troubled:troubled by} {internal:internal} problems.", None),
@@ -191,13 +193,13 @@ PARAS = [
   sents=[("{mayer:Professor Mayer}, {recognised:recognised} by many as a {leading:leading} {expert:expert} in the study of changes to people's EQs, recently {announced:announced} the results of a study on {senior:senior secondary school} students.", None),
          ("When students were {introducedto:introduced to} those who had {disabilities:disabilities}, they found that, {afterwards:afterwards}, the {nondisabled:non-disabled} students were more {willing:willing to} help people with difficulties.", None),
          ("{comparedto:Compared to} students who had not been {involved:involved in} the study, they also showed a better {understanding:understanding} of the {disabled:disabled} students' feelings.", None),
-         ("There was also an {obvious:obvious} change in the disabled students' {attitudes:attitudes}.", None),
+         ("There was also an {obvious:obvious} change in the {disabled:disabled} students' {attitudes:attitudes}.", None),
          ("They became more {positive:positive} about life and more {willing:willing to} try new things.", None)]),
  dict(id='p7', head=None, zh="总之，研究结果表明，情商即使不比智商更重要，也同样重要。要在社会上出人头地、过上幸福成功的生活，需要和别人好好相处，并且能用最好的方式理解、应对各种情况。为此，高情商是必不可少的——越高越好。而且，情商有可能被提高，这意味着学校需要确保学生接受的是他们真正需要的教育，不只是以智商为依据，而是要培养完整的品格。",
   sents=[("{altogether:Altogether}, the results of studies show that EQ is {asimportant:as important, if not more important} than IQ.", None),
          ("To {getahead:get ahead} in the world and {lead:lead a happy successful life} {requires:requires} getting on well with other people and being able to understand and {react:react to} {situation:situations} {possibleway:in the best way possible}.", 'toget'),
          ("A high EQ is {necessary:necessary} for this — {thehigher:the higher the better}.", None),
-         ("And the fact that it might be possible to {raise:raise} EQs means that schools need to {makesure:make sure that} their students are receiving an education they really need, not {solely:solely} {basedon:based on} IQ but on {developing:developing} the {entire:entire} character.", 'fact')]),
+         ("And the fact that it might be possible to {raise:raise} EQs means that schools need to {makesure:make sure that} their students are receiving an education they really need, not {solely:solely} {basedon:based on} IQ but on {developing:developing} the {entire:entire} {character:character}.", 'fact')]),
 ]
 
 META = dict(

@@ -73,6 +73,7 @@ T = {
  'inspired': ("inspired", "鼓舞，激励｜inspire sb = 给某人力量和灵感。has inspired teenagers everywhere = 激励了各地的青少年｜inspire 家族：inspire 激励 → inspiring 鼓舞人心的 → inspiration 灵感。作文写偶像：She inspired me to ..."),
  'accomplish': ("accomplish", "完成，做成｜脚注写：完成。accomplish a goal = 实现目标，accomplish a task 完成任务｜名词 accomplishment 成就。比 finish 更强调「做成了一件了不起的事」。作文里写目标可以用"),
  'potential': ("potential", "潜力，潜能｜你身上还没用出来的力量。what your potential is = 你到底有多大潜力｜高考常考：reach your full potential 发挥出全部潜力，a potential problem 潜在的问题。超纲词，但在作文里很好用"),
+ 'teenagers': ('teenagers', "青少年｜teen 是 13 到 19 岁，数字后面都带 teen（thirteen、fifteen、nineteen），这个年龄段的人就是 teenager。你自己就是 teenager｜teenagers everywhere = 世界各地的青少年。写作文常用：teenagers' life 青少年的生活，teenage years 青少年时期"),
 }
 
 # 专有名词（只在首次出现处加 tooltip，不进词汇卡）
@@ -191,7 +192,7 @@ PARAS = [
          ("For example, in 1944, she wrote, “{inspite:In spite of everything} I still believe that people are really {goodatheart:good at heart}.”", None)]),
 
  dict(id='p8', head=None, zh="安妮·弗兰克的日记激励了世界各地的青少年。她写道：“好消息是，你不知道自己能有多棒，能爱得多深，能完成什么，你的潜力有多大！”",
-  sents=[("Anne Frank’s diary has {inspired:inspired} teenagers everywhere.", None),
+  sents=[("Anne Frank’s diary has {inspired:inspired} {teenagers:teenagers} everywhere.", None),
          ("“The good news,” she wrote, “is that you don’t know how great you can be, how much you can love, what you can {accomplish:accomplish}, and what your {potential:potential} is!”", 'goodnews')]),
 ]
 

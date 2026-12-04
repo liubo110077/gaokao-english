@@ -5,6 +5,7 @@ META = dict(desc='一篇新闻报道范文：街头节办得怎么样、谁来�
             title='Street Festival Builds Community Spirit', title_zh='《街头节凝聚社区精神》')
 
 T = {
+ 'event': ("event", "事件，活动｜发生的一件事，尤其是有很多人参加的活动。People attending the event = 参加这次活动的人｜sports event 体育赛事，a big event 一件大事。写活动报道最常用的词之一"),
  'builds': ("Builds", "建立，培养｜build 是「建」，建房子你认识。这里建的不是房子，是看不见的东西：build community spirit = 培养社区精神｜build confidence 建立自信，build a team 组建团队。新闻标题爱用现在时，读起来像「正在发生」"),
  'spirit': ("Community Spirit", "社区精神，大家一家人的感觉｜community 是同住一片的人群，spirit 是「精神、气氛」。community spirit = 邻里之间互相帮忙、有归属感的那股劲。spirit 还有「心情」：in high spirits 兴致很高｜community 的词根 common（共同的）：大家有共同的地方，就是一个 community"),
  'community': ("Community", "社区，群体｜词根 common（共同的）：住在同一片、有共同点的人，就成了一个 community。这里 Community Street Festival = 社区街头节｜同一家：common → community → communities（复数）。school community 学校里的师生，community service 社区服务（高考话题）"),
@@ -102,10 +103,10 @@ PARAS = [
   sents=[("On 21 September, the first {community:Community} {festival:Street Festival} in our city {held:was held} on {redwood:Redwood Street}.", None),
          ("The festival was {highly:highly} {successful:successful}, {attracting:attracting} {over:over} 10,000 people from {over:over} 20 communities.", 'attract'),
          ("The weather was good, {although:although} it {rainedheavily:rained heavily} in the morning.", None),
-         ("The performers were {rather:rather} good and {wellreceived:well received} by {public:the public}.", None)]),
+         ("The {performers:performers} were {rather:rather} good and {wellreceived:well received} by {public:the public}.", None)]),
 
  dict(id='p2', head='第二段：正文（Body）：谁来了、演了什么', zh="参加活动的人主要是家庭，各个年龄的人都有。大多数来自附近的七个社区。节目种类繁多，其中大部分是唱歌和跳舞。吸引孩子的节目尤其受欢迎。节日的亮点是一群孩子表演的音乐和舞蹈。",
-  sents=[("People {attending:attending} the event were {mainly:mainly} families.", 'attending'),
+  sents=[("People {attending:attending} the {event:event} were {mainly:mainly} families.", 'attending'),
          ("There were people of all ages.", None),
          ("Most of them came from seven {nearby:nearby} communities.", None),
          ("There were {variety:a wide variety of} {acts:acts}, {mostofwhich:most of which} were singing and dancing.", 'whichmost'),

@@ -3,6 +3,8 @@
 META = dict(desc='一位奥运女运动员的自白：为了登上顶峰，错过生日会、毁掉假期，朋友担心她，她却说这是她的活法')
 
 T = {
+ 'wedding': ("wedding", "婚礼｜两个人结婚时办的仪式。my brother 的 wedding = 我哥哥的婚礼。差点错过哥哥的婚礼，说明她训练有多拼｜go to a wedding 参加婚礼，wedding day 婚礼那天。同一家：wed 结婚（书面用）"),
+ 'normal': ("normal", "正常的，普通的｜大多数人平时都这样，那就叫 normal。a normal day 平常的一天，normal life 正常的生活｜not normal 不正常。高考常见：It is normal for sb to do sth ... 某人这样做很正常"),
  'olympic': ("Olympic", "奥林匹克的，奥运会的｜Olympic Games 奥运会，Olympic athlete 奥运选手，Olympic champion 奥运冠军｜2008 年夏奥会、2022 年冬奥会都在北京办，这个词你在新闻里见过很多次"),
  'athlete': ("athlete", "运动员｜athlete 指靠体育拼搏的人，跑步、游泳、打球都算。professional athlete 职业运动员，Olympic athlete 奥运选手｜高考体育话题阅读常见，作文写「运动员」就用它"),
  'pushlimits': ("push themselves to the limits", "逼自己到极限｜limit 是「界限，极限」。push oneself = 逼自己往前推，推到极限边上。画面：推一辆车，一直推到再也推不动｜limit 还有「限制」的意思：speed limit 限速｜作文好用：push yourself to the limit"),
@@ -74,8 +76,8 @@ T = {
  'average': ("average", "平均的，一般的｜数学里是「平均数」，用在人身上 = 不上不下、普普通通。ten years of being average = 十年平平庸庸｜on average 平均来说（高考常考）"),
  'striving': ("striving for", "拼命争取，奋力追求｜strive for sth = 朝着一个目标使劲。anyone striving for greatness = 任何在拼命追求卓越的人｜同义：try hard，work hard，但 strive 更书面。strive for success 追求成功，作文好用"),
  'greatness': ("greatness", "伟大，卓越｜great 加 -ness 变名词（kind → kindness，happy → happiness）。striving for greatness = 追求成为最顶尖｜-ness 是把形容词变名词的小尾巴"),
- 'willing': ("willing to", "愿意……，乐意……｜will 是意愿，willing = 心甘情愿的。be willing to do sth = 乐意去做某事。we are willing to do that extra little bit = 我们肯多付出那一点点｜反义 unwilling。高考常考，作文好用"),
- 'balanced': ("balanced", "平衡的，均衡的｜balance 是平衡，balanced = 各方面都顾得上的。a balanced diet 均衡饮食，a balanced life 平衡的生活（学习、休息、娱乐都有）｜反义：unbalanced"),
+ 'willing': ("willing to", "愿意……，乐意……｜will 是意愿，willing = 心甘情愿的。be willing to do sth = 乐意去做某事。we are willing to do that extra little bit = 我们肯多付出那一点点｜反义 unwilling 不愿意的。高考常考，作文好用"),
+ 'balanced': ("balanced", "平衡的，均衡的｜balance 是平衡，balanced = 各方面都顾得上的。a balanced diet 均衡饮食，a balanced life 平衡的生活（学习、休息、娱乐都有）｜反义：unbalanced 不平衡的"),
  'generally': ("generally", "通常，一般来说｜general 是「一般的」，generally = 一般而言。those words are generally not used for ... = 这些话一般不会用在……的人身上｜generally speaking 一般来说（作文好用）"),
  'france': ("France", "法国｜欧洲西部的国家，首都巴黎"),
  'johannesburg': ("Johannesburg", "约翰内斯堡｜南非最大的城市"),
@@ -170,7 +172,7 @@ PARAS = [
          ("What are the {sacrifices:sacrifices} for?", None)]),
 
  dict(id='p4', head=None, zh="我想起自己错过的无数次生日聚会和夜晚的活动；因为一直找不到可以训练的游泳池，毁掉了一次在法国的家庭假期；差点错过哥哥的婚礼，因为我忙着在约翰内斯堡市中心租车，还要开车穿过那些“禁区”，去和当地的铁人三项运动员一起骑车训练。这样的事数也数不完。",
-  sents=[("I think of {countless:countless} birthday parties and nights out I have {miss:missed}, {ruin:ruining} a family holiday in {france:France} because of the {endless:endless} search for a swimming pool to {train:train} in, almost {miss:missing} my brother's wedding because I was too busy {hiring:hiring} a car in {downtown:downtown} {johannesburg:Johannesburg} and driving through the “{nogo:no-go}” areas to do a group ride with the {local:local} {triathletes:triathletes}.", 'countless'),
+  sents=[("I think of {countless:countless} birthday parties and nights out I have {miss:missed}, {ruin:ruining} a family holiday in {france:France} because of the {endless:endless} search for a swimming pool to {train:train} in, almost {miss:missing} my brother's {wedding:wedding} because I was too busy {hiring:hiring} a car in {downtown:downtown} {johannesburg:Johannesburg} and driving through the “{nogo:no-go}” areas to do a group ride with the {local:local} {triathletes:triathletes}.", 'countless'),
          ("The list is {endless:endless}.", None)]),
 
  dict(id='p5', head=None, zh="说到底就是这样：我天生就带着巨大的干劲和决心。从小时候起，我就会在午饭时间留在教室里，只为了提前把功课做在前面，而不是出去玩；十岁时，我就自己坐公交车去游泳，游一百个来回，而别的孩子在玩水游戏；我是一个有250个男孩的橄榄球俱乐部里唯一的女孩。我一直把自己的生活过到极致。你想说这不健康也行，但这就是我的活法，不管我投入的是什么事。",
@@ -191,7 +193,7 @@ PARAS = [
 
  dict(id='p8', head=None, zh="做我们运动员做的这些事，之所以让我们与众不同，是因为我们愿意多付出那一点点，它可能会把我们带上顶峰。这当然不是一种平衡的生活方式，当然也不正常，但这些话一般不会用在一个正在追求卓越的人身上。",
   sents=[("Doing what we do as {athlete:athletes} {setapart:sets us apart} because we are {willing:willing to} do that {extra:extra} little bit that might take us to the top.", 'doing'),
-         ("It is certainly not a {balanced:balanced} way to live and it is certainly not normal but those words are {generally:generally} not used for anyone who is {striving:striving for} {greatness:greatness}.", None)]),
+         ("It is certainly not a {balanced:balanced} way to live and it is certainly not {normal:normal} but those words are {generally:generally} not used for anyone who is {striving:striving for} {greatness:greatness}.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：第一人称「自白」类文章怎么读'

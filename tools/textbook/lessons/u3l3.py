@@ -2,6 +2,7 @@
 # 必修一 Unit 3 Lesson 3 "Memories of Christmas" —— 内容数据（只做故事正文）
 
 T = {
+ 'granny': ("Granny", "奶奶，外婆（口语）｜grandmother 你认识，家里人平时叫她 granny，更亲切。文中作者直接把 Granny 当名字叫她｜同义 grandma。英国人说得多；作文里写正式一点，用 grandmother 就行"),
  'middle': ("the middle of", "……的中间，……的中段｜in the middle of November = 十一月中旬。middle 是「中间」，in the middle of the night 半夜，in the middle of the road 在路中间｜高考作文常见：in the middle of a talk 正说着话的时候"),
  'windy': ("windy", "刮风的，有风的｜wind 是风，加 -y 变成形容词 windy = 有风的。前面的 cold 也是同样的路子｜同一家：sun → sunny，rain → rainy，cloud → cloudy，都是名词 + y = 「有……的」。a windy day 刮风天"),
  'grey': ("grey", "灰色的｜grey hair = 灰白的头发，老人的特征。这是英国拼写，美国拼成 gray，意思一样｜课本是英式，所以 favourite、behaviour 也都带 u"),
@@ -12,7 +13,7 @@ T = {
  'hid': ("hid", "藏起来（hide 的过去式）｜hide 躲藏，hide - hid - hidden。maybe she hid it too well = 也许她藏得太好了，让人看不出她病了｜hide and seek 捉迷藏。高考常考不规则变化：hide - hid - hidden"),
  'excited': ("excited", "兴奋的｜这一家人：excite（使兴奋）→ excited（感到兴奋的）→ exciting（令人兴奋的）→ excitement（兴奋，名词）。人感到兴奋用 excited，事物令人兴奋用 exciting｜I was too excited = 我太兴奋了，没注意到别的｜同一家：excite → excited → exciting → excitement"),
  'ontheway': ("on the way", "在路上，快到了｜Christmas was on the way = 圣诞节快到了，就像一辆车正在路上开过来。on the way to school 在去学校的路上｜on my way home 在回家的路上。高考常见"),
- 'sofa': ("sofa", "沙发｜客厅里最软的那个家具。the brown sofa by the fire = 壁炉旁那张棕色的沙发。奶奶住进来后大部分时间就待在那儿｜sofa 和 couch 都是沙发"),
+ 'sofa': ("sofa", "沙发｜客厅里最软的那个家具。the brown sofa by the fire = 壁炉旁那张棕色的沙发。奶奶住进来后大部分时间就待在那儿｜也有人叫它 couch（认识就好）"),
  'fatherchristmas': ("Father Christmas", "圣诞老人｜英国人叫他 Father Christmas，美国人叫 Santa Claus。传说他圣诞前夜坐驯鹿雪橇，给孩子送礼物｜小孩子会给他写信，说想要什么礼物"),
  'effort': ("made an effort", "努力，费力去做｜make an effort to do sth = 努力去做某事。effort 是「努力、费的力气」，不是结果，是「用了力」。奶奶身体不好，还是费力帮我写信｜make every effort 尽一切努力，with effort 费力地，without effort 毫不费力。作文好用：make an effort to improve my English"),
  'slightly': ("slightly", "稍微，轻微地｜slight 是「轻微的」，加 -ly 变副词 slightly = 稍微。slightly shaky = 有一点点发抖｜slightly different 稍有不同，slightly better 稍好一点。比 a little 更书面，作文好用"),
@@ -75,6 +76,7 @@ T = {
  'magical': ("magical", "神奇的，有魔力的｜magic 是「魔法」，加 -al 变形容词 magical = 像有魔法一样的。what makes Christmas so magical = 是什么让圣诞节这么神奇、这么特别｜同一家：magic 魔法 → magical 神奇的 → magician 魔术师"),
  'cometomind': ("come to mind", "想起，浮现在脑海里｜come to mind = 突然冒进脑子里。it's not just gifts that come to mind = 想起圣诞节，浮现出来的不只是礼物｜mind 是「脑子」。同义：think of。作文里 come to mind 比 think of 更有画面"),
  'gshape': ("G-shape", "G 字形｜shape 是形状，G-shape = 像字母 G 的形状。a heart-shape 心形，a round shape 圆形｜作者每年做饼干，都做一块 G 形的：G for Granny 就是 G 代表 Granny，用饼干纪念奶奶"),
+ 'memory': ("memory", "记忆，回忆｜remember 是「记得」，脑子里记着的东西就是 memory。my memory of Granny = 我对奶奶的回忆｜复数 memories 常用：happy memories 快乐的回忆，childhood memories 童年的回忆。同一家：remember → memory"),
 }
 
 PROPER = {'Father Christmas', 'the North Pole', 'Frosty the Snowman'}
@@ -154,9 +156,9 @@ PARAS = [
 
  dict(id='p3', head=None, zh="十二月里，我们的兴奋一天比一天多：街上亮起了灯，圣诞贺卡寄来了，到处都是雪。我和奶奶一起做了糖饼干，往火鸡肚子里塞了馅料，然后我坐在奶奶的腿上，我们一起唱圣诞歌。我最喜欢的歌是《Frosty the Snowman》，我喜欢那段唱“Thumpety-thump-thump, thumpety-thump-thump, look at Frosty go!”的部分。奶奶很有耐心，一遍又一遍地唱给我听。",
   sents=[("In December, our {excitement:excitement} {grew:grew} each day — lights {appeared:appeared} in the streets, Christmas cards arrived, and there was snow {everywhere:everywhere}.", 'excitement'),
-         ("Granny and I made sugar {biscuits:biscuits}, {stuffed:stuffed} the {turkey:turkey} and then I sat on my granny's {lap:lap} and we sang Christmas songs.", None),
+         ("{granny:Granny} and I made sugar {biscuits:biscuits}, {stuffed:stuffed} the {turkey:turkey} and then I sat on my granny's {lap:lap} and we sang Christmas songs.", None),
          ("My favourite song was {frosty:Frosty the Snowman} and I loved {bit:the bit} that went “Thumpety-thump-thump, thumpety-thump-thump, look at Frosty go!”", None),
-         ("Granny had {patience:the patience} to sing it {overandover:over and over again}.", None)]),
+         ("{granny:Granny} had {patience:the patience} to sing it {overandover:over and over again}.", None)]),
 
  dict(id='p4', head=None, zh="平安夜，我们装圣诞树的时候，奶奶坐在壁炉边。大部分装饰品是我挂到树枝上的。“这是我见过的最漂亮的树。”奶奶说。然后她开始唱：“哦，圣诞树，哦，圣诞树，你让我心中充满音乐……”",
   sents=[("On {christmaseve:Christmas Eve}, Granny {tookaseat:took a seat} by the fire as we {putup:put up} the Christmas tree.", None),
@@ -180,7 +182,7 @@ PARAS = [
   sents=[("After breakfast, {auntie:Auntie} Kath and my {cousin:cousin} David arrived.", None),
          ("While Mum, Dad and {auntie:Auntie} Kath got lunch ready, David and I played outside.", None),
          ("We {raced:raced} around the garden and {rolled:rolled} a big {snowball:snowball} to make a lovely {snowman:snowman}.", None),
-         ("Granny stayed inside by the fire.", None),
+         ("{granny:Granny} stayed inside by the fire.", None),
          ("I remember {catchingeye:catching her eye} through the window.", None),
          ("“Come outside, Granny,” I called, but she just {waved:waved}.", None)]),
 
@@ -191,7 +193,7 @@ PARAS = [
          ("“How's the {pudding:pudding}?” Granny asked.", None),
          ("“Mmmph, mmmph, mmmph,” said David.", None),
          ("{auntie:Auntie} Kath didn't think it was funny, but {restof:the rest of us} did.", None),
-         ("Granny laughed so much that her paper hat fell off.", None)]),
+         ("{granny:Granny} laughed so much that her paper hat fell off.", None)]),
 
  dict(id='p9', head=None, zh="那个圣诞节过后几周，奶奶去世了。不过我常常想起她，尤其是在圣诞节。每年，我都把她送我的八音盒拿出来。里面我收着奶奶的纸帽子，还有那年圣诞她帮我写的那封信。几年前，我不再相信有圣诞老人的时候，妈妈把那封信还给了我。当我想到是什么让圣诞节如此神奇时，浮现在脑海里的不只是礼物和圣诞老人，还有我对奶奶的回忆。如今，每年做糖饼干的人是我，而且我总会做一块 G 形的：G 代表 Granny。",
   sents=[("A few weeks after that Christmas, Granny {passedaway:passed away}.", None),
@@ -200,7 +202,7 @@ PARAS = [
          ("Inside I keep Granny's paper hat and the letter she helped me write that Christmas.", 'inside'),
          ("Mum gave the letter back to me some years ago when I {nolonger:no longer} {believein:believed in} {fatherchristmas:Father Christmas}.", None),
          ("When I think about what makes Christmas so {magical:magical}, it's not just gifts and Father Christmas that {cometomind:come to mind}.", 'magical'),
-         ("It's also my memory of Granny.", None),
+         ("It's also my {memory:memory} of Granny.", None),
          ("Now I'm the one who makes sugar {biscuits:biscuits} each year, and I always make one in a {gshape:G-shape} — G for Granny.", None)]),
 ]
 

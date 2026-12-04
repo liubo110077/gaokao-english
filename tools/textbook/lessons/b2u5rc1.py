@@ -55,14 +55,16 @@ T = {
  'trails': ("hiking trails", "徒步小径｜trail 是人走出来的小路，不是大马路。hiking trail = 专门给徒步的人走的路｜nature trail 自然小径｜名词 trail 也可以指动物走过留下的痕迹"),
  'campsites': ("campsites", "营地｜camp 露营 + site 地点 = 搭帐篷过夜的地方。beautiful campsites = 风景好的营地｜site 是「地点、场所」：building site 建筑工地，website 网站（网上的地点）"),
  'skiing': ("skiing", "滑雪｜ski 是「滑雪板」，也是动词「滑雪」，skiing 是滑雪这项运动。go skiing 去滑雪，ski fields 滑雪场｜If you love skiing 假如你爱滑雪，是个建议的开头"),
- 'skifields': ("ski fields", "滑雪场｜ski 滑雪 + field 场地。ski field = 专门滑雪的场地，英美也常说 ski resort｜amazing = 令人惊叹的，amaze（使惊讶）的家人"),
+ 'skifields': ("ski fields", "滑雪场｜ski 滑雪 + field 场地。ski field = 专门滑雪的场地，英美也常说 ski resort（滑雪胜地，认识就好）｜amazing = 令人惊叹的，amaze（使惊讶）的家人"),
  'amazing': ("amazing", "令人惊叹的，太棒的｜amaze 是「使人惊讶」，amazing = 好得让人吃惊的。amazing ski fields = 好得让人惊叹的滑雪场｜amazed 是人的感觉（be amazed at），amazing 是事物的特点｜作文好用，比 good 高级得多"),
  'boating': ("boating", "划船，乘船游玩｜boat 是船，go boating 去划船｜boating and water sports = 划船和水上运动"),
  'watersports': ("water sports", "水上运动｜water + sports，在水上进行的运动，如游泳、划船、冲浪、潜水｜海边、湖边的旅游宣传里常见"),
  'perfectfor': ("perfect for", "非常适合……｜perfect 是「完美的」，be perfect for sth = 对某事再合适不过。The country's beaches, lakes and rivers are perfect for boating = 海滩、湖泊、河流最适合划船｜同义：be great for，be ideal for｜作文介绍景点很好用"),
+ 'actually': ('actually', '其实，事实上｜说的是和看起来不一样的真实情况。It looks scary, but it is actually harmless = 看着吓人，其实不会伤人｜别翻成「现在」，现在是 now｜口语里常用来纠正别人：Actually, I do not like it.'),
 }
 
 PROPER = {'New Zealand', 'South Pacific', 'North Island', 'South Island', 'Mount Cook'}
+
 
 A = {
  'further': dict(
@@ -113,8 +115,8 @@ PARAS = [
   sents=[("New Zealand has a lot of {unique:unique} {native:native} animals, including fish, {insects:insects}, birds and {frogs:frogs}.", None),
          ("The country is {famousfor:famous for} its birds.", None),
          ("The most famous is the {kiwi:kiwi} (the {symbol:symbol} of New Zealand), which is a large bird that {cannotfly:cannot fly}.", 'kiwi'),
-         ("New Zealand is also {homeof:home to} the world's largest insect — the {giantweta:giant weta}.", None),
-         ("It looks like a big, {scary:scary} {grasshopper:grasshopper}, but it is actually {harmless:harmless}.", None)]),
+         ("New Zealand is also {homeof:home to} the world's largest {insects:insect} — the {giantweta:giant weta}.", None),
+         ("It looks like a big, {scary:scary} {grasshopper:grasshopper}, but it is {actually:actually} {harmless:harmless}.", None)]),
 
  dict(id='v1', head='Places to Visit and Things to Do', zh="新西兰的森林很适合徒步和露营。事实上，全国有三分之一的土地是国家公园，里面到处是徒步小径和漂亮的营地。如果你喜欢滑雪，南岛是最好的去处，不过北岛也有一些很棒的滑雪场。这个国家的海滩、湖泊和河流，则最适合划船和水上运动。",
   sents=[("New Zealand's forests are great for {hiking:hiking} and {camping:camping}.", None),

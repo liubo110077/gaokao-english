@@ -35,6 +35,7 @@ T = {
  'adapt': ("adapt to", "适应，调整以适应｜adapt to sth = 慢慢适应新的情况。adapt to changing circumstances = 适应不断变化的情况｜adapt to a new school 适应新学校，高考作文好用。注意 to 后面接名词 / doing"),
  'circumstances': ("circumstances", "情况，环境，形势｜指你周围正在发生的事、条件。changing circumstances = 不断变化的情况｜in these circumstances 在这种情况下，under no circumstances 绝不。超纲词，认识就好；作文里想说「情况变了」可以用它"),
  'garden': ("garden", "花园，菜园｜在家的房子旁边种花、种菜的地方。in his garden 在他的花园里｜garden 也是动词（做园艺）。图里的那个人所在的地方"),
+ 'thinking': ('thinking', '思考，动脑筋｜think 加 -ing，「想」这个动作。without thinking = 不动脑子地（做），就是机械地、糊里糊涂地做｜和前面的 going through the motions 呼应：只做样子，不想。同一家：think → thinking'),
 }
 
 PROPER = set()
@@ -113,11 +114,11 @@ PARAS = [
   sents=[("This {implies:implies} that this man {obviously:obviously} loves {routines:routines} (and his flowers), and {probably:probably} waters his flowers every day at the same time.", 'implies'),
          ("He is doing this even though it is raining {heavily:heavily}.", None),
          ("However, the plants don't need the {extra:extra} water he is {providing:providing}.", None),
-         ("He is not seeing {obvious:the obvious}, but is just {motions:going through the motions} without thinking.", None)]),
+         ("He is not seeing {obvious:the obvious}, but is just {motions:going through the motions} without {thinking:thinking}.", None)]),
 
  dict(id='p4', head=None, zh="我们能从这幅画中读到的总体寓意是：有习惯和时间表很重要，因为它们能帮助我们保持有条理；但有时候，是习惯在控制我们，而不是我们在控制习惯。重要的是，不要过于沉迷习惯和日程安排，因为它们会让我们对眼前的事物视而不见。有时我们需要灵活变通，适应不断变化的情况。",
   sents=[("The {overall:overall} {message:message} we can take from this picture is that it is important to have {routines:routines} and {timetables:timetables}, as they can help us stay {organised:organised}, but sometimes routines can control us, {rather:rather than} us controlling the routines.", 'message'),
-         ("It is important not to become too {preoccupied:preoccupied with} routines and {schedules:schedules}, because they can make us {blind:blind to} what is in front of us.", 'preoccupied'),
+         ("It is important not to become too {preoccupied:preoccupied with} {routines:routines} and {schedules:schedules}, because they can make us {blind:blind to} what is in front of us.", 'preoccupied'),
          ("Sometimes we need to be {flexible:flexible} and {adapt:adapt to} changing {circumstances:circumstances}.", None)]),
 ]
 

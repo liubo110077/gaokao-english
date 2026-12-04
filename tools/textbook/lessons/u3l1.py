@@ -53,7 +53,7 @@ T = {
  'beupto': ("been up to", "做了（什么事），近况｜be up to 在这里是「在忙些什么」。what everyone's been up to = 大家最近都在干什么，也就是大家的近况｜口语常用：What are you up to? 你在干什么？"),
  'hotpot': ("hotpot", "火锅｜hot 热，pot 锅。一大锅热汤，大家围着涮东西吃。山西、四川、北京都爱吃｜注意写成一个词：hotpot"),
  'tasty': ("tasty", "好吃的，美味的｜taste 是「味道」，加 -y 变形容词 tasty = 味道好的。it's so tasty = 太好吃了｜同一类：delicious 美味的（更常用）。作文写美食：tasty and healthy"),
- 'firecrackers': ("firecrackers", "鞭炮｜fire 火，cracker 是会「啪」地炸响的东西，鞭炮。春节放鞭炮是传统｜firework 烟花，firecracker 鞭炮，别搞混"),
+ 'firecrackers': ("firecrackers", "鞭炮｜fire 火，后半 cracker 是点着会噼里啪啦炸响的东西（认识就好），合起来就是鞭炮。春节放鞭炮是传统｜firework 烟花，firecracker 鞭炮，别搞混"),
  'sweets': ("sweets", "糖果｜sweet 是甜的，sweets 是甜的零食，也就是糖果。英式说法，美国人说 candy｜小时候过年最期待的就是鞭炮、糖果、装饰"),
  'decorations': ("decorations", "装饰品｜decorate 是「装饰」，decoration 是装饰品，复数 decorations。Spring Festival decorations 春节的装饰，如红灯笼、春联｜同一家：decorate 装饰，decoration 装饰品"),
  'allabout': ("was all about", "全都是关于……的｜be all about sth = 一切都围绕某事，最在乎的就是某事。Spring Festival was all about firecrackers, sweets and decorations = 小时候过春节，心里只有鞭炮、糖果和装饰｜高考常见：It's all about teamwork. 重点就是团队合作"),
@@ -76,6 +76,9 @@ T = {
  'largely': ("largely", "大体上，主要地｜large 是「大的」，加 -ly 变副词 largely = 在很大程度上。has largely been kept = 基本保存下来了｜同义：mainly，mostly。高考阅读常出现"),
  'practised': ("practised", "实行，做（这里指按传统做）｜practice 在这里是「按习惯去做，实行」，不是「练习」。traditions are still being practised = 传统还在被人们遵守｜practise 英式拼写（动词），practice 是名词，美式动词也写 practice"),
  'across': ("across the country", "全国各地｜across 是「横穿」，across the country 横穿整个国家，就是全国各地。people across the country = 全国的人｜across the world 全世界，across the city 全城"),
+ 'editor': ("editor", "编辑｜杂志、报纸里负责挑稿子、改稿子的人。Notes from the editor = 编辑写的话，也就是「编者按」，放在文章前面做个说明｜做某事的人常加 -or：visitor 访客，actor 演员，editor 编辑"),
+ 'adults': ("adults", "大人，成年人｜和 children（小孩）正好相反：已经长大的人。the adults = 大人们，对应前面的 grandchildren 孩子们｜高考常见：adults and children 大人和孩子，adult 也能当形容词：an adult film 成人电影"),
+ 'original': ("original", "原来的，最初的｜一开始就有、还没变过的那种。the original customs = 最初的习俗，老习俗。后面说 have changed，就是这些老习俗有的变了｜高考常见：the original plan 最初的计划，the original text 原文"),
 }
 
 PROPER = {'Shanxi', 'Fu', 'Nian'}
@@ -136,7 +139,7 @@ A = {
 
 PARAS = [
  dict(id='intro', head="Notes from the editor", zh="编者按：春节是中国一个重要的传统，有着独特的含义。不过，人们对它的理解可能不一样，包括来自其他文化的人。这里有三位读者寄给我们杂志的叙述，读者们在其中分享了他们对春节的经历和看法。",
-  sents=[("Notes from the editor: Spring Festival is an important {tradition:tradition} in China.", None),
+  sents=[("Notes from the {editor:editor}: Spring Festival is an important {tradition:tradition} in China.", None),
          ("It has {unique:unique} meanings.", None),
          ("However, people may understand it differently, including those from other {cultures:cultures}.", None),
          ("Here are three readers' {accounts:accounts} to our magazine, {inwhich:in which} the readers shared their experiences and {views:views} about it.", 'inwhich')]),
@@ -151,7 +154,7 @@ PARAS = [
  dict(id='tom-2', head=None, zh="接着，汉字“福”被倒着贴在我们家大门上。人们相信，福字倒过来，幸福就到了。这个字看起来真酷。",
   sents=[("Next, the Chinese {character:character} {fu:Fu} was {attached:attached} {upsidedown:upside down} to our {frontdoor:front door}.", None),
          ("{believed:It is believed that} when Fu is put {upsidedown:upside down}, happiness {arrives:arrives}.", 'believed'),
-         ("The character looked really cool.", None)]),
+         ("The {character:character} looked really cool.", None)]),
 
  dict(id='tom-3', head=None, zh="最让人兴奋的事从春节前一晚开始。全城都在放烟花，一下子照亮了夜空。孩子们捂着耳朵，脸上却带着期待的神情。陈太太说，这是为了把怪兽“年”吓跑。烟花太好玩了！然后我们坐在一起享用一顿丰盛的晚餐，祝大家新年快乐。",
   sents=[("The greatest {excitement:excitement} began the night before Spring Festival.", None),
@@ -189,13 +192,13 @@ PARAS = [
 
  dict(id='ly-2', head=None, zh="大家一回到家，我们家就热闹起来。孙辈们跑来跑去，又喊又玩，大人们围坐在桌边聊过去的这一年。包饺子的时候，厨房里也充满了乐趣。这个时候我们总是要吃饺子，因为饺子在这个场合有特别的意义——它们象征着我们对来年健康和幸福的心愿。对我来说，这就是春节——一家团聚的快乐。",
   sents=[("Our house {buzzes:buzzes with} activities when everyone comes home.", None),
-         ("Our grandchildren run around shouting and playing, and the adults {gather:gather} around the table to talk about the past year.", None),
+         ("Our {grandchildren:grandchildren} run around shouting and playing, and the {adults:adults} {gather:gather} around the table to talk about the past year.", None),
          ("Great fun is also {enjoyed:enjoyed} in the kitchen as jiaozi are being made.", None),
          ("We always have jiaozi during this time, as they mean something special on this {occasion:occasion} — they are {sign:a sign of} our {wishes:wishes} for health and happiness in {comingyear:the coming year}.", None),
-         ("To me, this is Spring Festival — the {joy:joy} of a family gathering.", None)]),
+         ("To me, this is Spring Festival — the {joy:joy} of a family {gather:gathering}.", None)]),
 
  dict(id='end', head=None, zh="纵观历史，一些最初的习俗已经改变，但节日的精神——家的精神——基本上保留了下来。大多数重要的春节传统仍被全国各地的人们遵守着。",
-  sents=[("{throughout:Throughout history}, some of the original {customs:customs} have changed, but {spirit:the spirit of} the festival — the spirit of family — has {largely:largely} been kept.", None),
+  sents=[("{throughout:Throughout history}, some of the {original:original} {customs:customs} have changed, but {spirit:the spirit of} the festival — the spirit of family — has {largely:largely} been kept.", None),
          ("Most of the important Spring Festival traditions are still being {practised:practised} by people {across:across the country}.", None)]),
 ]
 

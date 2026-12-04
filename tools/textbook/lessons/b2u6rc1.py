@@ -5,7 +5,7 @@ META = dict(desc='太空英雄的故事：1986 年挑战者号的悲剧和里根
 
 T = {
  'exploration': ("space exploration", "太空探索｜explore 是「探索」，explorer 是探险家，加 -ation 变名词 exploration = 探索。space exploration = 对太空的探索｜同一家：explore → explorer → exploration，作文好用：explore the world 探索世界"),
- 'astronauts': ("astronauts", "宇航员｜astro- 是「星星」，naut 是「航行的人」，宇航员就是在星空里航行的人。中国的宇航员也叫 taikonaut｜同一家：astronomy 天文学（研究星星）"),
+ 'astronauts': ("astronauts", "宇航员｜astro- 是「星星」，naut 是「航行的人」，宇航员就是在星空里航行的人。中国的宇航员有时也叫 taikonaut（太空人，认识就好）｜同一家：astronomy 天文学（研究星星）"),
  'journey': ("journey", "旅程，旅行｜make the journey into space = 踏上进入太空的旅程。比 trip 更长、更有意义的一段路｜a long journey 漫长的旅程。作文写人生经历：the journey of life"),
  'trained': ("trained", "接受训练｜train 你认识 train 火车，这里是动词：训练。studied, trained and worked hard = 学习、受训、刻苦工作｜trainer 教练，training 训练。高考常考：train for the race 为比赛训练"),
  'inorder': ("in order to", "为了｜in order to do sth = 为了做某事，说明目的。worked hard in order to go into space = 努力工作就是为了进入太空｜高考作文万能句型，比单独的 to 更正式"),
@@ -22,7 +22,7 @@ T = {
  'extremely': ("extremely", "极其，非常｜extreme 是「极端的」，加 -ly 变副词 extremely = 到了极点地。extremely important = 极其重要｜比 very 语气更重，作文好用：extremely useful, extremely happy"),
  'gain': ("gain", "获得，得到｜gain knowledge 获得知识，gain experience 积累经验，gain weight 长胖｜比 get 更正式，指一点一点积累得到。作文好用：gain confidence 获得自信"),
  'invaluable': ("invaluable", "无价的，极其宝贵的｜注意：invaluable 不是「没价值」！in- 在这里表示「极度」，value（价值）高到没法估价 = 无价之宝。the knowledge ... is invaluable = 这些知识极其宝贵｜反义词是 worthless（毫无价值的）。高考常考的陷阱词"),
- 'bestplanned': ("best-planned", "计划得最周密的｜plan 是「计划」，planned 是「被计划好的」，best-planned = 计划得最好的。even the best-planned missions = 就算是计划得最周密的任务｜连字符组词，作文里好用：well-planned trip"),
+ 'bestplanned': ("best-planned", "计划得最周密的｜plan 是「计划」，planned 是「被计划好的」，best-planned = 计划得最好的。even the best-planned missions = 就算是计划得最周密的任务｜连字符组词，作文里好用：well-planned trip 计划周密的旅行"),
  'missions': ("missions", "任务，太空任务｜mission 是重要的任务。space mission = 太空任务。the Challenger mission = 挑战者号这次任务｜a mission to the Moon 登月任务"),
  'terribly': ("terribly", "非常，极其（常用在坏事上）｜terrible 是「糟糕的」，terribly 加强语气。go terribly wrong = 糟糕地出了错，出了大事｜go wrong 出错，什么都可以 go wrong：Something went wrong. 出问题了"),
  'challenger': ("Challenger", "挑战者号｜美国的一架航天飞机的名字，challenge 是「挑战」，Challenger = 挑战者"),
@@ -72,6 +72,9 @@ T = {
  'shenzhou': ("Shenzhou V", "神舟五号｜中国的一艘飞船"),
  'mongolia': ("Inner Mongolia", "内蒙古｜中国北部的自治区"),
  'un': ("the United Nations", "联合国｜由许多国家组成的国际组织，总部在美国纽约"),
+ 'explore': ('explore', '探索，探险｜到没去过的地方去看、去找。explore space = 探索太空，explore the universe = 探索宇宙｜explore 也能用在想法上：explore new ideas 探索新想法。同一家：explore → explorer 探险家 → exploration 探索（上面 space exploration 就是它）'),
+ 'universe': ('universe', '宇宙｜比地球大、比太阳大，所有星星加在一起的那个整体。explore the universe = 探索宇宙｜the universe 前面通常加 the，因为只有一个。同一家：universal 普遍的，大家都有的'),
+ 'flight': ('flight', '飞行，航班｜fly 是「飞」，flight 是飞这件事，或者一趟飞行。a 21-hour space flight = 21 小时的太空飞行｜a long flight 长途飞行，flight 也是飞机航班：catch a flight 赶航班。同一家：fly → flight'),
 }
 
 PROPER = {'Challenger', 'Ronald Reagan', 'Sharon Christa McAuliffe', 'Yang Liwei', 'Shenzhou V', 'Inner Mongolia', 'the United Nations'}
@@ -137,11 +140,11 @@ PARAS = [
   sents=[("In the history of {exploration:space exploration}, hundreds of {astronauts:astronauts} have made the {journey:journey} into space.", None),
          ("Men and women from all over the world have studied, {trained:trained} and worked hard {inorder:in order to} go into space.", None),
          ("It is a job that {callsfor:calls for} a special {blend:blend} of skill, {talent:talent} and {bravery:bravery}, {aswellas:as well as} great {physical:physical} and {mental:mental} {strength:strength}.", None),
-         ("There are many {risks:risks} and {dangers:dangers}, but the work is {extremely:extremely} important, and the knowledge that we can {gain:gain} from exploring space is {invaluable:invaluable}.", 'intro5')]),
+         ("There are many {risks:risks} and {dangers:dangers}, but the work is {extremely:extremely} important, and the knowledge that we can {gain:gain} from {explore:exploring} space is {invaluable:invaluable}.", 'intro5')]),
 
  dict(id='ch-cap', head='Challenger', zh="有时候，即使是计划得最周密的太空任务，也可能出大问题。挑战者号任务就是一个例子。1986 年 1 月 28 日，美国航天飞机挑战者号在发射后不久爆炸，七名美国宇航员（五男两女）遇难。他们当中有莎伦·克里斯塔·麦考利夫，一位中学教师，她本来要成为太空中的第一位教师。全世界数百万人，包括许多中小学生，在电视上直播看到了这场灾难的发生。",
   sents=[("Sometimes even the {bestplanned:best-planned} space {missions:missions} can go {terribly:terribly} wrong.", None),
-         ("The {challenger:Challenger} mission is an example of this.", None),
+         ("The {challenger:Challenger} {missions:mission} is an example of this.", None),
          ("On 28 January, 1986, seven American {astronauts:astronauts} (five men and two women) died when the US space {shuttle:shuttle} {challenger:Challenger} {exploded:exploded} soon after it was {launched:launched}.", 'challenger'),
          ("{among:Among them} was {mcauliffe:Sharon Christa McAuliffe}, a {secondary:secondary school} teacher, who was going to be the first teacher in space.", 'mcauliffe'),
          ("Millions of people around the world, {including:including} many students in primary and {secondary:secondary} schools, watched the {disaster:disaster} happen {live:live} on TV.", None)]),
@@ -149,7 +152,7 @@ PARAS = [
  dict(id='ch-speech', head=None, zh="下面是美国总统罗纳德·里根在 1986 年挑战者号灾难之后发表的部分讲话：“你们的亲人勇敢无畏，他们有那种特别的风度，那种特别的精神，它说：‘给我一个挑战，我会带着喜悦去迎接它。’他们渴望探索宇宙，发现它的奥秘。他们愿意奉献，而且他们做到了。他们为我们所有人奉献了一切。”",
   sents=[("Here is part of US President {reagan:Ronald Reagan}'s {speech:speech} after the 1986 {disaster:disaster}:", None),
          ("“Your {lovedones:loved ones} were {daring:daring} and brave, and they had that special {grace:grace}, that special {spirit:spirit} that says, ‘Give me a {challenge:challenge} and I'll {meetit:meet it with joy}.’", None),
-         ("They had a {hunger:hunger} to explore the universe and discover its {truths:truths}.", None),
+         ("They had a {hunger:hunger} to {explore:explore} the {universe:universe} and discover its {truths:truths}.", None),
          ("They {wished:wished to} {serve:serve}, and they did.", None),
          ("They {serve:served} all of us.”", None)]),
 
@@ -158,9 +161,9 @@ PARAS = [
          ("The {spaceship:spaceship}, called {shenzhou:Shenzhou V}, was {carrying:carrying} China's first {astronaut:astronaut}, {yang:Yang Liwei}.", None)]),
 
  dict(id='sz-1', head=None, zh="在 21 小时的太空飞行中，神舟五号绕地球飞行了 14 圈。飞船绕地球飞行期间，杨利伟完成了许多科学任务，还有机会和家人说话。他还带着中国国旗和联合国旗帜飞行，象征着中国探索和和平利用太空的愿望。",
-  sents=[("During the 21-hour space flight, the {shenzhou:Shenzhou V} {circled:circled} the Earth 14 times.", None),
+  sents=[("During the 21-hour space {flight:flight}, the {shenzhou:Shenzhou V} {circled:circled} the Earth 14 times.", None),
          ("While the {spaceship:spaceship} was {circling:circling} the Earth, {yang:Yang Liwei} {performed:performed} {anumber:a number of} {scientific:scientific} {tasks:tasks} and had a chance to speak to his family.", 'during'),
-         ("He also {aboutflew:flew} the {flags:flags} of China and {un:the United Nations}, {symbolising:symbolising} China's wish to explore and use space {peacefully:peacefully}.", None)]),
+         ("He also {aboutflew:flew} the {flags:flags} of China and {un:the United Nations}, {symbolising:symbolising} China's wish to {explore:explore} and use space {peacefully:peacefully}.", None)]),
 
  dict(id='sz-2', head=None, zh="10 月 16 日，神舟五号在内蒙古安全着陆。全世界数百万人通过电视观看了着陆过程。杨利伟爬出飞船时，微笑着向等候他的人群挥手。虽然他很高兴回家，但他觉得 21 小时待在太空里太短了。",
   sents=[("On 16 October, the {shenzhou:Shenzhou V} {landed:landed} {safely:safely} in {mongolia:Inner Mongolia}.", None),

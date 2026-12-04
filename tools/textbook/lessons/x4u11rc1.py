@@ -61,6 +61,10 @@ T = {
  'therefore': ("Therefore", "因此，所以｜一个连接词，前面是原因，后面是结果。Therefore, after 15 years ... = 所以十五年之后……｜同义：so，as a result。作文里用 therefore 比 so 更书面，加分"),
  'evenif': ("Even though", "即使，尽管｜Even though 15 years had passed = 尽管已经过了十五年。though 的加强版｜Even though ..., ... 后面接的是与前面相反的意思。注意：不能写 even though ..., but ...，只用一个"),
  'although': ("Although", "虽然，尽管｜Although doctors don't fully understand ... = 虽然医生并不完全了解……，后面的话才是重点｜although 后面不能再加 but；高考常考：although / though 和 but 不能同时出现"),
+ 'issues': ("issues", "问题，议题｜这里不是「杂志的一期」，而是大家争论、需要处理的事。sensitive legal and medical issues = 敏感的法律和医疗问题｜social issues 社会问题；议论文里 issue 比 problem 更像「大家要讨论的话题」"),
+ 'fully': ("fully", "完全地｜full 是「满的」，加 -ly 变成「满满地、完全地」。don't fully understand = 没有完全弄懂｜同一家：full → fully。常和 understand、agree 放在一起用"),
+ 'process': ("process", "过程｜一件事从开始到完成，一步步走的路。the process of recovery = 康复的过程｜in the process of 在……的过程中；写作可以说 the process of learning"),
+ 'normal': ("normal", "正常的｜和平时一样，没有问题。return to normal = 恢复正常｜back to normal 也常说；写灾后、假期后恢复日常很好用。反过来 not normal 就是不正常"),
 }
 
 PROPER = {'Terri Schiavo'}
@@ -124,7 +128,7 @@ A = {
 
 PARAS = [
  dict(id='p1', head=None, zh="一位美国女士 Terri Schiavo 在类似昏迷的状态中度过了十五年，她的丈夫打赢了一场官司，要求撤掉她身上的生命维持机器。这件事把围绕昏迷病人护理的许多敏感的法律和医疗问题摆到了人们面前。虽然十五年过去了，Terri 的父母仍然相信她的昏迷只是暂时的。她的丈夫不同意，并说 Terri 不会愿意在这种状态下继续活着。法院批准关掉生命维持机器。这一裁决让 Terri 的父母感到麻木、说不出话。另一些人则声称生命是神圣的，没有人有权利结束它；但也有很多人会说，对 Terri 来说，这样做是对的。",
-  sents=[("The {case:case} of an American woman, {schiavo:Terri Schiavo}, whose husband won a {legal:legal} {battle:battle} to have her {takenoff:taken off} {lifesupport:life support machines} after she spent 15 years in a {comalike:coma-like state}, has {exposed:exposed} the many {sensitive:sensitive} {legal:legal} and {medical:medical} issues that {surround:surround} the care of {coma:coma} {patients:patients}.", 'case'),
+  sents=[("The {case:case} of an American woman, {schiavo:Terri Schiavo}, whose husband won a {legal:legal} {battle:battle} to have her {takenoff:taken off} {lifesupport:life support machines} after she spent 15 years in a {comalike:coma-like state}, has {exposed:exposed} the many {sensitive:sensitive} {legal:legal} and {medical:medical} {issues:issues} that {surround:surround} the care of {coma:coma} {patients:patients}.", 'case'),
          ("{evenif:Even though} 15 years had passed, Terri's parents still believed that her {coma:coma} was only {temporary:temporary}.", None),
          ("Her husband disagreed and said that Terri would not have wanted to {liveon:live on} in this state.", None),
          ("The {court:court} gave their {approval:approval} for the {lifesupport:life support machines} to be {turnedoff:turned off}.", None),
@@ -136,12 +140,12 @@ PARAS = [
          ("People can also fall into {coma:comas} due to {terminal:terminal illnesses} like {cancer:cancer} and head {injuries:injuries}.", None),
          ("{coma:Coma} {patients:patients} may seem to be asleep {alltime:all the time} or they may sleep, wake up, move and make sounds.", None),
          ("{evenif:Even though} the patient may seem to be “awake” at times, their brain remains {unconscious:unconscious} and cannot be {woken:woken up}.", None),
-         ("{although:Although} doctors don't fully understand {coma:comas} and the process of {recovery:recovery}, it is {generally:generally agreed} that a patient's chances of {recovery:recovery} {decline:decline} the longer they stay in a {coma:coma}.", 'decline'),
+         ("{although:Although} doctors don't {fully:fully} understand {coma:comas} and the {process:process} of {recovery:recovery}, it is {generally:generally agreed} that a patient's chances of {recovery:recovery} {decline:decline} the longer they stay in a {coma:coma}.", 'decline'),
          ("{therefore:Therefore}, after 15 years it was very {unlikely:unlikely} that Terri would ever {recover:recover}.", None)]),
 
  dict(id='p3', head=None, zh="即使是不那么严重的情况，医生也承认，他们不知道病人会不会好转，或者能好到什么程度。当大脑受到的损伤很小、昏迷时间很短时，病人往往能恢复正常，只是会丧失一些记忆或其他大脑功能。当大脑受到的损伤更重、昏迷时间更长时，有些病人恢复得很慢，而另一些病人在好几年里几乎没有或完全没有进展。怎样的决定才是对的呢？在长期昏迷的情况下，应该允许最亲近的家人让自己所爱的人撤下生命维持机器吗？",
-  sents=[("Even in less {severe:severe} cases, doctors {admit:admit} that they don't know if or how well {patients:patients} will {progress:progress}.", 'progress'),
-         ("When there is {minimum:a minimum of} {harm:harm} to the brain and the {coma:coma} is {brief:brief}, {patients:patients} often return to normal but with some {loss:loss of memory} or other {functions:brain functions}.", None),
+  sents=[("Even in less {severe:severe} {case:cases}, doctors {admit:admit} that they don't know if or how well {patients:patients} will {progress:progress}.", 'progress'),
+         ("When there is {minimum:a minimum of} {harm:harm} to the brain and the {coma:coma} is {brief:brief}, {patients:patients} often return to {normal:normal} but with some {loss:loss of memory} or other {functions:brain functions}.", None),
          ("When the {harm:harm} to the brain is worse and the {coma:coma} is longer, some {patients:patients} {recover:recover} slowly while others show little or no {progress:progress} over {period:a period} of years.", None),
          ("What is {rightthing:the right} decision?", None),
          ("In the {case:case} of {longterm:long-term} {coma:coma} states, should {close:close family members} be {allowed:allowed} to take their {loved:loved one} off {lifesupport:life support machines}?", None)]),

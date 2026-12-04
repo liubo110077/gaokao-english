@@ -4,6 +4,7 @@
 META = dict(desc='两篇针锋相对的博客：Robert 说网络伤害友谊，Cathy 说网络帮助友谊，各摆三条理由')
 
 T = {
+ 'nowadays': ("Nowadays", "现在，如今｜now 是现在，days 是日子，Nowadays = 现在这些日子，说的是和过去不一样的「如今」｜常放在句首，后面加逗号：Nowadays, ... 作文里对比过去和现在、写变化很好用，同义 these days。读到它，就知道后面说的是眼下的情况"),
  # ───────── 通用：议论文排序词 ─────────
  'firstly': ("Firstly", "首先｜first 加 -ly，用来摆出第一条理由。整篇文章就是按 Firstly, Secondly, Thirdly, Finally 排下来的，每段第一句就是这一条的结论｜同一家：Firstly → Secondly → Thirdly → Finally。写议论文的骨架，作文必备"),
  'secondly': ("Secondly", "其次，第二｜second 加 -ly，摆出第二条理由，接在 Firstly 后面｜同一家：Firstly → Secondly → Thirdly → Finally。读到它就知道：新的一条理由开始了"),
@@ -31,7 +32,7 @@ T = {
  'enable': ("enable", "使能够｜en- 是「使」，able 是「能够」：enable sb to do sth = 使某人能做某事。these skills enable us to develop friendships = 这些本领让我们能培养友谊｜同一家：able → ability 能力 → enable。高考作文好用，比 let 正式"),
  'develop': ("develop", "培养，发展｜develop 是让一样东西慢慢长大、变好。develop friendships 培养友谊，develop a habit 养成习惯，developing countries 发展中国家｜名词 development 发展"),
  'lifelong': ("lifelong", "一生的，终身的｜life 一生 + long 长：和一辈子一样长。lifelong friendships = 一辈子的友谊｜lifelong learning 终身学习（作文好用）"),
- 'selfcentred': ("self-centred", "以自我为中心的，自私的｜self 自己，centred 以……为中心：自己是中心，只想着自己。后面破折号已经解释了：not thinking of anyone or anything but themselves｜美式写 self-centered。同义 selfish"),
+ 'selfcentred': ("self-centred", "以自我为中心的，自私的｜self 自己，centred 以……为中心：自己是中心，只想着自己。后面破折号已经解释了：not thinking of anyone or anything but themselves｜美式写 self-centered。同义 selfish（自私的）"),
  'but': ("but themselves", "除了他们自己｜but 在这里不是「但是」，是「除了」，和 except 一样。anyone or anything but themselves = 除了自己以外的任何人、任何事｜not thinking of anyone or anything but themselves = 心里只有自己。高考偶尔考 but = except"),
  'proper': ("proper", "正经的，像样的｜proper conversations = 好好的、认真的交谈，不是随便发个表情了事。a proper meal 正正经经的一顿饭｜反义 improper 不合适的（im- = 不）"),
  'conversations': ("conversations", "交谈，对话｜两个人以上你一句我一句地说话。have a conversation with sb 和某人交谈｜like talk，但 conversation 更强调「来回说」"),
@@ -92,6 +93,11 @@ T = {
  'authority': ("an authority on", "……方面的权威｜authority 是权威，在某个领域人人信服的人。an authority on the subject = 这个话题上的权威，最懂这件事的人｜authority 还有「权力」的意思，这里指专家，所以她的话分量很重"),
  'subject': ("the subject", "话题，主题｜subject 平时是科目，这里是「讨论的话题」。an authority on the subject = 这个话题的权威｜change the subject 转移话题"),
  'fillholes': ("fill holes", "填补空缺｜hole 是洞，fill 是填满：填补空缺。online friends fill holes real-life friends can not = 网友能填补现实中朋友填不上的空缺｜意思是互相补充：现实朋友做不到的事，网友可以做到"),
+ 'images': ("images", "图像，图片｜这里指发出去的表情、图片，不是真人。images cannot replace a real-life smile = 图片替代不了现实里的笑容｜imagine 想象（脑子里出现画面），image 是眼前或屏幕上的画面。高考常见：a positive image 好形象"),
+ 'reallife': ("real-life", "现实生活中的｜real 真的 + life 生活，连起来就是现实里的、不是网上的。a real-life smile or hug = 现实里真真切切的微笑和拥抱｜和 online（线上）正好相对：real-life friends 现实中的朋友。作文好用：in real life 在现实生活中"),
+ 'thinking': ("think of", "想到，把……放在心上｜think of = 想到、顾及。not thinking of anyone but themselves = 心里除了自己，谁也没想到｜think of 还有「想出」「认为」的意思，这里是「为别人着想」。作文好用：think of others 为别人着想"),
+ 'media': ("social media", "社交媒体｜media 是传播信息的各种渠道，social media 就是大家在上面发消息、看别人发的东西的平台，像微信、微博｜高考话题常考：social media 社交媒体，the media 新闻媒体（报纸、电视、网站）"),
+ 'chatting': ("chat to", "聊天｜chat 是轻松地聊几句，chatting to sb = 正在和某人聊天。the people you are chatting to = 你正在和他聊天的那些人｜同义：talk。高考话题常见：chat online 网上聊天，have a chat 聊一聊"),
 }
 
 PROPER = {'Denise Daniels', 'Eileen Kennedy-Moore'}
@@ -173,27 +179,27 @@ PARAS = [
 
  dict(id='r2', head=None,
   zh="首先，在网上交谈不能取代面对面的接触——图片根本无法取代现实生活中的一个微笑或一个拥抱。据育儿专家丹尼斯·丹尼尔斯说，隔着屏幕交流会让孩子更难集中注意力，也更难对他人表示善意。我们都知道，重要的社交能力是通过与他人的直接接触培养出来的。正是这些能力让我们能够培养终身的友谊。",
-  sents=[("{firstly:Firstly}, talking online is {replacement:no replacement for} {facetoface:face-to-face} {contact:contact} — images really cannot replace a real-life smile or {hug:hug}.", None),
+  sents=[("{firstly:Firstly}, talking online is {replacement:no replacement for} {facetoface:face-to-face} {contact:contact} — {images:images} really cannot {replacement:replace} a {reallife:real-life} smile or {hug:hug}.", None),
          ("{accordingto:According to} a {parenting:parenting expert}, {denise:Denise Daniels}, {communicate:communicating} through a {screen:screen} makes it more difficult for children to {concentrate:concentrate} or show {kindness:kindness} to others.", 'moredifficult'),
          ("As we know, important {socialskills:social skills} are {develop:developed} through {direct:direct} {contact:contact} with other people.", None),
          ("It is these skills that {enable:enable} us to {develop:develop} {lifelong:lifelong} friendships.", 'enable')]),
 
  dict(id='r3', head=None,
   zh="其次，互联网会让人变得以自我为中心——除了自己，不想别的任何人和事。比如，有些人不好好和朋友交谈，却只在乎自己在网上有多受欢迎——我得了多少个“赞”？我有多少粉丝？——尽管我们知道，“赞”或粉丝的数量根本比不上拥有长久而有回报的友谊。此外，社交媒体上发布的很多内容都肤浅而琐碎。发一些搞笑的猫咪图片，并不一定有助于建立有意义的关系。",
-  sents=[("{secondly:Secondly}, the Internet can make people {selfcentred:self-centred} — not thinking of anyone or anything {but:but themselves}.", None),
+  sents=[("{secondly:Secondly}, the Internet can make people {selfcentred:self-centred} — not {thinking:thinking} of anyone or anything {but:but themselves}.", None),
          ("For example, instead of having {proper:proper} {conversations:conversations} with their friends, some people are only {concerned:concerned with} their online {popularity:popularity} — How many “{likes:likes}” did I get? How many {followers:followers} do I have? — though we know that the number of “{likes:likes}” or {followers:followers} cannot {compare:compare to} having {longterm:long-term} and {rewarding:rewarding} friendships.", 'concerned'),
-         ("{inaddition:In addition}, a lot of the {content:content} {posted:posted} on social media is {shallow:shallow} or {trivial:trivial}.", None),
-         ("{posts:Posts} about funny cat images do {necessarily:not necessarily} help {form:form} {meaningful:meaningful} {relationships:relationships}.", None)]),
+         ("{inaddition:In addition}, a lot of the {content:content} {posted:posted} on social {media:media} is {shallow:shallow} or {trivial:trivial}.", None),
+         ("{posts:Posts} about funny cat {images:images} do {necessarily:not necessarily} help {form:form} {meaningful:meaningful} {relationships:relationships}.", None)]),
 
  dict(id='r4', head=None,
   zh="第三，网上的关系可能并不是它们看上去的样子。友谊是建立在信任的基础上的，而通过网络交流，你永远不能百分之百确定和你聊天的人对自己的真实身份是否诚实。因此，上网对那些容易受影响或过于轻信的人来说尤其危险。",
   sents=[("{thirdly:Thirdly}, online {relationships:relationships} may not be what they {appear:appear to be}.", None),
-         ("Friendships are built {basis:on the basis of} {trust:trust}, and with online {communicate:communication} you can never be {percent:100 percent} sure that the people you are chatting to are being {honest:honest} about who they are.", 'sure'),
+         ("Friendships are built {basis:on the basis of} {trust:trust}, and with online {communicate:communication} you can never be {percent:100 percent} sure that the people you are {chatting:chatting} to are being {honest:honest} about who they are.", 'sure'),
          ("Because of this, going online can be {particularly:particularly} dangerous for people who are easily {influenced:influenced} or too {trusting:trusting}.", None)]),
 
  dict(id='r5', head=None,
   zh="在我看来，朋友之间应该更多地注重面对面的交流，少一些网上的交流。这是维持健康关系的最佳方式。",
-  sents=[("{inmyopinion:In my opinion}, friends should {focuson:focus on} more on face-to-face {communicate:communication}, and less on online {communicate:communication}.", None),
+  sents=[("{inmyopinion:In my opinion}, friends should {focuson:focus on} more on {facetoface:face-to-face} {communicate:communication}, and less on online {communicate:communication}.", None),
          ("This is the best way to {maintain:maintain} healthy {relationships:relationships}.", None)]),
 
  # ═════════ Cathy：The Internet Helps Friendships ═════════
@@ -218,11 +224,11 @@ PARAS = [
  dict(id='c4', head=None,
   zh="第三，网上交流其实能让人们彼此更亲近。如今，你的朋友只要点一下就能找到。每当有人需要帮助，来自世界各地的朋友可以立即提供有用的建议或信息。这让朋友们感到被爱和被关心。在我看来，这是一个非常发人深省的论点，因为它指出了网上友谊的好处。正如这方面的权威艾琳·肯尼迪-摩尔所指出的，网友能“填补现实中的朋友无法填补的空缺”。",
   sents=[("{thirdly:Thirdly}, online {communicate:communication} can {actually:actually} bring people closer to each other.", None),
-         ("Nowadays, your friends are just {click:a click away}.", None),
+         ("{nowadays:Nowadays}, your friends are just {click:a click away}.", None),
          ("{whenever:Whenever} someone needs help, friends from all over the world can {immediately:immediately} {provide:provide} useful {suggestions:suggestions} or information.", None),
          ("This makes friends feel {cared:loved and cared for}.", None),
          ("To me, this is a very {thoughtprov:thought-provoking} {argument:argument}, as it points out the {benefits:benefits} of online friendships.", None),
-         ("As {eileen:Eileen Kennedy-Moore}, {authority:an authority on} {subject:the subject}, {pointsout:points out}, online friends “{fillholes:fill holes} real-life friends can't”.", 'eileen')]),
+         ("As {eileen:Eileen Kennedy-Moore}, {authority:an authority on} {subject:the subject}, {pointsout:points out}, online friends “{fillholes:fill holes} {reallife:real-life} friends can't”.", 'eileen')]),
 
  dict(id='c5', head=None,
   zh="最后，我相信互联网让人们更紧密地联系在一起，让与朋友的交流更加方便、有趣。",

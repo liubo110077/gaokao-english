@@ -5,6 +5,7 @@
 META = dict(desc='狄更斯《圣诞颂歌》选段：吝啬鬼 Scrooge 在圣诞夜被三个鬼带着看过去、现在和未来，第二天彻底变了个人。')
 
 T = {
+ 'merry': ("Merry", "快乐的，欢乐的｜Merry Christmas = 圣诞快乐，圣诞节见面最常说的一句祝福。merry 是 happy 比较老式的说法，现在基本只在这句祝福里见到｜对比：新年说 Happy New Year，圣诞说 Merry Christmas，别搭错。写圣诞贺卡直接用"),
  # ── 作者简介 ──
  'critic': ("social critic", "社会评论家｜critic 是「批评、评论别人的人」，social 是「社会的」。social critic = 盯着社会上不对劲的地方，写文章指出来的人。狄更斯就是这样的作家｜critic 还能指影评人、书评人：film critic｜同一家：criticize 批评，critical thinking 批判性思维"),
  'beloved': ("beloved", "深受喜爱的｜love 你认识，be- 加在前面，beloved = 被很多人爱着的。a beloved teacher 大家都爱的老师｜写作文夸人、夸作品都能用，比 popular 更有感情"),
@@ -100,6 +101,7 @@ T = {
  'fromthatday': ("From that day on", "从那天起｜on 在这里是「一直」，From that day on = 从那天开始一直……。接的句子说的是一直保持的变化｜作文结尾好用：From that day on, I have read English every morning."),
  'waschanged': ("was changed", "变了，被改变了｜was changed 说的是整个人都和以前不一样了，不是换衣服的那种换。Scrooge was changed = Scrooge 变了个人｜change 还能做名词：make a change 做出改变"),
  'celebrate': ("celebrate", "庆祝，过（节）｜celebration 庆祝（名词）。celebrate Christmas = 过圣诞节，celebrate one’s birthday 庆祝生日｜knew how to celebrate = 懂得怎么庆祝。人们的评价，是在说：他学会了真正的过节方式——分享和帮助别人"),
+ 'girlfriend': ("girlfriend", "女朋友｜girl 女孩 + friend 朋友，拼在一起就是女朋友。talking to his girlfriend = 和他的女朋友说话，这里是回忆里的往事｜男朋友是 boyfriend。注意是男女朋友，一般的朋友还是 friend"),
 }
 
 PROPER = {'Charles Dickens', 'Oliver Twist', 'David Copperfield', 'A Tale of Two Cities', 'Great Expectations', 'A Christmas Carol',
@@ -199,7 +201,7 @@ PARAS = [
  dict(id='s3', head=None, zh="“圣诞节？”斯克鲁奇回答说，“呸！胡说八道！”斯克鲁奇讨厌圣诞节，所以拒绝了外甥的邀请。",
   sents=[("“Christmas?” Scrooge {reply:replied}.", None),
          ("“{bah:Bah}! {humbug:Humbug}!”", None),
-         ("Scrooge hated Christmas, so he {refused:refused} his nephew’s {invitation:invitation}.", None)]),
+         ("Scrooge hated Christmas, so he {refused:refused} his {nephew:nephew}’s {invitation:invitation}.", None)]),
  dict(id='s4', head=None, zh="后来，有两个人来到办公室，为穷人募捐。“呸！难道这些人没有监狱可去吗？”斯克鲁奇连一个便士也不肯给。",
   sents=[("Later, two men came to the office, {askfor:asking for} money for {thepoor:the poor}.", None),
          ("“Bah! {noprisons:Are there no prisons} for these people?”", None),
@@ -215,7 +217,7 @@ PARAS = [
          ("I am wearing these {chains:chains} and can never be {inpeace:in peace}, because when I lived, I only thought about money.", 'chains'),
          ("But I am here to help you.", None),
          ("You have a {chance:chance} to {escape:escape} my {terrible:terrible} {destiny:destiny}.", None),
-         ("Tonight three ghosts will visit you.”", None),
+         ("Tonight three {ghost:ghosts} will visit you.”", None),
          ("Then the {ghost:ghost} of Marley {disappeared:disappeared}.", None)]),
  dict(id='s8', head=None, zh="斯克鲁奇上床睡着了。但到了夜里，他醒了过来。床边有一个奇怪老人的身影。",
   sents=[("Scrooge went to bed and {fellasleep:fell asleep}.", None),
@@ -228,7 +230,7 @@ PARAS = [
          ("In one {scenes:scene}, Scrooge {sawhimself:saw himself as} a boy at school.", None),
          ("All the other boys {hadgone:had gone home} for Christmas.", None),
          ("In another, Scrooge saw himself as a young man.", None),
-         ("He was talking to his girlfriend, who he didn’t {marry:marry} because she was poor.", 'girlfriend'),
+         ("He was talking to his {girlfriend:girlfriend}, who he didn’t {marry:marry} because she was poor.", 'girlfriend'),
          ("Scrooge felt {sadder:sadder and sadder}.", None)]),
  dict(id='s10', head=None, zh="“住手！别再给我看了！”他喊道。鬼把他带回了家，斯克鲁奇又睡着了。那天夜里晚些时候，他又醒了。",
   sents=[("“Stop! Show me no more!” he {cried:cried}.", None),
@@ -242,7 +244,7 @@ PARAS = [
          ("The house was cold and Bob and his family were {sitaround:sitting around} a very small Christmas {pudding:pudding}.", None)]),
  dict(id='s12', head=None, zh="“多好吃的布丁啊。大家圣诞快乐！”鲍勃说。斯克鲁奇心里很难受，因为他看得出克拉奇特一家有多穷。鲍勃最小的孩子，小蒂姆，身体虚弱，还生着病。鬼最后带斯克鲁奇走到街上。外面寒冷的天气里，有两个穷孩子。",
   sents=[("“{whata:What a wonderful pudding}.", None),
-         ("Merry Christmas everyone!” said Bob.", None),
+         ("{merry:Merry} Christmas everyone!” said Bob.", None),
          ("Scrooge felt bad, because he could see {howpoor:how poor the Cratchits were}.", None),
          ("Bob’s {youngest:youngest} child, {tim:Tiny Tim}, was {weak:weak} and {ill:ill}.", None),
          ("The ghost {finally:finally} took Scrooge out into the street.", None),
@@ -271,13 +273,13 @@ PARAS = [
   sents=[("Then he went outside.", None),
          ("“Merry Christmas! Merry Christmas!” He {wished:wished everybody he saw Merry Christmas}.", None),
          ("He met the two men who had come to his office the day before and gave them {sum:a large sum of money} for {thepoor:the poor}.", 'twomen'),
-         ("Then he visited his nephew and {stayfor:stayed for} Christmas dinner.", None)]),
+         ("Then he visited his {nephew:nephew} and {stayfor:stayed for} Christmas dinner.", None)]),
  dict(id='s19', head=None, zh="第二天，他早早地来到办公室，等鲍勃·克拉奇特。“你迟到了！”斯克鲁奇生气地说。“是的，我非常抱歉……”可怜的鲍勃回答。“既然这样，恐怕我要……给你涨工资！圣诞快乐，鲍勃！”",
   sents=[("The next day he went to his office early to {waitfor:wait for} Bob Cratchit.", None),
          ("“You are late!” said Scrooge {angrily:angrily}.", None),
          ("“Yes, I’m very sorry …” {reply:replied} {poorbob:poor} Bob.", None),
          ("“{incase:In that case}, I’m {afraid:afraid} I’m going to … {increase:increase} your {salary:salary}.", None),
-         ("Merry Christmas, Bob!”", None)]),
+         ("{merry:Merry} Christmas, Bob!”", None)]),
  dict(id='s20', head=None, zh="从那天起，斯克鲁奇变了。他给穷人钱，他帮助鲍勃·克拉奇特一家。人们总是说：“他懂得怎么过圣诞节。”",
   sents=[("{fromthatday:From that day on}, Scrooge {waschanged:was changed}.", None),
          ("He gave money to {thepoor:the poor}.", None),

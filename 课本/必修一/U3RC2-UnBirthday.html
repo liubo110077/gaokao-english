@@ -1162,20 +1162,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-adapted-from","en-word-after-all","en-word-amongst","en-word-as-well-as","en-word-at-least","en-word-belt","en-word-carefully","en-word-certainly","en-word-child","en-word-considered","en-word-continued","en-word-corrected-herself","en-word-couldn-t-help-smiling","en-word-creatures","en-word-cried","en-word-crossed-one-knee-over-the-other","en-word-doubtful","en-word-dumpy","en-word-england","en-word-evidently","en-word-growl","en-word-humpty-dumpty","en-word-i-beg-your-pardon","en-word-id-rather-see","en-word-if-only","en-word-ignorant","en-word-including","en-word-interrupted","en-word-know-a-scarf-from-a-belt","en-word-lewis-carroll","en-word-look-it-over","en-word-looking-glass","en-word-mathematician","en-word-might-get","en-word-neck-and-which-was-waist","en-word-odd","en-word-offended","en-word-on-paper","en-word-only-one-for-birthday-presents","en-word-photographer","en-word-pleased-to-find-that","en-word-present","en-word-provoking","en-word-published","en-word-relented","en-word-remains","en-word-scarf","en-word-seems-to-be-done-right","en-word-should-have-said","en-word-shows-that","en-word-so-humbly-that","en-word-subject","en-word-there-now","en-word-thoroughly","en-word-thoughtfully","en-word-to-be-sure","en-word-un-birthday","en-word-upside-down","en-word-what-you-re-talking-about","en-word-white-king-and-queen","en-word-wish-she-hadn-t-chosen","en-word-wonderland","en-word-worked-the-sum","en-word-wrapped-his-hands-round"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/U3RC2/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

@@ -3,6 +3,9 @@
 META = dict(desc='Kevin Daum 给的五条主动学习建议：听外在的声音、和内心的声音辩论、多问问题、找出真相、把消息和传话的人分开')
 
 T = {
+ 'outer': ("outer", "外面的，外部的｜out 是外面，outer 就是「更靠外面的」。你脑子里冒出来的想法是 inner（里面的），从耳朵、眼睛进来的话就是 outer｜outer space 外太空，outer wall 外墙。同一家：out 外面 → outer 外面的"),
+ 'focus': ("focus", "集中，专注｜把注意力像手电筒一样照在一个地方。focus on what the speaker is saying = 专心听说话的人在讲什么｜focus on 后面接名词，或 what 开头的一整段。高考作文好用：focus on my studies 专心学习；focus 还能当名词：the focus of the lesson 这节课的重点"),
+ 'exist': ("exist", "存在，有｜dinosaurs still exist today = 恐龙今天还存在。说一个东西「真的有」，就用 exist｜Does life exist on Mars? 火星上有生命吗？名词 existence 存在。高考阅读常见：the problem still exists 问题仍然存在"),
  'assume': ("assume", "以为，想当然地认为｜assume that... = 没有证据，只是觉得……是这样。Most people assume that... = 大多数人想当然地以为……，言下之意：其实不一定对｜文末 do not just assume that some people are always right = 别光凭想当然就觉得某些人永远是对的｜高考阅读常考，作者常用它引出「常见的误解」"),
  'seton': ("is set on", "被设定成｜set 你认识，set the alarm 设闹钟。be set on automatic = 被调成了「自动」档，像洗衣机选了自动模式，不用你管｜这里是比喻：大家以为大脑自己会学"),
  'automatic': ("automatic", "自动的｜auto 有「自己」的意思，automatic = 自己就能动的。automatic door 自动门｜名词 automatically 自动地。引号说明这是个比喻，不是真的机器"),
@@ -27,7 +30,7 @@ T = {
  'position': ("in a better position", "处在更有利的位置｜position 是「位置」。in a better position to make decisions = 站在更好的位置上做决定，意思是更有条件做出好决定｜be in a position to do sth 有条件做某事。高考阅读常见"),
  'decisions': ("decisions", "决定｜decide 你认识，decision 是名词。make a decision 做决定｜make decisions 作决定，同一家：decide → decision → decisive（果断的，认识就好）"),
  'control': ("control", "控制，管住｜difficult to control = 很难管住。control your temper 控制脾气，control yourself 管住自己｜under control 在控制之下，out of control 失控。作文好用"),
- 'argue': ("argue", "争论，辩论｜argue with sb = 和某人争。这里是和自己脑子里的声音「吵一架」，不是真吵，而是反过来问：你说得对吗？｜名词 argument 争论；论点。argue 和 quarrel 不同：argue 讲理由，quarrel 是吵架"),
+ 'argue': ("argue", "争论，辩论｜argue with sb = 和某人争。这里是和自己脑子里的声音「吵一架」，不是真吵，而是反过来问：你说得对吗？｜名词 argument 争论；论点。argue 讲的是理由，quarrel（吵架，认识就好）才是撕破脸地吵"),
  'flexible': ("flexible", "灵活的，不死板的｜flex 是弯，-ible 像 -able，能……的，flexible = 能弯的，比喻想法可以变。be flexible in your opinions = 看法不死守｜flexible time 弹性时间。反义：stubborn 固执的，认识就好"),
  'endup': ("end up", "最后落得，到头来｜end up doing sth = 最后变成做某事，是你没打算、但事情走到最后的结果。you might end up agreeing = 你可能最后反而同意了｜end up in Beijing 最后到了北京。高考常考"),
  'afterall': ("after all", "毕竟，到头来还是｜这里 after all = 折腾了一圈，结果还是……。agree with the speaker after all = 想来想去，还是同意了作者｜另一个用法：毕竟，说明理由（后文 this is human nature, after all 就是这个意思）。高考作文好用"),
@@ -62,7 +65,7 @@ T = {
  'missout': ("miss out on", "错过｜miss 是错过，miss out on 强调「本来能得到的好处，却没赶上」。miss out on learning opportunities = 错过学习的机会｜miss out on the fun 错过好玩的事。高考短语，作文好用"),
  'opportunities': ("opportunities", "机会｜opportunity 是「机会」，常指好机会，和 chance 差不多。learning opportunities = 学习的机会｜have an opportunity to do 有机会做，take the opportunity 抓住机会。作文好用"),
  'refuse': ("refuse", "拒绝｜refuse to do sth = 不肯做某事。refuse to learn = 不肯学习｜注意：refuse 后面接 to do，不接 doing；名词 refusal。反义：accept 接受（前面见过），同一个动作的两面"),
- 'ignore': ("ignore", "忽视，不理｜ignore what is said = 对别人说的话不理不睬。ignore 是「看见了也当没看见」｜和 neglect 比，ignore 更主动。高考作文常用：Do not ignore the warning."),
+ 'ignore': ("ignore", "忽视，不理｜ignore what is said = 对别人说的话不理不睬。ignore 是「看见了也当没看见」，是主动不理，不是没注意到｜高考作文常用：Do not ignore the warning."),
  'cannothelp': ("cannot help", "忍不住，禁不住｜cannot help doing sth = 忍不住做某事。we cannot help disliking some people = 我们没法不讨厌某些人，人之常情｜高考常考：can not help doing = can not but do，别接 to do"),
  'humannature': ("human nature", "人性，人的天性｜human 是人，nature 在这里是「本性」，human nature = 人的本性。this is human nature = 这是人之常情｜nature 另一个意思是自然界，所以看上下文：in nature 在自然界"),
  'judge': ("judge", "评判，判断｜judge people based on first impressions = 凭第一印象评判人。法官也叫 judge，因为要下判断｜judge by 凭……判断：Don't judge a book by its cover. 别以貌取人（谚语，高考作文好用）"),
@@ -138,11 +141,11 @@ PARAS = [
          ("I {suggest:suggest} doing five things to take an {active:active} {role:role} in your learning.", None)]),
 
  dict(id='p2', head=None, zh="声音有两种：内心的声音和外在的声音。你内心的声音表达的是你个人的看法，而外在的声音告诉你的是你听到或读到的别人的看法。内心的声音虽然有用，也可能妨碍学习。如果你总是过分关注它，就有可能错过重要的信息。相反，积极的学习者思想开放，专注于说话人/作者在说什么，而不是自己的大脑在后台说什么。这样，他们就更有条件做出决定。",
-  sents=[("There are two kinds of voices: the {inner:inner voice} and the outer voice.", None),
-         ("Your {inner:inner voice} {express:expresses} your {opinions:personal opinions}, while the outer voice tells you about {opinions:opinions} from what you hear or read.", None),
+  sents=[("There are two kinds of voices: the {inner:inner voice} and the {outer:outer} voice.", None),
+         ("Your {inner:inner voice} {express:expresses} your {opinions:personal opinions}, while the {outer:outer} voice tells you about {opinions:opinions} from what you hear or read.", None),
          ("Although your {inner:inner voice} can be useful, it can also {getinway:get in the way of} learning.", None),
          ("If you {keep:keep paying} too much {attention:attention} to it, you {risk:risk} missing important {information:information}.", None),
-         ("Instead, {active:active} learners are {openminded:open-minded} and focus on what the speaker / writer is saying, not on what their brain is saying {background:in the background}.", 'instead'),
+         ("Instead, {active:active} learners are {openminded:open-minded} and {focus:focus} on what the speaker / writer is saying, not on what their brain is saying {background:in the background}.", 'instead'),
          ("In this way, they are {position:in a better position} to make {decisions:decisions}.", None)]),
 
  dict(id='p3', head=None, zh="如果你觉得自己内心的声音很难控制，你可以像大多数积极的学习者那样，和它争辩。当你内心的声音告诉你说话人/作者是错的，想一想说话人/作者为什么可能是对的。保持想法灵活，你到最后可能还是会同意说话人/作者的看法。如果不是这样，至少你也“听”过了另一种观点。",
@@ -161,7 +164,7 @@ PARAS = [
   sents=[("{active:Active} learners do not {accept:accept} everything they learn.", None),
          ("They {attempt:attempt} to find the {truth:truth} {heart:at the heart of} each idea.", None),
          ("Even when an idea sounds {entirely:entirely} {unlikely:unlikely}, there may be an {aspect:aspect} of it that is {basedon:based on} {truth:truth}.", 'unlikely'),
-         ("So if someone says that {dinosaurs:dinosaurs} still exist today, think about why they believe this.", None),
+         ("So if someone says that {dinosaurs:dinosaurs} still {exist:exist} today, think about why they believe this.", None),
          ("Where does the idea come from?", None),
          ("Do they have enough {data:data} to {support:support} their {views:views}?", None),
          ("If you try to find out the {source:source} of an idea, no matter how {crazy:crazy} it seems, you will {increase:increase} your {chance:chance} of learning something.", None)]),

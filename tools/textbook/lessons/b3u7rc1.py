@@ -66,6 +66,7 @@ T = {
  'prolific': ("prolific", "多产的｜书上注释：prolific adj. 多产的。和前面的 productive 意思差不多，都是说作品特别多｜最后一段说两人都 very prolific = 都留下了数量惊人的作品"),
  'pushed': ("pushed his friend Picasso off the top of", "把他的朋友毕加索从……的榜首挤下来｜push 是推，push ... off the top = 把某人从最高位置推下来。这里是说张大千的作品卖得比毕加索还好，抢了第一名｜这是一种形象的说法，不是真的在推人"),
  'bestselling': ("best-selling", "最畅销的，卖得最好的｜best + selling = 卖得最好。best-selling artists = 作品卖得最好的艺术家们｜best-selling book 畅销书。作文里写书、产品很好用"),
+ 'extremely': ("extremely", "极其，非常｜extreme 是「极端」，加 -ly 变成 extremely = 到了极点地。extremely productive = 极其多产｜比 very 语气更强：extremely important 极其重要，extremely hot 热得要命。同一家：extreme → extremely。作文里想加强语气，可以用它换掉 very"),
 }
 PROPER = {'Zhang Daqian', 'Sichuan Province', 'Dunhuang', 'Pablo Picasso', 'Malaga', 'Madrid', 'Nice, France', 'Cubism', 'Symbolism', 'Surrealism'}
 
@@ -118,7 +119,7 @@ A = {
 PARAS = [
  dict(id='c1', head='A Chinese Master', zh="张大千，1899 年生于四川，是中国最杰出、最受欢迎的艺术家之一。他不仅极其多产——据说他平均每年创作 500 幅画——而且还能精通各种绘画风格，从细致的人像画到写意的风景画，样样都行。",
   sents=[("{zhangdaqian:Zhang Daqian}, born in 1899 in {sichuan:Sichuan Province}, was one of China's most {brilliant:brilliant} and popular artists.", 'first'),
-         ("{notonly:Not only was he} extremely {productive:productive} — {itissaid:it is said that} he created {average:an average of} 500 paintings a year — but he was also able to {master:master} {variety:a variety of} painting {styles:styles}, {ranging:ranging from} {detailed:detailed} {portraits:portraits} to {expressive:expressive} {landscapes:landscapes}.", 'notonly')]),
+         ("{notonly:Not only was he} {extremely:extremely} {productive:productive} — {itissaid:it is said that} he created {average:an average of} 500 paintings a year — but he was also able to {master:master} {variety:a variety of} painting {styles:styles}, {ranging:ranging from} {detailed:detailed} {portraits:portraits} to {expressive:expressive} {landscapes:landscapes}.", 'notonly')]),
  dict(id='c2', head=None, zh="张大千出生在一个艺术之家，最开始是母亲和兄弟姐妹教他画画。他也到处游历，磨炼自己的手艺：从在日本学习上色技法，到在敦煌研究佛教壁画。然而，中国传统绘画始终是他一生最大的热爱之一，他一直把自己看作那个传统的一部分。",
   sents=[("{born:Born into} an {artistic:artistic} family, Zhang Daqian was first taught how to paint by his mother and {siblings:siblings}.", None),
          ("He also travelled {extensively:extensively}, {honing:honing his craft}: from learning {techniques:colouring techniques} in Japan to studying {buddhist:Buddhist} {mural:mural} paintings in {dunhuang:Dunhuang}.", 'honing'),

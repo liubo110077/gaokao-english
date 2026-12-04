@@ -5,6 +5,10 @@
 META = dict(desc='PISA 国际调查发现：女生比男生更爱为乐趣而读书，男生偏爱报纸和漫画。数据说明了什么、各国该怎么办？')
 
 T = {
+ 'yearold': ("15-year-old", "15岁的｜15 + year（年）+ old（岁数大），连成一个词当形容词用，放在名词前面：a 15-year-old boy = 一个十五岁的男孩｜注意 year 不加 s：15-year-old，不写 15-years-old。作文写人好用：a ten-year-old girl 一个十岁的女孩"),
+ 'types': ("types", "种类，类型｜type 就是「一种」。types of literature = 各种类型的文学作品｜a type of = 一种……，different types of = 不同种类的……，意思和 kind 差不多。高考常考：all types of books 各种书。type 也能当动词「打字」"),
+ 'opportunities': ("opportunities", "机会｜opportunity 是「好机会」，能让你把某件好事做成的时机。这里的 opportunities 就是「各种机会」｜have an opportunity to do 有机会做……，和 chance 差不多，但更正式。作文好用：Thank you for giving me this opportunity."),
+ 'improve': ("improve", "提高，改善｜把差的变好，把好的变更好。improve outcomes for all young people = 让所有年轻人的结果都变得更好｜improve my English 提高我的英语。名词 improvement 进步。作文高频：improve the environment 改善环境，improve my grades 提高成绩"),
  # ── 第 1 段 ──
  'pn_pisa': ("The Programme for International Student Assessment", "国际学生评估项目，简称 PISA｜international 是「国际的」（inter- 是「之间」，在国与国之间）；assessment 是「评估」，assess = 评一评水平。这个项目就是：全世界的学生坐下来考一考，比一比｜PISA 是缩写，后面整篇文章里的 the PISA study 说的都是它｜programme 是英式拼写，美式写 program"),
  'worldwide': ("worldwide", "全世界的，遍及世界的｜world 世界 + wide 宽的，一看就懂：宽到整个世界。a worldwide study = 在全世界范围做的调查｜worldwide 也能当副词：known worldwide 举世闻名。作文里写「全球范围」好用"),
@@ -165,7 +169,7 @@ A = {
 # ───────── 正文 ─────────
 PARAS = [
  dict(id='p1', head=None, zh="国际学生评估项目（PISA）是一项针对全球15岁在校学生的数学、科学和阅读学业表现的世界性研究，由经合组织（OECD）负责开展。仔细看阅读测试的结果，会发现一个有趣的事实：女生的阅读表现优于男生，而这与女生更享受阅读有关。",
-  sents=[("{pn_pisa:The Programme for International Student Assessment} (PISA) is a {worldwide:worldwide} study of 15-year-old school {pupils:pupils}’ {scholastic:scholastic} {performance:performance} in {mathematics:mathematics}, science, and reading {undertaken:undertaken} by the {pn_oecd:OECD}.", None),
+  sents=[("{pn_pisa:The Programme for International Student Assessment} (PISA) is a {worldwide:worldwide} study of {yearold:15-year-old} school {pupils:pupils}’ {scholastic:scholastic} {performance:performance} in {mathematics:mathematics}, science, and reading {undertaken:undertaken} by the {pn_oecd:OECD}.", None),
          ("{closerlook:A closer look at} the reading tests shows the interesting fact that girls are {outperforming:outperforming} boys in reading and that this is {associated:associated with} girls’ greater {enjoyment:enjoyment} of reading.", 'closer')]),
 
  dict(id='p2', head=None, zh="一个对阅读表现有重大影响的关键方面，是为乐趣而读，而不只是为了学习或完成功课。有意思的是，PISA 研究发现，在所有接受评估的国家中（韩国除外），女生为乐趣而读书的比例都高于男生。研究发现，在所有被评估的国家里，刚刚过半的男生（52%）说自己为乐趣而读书，而几乎四分之三的女生（73%）这样说，这可能会让很多人感到意外。",
@@ -183,7 +187,7 @@ PARAS = [
          ("And there were a few countries and {regions:regions} that {scored:scored very highly} in boys’ reading {enjoyment:enjoyment}, for example in {pn_albania:Albania}, {pn_indonesia:Indonesia}, {pn_kazakhstan:Kazakhstan}, {pn_kyrgyzstan:Kyrgyzstan}, Shanghai in China and Thailand where at least 80% of boys enjoy reading, although these {positive:positive} numbers are {matchedpassed:matched and passed} by girls who {reported:reported} an even higher level of reading {enjoyment:enjoyment} (90% or higher).", 'regions')]),
 
  dict(id='p5', head=None, zh="PISA 研究关注的另一个有趣方面，是男孩女孩普遍喜欢的读物类型。男孩和女孩在决定读什么时，选择上有明显差异。研究发现，男孩比女孩更喜欢读报纸和漫画书，而女孩喜欢读小说类作品的可能性是男孩的两倍。与阅读乐趣不同，这一模式在所有国家都明显重复出现，尤其是男孩读报纸和漫画书方面。",
-  sents=[("An interesting area which the PISA study looked at was the types of {literature:literature} that both girls and boys {generally:generally} enjoy.", None),
+  sents=[("An interesting area which the PISA study looked at was the {types:types} of {literature:literature} that both girls and boys {generally:generally} enjoy.", None),
          ("There were clear differences in the choices boys and girls make when {decidingon:deciding on} what to read.", None),
          ("Boys were found to enjoy reading newspapers and {comicbooks:comic books} more than girls.", None),
          ("Girls were found to be {twiceaslikely:twice as likely to} enjoy {fiction:works of fiction}.", None),
@@ -191,14 +195,14 @@ PARAS = [
 
  dict(id='p6', head=None, zh="虽然各种形式的阅读当然都有益，也应该受到鼓励，但是为乐趣而读书的男孩人数偏少，而且读的时候选择也有限，这是一个需要解决的问题的证据。各国需要想办法从小激发男孩的阅读兴趣，并确保他们接触到各种不同类型的读物。考虑到在经合组织国家，三分之二的男孩只为消遣读报纸，可见还有工作要做。",
   sents=[("While reading in all forms is certainly {beneficial:beneficial} and should be {encouraged:encouraged}, the low numbers of boys reading for {enjoyment:enjoyment} and their {limited:limited} choices when they do, is {evidence:evidence} of {issue:an issue} that needs to be {addressed:addressed}.", 'while'),
-         ("Countries need to think about ways to {inspire:inspire} interest for boys in reading and {ensure:ensure} that they are {exposed:exposed to} {variety:a wide variety of} different types of {literature:literature} from a young age.", None),
+         ("Countries need to think about ways to {inspire:inspire} interest for boys in reading and {ensure:ensure} that they are {exposed:exposed to} {variety:a wide variety of} different {types:types} of {literature:literature} from a young age.", None),
          ("{given:Given that} in OECD countries, {twointhree:two in three} boys only read newspapers {pleasure:for pleasure}, {worktobedone:there is work to be done}.", None)]),
 
  dict(id='p7', head=None, zh="PISA 研究帮助我们看清了在阅读方面男女之间存在的明显规律。对阅读缺乏兴趣或乐趣，可能对将来人生的成功产生长期影响。因此，政府、老师和家长都应共同努力，找出提高阅读水平的机会和方法。幸运的是，像 PISA 这样的研究提供了明确的证据，可以据此采取行动，为所有年轻人改善结果。",
   sents=[("The PISA study has helped show a clear {pattern:pattern} in {genders:genders} {whenitcomesto:when it comes to} reading.", None),
          ("Low levels of interest in or {enjoyment:enjoyment} of reading can have {longterm:long term effects} on future success in life.", None),
-         ("For this reason, it is important that {governments:governments}, teachers and parents all work to {identify:identify} opportunities and {strategies:strategies} to {raise:raise} reading {proficiency:proficiency} levels.", None),
-         ("{fortunately:Fortunately}, studies such as PISA provide clear {evidence:evidence} that can be {actedon:acted on} to improve {outcomes:outcomes} for all young people.", None)]),
+         ("For this reason, it is important that {governments:governments}, teachers and parents all work to {identify:identify} {opportunities:opportunities} and {strategies:strategies} to {raise:raise} reading {proficiency:proficiency} levels.", None),
+         ("{fortunately:Fortunately}, studies such as PISA provide clear {evidence:evidence} that can be {actedon:acted on} to {improve:improve} {outcomes:outcomes} for all young people.", None)]),
 ]
 
 # ───────── 本课元信息 ─────────

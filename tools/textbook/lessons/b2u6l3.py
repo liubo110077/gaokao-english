@@ -89,6 +89,11 @@ T = {
  'passedaway': ("passed away", "去世｜pass away 是「去世」的委婉说法，不直接说 die，显得有礼貌。He passed away at the age of 52. 他 52 岁去世了｜die 比较直接，pass away 用来谈论已经过世的人，更温和"),
  'sadly': ("Sadly", "令人难过的是｜sad 是「难过的」，加 -ly 变副词 Sadly = 令人难过的是。用在句子开头，表示「这件事让人难过」｜sadly 也有「悲伤地」的意思，这里是前一个意思"),
  'moreways': ("in more ways than one", "不止一种方式｜字面是「在不止一种方式上」，意思是「在好几个方面」。superhero in more ways than one = 他在好几个方面都是超级英雄（银幕上的和现实里的）｜这是个固定说法，作文结尾点题好用"),
+ 'career': ('career', '职业生涯，事业｜career 说的是一个人一辈子做的那份事。a Hollywood career = 在好莱坞的演艺事业；film career = 电影事业｜a successful career 成功的事业，career choice 职业选择。高考作文写理想、将来的工作常用：my future career'),
+ 'reallife': ('real-life', '现实生活中的，真实的｜real 真的 + life 生活，真实生活里的。a real-life superman = 现实里的超人（不是电影里演的）｜a real-life story 真实的故事。连字符连起来放在名词前当形容词用｜和电影里的 Superman 对照着读，意思就出来了'),
+ 'gained': ('gained', '获得，赢得｜gain 是一点一点得到好东西。gained a reputation = 赢得了名声｜gain experience 获得经验，gain knowledge 获得知识，gain weight 长胖。比 get 多一点「靠自己努力换来」的味道'),
+ 'energy': ('energy', '精力，活力｜有精神、有劲儿做事，就是有 energy。a new sense of energy = 重新有了精力，有劲儿了｜full of energy 精力充沛。energy 还可以指能源：solar energy 太阳能｜同一家：energetic 精力充沛的（这篇后面有）'),
+ 'range': ('a wide range of', '各种各样的｜range 是「范围」，a wide range of = 范围很宽 = 种类很多。a wide range of exercises = 各式各样的练习｜a wide range of hobbies 各种各样的爱好。作文好用，比 many kinds of 更地道'),
 }
 
 PROPER = {'Christopher Reeve', 'Hollywood', 'Superman', 'Save the Children'}
@@ -149,7 +154,7 @@ A = {
 PARAS = [
  dict(id='p1', head=None,
   zh="克里斯托弗·里夫的人生故事，几乎让人难以想象——从风光无限的好莱坞事业，到危及生命的重伤之苦，里夫两者都经历过。因此，他不仅是超人电影里的超级英雄，也被很多人看作现实生活中的超级英雄。",
-  sents=[("The story of {reeve:Christopher Reeve}’s life is one that is almost impossible to imagine — from a {wildly:wildly} successful {hollywood:Hollywood} career, to the {horror:horror} of {lifethreatening:life-threatening} {injury:injury}; Reeve {experienced:experienced} both.", 'story'),
+  sents=[("The story of {reeve:Christopher Reeve}’s life is one that is almost impossible to imagine — from a {wildly:wildly} successful {hollywood:Hollywood} {career:career}, to the {horror:horror} of {lifethreatening:life-threatening} {injury:injury}; Reeve {experienced:experienced} both.", 'story'),
          ("{thus:Thus}, {notonlyis:not only is he} known as a {superhero:superhero} in the {superman:Superman} films, but he is also {regarded:regarded as} a {superhero:superhero} by many in real life.", 'notonly')]),
 
  dict(id='p2', head=None,
@@ -161,7 +166,7 @@ PARAS = [
  dict(id='p3', head=None,
   zh="里夫在 1978 年到 1987 年间主演了四部《超人》电影。他意识到，自己在这些电影里的角色，给了他成为现实生活中的超人的机会，不久他就因为为公益事业发声而声名远扬。他去医院看望生病的孩子，并与“救助儿童会”这样的组织合作，就健康、教育和儿童保护等问题公开发声，帮助那些最需要帮助的人。",
   sents=[("Reeve {starred:starred} in four {superman:Superman} films from 1978 to 1987.", None),
-         ("He {realised:realised} that his {roles:roles} in these films had given him the {opportunity:opportunity} to be a real-life superman, and he soon gained a {reputation:reputation} for {raising:raising awareness} for good {causes:causes}.", None),
+         ("He {realised:realised} that his {roles:roles} in these films had given him the {opportunity:opportunity} to be a {reallife:real-life} superman, and he soon {gained:gained} a {reputation:reputation} for {raising:raising awareness} for good {causes:causes}.", None),
          ("He visited sick children in hospitals and worked with {organisations:organisations} such as {savechildren:Save the Children}, {speakingout:speaking out} about health, education and child {protection:protection} to help those most {need:in need}.", None)]),
 
  dict(id='p4', head=None,
@@ -179,9 +184,9 @@ PARAS = [
 
  dict(id='p5', head=None,
   zh="怀着全新的精力和决心，里夫开始了一套高强度的锻炼计划，帮助自己实现这个目标。他进行各种为重建肌肉而设计的锻炼，并取得了惊人的进步。不久之后，他设法回到电影事业中，担任导演、制片，甚至还主演电影。他还写了一本传记，并重新投入慈善工作。里夫成了一位充满热情、精力充沛的倡导者，为背部受伤的人和残疾人发声，为支持医学研究筹集了数百万美元。“我所做的事，建立在我们每个人心中都有的力量之上……你不必是‘超人’也能做到。”他积极的态度激励了许多被疾病困住的人。“随着新医学研究的进步，我相信像我这样的人有一天能够重新走路。所以你看，我忙着生活，没空去想放弃！”",
-  sents=[("With a new sense of energy and {commitment:commitment}, Reeve {undertook:undertook} an {intense:intense} exercise {programme:programme} to help him {achieve:achieve} this goal.", None),
-         ("He {engaged:engaged in} a wide range of exercises {designed:designed} to {rebuild:rebuild} {muscle:muscle}, and made {remarkable:remarkable} {progress:progress}.", None),
-         ("Shortly after, he {managed:managed to} return to his film career by {directing:directing}, {producing:producing} and even {starred:starring} in films.", None),
+  sents=[("With a new sense of {energy:energy} and {commitment:commitment}, Reeve {undertook:undertook} an {intense:intense} exercise {programme:programme} to help him {achieve:achieve} this goal.", None),
+         ("He {engaged:engaged in} {range:a wide range of} exercises {designed:designed} to {rebuild:rebuild} {muscle:muscle}, and made {remarkable:remarkable} {progress:progress}.", None),
+         ("Shortly after, he {managed:managed to} return to his film {career:career} by {directing:directing}, {producing:producing} and even {starred:starring} in films.", None),
          ("He also wrote a {biography:biography} and returned to his {charity:charity} work.", None),
          ("Reeve became a {passionate:passionate} and {energetic:energetic} {advocate:advocate} for people with back {injury:injuries} and {disabilities:disabilities}, {raising:raising} millions of dollars in {support:support} of medical research.", None),
          ("“What I do is based on {powers:powers} we all have inside us ... and you don’t have to be a ‘superman’ to do it.”", 'whatido'),

@@ -46,6 +46,10 @@ T = {
  'protected': ("protected", "受保护的｜protect 是「保护」，加 -ed 变形容词 protected = 被保护的。protected species = 受保护的物种｜同一家：protect → protection 保护 → protected 受保护的。作文常用：protect the environment"),
  'species': ("species", "物种｜生物学上分「种类」的说法：一种鸟、一种花，就是一个 species。单数和复数一样，都是 species｜超纲词。前面 protected species of plants = 受保护的植物种类"),
  'endangered': ("endangered", "濒危的｜danger 是「危险」，en- = 使处于，endanger = 使陷入危险，endangered = 濒临灭绝的。endangered animals = 快要灭绝的动物｜同一家：danger → dangerous 危险的 → endanger → endangered。作文好用：protect endangered animals"),
+ 'title': ("title", "称号，头衔｜title 平时是「标题」（书名、文章名），这里是「头衔」：荣誉上挂的那个名号。the official title of “World Heritage Site” = 「世界遗产地」这个正式称号｜win the title 夺冠，the title of a book 书名。注意看上下文是哪一个意思"),
+ 'site': ("sites", "地点，遗址｜site 就是「某件事发生的地方」。world heritage sites = 世界遗产所在的地方（长城、故宫这样的）｜a building site 建筑工地，a website 网站（web 网 + site 地方）。同一家：site → website"),
+ 'busride': ("bus-ride", "坐公共汽车的路程｜bus（公共汽车）+ ride（乘坐），中间用短横线连成一个词。a few hours bus-ride away = 坐几个小时公交才能到的距离｜类似：a two-hour drive 开两小时的车程。ride 还有骑：ride a bike 骑自行车"),
+ 'beauty': ("beauty", "美，美景｜beautiful 你认识，beauty 是它的名词，意思是「美」。natural beauty = 自然的美｜同一家：beauty → beautiful。an area of outstanding natural beauty = 自然风光特别突出的地方。作文写景色、旅游景点常用 the beauty of nature"),
 }
 
 PROPER = {
@@ -108,8 +112,8 @@ A = {
 
 PARAS = [
  dict(id='intro', head=None, zh="“世界遗产地”这一正式称号，是由联合国教育、科学及文化组织委员会授予世界上一些地方的，这些地方是文化或自然历史方面的杰出范例。截至2023年，中国有57处世界遗产。下面介绍其中三处。",
-  sents=[("The {official:official} title of “World {heritage:Heritage} Site” is given by {unesco:the United Nations Educational, Scientific and Cultural Organisation (UNESCO)} {committee:committee} to places in the world that are {outstanding:outstanding} examples of {cultural:cultural} or {natural:natural} history.", 'intro'),
-         ("{upto:Up to 2023}, there are 57 world heritage sites in China.", None),
+  sents=[("The {official:official} {title:title} of “World {heritage:Heritage} Site” is given by {unesco:the United Nations Educational, Scientific and Cultural Organisation (UNESCO)} {committee:committee} to places in the world that are {outstanding:outstanding} examples of {cultural:cultural} or {natural:natural} history.", 'intro'),
+         ("{upto:Up to 2023}, there are 57 world {heritage:heritage} {site:sites} in China.", None),
          ("Here are three of them.", None)]),
 
  dict(id='qufu', head='Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu', zh="这处遗产位于山东省曲阜，是纪念孔子的地方。这个地方非常大。地面上有九百多间大殿和房间。人们参观最多的建筑是孔庙。除了孔庙，游客还可以欣赏庙外的场地，那里有一千多块石碑和十万多座坟墓。",
@@ -120,14 +124,14 @@ PARAS = [
          ("{besides:Besides} the temple, visitors can enjoy {grounds:the grounds} outside, where there are more than 1,000 {tablets:stone tablets} and over 100,000 {tombs:tombs}.", 'besides')]),
 
  dict(id='lijiang', head='Old Town of Lijiang', zh="这个地方离云南省的古城大理有几个小时的公交车程。被田野、群山和河流环绕着，丽江古城在春夏两季看起来像一块翡翠色的砚台。每年，许多外国游客来参观古城，对他们来说，这个地方就像“东方的威尼斯”。这里有窄窄的小巷、漂亮的小溪、小石桥，还有门上雕着花、窗户上绘着彩画的房子。",
-  sents=[("This site is a few hours bus-ride away from the {ancient:ancient} city of {dali:Dali} in {yunnan:Yunnan Province}.", None),
+  sents=[("This site is a few hours {busride:bus-ride} away from the {ancient:ancient} city of {dali:Dali} in {yunnan:Yunnan Province}.", None),
          ("{surrounded:Surrounded by} {fields:fields}, mountains and rivers, the Old Town of Lijiang looks like a {jade:jade} {inkstone:ink stone} in spring and summer.", 'surrounded'),
          ("Each year, many {foreign:foreign} {tourists:tourists} visit the Old Town, and the place is like “{venice:Venice} in the East” to them.", None),
          ("There are {narrow:narrow} {alleys:alleys}, pretty {streams:streams}, small stone bridges and houses with {carved:carved} doors and {painted:painted} windows.", None)]),
 
  dict(id='jzg', head='Jiuzhaigou Valley Scenic and Historic Interest Area', zh="这片区域位于四川省北部，是一处独一无二的自然奇观。每年，来自世界各地的游客前来欣赏这里的山、湖、溪、树、地下泉和瀑布，这些使九寨沟成为自然风光格外出色的地方。这个山谷也是许多受保护的植物物种和濒危动物的家园。",
   sents=[("This area, north of {sichuan:Sichuan Province}, is a {unique:unique} {naturalwonder:natural wonder}.", None),
-         ("Every year, {visitors:visitors} from all over the world come to {admire:admire} the mountains, lakes, {streams:streams}, trees, {springs:underground springs} and {waterfalls:waterfalls}, {whichmake:which make} {jzg:Jiuzhaigou Valley} an area of {outstandingbeauty:outstanding} {natural2:natural} beauty.", 'everyyear'),
+         ("Every year, {visitors:visitors} from all over the world come to {admire:admire} the mountains, lakes, {streams:streams}, trees, {springs:underground springs} and {waterfalls:waterfalls}, {whichmake:which make} {jzg:Jiuzhaigou Valley} an area of {outstandingbeauty:outstanding} {natural2:natural} {beauty:beauty}.", 'everyyear'),
          ("The valley is also {hometo:home to} many {protected:protected} {species:species} of plants and {endangered:endangered} animals.", None)]),
 ]
 

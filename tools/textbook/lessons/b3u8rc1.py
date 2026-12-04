@@ -4,6 +4,7 @@
 META = dict(desc='瑞典把垃圾烧了发电，还从别国进口垃圾；非洲的小企业把废料变成书包和鞋，把坏事变成好事')
 
 T = {
+ 'plastic': ("plastic", "塑料｜超市的塑料袋、矿泉水瓶、一次性饭盒，都是 plastic 做的。plastic bag 塑料袋，plastic bottle 塑料瓶｜环保话题作文高频词：reduce plastic waste 减少塑料垃圾，plastic pollution 塑料污染"),
  'wastemgmt': ("Waste management", "垃圾处理，废物管理｜waste 是「废物、垃圾」，management 是「管理」（manage 管理 + -ment 变名词）。合起来就是「怎么处理垃圾」这门学问｜waste 还能当动词：waste time 浪费时间"),
  'major': ("major", "主要的，重大的｜a major problem = 一个大问题。major 比 big 正式，写作文时好用｜反义词：minor 次要的，小的。大学里的 major 是「主修专业」，也是同一个「主要」的意思"),
  'global': ("global", "全球的｜globe 是地球仪、地球，加 -al 变成形容词 global = 地球范围的。global warming 全球变暖，global issue 全球性问题｜同一家：globe → global → globalization（全球化，认识就好）"),
@@ -16,7 +17,7 @@ T = {
  'eventhough': ("Even though", "尽管，即使｜even though = although，让步：先承认一件事，后面要说反过来的。Even though it rained, we went out. 尽管下雨，我们还是出去了｜高考常考，注意后面不能再加 but"),
  'nation': ("nation", "国家｜指整个国家和国民。the nation = 这个国家。national 是「国家的」，international 是「国际的」｜比 country 正式一点，课文里为了不重复 Sweden 才换了个说法"),
  'tonnes': ("tonnes", "吨｜英式拼写（美式写 tons）。one tonne = 1000 公斤。four and a half million tonnes = 450 万吨｜tonne 是重量单位，课文里说的是垃圾总量，不用管具体多重，知道「很多」就行"),
- 'household': ("household waste", "生活垃圾，家庭垃圾｜household 是 house（房子）+ hold（容纳），指「住在一起的一家人」。household waste = 每家每户扔的垃圾｜household chores 家务活，household name 家喻户晓的名字"),
+ 'household': ("household waste", "生活垃圾，家庭垃圾｜household 是 house（房子）+ hold（容纳），指「住在一起的一家人」。household waste = 每家每户扔的垃圾｜household name 家喻户晓的名字，一提大家都知道"),
  'landfills': ("landfills", "垃圾填埋场｜land 是「土地」，fill 是「填」，landfill = 用垃圾把土地坑填起来的地方。书里注释：landfill n. 垃圾填埋场｜这是整篇的关键词，后面会反复出现"),
  'endsup': ("ends up in", "最后落到……，最终进了……｜end up 是「最后到了某个结果或地方」，不是你原来想要的那种。end up in landfills = 最后进了垃圾填埋场｜高考常考：end up doing / end up in：He ended up as a teacher. 他最后成了老师"),
  'burnt': ("burnt", "烧掉的｜burn 是「烧」，burnt 是过去分词形式（美式写 burned）。a lot of waste is burnt = 很多垃圾被烧掉。burn 你认识：burn wood 烧木头｜同一家：burn → burnt，clean-burning 就是「烧得干净的」"),
@@ -137,10 +138,10 @@ PARAS = [
 
  dict(id='s2', head=None, zh="那么这些垃圾去哪儿了呢？嗯，很多垃圾被烧掉了——这个国家大约一半的生活垃圾和工业垃圾被转化成了能源。瑞典有32座燃烧清洁的垃圾发电厂，用烧垃圾来发电。据瑞典政府称，三吨垃圾所含的能量和一吨燃油一样多。不能烧的垃圾——废金属、塑料、玻璃和剩饭剩菜——则被重复使用或回收。",
   sents=[("So where does it go?", None),
-         ("Well, a lot of waste is {burnt:burnt} — around half of the country's household and {industrial:industrial} waste {turnedinto:is turned into} {energy:energy}.", None),
+         ("Well, a lot of waste is {burnt:burnt} — around half of the country's {household:household} and {industrial:industrial} waste {turnedinto:is turned into} {energy:energy}.", None),
          ("Sweden has 32 {cleanburning:clean-burning} {plants:waste-to-energy plants}, which burn waste to produce {electricity:electricity}.", 'plants'),
-         ("{according:According to} the {swedish:Swedish} government, three {tonnes:tonnes} of waste {contains:contains} {asmuchas:as much energy as} one tonne of {fueloil:fuel oil}.", None),
-         ("Waste that can't be {burnt:burnt} — {scrap:scrap metal}, plastic, glass and {scraps:food scraps} — {reused:is reused or recycled}.", 'scrap')]),
+         ("{according:According to} the {swedish:Swedish} government, three {tonnes:tonnes} of waste {contains:contains} {asmuchas:as much energy as} one {tonnes:tonne} of {fueloil:fuel oil}.", None),
+         ("Waste that can't be {burnt:burnt} — {scrap:scrap metal}, {plastic:plastic}, glass and {scraps:food scraps} — {reused:is reused or recycled}.", 'scrap')]),
 
  dict(id='s3', head=None, zh="瑞典的垃圾发电厂能烧的垃圾比这个国家自己产生的还多。因此，瑞典政府现在从其他欧洲国家进口垃圾，比如英国、挪威、意大利和爱尔兰。每年有大量的垃圾——80万吨——被进口来给瑞典发电。在这种情况下，人人都是赢家——对瑞典来说是笔好生意，对欧洲其他地方来说，进填埋场的垃圾也少了。",
   sents=[("Sweden's waste-to-energy {plants:plants} {ableto:are able to} burn more waste than the country produces.", None),

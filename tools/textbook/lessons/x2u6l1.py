@@ -4,6 +4,7 @@
 META = dict(desc='艺术记者谈小说改编电影：为什么改编片常让人失望，难在哪里，又有哪些成功的例子')
 
 T = {
+ 'findingw': ("Finding", "找到，找出｜find 是找到，Finding 放在句首，整个当「找……这件事」。Finding actors = 找演员｜同一家：find → found 找到了 → finding。finding 还可以当名词，a finding 是研究的发现，高考阅读常出现。find 的过去式 found 要记牢"),
  'artsj': ("Arts journalist", "艺术记者｜journalist = 记者，写新闻、写文章的人（journal 是「日志、报刊」，加 -ist 表示「做这行的人」）。Arts 在这里指电影、戏剧、音乐这些文艺领域｜同一家：journal 日志 → journalist 记者 → journalism 新闻业。高考阅读常见作者介绍：a journalist"),
  'expect': ("expectations", "期待，期望｜expect 是「期待」，加 -ation 变名词。have high expectations = 抱着很高的期待｜高考常考：expect to do sth 期待做某事，beyond expectations 出乎意料。反义的感觉就是后面的 disappointed"),
  'pess': ("pessimistic", "悲观的｜optimistic 乐观的你可能见过，pessimistic 正好反过来：总往坏处想。be pessimistic about the film = 对这部电影不抱希望｜一对反义词：optimistic 乐观的 ↔ pessimistic 悲观的，阅读里常考作者态度"),
@@ -92,6 +93,14 @@ T = {
  'accept': ("accept", "接受，认可｜accept that... = 认可……这件事。audiences accept that the actors have changed = 观众接受演员换了又换｜同一家：accept → acceptable 可接受的 → acceptance 接受。高考常考：accept 是「愿意接受」，receive 只是「收到」"),
  'ido': ("I know I do", "我知道我有（最喜欢的那个）｜do 后面省略了 have my favourite。I know I do = I know I do have a favourite｜这是回答前一句：everyone seems to have their favourite（每个人似乎都有自己最喜欢的），我就有。省略是为了不重复，口语里很常见"),
  'jameshope': ("James Hope", "詹姆斯·霍普｜这篇文章的作者，是一位写艺术方面文章的记者"),
+ 'normal': ("normal", "正常的，普通的｜你认识 normal 的反面 special（特别的）。normal = 大家都觉得平常、不奇怪的。it is normal to have high expectations = 抱着很高的期待是很正常的｜搭配：a normal day 平常的一天，normal life 正常生活。高考常考：It is normal to do sth."),
+ 'immediately': ("immediately", "立刻，马上｜后面 springs to mind 是「冒出来」，immediately 就是「一点不耽误地」。The Godfather immediately springs to mind = 一说到这类电影，《教父》马上就冒出来｜同义：at once, right away。作文好用：immediately after 一……就……"),
+ 'indeed': ("indeed", "确实，而且……确实｜用来加强前面的话，或者在前面的基础上再补一句更强的。many adaptations and indeed remakes = 很多改编作品，而且重拍的片子也确实是这样｜Thank you very much indeed 非常感谢。高考阅读里常见的语气词"),
+ 'lower': ("lower", "更低的｜low 是「低」，加 -er 就是「更低」，lower ratings = 更低的评分｜反义：higher 更高的。搭配：lower the price 降低价格，lower your voice 压低声音。同一家：low → lower → lowest 最低"),
+ 'failure': ("failure", "失败｜fail 是「失败、没通过」（fail the exam 考试没过），加 -ure 变名词 failure。success and failure = 成功与失败｜同一家：fail → failure。作文好用：Failure is the mother of success. 失败是成功之母"),
+ 'character': ("characters", "角色，人物｜书或电影里的人，就叫 character。visualise characters = 在脑子里想出人物的样子｜还有「性格」的意思：her character 她的性格。高考常考：the main character 主角，a character in the story 故事里的人物"),
+ 'authors': ("authors", "作者，作家｜写书的人。author 和 write 有关，一本书的 author = 写这本书的人。authors are very involved = 作者本人参与得很深｜搭配：the author of the book 书的作者。同类：writer 写作者，novelist 小说家"),
+ 'actually': ("actually", "其实，实际上｜用来说「真实情况是这样」，常带点出乎意料。This can actually be a disadvantage = 这其实可能是个缺点｜actual 是「实际的」，加 -ly 变 actually。高考阅读里表示转折或强调的词，作文里少用"),
 }
 
 PROPER = {'James Hope', 'The Godfather', 'Life of Pi', 'Stephen King', 'J. D. Salinger', 'The Catcher in the Rye',
@@ -160,15 +169,15 @@ PARAS = [
   sents=[("by {jameshope:James Hope} ({artsj:Arts journalist})", None)]),
 
  dict(id='p1', head=None, zh="读一本书和看一部电影是两种截然不同的体验，但当一本喜爱的书被拍成电影时，人们抱有很高的期待是很正常的。有很多次，我对自己喜爱的书改编成的电影感到悲观，甚至失望。虽然备受好评的书不一定能拍出好电影，但可以肯定地说，伟大的电影也可能出自并不怎么好的书。（《教父》马上就能想到。）",
-  sents=[("Reading a book and watching a film are two very different experiences, but it's normal to have high {expect:expectations} when a film of a favourite book is made.", None),
+  sents=[("Reading a book and watching a film are two very different experiences, but it's {normal:normal} to have high {expect:expectations} when a film of a favourite book is made.", None),
          ("There are many times I have been {pess:pessimistic} about or even {disapp:disappointed} by a film of a book I love.", None),
          ("Although {regarded:highly regarded} books do not always make good films, {safe:it is safe to say that} great films may be made from not {partic:particularly} good books.", None),
-         ("({godfather:The Godfather} immediately {springs:springs to mind}.)", None)]),
+         ("({godfather:The Godfather} {immediately:immediately} {springs:springs to mind}.)", None)]),
 
  dict(id='p2', head=None, zh="一部电影的素材可以取自经典小说、短篇小说、漫画书和舞台剧，也可以取自传记和自传这类非虚构作品，甚至包括由代笔作者写的那些。它们都可以拍得好，但为什么许多改编片、甚至翻拍片，会让影院观众和影评人都失望呢？为什么有些改编片的评分比别的低呢？",
   sents=[("The {source:source material} for a film may be taken from {classic:classic} {novels:novels}, short stories, {comic:comic books} and {stageplays:stage plays}, as well as {nonfic:non-fiction} such as {bio:biographies} and {autobio:autobiographies}, even those written by {ghost:ghost writers}.", None),
-         ("All can work well, but why do many {adaptations:adaptations} and indeed {remakes:remakes} fail both {cinema:cinema} {audiences:audiences} and {critics:critics}?", None),
-         ("And why do some {adaptations:adaptations} get lower {ratings:ratings} than others?", None)]),
+         ("All can work well, but why do many {adaptations:adaptations} and {indeed:indeed} {remakes:remakes} fail both {cinema:cinema} {audiences:audiences} and {critics:critics}?", None),
+         ("And why do some {adaptations:adaptations} get {lower:lower} {ratings:ratings} than others?", None)]),
 
  dict(id='p3', head=None, zh="一个关键问题显然是：电影离原著有多近。由于一部普通电影只有大约两个小时长，决定什么适合上银幕、什么要删掉，就成了编剧要面对的问题。编剧可以自由发挥创作，所以情节可能有改动，有新增的内容，甚至有不同的结局，以取悦制片人、导演和试映观众。我和许多人一样，常常走出电影院时觉得“这电影和书不一样”。",
   sents=[("A key question is {obviously:obviously} how close to {original:the original} the film is.", None),
@@ -178,8 +187,8 @@ PARAS = [
 
  dict(id='p4', head=None, zh="另一个问题领域是演员阵容。找到电影观众能接受的演员，可能就是成功与失败的分界线。读过书的人会用想象力去勾勒人物，对人物应该长什么样、说话什么声音，有非常明确的想法。我认为，许多电影改编就是在这里栽了跟头。",
   sents=[("Another problem area is the {cast:cast}.", None),
-         ("Finding actors {acceptable:acceptable} to film {audiences:audiences} can mean the difference between success and failure.", 'finding'),
-         ("Readers of the book use their {imagination:imaginations} to {visualise:visualise} characters and have very {definite:definite} ideas about how characters should look and sound.", None),
+         ("{findingw:Finding} actors {acceptable:acceptable} to film {audiences:audiences} can mean the difference between success and {failure:failure}.", 'finding'),
+         ("Readers of the book use their {imagination:imaginations} to {visualise:visualise} {character:characters} and have very {definite:definite} ideas about how {character:characters} should look and sound.", None),
          ("This is where I think many film {adaptations:adaptations} {falldown:fall down}.", None)]),
 
  dict(id='p5', head=None, zh="有些书由于技术原因，实在太难改编，不过像《少年派的奇幻漂流》这样的电影正在改变这种看法。CGI（电脑生成图像）技术对电影业产生了巨大的影响。它让以前拍不出来的东西成为现实。",
@@ -189,8 +198,8 @@ PARAS = [
 
  dict(id='p6', head=None, zh="有人可能会认为，原作者最适合做电影改编。事实上，有时作者确实深度参与整个过程，甚至可能自己当编剧。这其实可能是个缺点，因为他们可能离素材太近，很难适应新的形式。另一些时候他们并不参与，也有作家对自己作品的电影版非常不满的例子；斯蒂芬·金就是一个。更极端的是小说家 J. D. 塞林格，他确保自己那部广受欢迎的小说《麦田里的守望者》永远不会被拍成电影。在这种情况下，观众显然不会失望！不管怎么说，对我来说，去看一部自己喜爱的书改编的电影，永远是个坏主意。",
   sents=[("{onemay:One may think} that it is the book writer who is in the best {position:position} to do film {adaptations:adaptations}.", 'itwho'),
-         ("In fact, sometimes authors are very {involved:involved} in the {process:process} and may even be the {screenwriters:screenwriter}.", None),
-         ("This can actually be a {disadvantage:disadvantage} because they may be too close to the {material:material} and find it difficult to {adapt:adapt} to a new {form:form}.", None),
+         ("In fact, sometimes {authors:authors} are very {involved:involved} in the {process:process} and may even be the {screenwriters:screenwriter}.", None),
+         ("This can {actually:actually} be a {disadvantage:disadvantage} because they may be too close to the {material:material} and find it difficult to {adapt:adapt} to a new {form:form}.", None),
          ("{attimes:At other times they are not}, and there are {instances:instances} where writers have been very {unsatisfied:unsatisfied} with the film {versions:versions} of their work; {stephenking:Stephen King} is an example of this.", None),
          ("Even more {extreme:extreme} was {novelist:novelist} {salinger:J. D. Salinger}, who {madesure:made sure} no film {versions:versions} of his popular {novels:novel} {catcher:The Catcher in the Rye} could ever be made.", 'salinger'),
          ("In this situation, it is clear that {viewers:viewers} will not be {disapp:disappointed}!", None),
@@ -199,8 +208,8 @@ PARAS = [
  dict(id='p7', head=None, zh="尽管有这些挑战，仍有一些由畅销书改编的电影非常成功。对我来说，《大白鲨》《哈利·波特》和《指环王》都属于这一类。而成功改编最好的证明，也许是詹姆斯·邦德系列，其中大部分改编自伊恩·弗莱明的007小说。也许出人意料的是，观众似乎接受了饰演邦德的演员换得这么频繁，尽管每个人似乎都有自己最喜欢的那一个。我知道我有。",
   sents=[("{despite:Despite} the {challenges:challenges}, there have been some highly successful films made from popular books.", None),
          ("For me, {jaws:Jaws}, {harry:Harry Potter} and {lotr:The Lord of the Rings} all fit this {category:category}.", None),
-         ("And possibly the best {proof:proof} of a successful adaptation is the {bond:James Bond} {series:series}, {majority:the majority of} which has been {adapted:adapted} from the {s007:007} novels of {fleming:Ian Fleming}.", 'bond'),
-         ("Perhaps {unusually:unusually}, audiences seem to {accept:accept} that the actors who have played James Bond have changed so often, although everyone seems to have their favourite.", None),
+         ("And possibly the best {proof:proof} of a successful {adaptations:adaptation} is the {bond:James Bond} {series:series}, {majority:the majority of} which has been {adapted:adapted} from the {s007:007} {novels:novels} of {fleming:Ian Fleming}.", 'bond'),
+         ("Perhaps {unusually:unusually}, {audiences:audiences} seem to {accept:accept} that the actors who have played James Bond have changed so often, although everyone seems to have their favourite.", None),
          ("I know {ido:I do}.", None)]),
 ]
 

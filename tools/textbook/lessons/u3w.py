@@ -45,6 +45,8 @@ T = {
  'received': ("received", "收到｜receive 是「收到」，I have ever received = 我收到过的｜receive a gift 收到礼物，receive a letter 收到信。高考常考拼写：i 在 e 前面，除非在 c 后面，receive 就是 ei。比 get 书面"),
  'lookingforward': ("looking forward to", "期待，盼望｜look forward to + 名词或 doing = 期待做某事。注意 to 是介词，后面接 doing：I am looking forward to seeing you. 期待见到你｜书信类作文结尾很常用：I look forward to your reply. 期待你的回信"),
  'eightieth': ("eightieth, ninetieth and even one hundredth", "第八十、第九十，甚至第一百个｜eighty 变序数词，把 y 变成 ie 再加 th：eighty → eightieth，ninety → ninetieth，hundred → hundredth｜爷爷高兴到希望一直活到一百岁。even 是「甚至」，把最想说的放最后"),
+ 'lunchtime': ("lunchtime", "午饭时间｜lunch 午饭 + time 时间，拼在一起，一看就懂。Just before lunchtime = 快到吃午饭的时候｜同类：bedtime 睡觉的时间，dinnertime 晚饭时间"),
+ 'memories': ("memories", "回忆，记忆｜remember 是「记得」，脑子里记着的往事就是 memory，复数 memories。memories of the old days = 对往日的回忆，爷爷听到老歌，想起了从前｜高考作文常用：happy memories 快乐的回忆，childhood memories 童年回忆"),
 }
 
 PROPER = set()
@@ -124,10 +126,10 @@ PARAS = [
          ("For weeks I had been {workingon:working on} this, listening to Grandpa's stories, {selecting:selecting} his favourite music and {collecting:collecting} photos from the family {album:album}.", 'working')]),
 
  dict(id='p3', head=None, zh="就在午饭前，爸爸带着几位客人走了进来。出人意料的是，他们是爷爷中学时最好的朋友，都已经七十多岁了。爷爷简直不敢相信自己的眼睛，他们过了好一会儿才平静下来。客人们一落座，爷爷最爱的音乐就开始响起，让整个房间充满了往昔的回忆。随着每一张老照片，客人们看到爷爷是怎样从一个帅气的男孩长成一位慈祥的老先生的。最精彩的部分出现在爷爷和朋友们穿着校服出现在一张老照片里的时候。房间里充满了笑声，不少人的眼里还含着泪水。",
-  sents=[("{justbefore:Just before} lunchtime, Dad came in with some {guests:guests}.", None),
+  sents=[("{justbefore:Just before} {lunchtime:lunchtime}, Dad came in with some {guests:guests}.", None),
          ("{surprisingly:Surprisingly}, they were Grandpa's best friends from {secondary:secondary school}, all in their {seventies:seventies}.", None),
          ("Grandpa couldn't {believeeyes:believe his eyes} and it took quite a long time for them to {calmdown:calm down}.", 'believe'),
-         ("{assoonas:As soon as} the {guests:guests} {tooktheirseats:took their seats}, Grandpa's favourite music began to {filltheroom:fill the room with} memories of {olddays:the old days}.", 'assoonas'),
+         ("{assoonas:As soon as} the {guests:guests} {tooktheirseats:took their seats}, Grandpa's favourite music began to {filltheroom:fill the room with} {memories:memories} of {olddays:the old days}.", 'assoonas'),
          ("With each old photo, the guests saw how Grandpa grew from a {handsome:handsome} boy to a kind old {gentleman:gentleman}.", 'witheach'),
          ("The best part came when Grandpa and his friends {appeared:appeared} in an old photo in their school {uniforms:uniforms}.", None),
          ("There was a lot of {laughter:laughter} in the room, and {quiteafew:quite a few} {tears:tears} in their eyes.", None)]),

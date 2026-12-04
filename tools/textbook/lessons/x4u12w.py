@@ -5,6 +5,8 @@ META = dict(desc='一篇介绍发明家和发明的范文：瓦特是谁、看�
             title_zh='介绍一位发明家和他/她的发明')
 
 T = {
+ 'types': ("types", "种类，类型｜type = 同一类的东西。new types of jobs 新种类的工作｜a type of … 是……的一种；what type of music 什么类型的音乐。同义：kind，sort。作文里 different types of 比 different kinds of 更书面一点"),
+ 'lower': ("lower", "更低的｜low 是「低」，lower 是「更低」。lower costs 更低的成本，lower prices 更低的价格｜和 high → higher（更高）正好相反。lower 也能当「降低」用：lower your voice 压低声音。作文：at lower costs 以更低的成本"),
  'watt': ("James Watt", "詹姆斯·瓦特｜18 世纪的英国发明家，这篇就是在介绍他"),
  'steamengine': ("Steam Engine", "蒸汽机｜steam 是水烧开后冒出的白气，engine 是发动机、机器。steam engine = 靠蒸汽推着干活的机器｜engine 你在 car engine（汽车发动机）里见过。后面几句会讲它是怎么来的"),
  'engineer': ("engineer", "工程师｜engine 是发动机、机器，加 -er（做……的人）= 摆弄机器的人 = 工程师。-er 你很熟：teacher, driver｜同一家：engine 发动机 → engineer 工程师。作文介绍人物的职业常用"),
@@ -129,7 +131,7 @@ PARAS = [
  dict(id='p3', head='第三段：发明的影响（Influence）', zh="瓦特的发明改变了人类历史的进程。蒸汽机帮助给工厂提供动力，这些工厂开启了工业革命。随之而来的，是新类型的工作，以及以更低成本就能买到的新产品。在交通方面，蒸汽机被用来推动火车和轮船，帮助人们在短得多的时间里走更远的路。",
   sents=[("Watt’s {invention:invention} changed {course:the course of human history}.", None),
          ("{steamengine:Steam engines} helped to {powerv:power} {factories:factories} that started the {industrial:Industrial Revolution}.", None),
-         ("With this came new types of jobs and the {availability:availability} of new products at lower {costs:costs}.", 'withthis'),
+         ("With this came new {types:types} of jobs and the {availability:availability} of new products at {lower:lower} {costs:costs}.", 'withthis'),
          ("{area:In the area of} {transportation:transportation}, {steamengine:steam engines} were used to {powerv:power} trains and boats, helping people to travel {distances:greater distances} in a {muchshorter:much shorter} time.", 'helping')]),
 ]
 

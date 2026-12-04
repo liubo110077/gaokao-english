@@ -33,7 +33,7 @@ T = {
  'gained': ("gained", "获得，得到｜gain 是慢慢得到好东西：gain knowledge 获得知识，gain weight 长胖，gain experience 积累经验｜名词 gain = 收获。作文里比 get 高级｜gained a deep knowledge = 获得了深入的知识"),
  'traditional': ("traditional", "传统的｜tradition 是「传统」（春节吃饺子就是一个 tradition），加 -al 变形容词 traditional = 传统的。traditional Chinese medicine = 中医｜同一家：tradition 传统 → traditional 传统的"),
  'practices': ("practices", "做法，实践｜practice 你学过「练习」，这里是「实际的做法」。traditional practices = 传统的做法（古人治病的办法）｜practice makes perfect 熟能生巧｜put into practice 付诸实践（作文好用）"),
- 'establish': ("establish", "建立，成立｜stable 是「稳定的」，establish = 把一个东西稳稳地立起来 = 建立。establish a team 成立一个团队｜establish a school / a company 建一所学校/一家公司｜名词 establishment 建立"),
+ 'establish': ("establish", "建立，成立｜establish = 把一个东西稳稳地立起来，让它站住 = 建立。establish a team 成立一个团队｜establish a school / a company 建一所学校/一家公司｜名词 establishment 建立"),
  'cure': ("cure", "治愈的方法；治愈｜a cure for malaria = 治疗疟疾的办法。cure 作动词 = 治好某种病｜a cure for cancer 治癌症的办法。高考阅读里常和 disease 一起出现"),
  'malaria': ("malaria", "疟疾｜一种由蚊子传播的、会发高烧的严重疾病，书上的注释已经给了。超纲词，认识就好｜后文 anti-malarial 就是「抗疟的」"),
  'tested': ("tested", "试验，测试｜test 你认识「考试」，这里是「检验有没有用」。tested more than 240,000 chemicals = 试了二十多万种化学物质｜a test 检验，testing 检测，test result 测试结果"),
@@ -88,6 +88,11 @@ T = {
  'potential': ("potential", "潜力，可能性｜potential = 现在还没发生，但将来有可能做到的。great potential = 很大的潜力｜has great potential for ... 在……方面大有潜力。作文好用：Young people have great potential."),
  'advances': ("advances", "进步，进展｜advance 是「前进」，advances = 往前走的步子 = 进步。future advances = 将来的进展｜advance in science 科学上的进步。动词：advance 前进，advanced 先进的"),
  'integrated': ("integrated", "结合，融合｜超纲词。看句子：两种智慧 can be fully integrated，才有很大潜力，意思就是「完全结合在一起」。integrate = 把几个部分合成一个整体｜be integrated with 和……结合在一起"),
+ 'yearold': ('84-year-old', '84 岁的｜数字 + year-old 连起来，放在名词前当形容词用：an 84-year-old woman = 一位 84 岁的老奶奶。注意 year 后面不加 s｜同类：a ten-year-old boy 十岁的男孩，a two-hour trip 两小时的旅行。作文里写人的年龄很好用'),
+ 'disease': ('disease', '疾病，病｜a disease that killed millions = 一种夺走几百万人生命的病。比 illness 更正式，常指很严重、很难治的大病｜heart disease 心脏病，a serious disease 严重的疾病。高考阅读讲医学、健康常出现，malaria 就是 disease 的一种'),
+ 'goals': ('goals', '目标｜goal 就是你想要到达的那个点。achieve her goals = 实现她的目标｜set a goal 定目标，reach a goal 达到目标。足球里 goal 是「进球」，道理一样：球要到的地方。作文常用：My goal is to ...'),
+ 'saving': ('saving', '拯救，挽救｜save 是「救」，saving millions of lives = 救了几百万人的命，放在句尾说明她的工作带来的结果｜save lives 救命，save money 省钱，save time 省时间（高考常用）。同一家：life-saving 救命的'),
+ 'fully': ('fully', '完全地，充分地｜full 是「满的」，加 -ly 变成 fully = 满满地、彻底地。fully integrated = 完全融合在一起｜fully understand 完全明白，fully prepared 准备充分。同一家：full → fully'),
 }
 
 PROPER = {'Nobel Prize', 'Tu Youyou', 'Hans Forssberg', 'Zhejiang Province', 'Peking University Health Science Centre',
@@ -156,10 +161,10 @@ A = {
 PARAS = [
  dict(id='p1', head=None,
   zh="2015 年 12 月 7 日，在诺贝尔奖颁奖演讲上，一位 84 岁的中国女士慢慢走上讲台。她开始讲述那种救命药——青蒿素，这种药是她在 20 世纪 70 年代与团队一起发现的。这位女士就是屠呦呦，第一位因自己的工作获得诺贝尔奖的中国女科学家。诺贝尔奖委员会里一位名叫汉斯·福斯伯格的科学家解释说：“青蒿素的发现带来了新药的研制，这些新药挽救了千百万人的生命。”在感谢委员会给予这份荣誉时，屠呦呦说：“这不仅是我个人的荣誉，也是对中国所有科学家的认可和鼓励。”",
-  sents=[("At the {nobel:Nobel Prize} {lecture:Lecture} on 7 December, 2015, an 84-year-old Chinese woman walked slowly onto the {stage:stage}.", None),
+  sents=[("At the {nobel:Nobel Prize} {lecture:Lecture} on 7 December, 2015, an {yearold:84-year-old} Chinese woman walked slowly onto the {stage:stage}.", None),
          ("She began to talk about the {lifesaving:life-saving} {drug:drug}, {artemisinin:artemisinin}, which she had {discover:discovered} with the help of her team in the 1970s.", None),
          ("The woman was {tuyouyou:Tu Youyou}, the first Chinese {female:female} scientist to be {awarded:awarded} a Nobel Prize for her work.", None),
-         ("A scientist who was on the Nobel Prize {committee:Committee} called {forssberg:Hans Forssberg} explained that “the {discoveryof:discovery} of {artemisinin:artemisinin} has {ledto:led to} the {development:development} of new drugs which have saved the lives of millions”.", 'forssberg'),
+         ("A scientist who was on the Nobel Prize {committee:Committee} called {forssberg:Hans Forssberg} explained that “the {discoveryof:discovery} of {artemisinin:artemisinin} has {ledto:led to} the {development:development} of new {drug:drugs} which have saved the lives of millions”.", 'forssberg'),
          ("When {thanking:thanking} the {committee:Committee} for the {honour:honour}, Tu Youyou said, “This is not only an {honour:honour} for myself, but also {recognition:recognition} of and {encouragement:encouragement} for all scientists in China.”", None)]),
 
  dict(id='p2', head=None,
@@ -171,12 +176,12 @@ PARAS = [
 
  dict(id='p3', head=None,
   zh="1969 年，屠呦呦被选中组建一个团队，寻找治疗疟疾的办法——疟疾是一种每年夺走数百万人生命的疾病。当时，全世界的科学家一直在努力寻找治疗方法。他们测试了二十四万多种化学物质，却毫无成果。然而，屠呦呦有一个想法：中草药也许藏着答案。她研究古代的中医文献，拜访传统中医专家，查阅了数百个与抗疟疗法有关的传统药方。然后，屠呦呦和她的团队开始运用现代研究方法，逐一研究这些中草药。",
-  sents=[("In 1969, Tu Youyou was chosen to {establish:establish} a team to find a {cure:cure} for {malaria:malaria} — a disease that killed millions of people every year.", None),
+  sents=[("In 1969, Tu Youyou was chosen to {establish:establish} a team to find a {cure:cure} for {malaria:malaria} — a {disease:disease} that killed millions of people every year.", None),
          ("Across the world, scientists had been trying to find a {cure:cure}.", None),
          ("They {tested:tested} more than 240,000 {chemicals:chemicals} with no {success:success}.", None),
          ("However, Tu Youyou had an idea that Chinese {herbs:herbs} might {hold:hold} the secret.", None),
          ("She studied {ancient:ancient} Chinese medical {literature:literature} and visited {expert:experts} in {traditional:traditional} Chinese {medicine:medicine}.", None),
-         ("She {researched:researched} hundreds of {traditional:traditional} {recipes:recipes} {connected:connected to} {antimalarial:anti-malarial} cures.", None),
+         ("She {researched:researched} hundreds of {traditional:traditional} {recipes:recipes} {connected:connected to} {antimalarial:anti-malarial} {cure:cures}.", None),
          ("Then Tu Youyou and her team began using modern research {methods:methods} to study these Chinese {herbs:herbs} {onebyone:one by one}.", None)]),
 
  dict(id='p4', head=None,
@@ -184,8 +189,8 @@ PARAS = [
   sents=[("This was not an easy {task:task}.", None),
          ("The reason why this was difficult was that the team had {limited:limited} {resources:resources}.", None),
          ("They did not have enough {staff:staff}, and the {laboratory:laboratory} in which they worked had poor air {quality:quality}.", 'laboratory'),
-         ("However, after hundreds of {failed:failed} {experiments:experiments}, they {eventually:eventually} {cameacross:came across} a {promising:promising} chemical.", None),
-         ("It worked well in experiments on animals, but they had to know if it was safe for humans.", None),
+         ("However, after hundreds of {failed:failed} {experiments:experiments}, they {eventually:eventually} {cameacross:came across} a {promising:promising} {chemicals:chemical}.", None),
+         ("It worked well in {experiments:experiments} on animals, but they had to know if it was safe for humans.", None),
          ("Tu Youyou {bravely:bravely} {volunteered:volunteered} to be the first human {subject:subject} when they were ready to start testing and the rest of her team followed her.", None),
          ("The test was a success.", None),
          ("The medicine they {discover:discovered}, {artemisinin:artemisinin}, has now become the world’s most {effective:effective} drug for {fighting:fighting} {malaria:malaria}.", None)]),
@@ -194,10 +199,10 @@ PARAS = [
   zh="尽管屠呦呦对出名并不感兴趣，她还是成了一位工作享誉国际的科学家。2019 年，BBC 把她和阿尔伯特·爱因斯坦、艾伦·马西森·图灵一起，评为 20 世纪科学领域最有影响力的人物之一。屠呦呦以这几点著称：在中国科学艰难的年代身为科学家所表现出的勇气；把古老智慧和新方法结合起来实现目标的能力；以及她的工作架起了东西方世界的桥梁、拯救了数百万人的生命。如今，屠呦呦不顾年事已高，仍在继续做研究。屠呦呦说：“从发现青蒿素的研究经历中，我们懂得了中西医背后的智慧。如果这两种智慧能够充分融合，未来的进步将大有潜力。”",
   sents=[("{eventhough:Even though} Tu Youyou is not interested in {fame:fame}, she has become a scientist whose work is {international:internationally} {renowned:renowned}.", 'whose'),
          ("In 2019, she was {selected:selected} by the {bbc:BBC} as one of the most {influential:influential} {figures:figures} of science in the 20th century along with {einstein:Albert Einstein} and {turing:Alan Mathison Turing}.", None),
-         ("Tu Youyou was {noted:noted for} her {bravery:bravery} in being a scientist during a difficult time for science in China, her {ability:ability} to use old {wisdom:wisdom} and new methods to {achieve:achieve} her goals and the fact that her work {bridged:bridged} the Eastern and Western worlds, saving millions of lives.", 'noted'),
+         ("Tu Youyou was {noted:noted for} her {bravery:bravery} in being a scientist during a difficult time for science in China, her {ability:ability} to use old {wisdom:wisdom} and new methods to {achieve:achieve} her {goals:goals} and the fact that her work {bridged:bridged} the Eastern and Western worlds, {saving:saving} millions of lives.", 'noted'),
          ("Today Tu Youyou continues to {conduct:conduct} research {despite:despite} her age.", None),
-         ("{according:According to} Tu Youyou, “From our research {experience:experience} in {discover:discovering} artemisinin, we learnt the {wisdom:wisdom} behind both Chinese and Western {medicine:medicine}.", None),
-         ("There is great {potential:potential} for future {advances:advances} if these two kinds of {wisdom:wisdom} can be fully {integrated:integrated}”.", None)]),
+         ("{according:According to} Tu Youyou, “From our research {experience:experience} in {discover:discovering} {artemisinin:artemisinin}, we learnt the {wisdom:wisdom} behind both Chinese and Western {medicine:medicine}.", None),
+         ("There is great {potential:potential} for future {advances:advances} if these two kinds of {wisdom:wisdom} can be {fully:fully} {integrated:integrated}”.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：人物报道怎么读'

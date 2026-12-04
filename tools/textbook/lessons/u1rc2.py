@@ -3,6 +3,7 @@
 META = dict(desc='一个常搬家的女孩在博客里聊：住城市好，还是住乡村好？')
 
 T = {
+ "bookshops": ("bookshops", "书店｜book（书）+ shop（商店）= 卖书的店，一看就懂。a bookshop 一家书店｜美国人更常说 bookstore。同样拼法的还有 flower shop 花店，coffee shop 咖啡店"),
  'nexttown': ("from one city to the next", "从一个城市到下一个城市｜the next 在这里是「下一个」，省略了 city。from one city to the next = 一个城市接一个城市地换。I have been moving = 我一直在搬家，说明搬了好几次｜类似：from one place to another 从一个地方到另一个地方"),
  'opportunities': ("opportunities", "机会｜opportunity 是「机会」，常指对你有好处的机会，复数 opportunities。city life is full of opportunities = 城市里机会多｜搭配：have an opportunity to do sth 有机会做某事，take the opportunity 抓住机会。高考作文高频词，同义 chance"),
  'culture': ("culture", "文化｜culture 是一个地方的人长期形成的生活方式和艺术：博物馆、音乐、戏剧、传统。opportunities for culture = 接触文化的机会｜形容词 cultural 文化的，Chinese culture 中国文化"),
@@ -121,7 +122,7 @@ PARAS = [
 
  dict(id='ld-2', head=None, zh="在伦敦，我家离博物馆、动物园、电影院和社区活动中心都很近，所以空闲时间我有很多事可做。另外，因为我住得离公共图书馆和书店很近，总有一本好书可读。而且如果我无聊了，很容易就能找到稳定的网络连接。",
   sents=[("In London, my home is very close to museums, the zoo, cinemas and {centres:community centres}, so I have lots to do in my {free:free time}.", None),
-         ("Also, as I live close to {libraries:public libraries} and bookshops, I always have a good book to read.", None),
+         ("Also, as I live close to {libraries:public libraries} and {bookshops:bookshops}, I always have a good book to read.", None),
          ("And if I'm ever {bored:bored}, I can easily find a {stable:stable} Internet {connection:connection}.", None)]),
 
  dict(id='ld-3', head=None, zh="住在乡下的人说，城市生活压力大，因为到处是噪音和车流，但我喜欢身处热闹的中心。再说，你总能找到一些安宁和平静，因为大多数城市都有可爱、宁静的公园。",

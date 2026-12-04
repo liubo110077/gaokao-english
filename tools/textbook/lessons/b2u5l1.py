@@ -179,7 +179,7 @@ PARAS = [
          ("Some time after I left the boat, with my brother in it, it was {pulled:pulled into} the bottom of the {whirlpool:whirlpool}.", None),
          ("Soon after that, the {whirlpool:whirlpool} became less {wild:wild}.", None),
          ("Then the sky was {clear:clear}, the wind {calmer:calmer}, and the moon was {shining:shining}.", None),
-         ("I was still {tied:tied} to the {barrels:barrel} and the waves soon {carried:carried} me to {area:an area} where the other {fishermen:fishermen} were.", None),
+         ("I was still {tied:tied} to the {barrels:barrel} and the {wave:waves} soon {carried:carried} me to {area:an area} where the other {fishermen:fishermen} were.", None),
          ("In the end, a boat {pickedup:picked me up}.", None),
          ("I was very tired.", None),
          ("The {fishermen:fishermen} were my old friends, but they were {unable:unable to} {recognise:recognise} me.", None),

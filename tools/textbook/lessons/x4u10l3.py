@@ -3,6 +3,14 @@
 META = dict(desc='小说选段：玛瑞拉和马修想领养男孩，来的却是一个红头发女孩安妮；安妮哭着睡着的第一夜')
 
 T = {
+ 'yearold': ("11-year-old", "十一岁的｜11-year-old girl = 十一岁的女孩。数字、year、old 用短横线连成一个词，放在名词前面当「……岁的」用，year 不加 s：a ten-year-old boy｜单说年龄时才是 She is 11 years old。写人物介绍很好用：a 15-year-old student"),
+ 'anymore': ("anymore", "再也不……，不再｜don't cry anymore = 别再哭了。anymore 常放在句末，意思是「到现在为止不再」：I do not live here anymore. 我不再住这儿了｜any + more，同义：no longer"),
+ 'butter': ("butter", "黄油｜bread and butter = 涂了黄油的面包，西方人早餐常吃。bread 你认识，butter 就是抹在面包上的那层奶油｜peanut butter 花生酱"),
+ 'plate': ("plate", "盘子｜吃饭时放在你面前、装饭菜的圆盘。by her plate = 在她的盘子旁边｜a plate of rice 一盘米饭。同类：dish 碟子，bowl 碗，cup 杯子"),
+ 'curtain': ("curtain", "窗帘｜挂在窗户上的布，拉上就看不到外面。an icy white curtain = 冰冷的白窗帘，没什么颜色，显得冷清｜draw the curtains 拉上窗帘。剧院里的幕布也叫 curtain"),
+ 'bones': ("bones", "骨头｜bone 是身体里撑着你的那些硬骨头，fish bone 是鱼刺。shiver through Anne's bones = 寒意一直钻进骨头里，冷得直哆嗦｜break a bone 骨折"),
+ 'pressed': ("pressed", "压，按｜press 是「用力往下压」，press the button 按按钮。pressed her face down into the pillow = 把脸使劲埋进枕头里｜同一家：press → pressure 压力（高考常考）"),
+ 'upstairs': ("upstairs", "在楼上，往楼上｜stairs 是楼梯，up + stairs = 楼梯的上面 = 楼上。go upstairs 上楼，the room upstairs 楼上的房间｜反义：downstairs 楼下。前面不加 to"),
  'agg': ("Anne of Green Gables", "《绿山墙的安妮》｜一部小说的名字，也是女主角的名字加上她后来住的地方。Green Gables 字面是「绿色的山墙」，山墙就是屋顶两边那种三角形的墙"),
  'canadian': ("Canadian", "加拿大的｜Canada 是加拿大，美国北边的国家，Canadian = 加拿大的、加拿大人"),
  'montgomery': ("Lucy Maud Montgomery", "露西·莫德·蒙哥马利｜加拿大女作家，这部小说的作者"),
@@ -98,7 +106,7 @@ T = {
  'unwelcoming': ("unwelcoming", "冷冰冰的，让人感到不受欢迎的｜welcome 是欢迎，welcoming 是「热情友好的」，加 un- 变反义 = 一点也不热情。the room felt cold and unwelcoming = 房间又冷又不让人觉得亲切｜un- 表示相反：unfriendly 不友好"),
  'shiver': ("shiver", "发抖，打寒战｜冷或者害怕时全身一阵哆嗦。sent a shiver through Anne's bones = 让安妮从骨头里发冷｜a shiver ran down my back 我背上一阵发凉（作文好用）"),
  'sob': ("sob", "抽泣，呜咽｜cry 是「哭」，sob 是哭得一抽一抽的，说不出话。with a sob = 抽泣着｜名词动词都是 sob"),
- 'nightclothes': ("nightclothes", "睡衣｜night（夜晚）+ clothes（衣服）= 晚上穿的衣服 = 睡衣｜同义：pyjamas"),
+ 'nightclothes': ("nightclothes", "睡衣｜night（夜晚）+ clothes（衣服）= 晚上穿的衣服 = 睡衣｜同义：pyjamas（也是睡衣，认识就好）"),
  'pillow': ("pillow", "枕头｜睡觉时垫头的。pressed her face down into the pillow = 把脸按进枕头里，哭的时候不想让人看到，也不想让人听到｜pillow 枕头，blanket 毯子"),
  'untidy': ("untidy", "凌乱的，不整齐的｜tidy 是「整洁的」（tidy up your room 收拾房间），un- 表示相反，untidy = 乱糟糟的。the untidy way the clothing had been thrown on the floor = 衣服被乱扔在地板上的那种乱样｜同一家：tidy → untidy，neat → neatly（见下句）"),
  'neatly': ("neatly", "整齐地｜neat 是「整洁的」，加 -ly 变副词 = 整整齐齐地。placed them neatly on a yellow chair = 把衣服整整齐齐放在黄椅子上｜同一家：neat → neatly，反义 untidy（上句）。Marilla 爱整洁，从这一个动作就能看出来"),
@@ -181,7 +189,7 @@ PARAS = [
          ("The story {set:is set on} Canada's {pei:Prince Edward Island} early in the 20th {century:century}.", None),
          ("A brother and sister, {matthew:Matthew} and {marilla:Marilla} live on a farm called “{greengables:Green Gables}”.", None),
          ("They {applyto:apply to} {adopt:adopt} a boy from an {orphanage:orphanage} as they need help on their farm.", None),
-         ("{dueto:Due to} a {mixup:mix-up}, they are sent a {redhaired:red-haired} 11-year-old girl named {anne:Anne}.", None),
+         ("{dueto:Due to} a {mixup:mix-up}, they are sent a {redhaired:red-haired} {yearold:11-year-old} girl named {anne:Anne}.", None),
          ("On the day she {due:is due to arrive}, Matthew {pickup:picks her up} at the train station ...", None)]),
 
  dict(id='s1', head=None,
@@ -236,7 +244,7 @@ PARAS = [
 
  dict(id='s8', head=None,
   zh="“好了，别再哭了。我们今晚不会把你送走。你得留在这里，等我们把这件事查清楚。你叫什么名字？”",
-  sents=[("“Well, don't cry anymore.", None),
+  sents=[("“Well, don't cry {anymore:anymore}.", None),
          ("We're not going to send you off tonight.", None),
          ("You'll have to stay here until we {investigate:investigate} this {affair:affair}.", None),
          ("What's your name?”", None)]),
@@ -250,7 +258,7 @@ PARAS = [
   sents=[("“Well, come along, Anne.", None),
          ("It's dinner time.”", None),
          ("They all sat down for dinner but Anne could not eat.", None),
-         ("She tried to enjoy the bread and butter and the apple {jam:jam} out of the little glass {dish:dish} by her plate but she had no {appetite:appetite}.", None)]),
+         ("She tried to enjoy the bread and {butter:butter} and the apple {jam:jam} out of the little glass {dish:dish} by her {plate:plate} but she had no {appetite:appetite}.", None)]),
 
  dict(id='s11', head=None,
   zh="“你什么都没吃，”玛瑞拉严厉地说，盯着她，好像这是个严重的问题。安妮叹了口气。“我吃不下。我正处在绝望的深渊里。你处在绝望的深渊里，还吃得下东西吗？”",
@@ -298,10 +306,10 @@ PARAS = [
          ("The {whitewashed:whitewashed} walls were so {painfullybare:painfully bare}.", None),
          ("The floor was {bare:bare}, too.", None),
          ("In one {corner:corner} was the bed, a high, {oldfashioned:old-fashioned} one of dark wood.", None),
-         ("{midway:Midway} between table and bed was the window, with an {icy:icy} white curtain over it.", None),
+         ("{midway:Midway} between table and bed was the window, with an {icy:icy} white {curtain:curtain} over it.", None),
          ("There was no {restroom:restroom}, but there was a {washstand:wash stand} with a {faucet:faucet} in the other {corner:corner}.", None),
-         ("The whole room felt cold and {unwelcoming:unwelcoming}, which sent a {shiver:shiver} through Anne's bones.", 'cold'),
-         ("With a {sob:sob} she quickly undressed, put on her {nightclothes:nightclothes} and jumped into bed where she pressed her face down into the {pillow:pillow} and pulled the clothes over her head.", None)]),
+         ("The whole room felt cold and {unwelcoming:unwelcoming}, which sent a {shiver:shiver} through Anne's {bones:bones}.", 'cold'),
+         ("With a {sob:sob} she quickly undressed, put on her {nightclothes:nightclothes} and jumped into bed where she {pressed:pressed} her face down into the {pillow:pillow} and pulled the clothes over her head.", None)]),
 
  dict(id='s19', head=None,
   zh="玛瑞拉上来取灯时，看见衣服被乱扔在地板上。她小心地捡起安妮的衣服，整整齐齐地放在一把黄色椅子上，然后拿起蜡烛，走到床边。“晚安，”她说，语气有点不自然，但并不冷淡。",
@@ -319,7 +327,7 @@ PARAS = [
   zh="马修上床睡觉去了。玛瑞拉把碗碟收好之后，也上床睡觉去了，皱着眉头，一副下定了决心的样子。而在楼上东边的山墙房间里，一个孤独的、渴望爱的、没有朋友的孩子，哭着哭着睡着了。",
   sents=[("{tobed:To bed went Matthew}.", None),
          ("And to bed, when she had {putaway:put her dishes away}, went Marilla, {frowning:frowning} most {resolutely:resolutely}.", None),
-         ("And upstairs, in the east {gable:gable}, a {lonely:lonely}, {hearthungry:heart-hungry}, {friendless:friendless} child {cried:cried herself to sleep}.", None)]),
+         ("And {upstairs:upstairs}, in the east {gable:gable}, a {lonely:lonely}, {hearthungry:heart-hungry}, {friendless:friendless} child {cried:cried herself to sleep}.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：读小说，先看「说话方式」'

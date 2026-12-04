@@ -15,7 +15,7 @@ T = {
  'cv': ("CV", "简历｜申请工作时交给别人看的一页纸：你的学历、经历、能力。CV 是英国说法（美国多说 resume）｜a copy of 一份：a copy of my CV = 我的一份简历"),
  'journalist': ("journalist", "记者，新闻工作者｜journal 是「日志、报刊」，加 -ist 表示做这行的人。journalist = 靠写新闻吃饭的人｜同一家：journal → journalist，-ist 结尾的职业：artist 艺术家，scientist 科学家。becoming a journalist = 成为一名记者，说明她的理想"),
  'goingon': ("going on", "正在发生｜go on 在这里是「发生」。things that are going on in the city = 城里正在发生的事｜What is going on? 怎么回事？高考听力、阅读常见。注意：go on doing 是「继续做」，意思不同"),
- 'hardworking': ("hard-working", "勤奋的，努力的｜hard 努力地 + working 工作的 = 肯下功夫的。a hard-working student = 用功的学生｜同义：diligent（认识就好）。写人品的好词，申请信、推荐信必备"),
+ 'hardworking': ("hard-working", "勤奋的，努力的｜hard 努力地 + working 工作的 = 肯下功夫的。a hard-working student = 用功的学生｜同义：diligent（勤奋的，认识就好）。写人品的好词，申请信、推荐信必备"),
  'committed': ("committed", "尽心尽力的，全身心投入的｜这里说一个人对事情「认真负责、不半途而废」。a committed teacher = 对工作全心投入的老师｜名词 commitment 承诺、投入，commit oneself to 全心投入。超纲词，认识就好，写作文用 hard-working 就够了"),
  'participate': ("participated in", "参加，参与｜part 是「部分」，participate in = 成为其中的一部分 = 参加。participate in a volunteer programme = 参加志愿者项目｜同一家：part → participate → participant 参加者｜同义：take part in（高考作文常用，更口语）"),
  'volunteer': ("volunteer programme", "志愿者项目｜volunteer 是志愿者，也是「自愿做」。programme 是「项目、计划」（也是电视节目），volunteer programme = 一个让大家自愿出力的项目｜programme 是英式拼写，美式 program。作文写志愿活动超高频"),

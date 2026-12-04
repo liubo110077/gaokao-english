@@ -4,6 +4,8 @@
 META = dict(desc='物理学家霍金的一生：求学、疾病、研究黑洞、写书，以及他面对生活的态度')
 
 T = {
+ 'therefore': ("Therefore", "因此，所以｜前面说了原因，Therefore 引出结果。Therefore, Hawking decided ... = 所以霍金决定……｜意思和 so 一样，但更正式，放句首后面加逗号。作文里把 so 换成 therefore，句子立刻高级一档。同义 as a result，常用来写因果"),
+ 'abilities': ("abilities", "能力，机能｜able 你认识（能够），加 -ility 变成名词 ability = 能力，abilities 是好几种能力。physical abilities 身体机能，也就是动、说话这些能力｜同一家：able → ability。be able to do 能够做。作文：improve your abilities 提高能力"),
  'influential': ("influential", "有影响力的｜influence 是「影响」，加 -ial 变形容词 influential = 能影响很多人的。one of the world's most influential scientists = 世界上最有影响力的科学家之一｜同一家：influence 名词/动词 → influential。高考作文好用：an influential person"),
  'aged': ("aged 76", "76 岁（时）｜age 是「年龄」，aged 76 = 年龄是 76。写人物去世、介绍年龄时常用：died, aged 76 = 去世，享年 76｜这里的 aged 读成 /eɪdʒd/，和 old 的意思差不多"),
  'brilliant': ("brilliant", "杰出的，出色的｜brilliant 本义是「闪闪发光的」，用在人和成就上就是「才华闪耀」。brilliant work 出色的工作，a brilliant idea 绝妙的主意｜英国人口语里还常说 Brilliant! = 太棒了！"),
@@ -27,7 +29,7 @@ T = {
  'stages': ("stages", "阶段，时期｜stage 本来是「舞台」，也指事情发展的「阶段」。the early stages of his career = 他职业生涯的早期｜at this stage 在这个阶段，in the first stage 在第一阶段。高考常考"),
  'career': ("career", "职业生涯，事业｜career 指一个人一辈子的工作经历：his career as a scientist 他作为科学家的生涯。start a career 开始事业｜career 和 job 不同：job 是一份具体工作，career 是长期的事业。作文常用"),
  'illness': ("illness", "疾病，病情｜ill 是「病了」，illness 是「生病这件事」：his illness got worse = 他的病情加重了。serious illness 重病｜同一家：ill → illness。和 disease 比，illness 更口语一点"),
- 'allowed': ("allowed", "被允许的｜allow = 让……可以做某事。be allowed to do sth = 被允许做某事。he was allowed to do research only = 他只被允许做研究｜allow sb to do sth 允许某人做某事。反义：forbid，not allow。高考常考"),
+ 'allowed': ("allowed", "被允许的｜allow = 让……可以做某事。be allowed to do sth = 被允许做某事。he was allowed to do research only = 他只被允许做研究｜allow sb to do sth 允许某人做某事。反义：not allow（不允许），forbid（禁止，认识就好）。高考常考"),
  'research': ("research", "研究，调查｜research 是动词也是名词，做研究：do research 做研究，research on cancer 关于癌症的研究。注意 research 不可数，不说 researches｜researcher 研究员。高考话题常见"),
  'ratherthan': ("rather than", "而不是｜A rather than B = 是 A 而不是 B。这里 do research only rather than teach = 只做研究、不用教课。only 放前面是为了强调：他只被安排做研究｜would rather do A than do B 宁愿做 A 也不做 B。高考常考"),
  'operation': ("operation", "手术｜operation 平时是「操作」，医院里是「手术」：have an operation 做手术。he had to have an operation = 他不得不做一次手术｜operate on sb 给某人动手术。高考常考"),
@@ -167,7 +169,7 @@ PARAS = [
          ("However, as his {illness:illness} became worse, he {lostuse:lost the use of} his hands.", None)]),
 
  dict(id='p4', head=None, zh="虽然几十年里霍金的身体能力不断下降，但他从未中断自己的研究，还提出了许多关于黑洞的新想法。霍金认为，宇宙的诞生（即“大爆炸”）产生了许多小黑洞。他的理论是：在黑洞的中心有一种洞，这个洞通向另一个宇宙，那个宇宙与我们自己的宇宙完全分开。",
-  sents=[("Although Hawking's {physical:physical} abilities {declined:declined} over {decades:decades}, he never {ceased:ceased} his studies and he developed {anumber:a number of} new ideas about {blackholes:black holes}.", None),
+  sents=[("Although Hawking's {physical:physical} {abilities:abilities} {declined:declined} over {decades:decades}, he never {ceased:ceased} his studies and he developed {anumber:a number of} new ideas about {blackholes:black holes}.", None),
          ("Hawking believed that the {birth:birth} of the {universe:universe} (the “{bigbang:Big Bang}”) {created:created} many small {blackholes:black holes}.", None),
          ("His {theory:theory} was that there was {sort:a sort of} hole in the {centre:centre} of a {blackholes:black hole}.", None),
          ("This hole {ledto:led to} another {universe:universe}, completely {separate:separate} from our own.", None)]),
@@ -176,7 +178,7 @@ PARAS = [
   sents=[("Hawking also wrote books.", None),
          ("His 1988 book, {brief:A Brief History of Time: From the Big Bang to Black Holes}, sold one {copy:copy} for every 750 people on Earth.", None),
          ("However, many people could not really understand what he had written.", None),
-         ("Therefore, Hawking decided to write a simpler {version:version}, {briefer:A Briefer History of Time} (2005).", None)]),
+         ("{therefore:Therefore}, Hawking decided to write a simpler {version:version}, {briefer:A Briefer History of Time} (2005).", None)]),
 
  dict(id='p6', head=None, zh="在《大设计》（2010 年，与列纳德·蒙洛迪诺合著）一书中，霍金提出，我们应该用另一种方式去探索宇宙最深处的秘密。科学家不要一心想找出一个大的新解释，而应该把他们已有的所有想法综合起来。",
   sents=[("In {grand:The Grand Design} (2010, with {mlodinow:Leonard Mlodinow}), Hawking {argued:argued} that we should look for a different way to discover the {deepest:deepest} secrets of the {universe:universe}.", None),

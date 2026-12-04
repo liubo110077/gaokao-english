@@ -3,6 +3,9 @@
 META = dict(desc='记忆专家回答四个常见问题：为什么记得小时候的事、真有过目不忘吗、为什么新单词转头就忘、记忆力是不是会变差')
 
 T = {
+ 'memories': ("memories", "记忆，回忆｜memory 是「记在脑子里的东西」，Childhood memories = 小时候留在脑子里的那些事｜单数 memory 也可以指记忆力：have a good memory 记性好。同一家：remember 记得 → memory 记忆，两个字长得像"),
+ 'childhood': ("childhood", "童年｜child（孩子）+ -hood（那段时光），childhood = 当孩子的那几年。in my childhood 在我小时候｜同一家：child 孩子 → childhood 童年。同样的造词：neighbour 邻居 → neighbourhood 街区。作文写成长故事好用：I had a happy childhood."),
+ 'events': ("events", "事件，大事｜发生了的、值得记住的事：a party, a trip, a match 都算 event。retelling events = 把发生过的事再讲一遍｜sports events 体育赛事，current events 时事。单数 event，复数 events，高考阅读常考"),
  'expert': ("expert", "专家，行家｜某一行里特别懂的人。memory expert = 研究记忆的专家｜be an expert in/on sth 是某方面的专家。作文好用：experts say ... 专家说……"),
  'common': ("the most common", "最常见的｜common 是「常见的、普通的」，the most common questions = 大家最常问的问题｜common sense 常识，have sth in common 有共同点。高考常见"),
  'connections': ("connections", "联系，关联｜connect 是「连接」，connection 是名词。strong connections in our mind = 脑子里牢固的连接，像两个东西用粗绳绑在一起，不容易忘｜connect A with B 把 A 和 B 连起来，internet connection 网络连接"),
@@ -121,15 +124,15 @@ PARAS = [
  dict(id='q1', head="1 Why can I remember events in my childhood but not what happened last week?",
   zh="我们记得住那些在脑海中有强烈联系的东西，尤其是情感上的联系。童年的记忆往往充满情感。这是因为，当我们第一次经历一些事情时，常常会有强烈的害怕或兴奋的感觉。另外，我们童年里有趣的或搞笑的故事常常被一遍又一遍地讲起。结果，我们对它们记得好得多，因为重新讲述事情有助于把经历牢牢固定在记忆里。",
   sents=[("We remember things that have strong {connections:connections} in our mind, especially {emotional:emotional} {connections:connections}.", None),
-         ("Childhood memories are often very {emotional:emotional}.", None),
+         ("{childhood:Childhood} {memories:memories} are often very {emotional:emotional}.", None),
          ("This is because when we {experience:experience} things for the first time, we often have strong feelings of {fear:fear} or {excitement:excitement}.", 'thisisbecause'),
-         ("Also, interesting or funny stories from our childhood are often told {again:again and again}.", None),
-         ("{asaresult:As a result}, we remember them much better, as {retelling:retelling} events helps {fix:fix} experiences in our memories.", 'asaresult')]),
+         ("Also, interesting or funny stories from our {childhood:childhood} are often told {again:again and again}.", None),
+         ("{asaresult:As a result}, we remember them much better, as {retelling:retelling} {events:events} helps {fix:fix} experiences in our {memories:memories}.", 'asaresult')]),
 
  dict(id='q2', head="2 Do some people really have a photographic memory?",
   zh="拥有过目不忘记忆的人，多年之后仍能记住一幅画、一本书或一件事的每一个细节，但至今没有人证明过确实有人拥有真正的过目不忘的记忆。不过，确实有些人记忆力惊人。例如，丹尼尔·坦米特能记住圆周率的前 22514 位数字，斯蒂芬·威尔特希尔坐直升机飞越一座城市后，能凭记忆画出一幅细致的城市图。他们俩都擅长在有限的时间里记住特定的东西。",
-  sents=[("A person with a {photographic:photographic memory} could remember every {detail:detail} of a picture, a book or an event many years later, but no one has {proved:proved} that there are people who really have {photographic:photographic memories}.", 'photo'),
-         ("{yet:Yet}, there are some people who do have {amazing:amazing} memories.", None),
+  sents=[("A person with a {photographic:photographic memory} could remember every {detail:detail} of a picture, a book or an {events:event} many years later, but no one has {proved:proved} that there are people who really have {photographic:photographic memories}.", 'photo'),
+         ("{yet:Yet}, there are some people who do have {amazing:amazing} {memories:memories}.", None),
          ("For example, {daniel:Daniel Tammet} can remember the first 22,514 {digits:digits} of {pi:pi} (π) and {stephen:Stephen Wiltshire} can draw a {detailed:detailed} picture of a city {frommemory:from memory} after flying over it in a {helicopter:helicopter}.", 'example'),
          ("They are both good at remembering {particular:particular} things for a {limited:limited} time.", None)]),
 

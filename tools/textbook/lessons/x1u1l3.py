@@ -4,6 +4,12 @@ META = dict(desc='大学生 Mark 有 500 个网友、整天刷手机，却觉得
             title='So Close, Yet So Far', title_zh='近在咫尺，远在天涯')
 
 T = {
+ 'accordingto': ("According to", "根据……，据……所说｜According to + 人或资料，用来告诉别人这个消息是从哪儿来的。According to research = 据研究表明｜别说 according to me，说自己的想法用 in my opinion。作文引用数据好用：According to a survey, ..."),
+ 'laptop': ("laptop", "笔记本电脑｜lap 是大腿，top 是上面，laptop = 能放在大腿上用的电脑，就是笔记本。My phone and laptop = 我的手机和笔记本电脑｜同一家：desktop 台式电脑（desk 桌子 + top）。作文写「电子设备」时常和 phone 放在一起"),
+ 'media': ("media", "媒体｜social media = 社交媒体，微信、微博这类让大家发消息、看消息的平台。on social media 在社交媒体上｜media 是「传递信息的东西」的总称，电视、报纸、网络都算。高考话题常见：the influence of social media 社交媒体的影响"),
+ 'networking': ("networking", "社交网络，网上交往｜net 是网，work 是工作，network 是「网络」，networking = 通过网络和人建立联系。social networking = 社交网络｜social networking apps 社交软件。同一家：network 网络 → networking。作文话题好用：social networking"),
+ 'emails': ("emails", "电子邮件（复数）｜e 代表「电子」，mail 是邮件，email = 电子邮件。read my emails 看我的邮件｜send an email 发邮件，write an email to sb 给某人写邮件。高考应用文常考：write an email 写电子邮件，也可以写成 e-mail"),
+ 'updates': ("updates", "最新动态，更新的消息｜update 手机提示「更新系统」就是它：把旧的换成新的。updates = 一条条新消息、新动态。news updates 新闻快讯｜update 也能当动词：update my phone 更新手机"),
  'socialising': ("socialising", "社交，和人交往｜social 是「社交的」，social + -ise（做……）= socialise 「和人交往」，现在分词 socialising。socialising with his friends online = 在网上和朋友们交往｜英式拼写，美式是 socializing。同一家：society 社会 → social 社交的 → socialise 交往 → social media 社交媒体"),
  'online': ("online", "在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline"),
  'touching': ("touching distance", "伸手就够得着的距离｜touch 是「摸」，touching distance = 伸手就能摸到的距离。never out of touching distance = 手机电脑永远在手边｜画面感很强：一伸手就拿得到，所以随时在刷"),
@@ -190,18 +196,18 @@ PARAS = [
   sents=[("Where am I?", None),
          ("What am I doing?", None),
          ("If you're one of my 500 friends {online:online}, you'll always be the first to know.", None),
-         ("My phone and laptop are never out of {touching:touching distance}, so I'm {constantly:constantly} {posting:posting updates} on social media — {whether:whether} I'm having a coffee, on my way to school, watching TV ... even when I'm in the {shower:shower}.", 'touch'),
-         ("As soon as I open my eyes in the morning, I {checkthrough:check through} all my social networking {apps:apps}, read my emails and answer text messages.", None),
+         ("My phone and {laptop:laptop} are never out of {touching:touching distance}, so I'm {constantly:constantly} {posting:posting updates} on social {media:media} — {whether:whether} I'm having a coffee, on my way to school, watching TV ... even when I'm in the {shower:shower}.", 'touch'),
+         ("As soon as I open my eyes in the morning, I {checkthrough:check through} all my social {networking:networking} {apps:apps}, read my {emails:emails} and answer text messages.", None),
          ("I do the same thing {alloveragain:all over again} while I'm having breakfast.", None)]),
 
  dict(id='m2', head=None, zh="我住在大学宿舍里，有几个很棒的室友。我每天都有源源不断的消息和动态，来自我在网上有来往的所有人。可事实是：我觉得孤独。",
   sents=[("I live in a {dorm:dorm} with a couple of great {roommates:roommates}.", None),
-         ("I have a {neverending:never-ending} {flow:flow} of messages and updates from all the people I {associate:associate with} {online:online}.", 'flow'),
+         ("I have a {neverending:never-ending} {flow:flow} of messages and {updates:updates} from all the people I {associate:associate with} {online:online}.", 'flow'),
          ("Yet {truthofmatter:the truth of the matter} is: I feel {lonely:lonely}.", None)]),
 
  dict(id='m3', head=None, zh="我并不是唯一有这种感觉的人。据研究，超过三分之二的年轻人觉得在网上交朋友，比在“现实生活”中更容易。我远远不是一个害羞或内向的人，可我和大多数朋友一样，天天都挂在网上。表面上看，我的社交生活很活跃。我参加聚会，也做运动，但我总是心不在焉。他们说手机让人们走得更近，可实际上，我的心总是在一百万英里之外。我老是盯着自己账号上到底有多少粉丝，却记不住一些最老朋友的生日。",
   sents=[("I'm {barely:barely} the only person who feels this way.", None),
-         ("According to {research:research}, over {twothirds:two-thirds} of young people find it easier to make friends {online:online} than it is “in real life”.", 'research'),
+         ("{accordingto:According to} {research:research}, over {twothirds:two-thirds} of young people find it easier to make friends {online:online} than it is “in real life”.", 'research'),
          ("I'm {waybeyond:way beyond} a {shy:shy} or {reserved:reserved} person, but I'm {wired:wired up} every day, like most of my friends.", None),
          ("{surface:On the surface}, I have an {active:active} social life.", None),
          ("I {attend:attend} parties and play sports but I'm always {distracted:distracted}.", None),
@@ -209,7 +215,7 @@ PARAS = [
          ("I {obsess:obsess over} exactly how many {followers:followers} I have on my {account:account}, but I can't remember the birthdays of some of my oldest {mates:mates}.", None)]),
 
  dict(id='m4', head=None, zh="社交网络在很多方面支配着我的生活。有时我给自己定个期限：晚上 8 点开始写作业，争取两小时完成。7 点 50 分，我还在翻朋友们那些无聊的帖子和照片。一转眼就 9 点半了，我还是一动没动地待在沙发上。我一首接一首地下歌，一个接一个地下视频，却没真正在看。那种兴奋感，在于追着下一首歌跑，而不是真正地享受它。朋友们想把我从手机旁拉开，可我一旦又是一个人，就迫不及待想回到网络世界，回到它给我的那些强烈刺激里。",
-  sents=[("Social networking {dominates:dominates} my life in so many ways.", None),
+  sents=[("Social {networking:networking} {dominates:dominates} my life in so many ways.", None),
          ("Sometimes I set {deadlines:deadlines} for myself: I will start doing my homework at 8 pm, and {aim:aim to} finish in two hours.", None),
          ("At 7.50 pm, I'm still {scrolling:scrolling through} my friends' {silly:silly} {posts:posts} and photos.", None),
          ("{beforeiknow:Before I know it}, it's 9.30 pm and I still haven't moved {inch:an inch} from the sofa.", None),
@@ -218,7 +224,7 @@ PARAS = [
          ("My friends try to {drag:drag} me away from my phone, but as soon as I'm alone again, I'm {desperate:desperate} to get back to the {online:online} world and the {intense:intense} activity that it provides.", 'drag')]),
 
  dict(id='m5', head=None, zh="我常常觉得沮丧、不满，而且孤单。因为我把太多时间花在网上交往上，我总是推迟现实生活中重要的事情：作业、任务、有意义地和朋友及家人联系。有趣的是，我和朋友们在网上聊个没完，可见面时却无话可说。",
-  sents=[("I constantly feel {depressed:depressed}, {dissatisfied:dissatisfied} and alone.", None),
+  sents=[("I {constantly:constantly} feel {depressed:depressed}, {dissatisfied:dissatisfied} and alone.", None),
          ("{since:Since} I spend so much time {socialising2:socialising} {online:online}, I keep {delaying:delaying} things that are important in my real life: homework, tasks, {connecting:connecting with} my friends and family members in a {meaningful:meaningful} way.", 'since'),
          ("It's funny that my friends and I {chatter:chatter away} {online:online} so much, but we {endup:end up having} nothing to say when we meet.", None)]),
 
@@ -228,16 +234,16 @@ PARAS = [
          ("Some spent the dinner {bending:bending over} their phones, {texting:texting} friends {online:online} but {ignoring:ignoring} the ones who sat right in front of them.", None),
          ("And the {extraordinary:extraordinary} thing is nobody thought this was {rude:rude}; it's just how life is {nowadays:nowadays}.", None),
          ("On a family holiday last summer, my sister spent all her time {complaining:complaining} that she needed to {charge:charge} her phone.", None),
-         ("When it was charged, she just spent hours reading about her favourite {popstar:popstar}; {notonce:not once did she lift her head} to enjoy the {view:view} outside her window.", 'notonce')]),
+         ("When it was {charge:charged}, she just spent hours reading about her favourite {popstar:popstar}; {notonce:not once did she lift her head} to enjoy the {view:view} outside her window.", 'notonce')]),
 
  dict(id='m7', head=None, zh="真正让人担心的是，我认识的人里，包括我自己，没有一个能彻底戒掉。我甚至无法想象一周不用社交网络——想想你会错过多少重要的约定、邀请和新闻动态！想戒酒的酒鬼可以避开酒，可我们怎么才能放下手机呢？毕竟，我学习要用它，因为我的老师和同学随时需要联系我。",
   sents=[("What is really worrying is that no one I know, including myself, could {coldturkey:go cold turkey}.", 'worrying'),
-         ("I can't even {imagine:imagine} {goingwithout:going without} social networking for a week — think of all the important {appointments:appointments}, {invitations:invitations} and news updates you would miss!", None),
+         ("I can't even {imagine:imagine} {goingwithout:going without} social {networking:networking} for a week — think of all the important {appointments:appointments}, {invitations:invitations} and news {updates:updates} you would miss!", None),
          ("{alcoholics:Alcoholics} who want to {quit:quit} drinking can avoid {booze:booze}, but how do we {giveup:give up} our phones?", None),
          ("{afterall:After all}, I need it for my studies because my teachers and classmates need to {contact:contact} me at any time.", None)]),
 
  dict(id='m8', head=None, zh="所以，这就是社交网络的问题。我们被牢牢“焊”在网上，却比以往任何时候都更疏远。",
-  sents=[("So, that's the problem with social networking.", None),
+  sents=[("So, that's the problem with social {networking:networking}.", None),
          ("We're {hardwired:hard-wired} in, but we're more {disconnected:disconnected} than ever.", None)]),
 ]
 

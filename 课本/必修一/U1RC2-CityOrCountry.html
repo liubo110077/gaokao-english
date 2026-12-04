@@ -595,7 +595,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
   </div>
   <div class="paragraph" id="para-ld-2">
     <span class="sentence" data-idx="4">In London, my home is very close to museums, the zoo, cinemas and <span class="tip" data-tip="community centres|社区活动中心｜community 是「社区」，就是你家小区周围一带的人；centre 是中心。community centre = 社区里供大家上课、活动、玩的地方｜centre 英国拼写，美国拼 center。cinemas 电影院，community 高考常考：the local community 当地社区">community centres</span>, so I have lots to do in my <span class="tip" data-tip="free time|空闲时间｜free 在这里不是「免费」，是「有空的」。in my free time = 在我有空的时候｜同义 spare time，leisure time。作文里写业余爱好必用：In my free time, I like...">free time</span>.</span>
-    <span class="sentence" data-idx="5">Also, as I live close to <span class="tip" data-tip="public libraries|公共图书馆｜public 是「公共的」，人人都能进去用，libraries 是 library（图书馆）的复数。public library = 公共图书馆｜public 反义 private 私人的。public transport 公共交通，public places 公共场所">public libraries</span> and bookshops, I always have a good book to read.</span>
+    <span class="sentence" data-idx="5">Also, as I live close to <span class="tip" data-tip="public libraries|公共图书馆｜public 是「公共的」，人人都能进去用，libraries 是 library（图书馆）的复数。public library = 公共图书馆｜public 反义 private 私人的。public transport 公共交通，public places 公共场所">public libraries</span> and <span class="tip" data-tip="bookshops|书店｜book（书）+ shop（商店）= 卖书的店，一看就懂。a bookshop 一家书店｜美国人更常说 bookstore。同样拼法的还有 flower shop 花店，coffee shop 咖啡店" data-level="超纲">bookshops</span>, I always have a good book to read.</span>
     <span class="sentence" data-idx="6">And if I'm ever <span class="tip" data-tip="bored|无聊的，厌烦的｜be bored = 觉得没意思。bore 是动词「使厌烦」，boring 是「让人觉得无聊的」，bored 是「自己觉得无聊」：The film is boring. I am bored.｜高考常考这三个词的区别：boring 修饰事物，bored 修饰人。同一家：bore → boring → bored">bored</span>, I can easily find a <span class="tip" data-tip="stable|稳定的｜stable 是不晃、不断、不变。a stable Internet connection = 一个稳定、不会断线的网络连接｜stable job 稳定的工作，stable price 稳定的价格。高考写作常用" data-level="超纲">stable</span> Internet <span class="tip" data-tip="connection|连接，联系｜connect 是「连接」，connection = 连起来的状态。Internet connection = 网络连接｜同一家：connect → connection → connecting。高考常考：connect A with B，in connection with 与……有关">connection</span>.</span>
     <div class="translation-inline">在伦敦，我家离博物馆、动物园、电影院和社区活动中心都很近，所以空闲时间我有很多事可做。另外，因为我住得离公共图书馆和书店很近，总有一本好书可读。而且如果我无聊了，很容易就能找到稳定的网络连接。</div>
   </div>
@@ -1196,20 +1196,31 @@ document.addEventListener('click', function(e) {
 });
 
 // ── Other UI ──
+const EN_AUDIO = new Set(["en-word-away-from","en-word-beaches","en-word-besides","en-word-bookshops","en-word-bored","en-word-boring","en-word-caves","en-word-city-folk","en-word-community-centres","en-word-connecting-with-nature","en-word-connection","en-word-cows","en-word-crowded","en-word-culture","en-word-cut-off-from","en-word-education","en-word-entertainment","en-word-explore","en-word-fed","en-word-forests","en-word-free-time","en-word-friendly","en-word-from-one-city-to-the-next","en-word-goats","en-word-holiday","en-word-hong-kong","en-word-if-anything","en-word-in-the-middle-of-things","en-word-isle-of-wight","en-word-just-as-happy","en-word-london","en-word-lonely","en-word-lovely","en-word-miss","en-word-more-likely-to","en-word-noise","en-word-off-the-coast-of","en-word-opportunities","en-word-peace-and-calm","en-word-peaceful","en-word-picnics","en-word-public-libraries","en-word-recreation","en-word-rural","en-word-san-francisco","en-word-singapore","en-word-stable","en-word-stressful","en-word-thanks-to","en-word-traffic","en-word-villages"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_DIR = '../audio/en-words/';
+const _enCache = {};
+function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function _browserSpeak(word) {
+  const utter = new SpeechSynthesisUtterance(word);
+  const voices = speechSynthesis.getVoices();
+  utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
+  utter.rate = 0.8;
+  speechSynthesis.speak(utter);
+}
 function speakWord(word) {
   if (enPlayer) { enPlayer.pause(); enPlayer = null; }
-  const slug = 'en-word-' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const src = 'audio/U1RC2/' + slug + '.mp3';
-  enPlayer = new Audio(src);
-  enPlayer.onerror = function() {
-    const utter = new SpeechSynthesisUtterance(word);
-    const voices = speechSynthesis.getVoices();
-    utter.voice = voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || voices[0];
-    utter.rate = 0.8;
-    speechSynthesis.speak(utter);
-  };
-  enPlayer.play();
+  const slug = _enSlug(word);
+  if (!EN_AUDIO.has(slug)) { _browserSpeak(word); return; }      // 没有文件：直接用浏览器语音，不发 404 请求
+  const a = _enCache[slug] || (_enCache[slug] = new Audio(EN_DIR + slug + '.mp3'));
+  a.onerror = () => _browserSpeak(word);
+  try { a.currentTime = 0; } catch (e) {}
+  enPlayer = a;
+  a.play();
 }
+// 页面加载完、空闲时把本页的发音预取好，之后点词立刻出声
+window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
+  if (!_enCache[s]) { const a = new Audio(EN_DIR + s + '.mp3'); a.preload = 'auto'; _enCache[s] = a; }
+}), 1200));
 
 function highlightWord(phrase) {
   const tips = document.querySelectorAll('.tip');

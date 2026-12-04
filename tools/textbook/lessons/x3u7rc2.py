@@ -5,6 +5,8 @@
 META = dict(desc='夜班工人的自述：天文摄影师、铁路工人、保安、呼叫中心职员，为什么在夜里工作，又打算怎么办')
 
 T = {
+ 'amazing': ("amazing", "惊人的，太棒了｜amaze 是「使惊讶」，amazing = 让人忍不住说「哇」的。The stars are amazing = 星星美得让人惊叹｜同一家：amaze → amazing（令人惊叹的）→ amazed（感到惊讶的）。作文夸风景、夸表演都好用，比 good 更有力"),
+ 'laptop': ("laptop", "笔记本电脑｜lap 是你坐着时的大腿面，top 是上面，laptop = 放在大腿上就能用的电脑。bring my laptop = 带上我的笔记本电脑｜computer 是电脑，laptop 是手提的那种；on my lap 在我腿上"),
  'standard': ("standard", "标准的，通常的｜这里 standard working day = 大多数人通用的那种工作日，朝九晚五。standard 你可以想成「大家都按这个来的」｜高考也常考名词：living standard 生活水平，standard of living 同义"),
  'bedtime': ("bedtime", "睡觉时间｜bed 是床，time 是时间，合起来就是该上床睡的时间。前面说朝九晚五是大家的工作时间，However 一转：对另一些人，这个时间是 bedtime，说明他们白天睡觉、夜里干活｜类似拼法：lunchtime 午饭时间，bedroom 卧室"),
  'nightworkers': ("night workers", "夜班工人，上夜班的人｜night 夜晚 + workers 工作的人。后面那串用破折号带出的，就是具体有哪些人｜night shift 夜班，day shift 白班"),
@@ -35,7 +37,7 @@ T = {
  'awake': ("awake", "醒着的，没睡的｜a- 像是「处于某种状态」，awake = 处在醒着的状态。They are the only people awake = 他们是唯一醒着的人。因为 Robert 夜里工作，国外白天，那边的人才是醒着的｜awake 反义 asleep（睡着的）。注意 awake 不放在名词前"),
  'involves': ("involves", "包括，涉及｜My work involves repairing... = 我的工作就是要修……，修铁轨是工作内容的一部分。involve 后面接 doing｜be involved in 参与，涉及。高考常考：involve doing sth"),
  'repairing': ("repairing", "修理｜repair 是修理、维修。repair a car 修车，repair the road 修路。后面 railway tracks 说明修的是铁路｜高考里 repair 常和 fix 一起出现，意思差不多"),
- 'tracks': ("railway tracks", "铁轨｜railway 是铁路（rail 是轨，way 是路），track 是「轨道、小路」。railway tracks = 铁路上的那两条铁轨｜英国说 railway，美国多说 railroad。因为白天火车要跑，所以只能夜里停车来修"),
+ 'tracks': ("railway tracks", "铁轨｜railway 是铁路（rail 是轨，way 是路），track 是「轨道、小路」。railway tracks = 铁路上的那两条铁轨｜英国说 railway，美国多说 railroad（铁路）。因为白天火车要跑，所以只能夜里停车来修"),
  'teamspirit': ("team spirit", "团队精神｜team 是队，spirit 是精神，大家一起干、互相帮忙的劲头。Our team spirit is great = 我们团队气氛特别好｜作文里写团队合作可以用：team spirit，teamwork 团队合作"),
  'paidextra': ("get paid extra", "拿到额外的工资｜get paid = 拿到工资，extra = 额外的，多出来的。夜班有补贴，所以 We get paid extra = 我们能多拿钱｜extra 你可能见过：extra time 额外时间，extra homework 额外作业｜pay 的变形：pay → paid（过去式，被付钱）"),
  'tiring': ("tiring", "累人的｜tire 是「使疲劳」，tired 是「人感到累」，tiring 是「事情令人累」。It is tiring = 这份工作太累人｜同一家：tire → tired（人累了）→ tiring（事情累人）。和 excited / exciting 同一规律，高考常考"),
@@ -139,10 +141,10 @@ PARAS = [
  dict(id='robert', head="Robert Moore", zh="“我在夜里工作，是因为我对星星着迷，从小就是这样。我看着望远镜的时候最快乐。星星太美了，给它们拍照也很棒。说实话，我绝不会换工作——我要一辈子做天文摄影师。当然，我的社交生活很糟，不过我想我已经找到了解决办法。我打算把笔记本电脑带到工作的地方，上网加入一个聊天室。我希望能和国外的人交朋友。他们是我工作时唯一醒着的人！”",
   sents=[("“I work at night because I'm {fascinated:fascinated} by the stars, and I have been since I was a little boy.", 'fascinated'),
          ("I'm happiest when I'm looking down my {telescope:telescope}.", None),
-         ("The stars are amazing, and it's great taking pictures of them.", None),
+         ("The stars are {amazing:amazing}, and it's great taking pictures of them.", None),
          ("{honestly:Honestly}, I'm never going to change my job — I'm going to be an {astro:astro-photographer} {forlife:for life}.", None),
          ("Of course, my {sociallife:social life} is {poor:poor}, but I think I've found a {solution:solution} to this problem.", None),
-         ("I'm going to bring my laptop to work and join a {chatroom:chat room} online.", None),
+         ("I'm going to bring my {laptop:laptop} to work and join a {chatroom:chat room} online.", None),
          ("I'm hoping to make friends with people {abroad:abroad}.", None),
          ("They're the only people {awake:awake} when I'm working!”", None)]),
 

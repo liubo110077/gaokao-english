@@ -55,9 +55,11 @@ T = {
  'practices': ("practices", "做法，习惯做法｜practice 作名词是「实践、做法」。the practices of long ago = 很久以前人们的做法和习惯｜别只记「练习」：高考常见另一个义项就是「习惯做法、惯例」。practice 也有「练习」：practice makes perfect"),
  'accessible': ("accessible", "容易接触到的，人人可以看到的｜access 是「接近、进入的方式」，accessible = 能够到达、能够看到的。make the art accessible to the world = 让全世界的人都能看到这些艺术品｜名词 access。高考阅读常见：accessible to everyone 对所有人开放"),
  'protecting': ("protecting", "保护｜protect 是「保护」，protecting the original artworks = 保护原来的艺术品。数字版给人看，原件就不会被碰坏、被磨损｜同一家：protect → protected → protecting → protection（保护）"),
+ 'explore': ('explore', '探索，去探究｜想去没去过的地方、没弄懂的事里看一看、找一找。explore the practices of long ago = 去了解很久以前人们的做法｜同一家：explore 探索 → explorer 探险家 → exploration 探索｜explore new places 去新地方转转，explore ideas 探讨想法'),
 }
 
 PROPER = {'Pavilion', 'Expo', 'Shanghai', 'Zhang Zeduan', 'Along the River During the Qingming Festival', 'Northern Song', 'Dunhuang Caves', 'Gobi desert'}
+
 
 A = {
  'walking': dict(
@@ -121,18 +123,18 @@ PARAS = [
          ("It was a {digitisation:digitisation} of the famous painting {Qingming:Along the River During the Qingming Festival} by Chinese artist {Zhang:Zhang Zeduan}.", None)]),
 
  dict(id='qm-2', head=None, zh="这幅原画展现了北宋时期的生活，包含了许多中国古代习俗、生活方式和技术的细节。",
-  sents=[("The {original:original} painting shows life during the {NorthernSong:Northern Song} {period:period} and it includes many details of ancient Chinese {customs:customs}, {lifestyles:lifestyles} and technology.", None)]),
+  sents=[("The {original:original} painting shows life during the {NorthernSong:Northern Song} {period:period} and it includes many {detail:details} of ancient Chinese {customs:customs}, {lifestyles:lifestyles} and technology.", None)]),
 
  dict(id='qm-3', head=None, zh="在数字画里，这些细节有很多被做成了动画。农夫在田里干活；水手在船上走来走去，人们在餐馆里吃饭、做买卖。背景的一部分也动了起来。你能看到风吹过树林、吹过水面。这些动画把现代技术和古代艺术完美地结合在了一起。",
-  sents=[("In the {digital:digital} painting, a lot of these details are {animated:animated}.", None),
+  sents=[("In the {digital:digital} painting, a lot of these {detail:details} are {animated:animated}.", None),
          ("Farmers work in their fields; {sailors:sailors} move around on their boats and people eat and {conduct:conduct} business in restaurants.", None),
          ("Parts of the {background:background} are also {animated:animated}.", None),
          ("You can see the wind blowing through the trees and across the water.", None),
-         ("These animations {perfectly:perfectly} {combining:combine} modern technology and {ancient:ancient} art.", None)]),
+         ("These {animated:animations} {perfectly:perfectly} {combining:combine} modern technology and {ancient:ancient} art.", None)]),
 
  dict(id='qm-4', head=None, zh="数字技术让今天的艺术家能用古代艺术家想都想不到的方式表达自己的想法。动画和 3D 投影这样的技术，让艺术品活了起来。",
   sents=[("{digital:Digital} technology {allows:allows} today's artists to {express:express} their ideas in ways that {ancient:ancient} artists would not believe possible.", 'ways'),
-         ("{techniques:Techniques} such as animation and 3D {projection:projection} make art {comealive:come alive}.", None)]),
+         ("{techniques:Techniques} such as {animated:animation} and 3D {projection:projection} make art {comealive:come alive}.", None)]),
 
  dict(id='dh-1', head='Dunhuang Cave Paintings', zh="敦煌石窟位于中国西北偏远地区的戈壁沙漠中，是受保护的古代珍宝，里面满是极其珍贵的绘画和雕塑。这些佛教艺术品是在大约一千年的时间里陆续创作出来的。",
   sents=[("{Dunhuang:Dunhuang Caves}, which are {protected:protected} {ancient:ancient} {treasures:treasures} in the {Gobi:Gobi desert} in a {remote:remote} part of Northwest China, are filled with {invaluable:invaluable} paintings and {sculptures:sculptures}.", 'caves'),
@@ -144,8 +146,8 @@ PARAS = [
          ("There is also a {function:function} that lets {viewers:viewers} {zoomin:zoom in} and see the paintings and {sculptures:sculptures} in {detail:greater detail}.", None)]),
 
  dict(id='dh-3', head=None, zh="把古代艺术数字化，让我们能探索很久以前人们的做法。它也让全世界的人都能看到这些艺术品，同时又把原作保护下来，留给未来。",
-  sents=[("{digitising:Digitising} {ancient:ancient} art {allows:allows} us to explore the {practices:practices} of long ago.", None),
-         ("It also makes the art {accessible:accessible} to the world while {protecting:protecting} the {original:original} artworks for the future.", 'access')]),
+  sents=[("{digitising:Digitising} {ancient:ancient} art {allows:allows} us to {explore:explore} the {practices:practices} of long ago.", None),
+         ("It also makes the art {accessible:accessible} to the world while {protecting:protecting} the {original:original} {artwork:artworks} for the future.", 'access')]),
 ]
 
 TIP_TITLE = '阅读技巧：介绍性文章，怎么抓住「好处」'

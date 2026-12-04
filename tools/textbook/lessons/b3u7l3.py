@@ -68,6 +68,13 @@ T = {
  'composed': ("composed", "创作（音乐）｜compose 是「作曲」。the very man who composed it = 恰恰是写出这首曲子的那个人｜同一家：compose → composer（作曲家）→ composition（作曲）。the very 在这里加强语气：「就是他本人」"),
  'veryman': ("the very man", "恰恰是那个人｜very 放在名词前，加强语气，意思是「就是那个」。the very man who composed it = 偏偏就是写这首曲子的那个人｜the very thing I need 正是我需要的东西。很有戏剧感的说法"),
  'germanc': ("German", "德国的，德国人｜Germany 是德国，German = 德国的、德国人。和 American 美国的是一个套路｜贝多芬出生在德国，后来在奥地利维也纳生活和工作"),
+ 'piano': ("piano", "钢琴｜一种有黑白键的大乐器，按下去就发出声音。piano skills = 弹钢琴的本事，five piano pieces = 五首钢琴曲｜同一家：piano → pianist（钢琴家，弹钢琴的人）。贝多芬年轻时就是靠弹钢琴出名的"),
+ 'amazing': ("amazing", "令人惊叹的，神奇的｜amaze 是「使人大吃一惊」，amazing = 让人忍不住「哇」一声的。some amazing pieces = 一些神奇的曲子｜同一家：amaze → amazing（让人惊讶的）→ amazed（感到惊讶的）。作文里夸演出、夸作品，用 amazing 很顺手"),
+ 'death': ("death", "死亡，去世｜die 是「死」，death 是它的名词。until his death in 1827 = 一直到 1827 年他去世｜同一家：die → dead（死了的）→ death（死亡）。作文里写名人生平常用：after his death 他去世以后"),
+ 'performance': ("performance", "演出，表演｜perform 是「表演」，performance = 演出这件事。Before the performance = 演出开始前｜同一家：perform → performance → performer（表演的人）。作文里写音乐会、晚会、比赛常用：a wonderful performance"),
+ 'stage': ("stage", "舞台｜演员站着表演的那个高台。walked out onto the stage = 走上舞台｜前面的 backstage 就是 back + stage。on stage 在台上，go on stage 上台，写演出、演讲时常用"),
+ 'waving': ("waving", "挥动，挥舞｜wave 是「挥手」，wave goodbye 挥手告别。waving his arms = 挥着双臂；waving their hats = 挥着帽子｜wave 还有「海浪」的意思：sea waves。同一家：wave → waving"),
+ 'clapping': ("clapping", "鼓掌｜clap 是「拍手」，clapping = 一直在拍手。clapping, cheering and waving their hats = 鼓掌、欢呼、挥帽子｜clap one’s hands 拍手。和前面的 applaud 意思一样，clap 更口语"),
 }
 
 PROPER = {'Ludwig van Beethoven', 'Vienna', 'Austria', 'Michael Umlauf', 'Caroline Unger'}
@@ -138,10 +145,10 @@ PARAS = [
  dict(id='bio', head="① 贝多芬是谁", zh="路德维希·凡·贝多芬是德国作曲家。他被认为是音乐史上最伟大的作曲家之一。二十多岁时，他就因钢琴演奏技艺而闻名，但后来他开始失去听力。贝多芬曾想过放弃，但最终他继续创作音乐。受他与耳聋抗争的启发，这位作曲家创作出了一些惊人的作品，包括九部交响曲、五首钢琴曲和一部歌剧！他一直创作到1827年去世，写下了130多部音乐作品，其中包括他的《D小调第九交响曲》。",
   sents=[("Ludwig van Beethoven was a {germanc:German} {composer:composer}.", None),
          ("He {regarded:is regarded as} one of the greatest {composer:composers} in the history of music.", None),
-         ("{twenties:In his twenties}, he had been very famous for his piano skills, but then he began to lose his {hearing:hearing}.", None),
+         ("{twenties:In his twenties}, he had been very famous for his {piano:piano} skills, but then he began to lose his {hearing:hearing}.", None),
          ("Beethoven thought about {giveup:giving up}, but {intheend:in the end} he continued to write music.", None),
-         ("{inspired:Inspired by} his {struggles:struggles} with {deafness:deafness}, the {composer:composer} {produced:produced} some amazing {pieces:pieces}, {including:including} nine symphonies, five piano {pieces:pieces}, and an {opera:opera}!", 'inspired'),
-         ("He {proceeded:proceeded with} {composition:the composition} until his death in 1827, writing more than 130 musical {works:works}, {including:including} his Symphony No. 9 in D minor.", None)]),
+         ("{inspired:Inspired by} his {struggles:struggles} with {deafness:deafness}, the {composer:composer} {produced:produced} some {amazing:amazing} {pieces:pieces}, {including:including} nine {symphony:symphonies}, five {piano:piano} {pieces:pieces}, and an {opera:opera}!", 'inspired'),
+         ("He {proceeded:proceeded with} {composition:the composition} until his {death:death} in 1827, writing more than 130 musical {works:works}, {including:including} his Symphony No. 9 in {dminor:D minor}.", None)]),
 
  dict(id='done', head="② 1824年2月的一天", zh="1824年2月的一天，在维也纳他的小房子里，路德维希·凡·贝多芬靠在椅背上，笑了。这位著名的德国作曲家的第九交响曲终于完成了。写这部作品花了好几年，如今最后的音符也已经写进了乐谱。54岁的他并不知道，这将是他的最后一部交响曲。当他骄傲地在乐谱页面底部签下自己的名字时，贝多芬试着想象，人们第一次听到它时会有什么反应。",
   sents=[("One day in February 1824, at his little house in {vienna:Vienna}, {austria:Austria}, Ludwig van Beethoven {sat:sat back} in his chair and smiled.", None),
@@ -151,18 +158,18 @@ PARAS = [
          ("As he {proudly:proudly} {signed:signed} his name at the bottom of the page, Beethoven tried to {imagine:imagine} how people would {respond:respond} when they heard it for the first time.", 'imagine')]),
 
  dict(id='before', head="③ 演出之前", zh="演出前，维也纳一家很有名的剧院的后台气氛十分紧张。贝多芬担心这场演出会是一场灾难。毕竟，一个听不见自己乐队演奏的指挥有什么用呢——即使他是音乐天才？",
-  sents=[("Before the performance, the {backstage:backstage} {atmosphere:atmosphere} at a very famous {theatre:theatre} in Vienna was {tense:tense}.", None),
-         ("Beethoven was afraid that the performance would be a {disaster:disaster}.", None),
+  sents=[("Before the {performance:performance}, the {backstage:backstage} {atmosphere:atmosphere} at a very famous {theatre:theatre} in Vienna was {tense:tense}.", None),
+         ("Beethoven was afraid that the {performance:performance} would be a {disaster:disaster}.", None),
          ("{afterall:After all}, what use is a {conductor:conductor} who could not hear his {orchestra:orchestra} — even if he is a musical {genius:genius}?", 'afterall')]),
 
  dict(id='stage', head="④ 登台指挥", zh="当这位著名的作曲家12年来第一次走上舞台时，观众毫不犹豫地热烈鼓掌。剧院的音乐总监迈克尔·乌姆劳夫上前和他一起，两个人共同掌管起乐队。一个多小时里，贝多芬在乐队前又蹦又跳，双臂在空中狂乱挥舞，疯狂地翻着乐谱。整个过程中，乌姆劳夫静静地站在他身边，熟练地引导着乐队演奏这首世界上从未有过的最奇妙的音乐。",
-  sents=[("The {audience:audience} {hesitate:did not hesitate to} {applaud:applaud} loudly as the famous {composer:composer} walked out onto the stage for the first time in 12 years.", None),
+  sents=[("The {audience:audience} {hesitate:did not hesitate to} {applaud:applaud} loudly as the famous {composer:composer} walked out onto the {stage:stage} for the first time in 12 years.", None),
          ("The {theatre:theatre}'s {musicaldirector:musical director}, {umlauf:Michael Umlauf}, joined him and together the two men {takecharge:took charge of} the {orchestra:orchestra}.", None),
-         ("For more than an hour, Beethoven {jumpedabout:jumped about} in front of the {orchestra:orchestra}, waving his arms {wildly:wildly} in the air, and {madly:madly} turning the pages of his {score:score}.", None),
-         ("The whole time, Umlauf stood quietly by his side, {skilfully:skilfully} {guiding:guiding} the {orchestra:orchestra} through the most amazing piece of music the world had ever known.", None)]),
+         ("For more than an hour, Beethoven {jumpedabout:jumped about} in front of the {orchestra:orchestra}, {waving:waving} his arms {wildly:wildly} in the air, and {madly:madly} turning the pages of his {score:score}.", None),
+         ("The whole time, Umlauf stood quietly by his side, {skilfully:skilfully} {guiding:guiding} the {orchestra:orchestra} through the most {amazing:amazing} piece of music the world had ever known.", None)]),
 
  dict(id='end', head="⑤ 最后一个音符", zh="随着最后那个欢快的音符宣告交响曲结束，观众们一下子站了起来，鼓掌、欢呼、挥舞着帽子。但贝多芬还在继续指挥，头埋在乐谱里。直到歌手之一卡洛琳·翁格尔拉住他的胳膊，把他转过来面向观众，这位大师才意识到他的交响曲获得了成功。",
-  sents=[("As the final, {joyous:joyous} note {signalled:signalled} the end of the {symphony:symphony}, the {audience:audience} {jumpedfeet:jumped to their feet}, clapping, {cheering:cheering} and waving their hats.", None),
+  sents=[("As the final, {joyous:joyous} note {signalled:signalled} the end of the {symphony:symphony}, the {audience:audience} {jumpedfeet:jumped to their feet}, {clapping:clapping}, {cheering:cheering} and {waving:waving} their hats.", None),
          ("But Beethoven continued {conductor:conducting}, his head {buried:buried} in the {score:score}.", None),
          ("{notuntil:It was not until} {unger:Caroline Unger}, one of the singers, took his arm and turned him to face the {audience:audience} that the great man {realised:realised} his {symphony:symphony} was a {success:success}.", 'notuntil')]),
 

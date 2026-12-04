@@ -18,7 +18,7 @@ T = {
  'unfortunate': ("unfortunate", "不幸的，倒霉的｜fortune 是「好运」，fortunate = 幸运的，加 un-（= 不）就是 unfortunate = 不幸的。和 unlucky 同一类意思，都是 un- 加好运的词｜同一家：fortune → fortunate → unfortunate｜unfortunately 不幸地，写作文表示遗憾时好用"),
  'agent': ("agent", "代理人，工作人员｜这里指机场航空公司的工作人员，专门替乘客办手续、处理问题的人。travel agent 旅行社职员，ticket agent 售票员｜agent 还有「特工」的意思，007 就是 secret agent，这里不是"),
  'dealing': ("was dealing with", "正在处理｜deal with = 处理，应付。was dealing with all the passengers = 正忙着应付所有乘客｜deal with a problem 解决问题，高考作文常用：We should learn how to deal with stress."),
- 'standing': ("standing in line", "排着队｜stand in line = 站成一排 = 排队。美国常说 stand in line，英国常说 queue 或 stand in a queue｜in line 是「在队伍里」，cut in line 插队。who had been standing in line for some time = 已经排了好一阵子了"),
+ 'standing': ("standing in line", "排着队｜stand in line = 站成一排 = 排队。美国常说 stand in line，英国常说 stand in a queue（queue 是排队，认识就好）｜in line 是「在队伍里」，cut in line 插队。who had been standing in line for some time = 已经排了好一阵子了"),
  'pushed': ("pushed his way to the front", "挤到最前面｜push 是「推」，push one's way = 推开别人往前挤。pushed his way to the front = 一路推推搡搡挤到最前面｜这个说法写人群、排队场景很有画面感。类似：make one's way to 艰难地走到"),
  'firstclass': ("first-class", "头等舱的，一流的｜class 在这里是「等级、舱位」，first-class = 第一等级 = 头等舱。economy class 经济舱，business class 商务舱｜first-class 也可以泛指「一流的」：a first-class hotel 一流酒店"),
  'seat': ("seat", "座位｜take a seat 请坐，have a seat 坐下。a first-class seat = 一个头等舱座位｜动词也能用：Please be seated. 请就座"),
@@ -98,16 +98,16 @@ PARAS = [
 
  dict(id='p3', head=None,
   zh="年轻的工作人员礼貌地回答：“很抱歉，先生，但我不能不管这些人。他们先来的。如果您能等一等，轮到您的时候，我会看看能怎么帮您。”",
-  sents=[("The young agent {replied:replied} {politely:politely}, “I'm sorry, sir, but I can't {ignore:ignore} these people. They were here first. If you could {wait:wait your turn}, I'll {seewhat:see what I can do}.”", None)]),
+  sents=[("The young {agent:agent} {replied:replied} {politely:politely}, “I'm sorry, sir, but I can't {ignore:ignore} these people. They were here first. If you could {wait:wait your turn}, I'll {seewhat:see what I can do}.”", None)]),
 
  dict(id='p4', head=None,
   zh="这让那个男人很不高兴。他冲着年轻的工作人员大喊，好让排在他身后的乘客都能听见：“你知道我是谁吗？！”",
   sents=[("This did not {please:please the man}.", None),
-         ("He {screamed:screamed} at the young agent {sothat:so that} the {passengers:passengers} waiting in line behind him could hear, “DO YOU KNOW WHO I AM?”", 'sothat')]),
+         ("He {screamed:screamed} at the young {agent:agent} {sothat:so that} the {passengers:passengers} waiting in line behind him could hear, “DO YOU KNOW WHO I AM?”", 'sothat')]),
 
  dict(id='p5', head=None,
   zh="工作人员笑了笑，站起身，大声说：“请大家注意！我们这里有一位乘客，他不知道自己是谁。如果有人能帮他找回自己的身份，请到登机口来。”",
-  sents=[("The agent smiled, stood up and spoke loudly, “{attention:Attention, please!} We have a {passengers:passenger} here WHO DOES NOT KNOW WHO HE IS. If anyone can help him find his {identity:identity}, please come to the {gate:gate}.”", 'final')]),
+  sents=[("The {agent:agent} smiled, stood up and spoke loudly, “{attention:Attention, please!} We have a {passengers:passenger} here WHO DOES NOT KNOW WHO HE IS. If anyone can help him find his {identity:identity}, please come to the {gate:gate}.”", 'final')]),
 ]
 
 TIP_TITLE = '阅读技巧：搞笑小故事怎么读、怎么写'

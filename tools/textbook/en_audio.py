@@ -1,0 +1,173 @@
+# -*- coding: utf-8 -*-
+"""课本 tooltip 的英文发音：优先用本地 Longman（欧路词典）的真人录音，词典里没有的再用火山引擎 TTS 补。
+
+两步（用不同的 Python，因为词典库只装在临时虚拟环境里）：
+  1) 词典取音（需要 mdict-utils）：
+       python3 -m venv /tmp/mdv/env && /tmp/mdv/env/bin/pip install mdict-utils
+       /tmp/mdv/env/bin/python tools/textbook/en_audio.py dict [--dry]
+  2) TTS 补缺（系统 python，需要 volc_config.py 和 ffmpeg）：
+       python3 tools/textbook/en_audio.py tts [--limit N]
+
+输出：课本/audio/en-words/en-word-<slug>.mp3（所有课文共用，一个词一个文件）
+      tools/textbook/en_audio_report.json   每个 slug 的来源（longman-bre / longman-ame / tts / missing）
+
+找音频有多快？
+  - 浏览器里：页面把「本页有哪些发音」做成一个集合 EN_AUDIO，点词 = 一次集合查找 + 直接播放 URL，没有搜索、没有 404。
+  - 构建时：词头→发音的索引是哈希表（20 万词条，扫一遍 MDX 约 3 秒，之后缓存），
+    录音从 .mdd 里按块表二分定位，每个词约 0.4 毫秒。
+"""
+import os, re, sys, json, bisect, zlib, importlib.util, asyncio
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+OUT = os.path.join(ROOT, '课本', 'audio', 'en-words')
+REPORT = os.path.join(HERE, 'en_audio_report.json')
+DICT_DIR = os.environ.get('EUDIC_DICT_DIR', '/Volumes/新加卷/欧路拓展词典【小蓝LoMoyi】')
+MDX = DICT_DIR + '/Longman/LDOCE5++ V 1-35.mdx'
+MDD = DICT_DIR + '/Longman/LDOCE5++ V 1-35.mdd'
+CACHE = os.path.expanduser('~/.cache/gaokao-english/longman_sounds.json')
+
+
+def slug(phrase):                      # 必须和页面里 speakWord 的算法一致
+    return re.sub(r'[^a-z0-9]+', '-', phrase.lower()).strip('-')
+
+
+def collect_phrases():
+    """全部课文 tooltip 的 phrase（按 slug 去重）。"""
+    sys.path.insert(0, HERE)
+    import manifest as M
+    out = {}
+    for L in M.LESSONS:
+        p = os.path.join(HERE, 'lessons', L['key'] + '.py')
+        if not os.path.exists(p): continue
+        try:
+            sp = importlib.util.spec_from_file_location('l_' + L['key'], p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        except Exception as e:
+            print('!! 跳过读不了的课文 %s：%s' % (L['key'], str(e)[:60])); continue
+        for ph, ex in m.T.values():
+            out.setdefault(slug(ph), ph)
+    return out
+
+
+# ───────────── 词典：词头 → 发音路径（哈希表，扫一遍 MDX 后缓存） ─────────────
+def sound_index():
+    if os.path.exists(CACHE) and os.path.getmtime(CACHE) > os.path.getmtime(MDX):
+        return json.load(open(CACHE, encoding='utf-8'))
+    from mdict_utils.reader import MDX as MDXReader
+    bre = re.compile(r'sound://(media/english/breProns/[^"\'<> ]+\.mp3)')
+    ame = re.compile(r'sound://(media/english/ameProns/[^"\'<> ]+\.mp3)')
+    idx = {}
+    for k, v in MDXReader(MDX).items():
+        key = (k.decode() if isinstance(k, bytes) else k).lower().strip()
+        val = v.decode('utf-8', 'ignore') if isinstance(v, bytes) else v
+        if val.strip().startswith('@@@LINK='):          # 跳转词条（wolves→wolf、dining→dine）：读音不同，不借用
+            idx.setdefault(key, {'link': val.strip()[8:].strip().lower()}); continue
+        b, a = bre.search(val), ame.search(val)
+        e = {'bre': b.group(1) if b else None, 'ame': a.group(1) if a else None}
+        if key not in idx or ((e['bre'] or e['ame']) and not (idx[key].get('bre') or idx[key].get('ame'))): idx[key] = e
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+    json.dump(idx, open(CACHE, 'w', encoding='utf-8'), ensure_ascii=False)
+    return idx
+
+
+class FastMDD:
+    """.mdd 的随机读取：key 列表一次读入（哈希表），记录块表一次读入（二分定位），每次只解压一个块。"""
+    def __init__(self, path):
+        from mdict_utils.reader import MDD as MDDReader
+        md = MDDReader(path); self.f = open(path, 'rb')
+        kl = md._key_list
+        self.index = {key: (off, (kl[i + 1][0] - off) if i + 1 < len(kl) else -1) for i, (off, key) in enumerate(kl)}
+        self.f.seek(md._record_block_offset)
+        nb = md._read_number(self.f); md._read_number(self.f); isz = md._read_number(self.f); md._read_number(self.f)
+        coff = self.f.tell() + isz; self.blocks = []; dec = 0
+        for _ in range(nb):
+            cs = md._read_number(self.f); ds = md._read_number(self.f)
+            self.blocks.append((dec, ds, coff, cs)); dec += ds; coff += cs
+        self.starts = [b[0] for b in self.blocks]
+
+    def has(self, rel):
+        return ('\\' + rel.replace('/', '\\')).encode() in self.index
+
+    def get(self, rel):                 # rel 例：media/english/breProns/xxx.mp3
+        key = ('\\' + rel.replace('/', '\\')).encode()
+        if key not in self.index: return None
+        off, length = self.index[key]; out = b''; bi = bisect.bisect_right(self.starts, off) - 1
+        while True:
+            d, ds, co, cs = self.blocks[bi]; self.f.seek(co); raw = self.f.read(cs)
+            assert raw[:4] == b'\x02\x00\x00\x00', 'unexpected block type'
+            blk = zlib.decompress(raw[8:]); a = off - d if not out else 0
+            out += blk[a:a + (length - len(out))] if length > 0 else blk[a:]
+            if length < 0 or len(out) >= length: return out
+            bi += 1
+
+
+def candidates(phrase):
+    p = phrase.lower().strip()
+    seen = []
+    for c in (p, p.replace('-', ' '), p.replace(' ', '-'), re.sub(r"[^a-z0-9' \-]", '', p)):
+        if c and c not in seen: seen.append(c)
+    return seen
+
+
+def dict_phase(dry=False):
+    phrases = collect_phrases(); idx = sound_index(); mdd = FastMDD(MDD)
+    plan, missing = {}, {}
+    for sl, ph in phrases.items():
+        hit = None
+        for c in candidates(ph):
+            e = idx.get(c)
+            if e and not e.get('link') and (e.get('bre') or e.get('ame')):
+                hit = ('longman-bre', e['bre']) if e.get('bre') else ('longman-ame', e['ame']); break
+        if not hit and ' ' not in ph.strip():           # 词头没命中：有些词形（worried、boring…）在资源包里有独立录音，按文件名找
+            w = re.sub(r'[^a-z]', '', ph.lower())
+            for src, rel in (('longman-bre', 'media/english/breProns/%s.mp3' % w), ('longman-ame', 'media/english/ameProns/%s.mp3' % w)):
+                if w and mdd.has(rel): hit = (src, rel); break
+        if hit: plan[sl] = (ph,) + hit
+        else: missing[sl] = ph
+    print('不同的 tooltip 词/短语：%d；词典有英音/美音：%d（%.0f%%）；需要 TTS：%d' % (len(phrases), len(plan), 100 * len(plan) / max(1, len(phrases)), len(missing)))
+    report = {sl: dict(phrase=ph, source=src) for sl, (ph, src, _) in plan.items()}
+    report.update({sl: dict(phrase=ph, source='missing') for sl, ph in missing.items()})
+    if dry:
+        multi = sum(1 for ph in missing.values() if ' ' in ph.strip())
+        print('  没找到的里：多词短语 %d，单词 %d' % (multi, len(missing) - multi)); return
+    os.makedirs(OUT, exist_ok=True); wrote = 0
+    for sl, (ph, src, rel) in plan.items():
+        data = mdd.get(rel)
+        if not data: missing[sl] = ph; report[sl] = dict(phrase=ph, source='missing'); continue
+        open(os.path.join(OUT, 'en-word-%s.mp3' % sl), 'wb').write(data); wrote += 1
+    old = json.load(open(REPORT, encoding='utf-8')) if os.path.exists(REPORT) else {}
+    for sl, v in old.items():                                  # 已经用 TTS 生成过的不要丢
+        if v.get('source') == 'tts' and sl in report and report[sl]['source'] == 'missing' and os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl)): report[sl] = v
+    json.dump(report, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('已从词典取出 %d 个录音 → %s；TTS 待补 %d' % (wrote, OUT, sum(1 for v in report.values() if v['source'] == 'missing')))
+
+
+# ───────────── TTS 补缺（火山引擎，少年梓辛之外的英文发音人 EN_SPEAKER） ─────────────
+async def _tts(limit=None, conc=4):
+    sys.path.insert(0, ROOT)
+    import volc_tts_gen as V
+    from volc_config import EN_SPEAKER
+    V.AUDIO_DIR = OUT
+    report = json.load(open(REPORT, encoding='utf-8'))
+    todo = [(sl, v['phrase']) for sl, v in report.items() if v['source'] == 'missing' and not os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl))]
+    if limit: todo = todo[:limit]
+    print('TTS 待生成：', len(todo)); os.makedirs(OUT, exist_ok=True); sem = asyncio.Semaphore(conc); done = 0
+    async def one(sl, ph):
+        nonlocal done
+        async with sem:
+            await V.generate_one({'slug': 'en-word-' + sl, 'text': ph}, force=True, cache=None, speaker=EN_SPEAKER)
+            if os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl)) and os.path.getsize(os.path.join(OUT, 'en-word-%s.mp3' % sl)) > 0:
+                report[sl] = dict(phrase=ph, source='tts'); done += 1
+                if done % 50 == 0: json.dump(report, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    await asyncio.gather(*[one(sl, ph) for sl, ph in todo])
+    json.dump(report, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('TTS 完成 %d / %d；仍缺 %d' % (done, len(todo), sum(1 for v in report.values() if v['source'] == 'missing')))
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'dict': dict_phase(dry='--dry' in sys.argv)
+    elif cmd == 'tts':
+        lim = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else None
+        asyncio.run(_tts(lim))
+    else: print(__doc__)

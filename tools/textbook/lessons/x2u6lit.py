@@ -11,6 +11,17 @@ META = dict(
 )
 
 T = {
+ 'stylew': ("style", "风格｜style 是一个人做事、写东西的独特样子。his style is highly distinctive = 他的风格特别有个性，一读就知道是他写的｜fashion style 穿衣风格；writing style 写作风格；a style of life 生活方式。高考阅读、写作常见"),
+ 'sheet': ("sheet", "（一）张，一页｜a sheet of paper = 一张纸。sheet 是薄薄一片的东西，纸、床单都能用它数｜a sheet of paper 一张纸；a sheet of ice 一层冰。写作文时 a piece of paper 也一样，意思差不多"),
+ 'plain': ("plain", "素的，没有花样的｜plain white paper = 普通的白纸，没印字也没图案。plain 就是「简单、朴素」，不花哨｜plain clothes 便衣；plain language 平实的语言。还可以说「清楚明白的」：It is plain that... 很明显……"),
+ 'extremely': ("extremely", "极其，非常｜extreme 是「极端的」，加 -ly 就是「到了顶的」。extremely confidential = 机密到了极点｜extremely 比 very 语气更重：extremely important 极其重要。同一家：extreme → extremely。作文里想加强语气可以换着用"),
+ 'cashed': ("cashed", "兑现（支票）｜cash 是「现金」，cash a cheque = 把支票拿去换成现金。他拿着那张一百美元的支票走过去，换成了现钱｜cash 当名词是现金：pay in cash 付现金。高考读写里 cash 和 credit card 常对着说"),
+ 'beyond': ("beyond", "在……的那一边，超出｜站在这头往远处看，越过某个东西的那一边就是 beyond。the flats beyond = 再往那边的平地｜beyond 还能说「超出」：beyond my power 我力所不及，beyond doubt 毫无疑问。高考常考"),
+ 'upstairs': ("upstairs", "到楼上，在楼上｜stairs 是楼梯，up 是向上，upstairs = 顺着楼梯往上。carried my suitcase upstairs = 把箱子提到楼上｜反义 downstairs 到楼下。同一家：upstairs ↔ downstairs"),
+ 'downstairs': ("downstairs", "到楼下，在楼下｜stairs 是楼梯，down 是向下，downstairs = 顺着楼梯往下走。went downstairs to eat = 下楼去吃饭｜反义 upstairs 到楼上。同一家：upstairs ↔ downstairs"),
+ 'hardlooking': ("hard-looking", "看着硬邦邦的｜hard 是「硬的」，looking 是「看起来」，hard-looking room = 看着就不舒服、冷冰冰的屋子，和前面的 bleak 一个路子｜这种 词+looking 的拼法很好认：good-looking 好看的，nice-looking 漂亮的"),
+ 'overstrung': ("over-strung", "紧张过度的｜over 是「过头」，strung 是绷紧的弦（string 是线、琴弦）。over-strung = 弦绷得太紧，人神经紧张，一碰就要断｜和前面的 taut 意思差不多：声音又紧又绷。超纲词，认识就好"),
+ 'plate': ("plate", "盘子｜吃饭时用来装菜的圆盘子。a dinner plate = 吃正餐用的大盘子，作者用它来比血迹有多大｜a plate of rice 一盘米饭；plate 还能说「板」，但这里就是盘子"),
  # ───── 作者简介 ─────
  'educated': ("educated", "受教育的，在……上学的｜educate 是「教育」，educated in England = 在英国受的教育（上的学）。同一家：educate → education 教育 → educated｜be educated at / in ... 在……受教育，写人物简介时常用"),
  'oil': ("oil company", "石油公司｜oil 是「油」，这里指石油。company 你认识，oil company = 开采、卖石油的公司｜oil 还能指食用油（cooking oil）、颜料（oil painting 油画）"),
@@ -69,7 +80,7 @@ T = {
  'sprawled': ("sprawled", "杂乱地散开的，东倒西歪铺开的｜sprawl 是「手脚摊开地躺着」。the sprawled camps = 一个个东一块西一块摊在那里的营地｜形容建筑或城市到处乱铺开，超纲词，认识就好"),
  'camps': ("camps", "营地，度假小屋区｜camp 是「露营」，这里指山里湖边给人度假住的一小片屋子或帐篷。summer camp 夏令营｜go camping 去露营"),
  'flats': ("the flats", "平地，平坦的地方｜flat 是「平的」，the flats = 山里那几块平平的地。in the flats beyond = 再远一点那些平地上｜flat 还指「公寓」（英式），这里是形容词转成名词"),
- 'empty': ("as empty as a gutted fish", "饿得肚子里空空的｜gutted fish = 内脏被掏光的鱼，肚子里什么都没有。「像被掏空的鱼一样空」就是形容饿坏了｜这是作者爱用的比喻（simile）：as ... as ... 把人比成别的东西，很有画面感"),
+ 'empty': ("as empty as a gutted fish", "饿得肚子里空空的｜gutted fish = 内脏被掏光的鱼，肚子里什么都没有。「像被掏空的鱼一样空」就是形容饿坏了｜这是作者爱用的比喻：as ... as ... 把人比成别的东西，很有画面感"),
  'opposite': ("opposite", "在……对面｜opposite a dance hall = 在舞厅的对面。opposite 还能当形容词「相反的」：the opposite direction 相反的方向｜在地图题里说位置，高考常见"),
  'dancehall': ("dance hall", "舞厅｜dance 跳舞，hall 大厅，dance hall = 供人跳舞、玩乐的大厅。放在老式小镇里，就是晚上热闹的地方｜concert hall 音乐厅，town hall 市政厅"),
  'registered': ("registered", "办了入住登记｜和前面的 register 是一个词，加 -ed 表示过去：I registered = 我办好了入住｜同一家：register → registered"),
@@ -83,7 +94,7 @@ T = {
  'dry': ("dry", "干燥的｜from the dry mountain summer = 因为山里夏天干燥而变成这样。dry 的反义词是 wet｜dry 也是动词：dry your hands 把手擦干"),
  'gobbled': ("gobbled down", "狼吞虎咽地吃掉｜gobble 是「大口大口地吃」，down 是「吞下去」。饿坏的人吃东西就是这样｜和 eat quickly 差不多，但画面感强多了。写饿得不行的场景可以用"),
  'regular': ("regular dinner", "普通的（固定的）晚餐｜regular 在这里是「普通的、平常的」。what they called the regular dinner = 他们叫作「普通晚餐」的那一份，其实不怎么样｜作者说话带讽刺：regular 本是个好词，这里是在挖苦"),
- 'brandy': ("brandy", "白兰地｜一种用葡萄酿成的烈酒，又烈又香。drank a brandy = 喝了一杯白兰地｜drink 的东西：brandy、whisky、wine。超纲词，认识就好"),
+ 'brandy': ("brandy", "白兰地｜一种用葡萄酿成的烈酒，又烈又香。drank a brandy = 喝了一杯白兰地｜drink 的东西：brandy、whisky（威士忌）、wine 葡萄酒。超纲词，认识就好"),
  'siton': ("to sit on it", "压一压（让饭菜沉下去）｜sit on it 是一个口语说法：吃了不怎么样的饭，再喝一杯酒压一压，让肚子里安稳。这里 it 指刚吃下去的晚餐｜靠上下文猜：他在自嘲那顿饭很差"),
  'logcabin': ("log cabin", "原木小屋｜log 是一根原木，cabin 是小木屋。用一根根圆木头搭起来的房子，山里和湖边常见｜cabin 在后面 Mrs Lacey 的话里也会出现：她住在湖边的 cabin 里"),
  'booth': ("booth", "小隔间，电话亭｜一个只够一个人站进去的小空间，门一关，外面听不到。telephone booth 电话亭｜ticket booth 售票亭"),
@@ -216,35 +227,35 @@ PARAS = [
          ("His most famous {novels:novels} are {pn_bigsleep:The Big Sleep} (1939), {pn_farewell:Farewell My Lovely} (1940) and {pn_longgoodbye:The Long Goodbye} (1953).", None),
          ("He also wrote short stories which include {pn_ncm:No Crime in the Mountains}.", None),
          ("Chandler had great {powers:powers of observation} and he knew his subject well.", None),
-         ("Chandler’s work shows a total {mastery:mastery} of {plot:plot} and his style is highly {distinctive:distinctive}, full of {humour:humour} and {irony:irony}.", 'style')]),
+         ("Chandler’s work shows a total {mastery:mastery} of {plot:plot} and his {stylew:style} is highly {distinctive:distinctive}, full of {humour:humour} and {irony:irony}.", 'style')]),
 
  dict(id='s1', head='小说选段 · No Crime in the Mountains', zh="信是中午前不久到的，是特快专递，一个廉价小店里买的信封，寄信人地址是加利福尼亚皮马角的 F. S. 莱西。里面有一张一百美元的支票，开给“现金”，签的是弗雷德里克·S·莱西；还有一张白色的普通信纸，打字机打出来的，有好几处打错重打的痕迹。信上写着：",
   sents=[("The letter came just before {noon:noon}, {specialdelivery:special delivery}, a {dimestore:dime-store envelope} with the {returnaddress:return address} {pn_lacey:F. S. Lacey}, {pn_puma:Puma Point}, California.", None),
-         ("Inside was a {cheque:cheque} for a hundred dollars, {madeout:made out to cash} and {signed:signed} Frederick S. Lacey, and a sheet of plain white {bondpaper:bond paper} {typed:typed} with a number of {strikeovers:strikeovers}.", 'cheque'),
+         ("Inside was a {cheque:cheque} for a hundred dollars, {madeout:made out to cash} and {signed:signed} Frederick S. Lacey, and a {sheet:sheet} of {plain:plain} white {bondpaper:bond paper} {typed:typed} with a number of {strikeovers:strikeovers}.", 'cheque'),
          ("It said:", None)]),
 
  dict(id='letter', head=None, zh="约翰·埃文斯先生，亲爱的先生：我是从伦·埃斯特沃尔德那里得到您的名字的。我的事情很急，而且极为机密。随信附上一笔聘用订金。如果有可能，请在周四下午或晚上来皮马角，到印第安头旅馆登记入住，然后打 2306 给我。",
   sents=[("{pn_evans:Mr John Evans},", None),
          ("Dear Sir,", None),
          ("I have your name from {pn_esterwald:Len Esterwald}.", None),
-         ("My {business:business} is {urgent:urgent} and extremely {confidential:confidential}.", None),
+         ("My {business:business} is {urgent:urgent} and {extremely:extremely} {confidential:confidential}.", None),
          ("I {enclose:enclose} a {retainer:retainer}.", None),
          ("Please come to Puma Point, Thursday afternoon or evening, {ifatallpossible:if at all possible}, {register:register} at the {pn_hotel:Indian Head Hotel}, and call me at 2306.", None)]),
 
  dict(id='s2', head=None, zh="这一个星期都没有生意上门，但这封信让这一天变得不错。开出支票的那家银行，大约在六个街区之外。我走过去把它兑了现，吃了午饭，把车开出来，就上路了。",
   sents=[("There hadn’t been any {business:business} in a week, but this made it a nice day.", None),
          ("The bank on which the {cheque:cheque} was drawn was about six blocks away.", None),
-         ("I went over and cashed it, ate lunch, and got the car out and started off.", None)]),
+         ("I went over and {cashed:cashed} it, ate lunch, and got the car out and started off.", None)]),
 
  dict(id='s3', head=None, zh="山谷里很热，到圣贝纳迪诺更热，海拔五千英尺的地方还是热，那是沿着一条往高处爬的大路，往皮马湖方向又开了十五英里。五十英里弯弯曲曲的公路，我开了四十英里，天气才开始凉下来；可是直到我到了大坝，开始沿着湖的南岸走，经过一堆堆高高的花岗岩大圆石，和远处平地上东一块西一块的营地，才真正凉快起来。我到皮马角时已是傍晚，肚子饿得像一条被掏空的鱼。",
   sents=[("It was hot in the {valley:valley}, hotter still in {pn_sanb:San Bernadino}, and it was still hot at five thousand feet, fifteen miles up the {highgear:high-gear road} to {pn_pumalake:Puma Lake}.", None),
-         ("I had done forty of the fifty miles of {curving:curving twisting} {highway:highway} before it started to {cooloff:cool off}, but it didn’t really get cool until I reached the {dam:dam} and started along the south {shore:shore} of the lake past the {piledup:piled-up} {granite:granite boulders} and the {sprawled:sprawled} {camps:camps} in {flats:the flats} beyond.", 'cool'),
+         ("I had done forty of the fifty miles of {curving:curving twisting} {highway:highway} before it started to {cooloff:cool off}, but it didn’t really get cool until I reached the {dam:dam} and started along the south {shore:shore} of the lake past the {piledup:piled-up} {granite:granite boulders} and the {sprawled:sprawled} {camps:camps} in {flats:the flats} {beyond:beyond}.", 'cool'),
          ("It was early evening when I reached Puma Point and I was {empty:as empty as a gutted fish}.", None)]),
 
  dict(id='s4', head=None, zh="印第安头旅馆是街角的一栋棕色建筑，正对着一家舞厅。我办了入住，把手提箱拎上楼，扔进一间光秃秃、看上去硬邦邦的屋子里：地上一块椭圆形小地毯，墙角一张双人床，光秃秃的松木墙上除了一本五金店送的日历什么都没有，那日历被山里干燥的夏天晒得全卷了边。我洗了脸和手，下楼去吃饭……",
   sents=[("The Indian Head Hotel was a brown building on a corner, {opposite:opposite} a {dancehall:dance hall}.", None),
-         ("I {registered:registered}, carried my {suitcase:suitcase} upstairs and dropped it in a {bleak:bleak}, hard-looking room with an {oval:oval rug} on the floor, a double bed in the corner, and nothing on the {bare:bare} {pine:pine} wall but a {hardware:hardware-store calendar} all {curledup:curled up} from the {dry:dry} mountain summer.", None),
-         ("I washed my face and hands and went downstairs to eat ...", None)]),
+         ("I {registered:registered}, carried my {suitcase:suitcase} {upstairs:upstairs} and dropped it in a {bleak:bleak}, {hardlooking:hard-looking} room with an {oval:oval rug} on the floor, a double bed in the corner, and nothing on the {bare:bare} {pine:pine} wall but a {hardware:hardware-store calendar} all {curledup:curled up} from the {dry:dry} mountain summer.", None),
+         ("I washed my face and hands and went {downstairs:downstairs} to eat ...", None)]),
 
  dict(id='s5', head=None, zh="我狼吞虎咽地吃完了他们所谓的“普通晚餐”，喝了一杯白兰地压一压，然后走了出去……",
   sents=[("I {gobbled:gobbled down} what they called the {regular:regular dinner}, drank a {brandy:brandy} {siton:to sit on it}, and went out ...", None)]),
@@ -265,7 +276,7 @@ PARAS = [
  dict(id='d2', head=None, zh="我说：“你是莱西太太吗？”“是的，我是莱西太太。”我觉得她的声音听起来绷得紧紧的、神经紧张，不过有些人的声音一直都是这样。“是公事，”我说，“他什么时候回来？”“我不太清楚。今天晚上的某个时候吧，我想。你想……？”“你们的小屋在哪儿，莱西太太？”",
   sents=[("I said: “Are you {pn_lacey2:Mrs Lacey}?”", None),
          ("“Yes. I am Mrs Lacey.”", None),
-         ("I thought her voice sounded {taut:taut} and over-strung, but some voices are like that all the time.", None),
+         ("I thought her voice sounded {taut:taut} and {overstrung:over-strung}, but some voices are like that all the time.", None),
          ("“It’s a business {matter:matter},” I said.", None),
          ("“When will he be back?”", None),
          ("“I don’t know exactly. Sometime this evening, I {suppose:suppose}. What did you ...?”", None),
@@ -274,7 +285,7 @@ PARAS = [
  dict(id='d3', head=None, zh="“在……在鲍尔·赛吉角，村子往西大约两英里。你是从村子里打来的吗？你有没有……？”“一个小时后我再打给你，莱西太太，”我说完就挂了电话。我走出小隔间。房间的另一个角落，一个穿休闲裤的黑发女孩正坐在一张小桌子前，在一本账本之类的东西上写着什么。她抬起头，笑着说：“你喜欢这山吗？”",
   sents=[("“It’s ... it’s on {pn_ballsage:Ball Sage Point}, about two miles west of the village. Are you calling from the village? Did you ...?”", None),
          ("“I’ll call back in an hour, Mrs Lacey,” I said, and {hungup:hung up}.", None),
-         ("I stepped out of the booth.", None),
+         ("I stepped out of the {booth:booth}.", None),
          ("In the other corner of the room, a dark girl in {slacks:slacks} was writing in some kind of {accountbook:account book} at a little desk.", None),
          ("She looked up, smiled and said: “How do you like the mountains?”", None)]),
 
@@ -306,15 +317,15 @@ PARAS = [
          ("I couldn’t seem to {meet:meet them}.", None)]),
 
  dict(id='m2', head=None, zh="他那件绿色运动衫的左侧被血浸透了，血迹有一个饭盘那么大。血迹中间也许有一个烧焦的小洞，我拿不准，光线变得有点难辨……",
-  sents=[("The left side of the green sport shirt was {sodden:sodden} with blood in a {patch:patch} as big as a dinner plate.", None),
-         ("In the middle of the patch there might have been a {scorched:scorched} hole.", None),
+  sents=[("The left side of the green sport shirt was {sodden:sodden} with blood in a {patch:patch} as big as a dinner {plate:plate}.", None),
+         ("In the middle of the {patch:patch} there might have been a {scorched:scorched} hole.", None),
          ("I couldn’t be sure.", None),
          ("The light was getting a little {tricky:tricky} ...", None)]),
 
  dict(id='m3', head=None, zh="他的钱包里有十二美元和几张卡片，但让我感兴趣的是他那张驾驶证复印件上的名字。我划着一根火柴，想在渐渐暗下去的光线里确认自己没有看错。证上的名字是弗雷德里克·谢尔德·莱西。",
   sents=[("There was twelve dollars in his {wallet:wallet} and some cards, but what interested me was the name on his {photostat:photostat} driver’s {licence:licence}.", None),
          ("I {lit:lit} a match to make sure I read it right in the {fading:fading light}.", None),
-         ("The name on the licence was Frederick Shield Lacey.", None)]),
+         ("The name on the {licence:licence} was Frederick Shield Lacey.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：读侦探小说，边读边记「不对劲的地方」'

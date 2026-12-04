@@ -45,7 +45,7 @@ T = {
  'smartphone': ("smartphones", "智能手机｜smart 是「聪明的」，phone 是手机，smartphone = 聪明的手机 = 能上网、能装软件的智能手机｜你天天用的就是它。a smartphone user 智能手机用户"),
  'insteadof': ("instead of", "代替，而不是｜instead of + 名词 = 用这个，不用那个。tablets instead of pen and paper = 用平板，不用笔和纸｜Let us walk instead of taking a bus. 我们走路，别坐车。高考常考，作文好用"),
  'popular': ("popular", "流行的，受欢迎的｜popular 说的是很多人喜欢、很多人在用。as popular as it is now = 像现在这么受欢迎｜popular music 流行音乐。名词 popularity 受欢迎"),
- 'design': ("designed", "设计｜design 是「设计」，a completely new language designed by computers = 一种由电脑设计出来的全新语言（designed by... 是在介绍这是哪种语言）｜designer 设计师，graphic design。高考常考：be designed to do sth 被设计成……"),
+ 'design': ("designed", "设计｜design 是「设计」，a completely new language designed by computers = 一种由电脑设计出来的全新语言（designed by... 是在介绍这是哪种语言）｜designer 设计师，fashion design 服装设计。高考常考：be designed to do sth 被设计成……"),
  'replace': ("replace", "代替，取代｜re-（再）+ place（位置）= 换到那个位置上去 = 取代。Will A replace B? = A 会取代 B 吗？｜replace A with B 用 B 换掉 A。高考阅读常见：Robots may replace workers. 机器人可能取代工人"),
  'centre': ("centre", "中心｜centre 是英式拼写，美式拼写是 center。at the centre of = 在……的中心 = 最核心的地方。technology will be at the centre of... = 科技将是……最核心的东西｜shopping centre 购物中心。作文好用"),
  'forsure': ("for sure", "肯定，确定无疑｜sure 是「确定」，for sure = 确定的。one thing that is for sure = 有一件事是肯定的｜口语里 For sure! = 当然！没问题！。后面 that is for sure 是在说明是哪一件事：「肯定的那一件」"),
@@ -55,6 +55,7 @@ T = {
  'although': ("although", "虽然，尽管｜although 引出一个让步：although not perfect yet = 虽然还不完美｜高考重点：although 和 but 不能同时用在一句话里。写作好用，比 but 高级"),
  'software': ("software", "软件｜soft 是软，ware 是物品。电脑里看不见摸不着的程序就是 software，和 hardware（硬件，看得见的机器）是一对｜we already have software to do it = 我们已经有软件能做这件事了（do it 指翻译）"),
  'talkabout': ("Talk about AI", "说到 AI 嘛……（感叹，意思是：AI 真厉害）｜Talk about + 名词是一种口语感叹，意思是「真是个……啊！」。这里作者感叹：说到人工智能（AI = artificial intelligence），翻译软件已经这么强了｜在这里收尾，带点开玩笑的语气。AI 你天天听，就是人工智能"),
+ 'textbooks': ('textbooks', '课本，教科书｜text（课文）+ book（书），装课文的书 = textbook。textbooks may soon be a thing of the past = 课本可能很快就过时消失了｜单数 textbook，学生天天翻的就是它。a science textbook 科学课本'),
 }
 
 # 专有名词（只在首次出现处加 tooltip，不进词汇卡）
@@ -118,7 +119,7 @@ A = {
 # ───────── 正文 ─────────
 PARAS = [
  dict(id='intro', head=None, zh="课本可能很快就成了过去的事……",
-  sents=[("Textbooks might be {thingofpast:a thing of the past} very soon ...", None)]),
+  sents=[("{textbooks:Textbooks} might be {thingofpast:a thing of the past} very soon ...", None)]),
 
  dict(id='past', head='In the past ...', zh="五百年前，一个星期一的早上六点，课会在当地的文法学校开始。课的主要目的是学习拉丁语语法——它是当时的国际语言（至少在欧洲是这样），也是所有大学课程所用的语言。学生全是男孩；如果女孩真的受到一点教育，也是在家里学。男孩们会拿出他们的石板，学习语法规则、翻译句子。在 19 世纪中叶欧洲出现价格便宜的纸之前，大多数学生用石板。石板是薄薄的、又硬又平的石头片，用来当作写字的工具。男孩们随时都得说拉丁语。要是他们没做到，惩罚就是挨多达 50 下藤条！",
   sents=[("Five hundred years ago, at 6 am, on a Monday morning, lessons {would:would} begin at the {local:local} {grammarschool:grammar school}.", None),
@@ -137,7 +138,7 @@ PARAS = [
 
  dict(id='future', head='In the future ...', zh="谁知道 2050 年的课堂上会用什么语言。很多人认为，课本可能很快会成为过去的事，大多数学生将用平板电脑或智能手机，而不是笔和纸。有些人认为，英语可能不会像现在这样流行。汉语，甚至一种由电脑设计的全新国际语言，会取代英语吗？有一件事是肯定的：科技将处在明天语言教育的中心。一个有趣的想法是，可能不再需要翻译了，因为虽然还不完美，我们已经有软件可以做这件事了。说到人工智能，真厉害！",
   sents=[("{who:Who knows} what language will be used in the classroom of 2050.", None),
-         ("{thinkthat:Many people think that} textbooks may soon be {thingofpast:a thing of the past} and that most students will use {tablet:tablets} or {smartphone:smartphones} {insteadof:instead of} pen and paper.", None),
+         ("{thinkthat:Many people think that} {textbooks:textbooks} may soon be {thingofpast:a thing of the past} and that most students will use {tablet:tablets} or {smartphone:smartphones} {insteadof:instead of} pen and paper.", None),
          ("Some people think that English may not be as {popular:popular} as it is now.", None),
          ("Will Chinese or even a completely new {international:international} language {design:designed} by computers {replace:replace} English?", None),
          ("There is one thing that is {forsure:for sure}: {technology:technology} will be at the {centre:centre} of tomorrow’s language education.", 'sure'),

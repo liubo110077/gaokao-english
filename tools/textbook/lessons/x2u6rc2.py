@@ -57,6 +57,8 @@ T = {
  'specialist': ("specialist", "专科医生，专家｜special 是「特别的」，specialist = 专门做某一类事的人，比如专看某种病的医生。the addiction specialist = 治疗上瘾问题的医生｜和 expert 意思差不多，specialist 更常指医生"),
  'manage': ("manage", "设法做到，成功完成｜If we manage this = 如果我们能做到这一点。manage to do sth = 想办法把某事做成，不是「管理」的意思｜高考常考：He managed to finish the work on time. 他设法按时完成了工作"),
  'wean': ("wean myself off", "让自己慢慢戒掉｜wean off 是一点一点地减少，直到戒掉，不是一下子全断。wean myself off my phone = 慢慢把手机戒掉｜课本注释：wean off 摆脱，戒掉。超纲词，靠上下文猜：Max 说「少用一点」，就是在慢慢戒"),
+ 'actually': ("actually", "其实，实际上｜用来说「真实情况是这样」。I can’t actually remember = 我其实真的想不起来了，actually 让语气更强｜actual 是「实际的」，加 -ly 变 actually。口语里很常见，也是阅读里的转折信号"),
+ 'contact': ("contact", "联系，接触｜keep in contact with sb = 和某人保持联系，不断了联系。constant contact = 不间断的联系｜也能当动词：contact me 联系我。高考常考：keep in contact with，lose contact with 失去联系，作文写信常用 contact me"),
 }
 
 PROPER = set()
@@ -138,7 +140,7 @@ PARAS = [
  dict(id='m5', head=None, zh="我试着跟你谈过这件事，但每次我叫你放下手机看着我，你都说“等一下”。可惜“等一下”从来没来过，我们也从来没好好说过话。说实话，我记不起来上一次我们像样地面对面聊天是什么时候了。我甚至得给你发消息，告诉你饭已经摆在桌上了！这就是我决定把我的担忧写成一封信给你的原因。",
   sents=[("I have tried to talk to you about this, but whenever I ask you to {putdown:put down} your phone and look at me, you say “in a minute”.", None),
          ("{unfortunately:Unfortunately}, “in a minute” never comes, and we never talk.", None),
-         ("I can’t actually remember the last time we had a {proper:proper} {face:face-to-face} conversation.", 'lasttime'),
+         ("I can’t {actually:actually} remember the last time we had a {proper:proper} {face:face-to-face} conversation.", 'lasttime'),
          ("I even have to {message:message} you to let you know dinner is on the table!", None),
          ("That’s why I decided to put my {concerns:concerns} in a letter to you.", None)]),
  dict(id='m6', head=None, zh="请别以为我写这封信是为了惩罚你，或者是为了唠叨你。我知道你是个好孩子。我不认为你想伤害我，或者故意对我无礼。不过，我最近听说有种东西叫“手机恐惧症”——就是害怕没有手机。这是一种真正的病，我担心你是不是得了这种病。我真心觉得，要是我们一起去见一位上瘾问题的专家，大家就能一起好好谈谈这个严重的问题，那会是个好主意。我知道你不会愿意，但我非常担心你。请花点时间想想我写的这些话。然后我们谈一谈。",
@@ -161,7 +163,7 @@ PARAS = [
          ("I didn’t {realise:realise} I was {upset:upsetting} you so much.", None),
          ("I {suppose:suppose} I didn’t think there was a {communication:communication} problem because I spend so much time with you.", None)]),
  dict(id='r3', head=None, zh="我花很多时间在手机上，是因为我喜欢和朋友们保持不间断的联系。我们有那么多共同点，有那么多话可聊。而且，想跟他们聊天的时候，发条消息就行，特别容易。",
-  sents=[("I spend a lot of time on my phone because I like to keep in {constant:constant} contact with my friends.", None),
+  sents=[("I spend a lot of time on my phone because I like to keep in {constant:constant} {contact:contact} with my friends.", None),
          ("We have so much {incommon:in common} and so much to talk about.", None),
          ("And it’s so easy to just send a message when I want to chat with them.", None)]),
  dict(id='r4', head=None, zh="我之前真没怎么想过，管住自己花多少时间玩手机有多重要。但你说得对。这是我需要好好想一想的事，所以谢谢你提醒我。我同意，以后我需要多留意自己用手机用了多少。",

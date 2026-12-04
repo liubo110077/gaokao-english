@@ -53,6 +53,8 @@ T = {
  'basis': ("basis", "基础，来源｜base 是「底座」，basis 是「做根基的东西」。His travels were the basis for his works = 他的旅行经历是他写作品的根基｜on the basis of 以……为基础。高考常考"),
  'ofwhich': ("of which", "其中｜of which = 在这些里面。more than 2,000 poems, of which 1,800 are still read = 两千多首诗，其中大约一千八百首今天还有人读｜后面会接数量，作文介绍「其中有多少」好用"),
  'approx': ("approximately", "大约｜approximately 1,800 = 大约 1800。和 about 一样意思，更正式，写作和数据里常见｜超纲词，看数字前面的它，意思是「差不多」"),
+ 'beauty': ('beauty', '美，美丽｜beautiful 你认识（漂亮的），去掉 -ful 再变成名词，就是「美这件事」。the beauty of nature = 大自然的美｜同一家：beauty → beautiful。作文好用：appreciate the beauty of nature 欣赏大自然的美'),
+ 'adult': ('adult', '成年人，成年的｜小孩 child 长大以后就是 adult。as an adult = 成年以后。和 child / childhood 正好对着，前面刚讲过他的 childhood｜high school 学生快成年了：adults 就是大人们，作文里写 teenagers and adults 青少年和成年人'),
 }
 
 PROPER = {'Europe', 'William Wordsworth', 'the Lake District', 'Samuel Taylor Coleridge', 'Lyrical Ballads', 'Li Bai', 'Tang Dynasty', 'Sichuan'}
@@ -115,7 +117,7 @@ PARAS = [
  dict(id='intro', head=None, zh="浪漫主义是18世纪末到19世纪中期出现在欧洲的一场文学艺术运动。浪漫主义的感情被表达在诗歌、故事、艺术和音乐里。这些充满感情的作品歌颂大自然的美和人类真实的情感。",
   sents=[("{romanticism:Romanticism} was a {literary:literary} and {artistic:artistic} {movement:movement} from the late 18th century to the mid-19th century in {europe:Europe}.", None),
          ("{romantic:Romantic} {emotions:emotions} were {expressed:expressed} in poems, stories, art and music.", None),
-         ("These {emotional:emotional} {works:works} {celebrated:celebrated} the beauty of nature and {true:true} human {emotions:emotions}.", None)]),
+         ("These {emotional:emotional} {works:works} {celebrated:celebrated} the {beauty:beauty} of nature and {true:true} human {emotions:emotions}.", None)]),
 
  dict(id='ww-1', head='William Wordsworth (1770–1850)', zh="威廉·华兹华斯是英国一位著名的浪漫主义诗人。事实上，他的名字和英国浪漫主义运动几乎是一回事。",
   sents=[("{ww:William Wordsworth} was a famous {romantic:Romantic} poet in England.", None),
@@ -127,7 +129,7 @@ PARAS = [
          ("Wordsworth's {childhood:childhood} greatly {influenced:influenced} his later {poetry:poetry}.", None)]),
 
  dict(id='ww-3', head=None, zh="成年以后，华兹华斯和同行诗人塞缪尔·泰勒·柯勒律治合作。1798年，他们出版了一本诗集，叫《抒情歌谣集》。这本书宣告了英国浪漫主义运动的开始。书里的诗用的是来自真实生活的语言和情景，并且用一种新的方式歌颂自然。这本书和过去的诗歌相比是一个巨大的转变。",
-  sents=[("As an adult, Wordsworth worked together with the {fellow:fellow} poet, {coleridge:Samuel Taylor Coleridge}.", None),
+  sents=[("As an {adult:adult}, Wordsworth worked together with the {fellow:fellow} poet, {coleridge:Samuel Taylor Coleridge}.", None),
          ("In 1798, they {published:published} a book of {poetry:poetry} called {lb:Lyrical Ballads}.", None),
          ("This book {announced:announced} the {beginning:beginning} of the English {romantic:Romantic} {movement:Movement}.", None),
          ("Its poems used language and {situations:situations} from real life, and {celebrated:celebrated} nature {inanew:in a new way}.", None),

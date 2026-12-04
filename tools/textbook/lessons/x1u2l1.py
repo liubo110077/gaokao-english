@@ -3,6 +3,9 @@
 META = dict(desc='一篇人物采访：曾经拥有两百万美元的大学教授杰森，为什么把钱全捐出去，住进宿舍，反而觉得自己真正成功了')
 
 T = {
+ 'thinking': ("thinking", "想，思考｜think 你认识，加 -ing 就是「在想」。spend time thinking about sth = 花时间去想某事｜think about 是琢磨、考虑，think of 是想到。高考常考：think about doing sth 考虑做某事。同一家：think → thinking"),
+ 'finding': ("finding", "找到，发现｜find 是找到，加 -ing 就是「找到这件事」。finding true meaning in life = 在生活中找到真正的意义｜find 的过去式是 found，find out 是查明、弄清楚。同一家：find → finding。高考常见：find it easy to do sth 觉得做某事容易"),
+ 'goals': ("goals", "目标（复数）｜goal 是「目标」，足球里的「进球」也是它。achieve their goals = 实现自己的目标｜set a goal 定目标，reach a goal 达到目标。作文好用：work hard to achieve my goal 努力实现我的目标"),
  'exmillionaire': ("ex-millionaire", "前百万富翁｜ex- 放在名词前，意思是「以前的」：ex-wife 前妻，ex-student 往届生。millionaire 是百万富翁（million 百万 + -aire 人），ex-millionaire = 以前有钱，现在不是了｜这个标题已经剧透了一半：他不再是富翁"),
  'angela': ("Angela Johnson", "安杰拉·约翰逊｜标题里的采访人，也就是写这篇新闻报道的人"),
  'jason': ("Jason Harley", "杰森·哈雷｜被采访的人，标题说他是前百万富翁"),
@@ -147,8 +150,8 @@ PARAS = [
 
  dict(id='p1', head=None, zh="对很多人来说，成为百万富翁就是成功的象征，他们把它当作自己的最终目标。他们花一半的时间去琢磨怎么发财、怎么取得自己期待的成功，其余的时间则在想一旦有了钱要做的所有事情。但是，是不是所有的百万富翁在实现目标之后，都能得到他们一直在寻找的成功的感觉呢？有些人成为百万富翁之后还是会为钱发愁：他们辛辛苦苦才变得富有，但接下来还得继续赚钱，这样才不会失去已经获得的成功的感觉。然而，也有人对自己的百万财富不屑一顾，在生活中找到了别的成功。杰森·哈雷就是一个例子。",
   sents=[("For a lot of people, becoming a {millionaire:millionaire} is a {symbol:symbol} of success and they set this as their {ultimate:ultimate goal}.", None),
-         ("They spend half of their time {dreamup:dreaming up} {ways:ways of getting} {rich:rich} and {achieving:achieving} the success they {expect:expect}, and {therest:the rest of their time} thinking about all the things they will do once they become {rich:rich}.", 'dream'),
-         ("But do all {millionaire:millionaires} get the {sense:sense of success} they were {lookfor:looking for} after they achieve their goals?", None),
+         ("They spend half of their time {dreamup:dreaming up} {ways:ways of getting} {rich:rich} and {achieving:achieving} the success they {expect:expect}, and {therest:the rest of their time} {thinking:thinking} about all the things they will do once they become {rich:rich}.", 'dream'),
+         ("But do all {millionaire:millionaires} get the {sense:sense of success} they were {lookfor:looking for} after they achieve their {goals:goals}?", None),
          ("Some continue to {worry:worry about} money when they become {millionaire:millionaires} — they worked hard to become {wealthy:wealthy}, but then they need to continue {makemoney:making money} so they don’t {losesense:lose the sense of success} they have achieved.", None),
          ("However, there are people who have {turnedbacks:turned their backs on} their {millions:millions} and found other {forms:forms} of success in their lives.", None),
          ("Jason Harley is one example.", None)]),
@@ -173,7 +176,7 @@ PARAS = [
          ("I don’t want to buy more things.", None),
          ("I have {enough:enough},” said Jason.", None),
          ("“What I want is to live {simply:simply} and be {helpful:helpful} to others.", None),
-         ("A few years ago, I was a millionaire, but I knew millions of people died of {hunger:hunger} every year, and there were places with no schools and no teachers.", 'knew'),
+         ("A few years ago, I was a {millionaire:millionaire}, but I knew millions of people died of {hunger:hunger} every year, and there were places with no schools and no teachers.", 'knew'),
          ("So many people could never go to school.", None),
          ("They didn’t have the {chance:chance} to learn and {getonin:get on in life}.", None),
          ("This {worry:worried} me a lot and I felt very {guilty:guilty} being a rich man without doing anything.”", None)]),
@@ -183,11 +186,11 @@ PARAS = [
          ("{whenever:Whenever} he had more than two thousand dollars, he would give away small {banknotes:bank notes} to {homeless:homeless} people in the streets of {local:local} areas.", None),
          ("“It was a kind of {satisfaction:satisfaction} and a real {sense:sense of success} that I had never felt before,” said Jason.", None),
          ("“{sure:Sure}, many people think that ‘success’ means having millions {inthebank:in the bank} or a {wellpaid:well-paid} job.", None),
-         ("But I think my {achievement:sense of achievement} comes from helping others and finding {meaning:true meaning} in life.”", None)]),
+         ("But I think my {achievement:sense of achievement} comes from helping others and {finding:finding} {meaning:true meaning} in life.”", None)]),
 
  dict(id='p6', head=None, zh="大多数人相信，当他们生活舒适、挣够了钱，就不会再有烦恼。然而，大多数人从来不觉得自己已经挣够了。杰森·哈雷决定退出这种生活方式，他发现，只有一点点钱，反而让他自由。他有没有怀念过去的什么东西？“没有，我现在快乐得多，因为我是按照自己的价值观生活的。成功不是用你有多少钱来衡量的，而是看你怎样理解生活的真正意义。”",
   sents=[("Most people believe when they are living {comfortably:comfortably} and {earning:earning} enough money, they will have no {worries:worries}.", 'believe'),
-         ("However, most people never feel they have earned {enough:enough}.", None),
+         ("However, most people never feel they have {earning:earned} {enough:enough}.", None),
          ("Jason Harley decided to {dropout:drop out of} this kind of {lifestyle:lifestyle}, and he {discovered:discovered} that having only a little money made him {free:free}.", None),
          ("Are there any things he {misses:misses} from {past:his past}?", None),
          ("“No, I’m much happier now, because I am living {according:according to} my {values:values}.", None),

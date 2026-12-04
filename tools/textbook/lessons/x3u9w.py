@@ -4,6 +4,7 @@ META = dict(desc='把课文《流行病解析》压缩成四小段的摘要范�
             title='A Summary (2)', title_zh='内容摘要（二）')
 
 T = {
+ 'disease': ('disease', '疾病｜disease 是「病」，比 illness 更正式，常指有名字、能说出原因的病，比如心脏病、流感。diseases 是好几种病｜a rare disease 罕见的病，prevent diseases 预防疾病。高考健康话题高频词'),
  'epidemic': ("epidemic", "流行病，疫情大爆发｜一种病在短时间里传遍很多人，就叫 epidemic。the bird flu epidemic 禽流感疫情｜第一句话就是它的定义，所以后面一路都在用这个词。高考阅读讲公共卫生时常见｜同一家：epidemic（疫情）、epidemics（复数）"),
  'rapid': ("rapid", "快速的，迅速的｜和 fast 差不多，但更书面。a rapid change 快速的变化｜副词 rapidly = 迅速地。作文里写「发展很快」，用 rapid development 比 fast development 高级"),
  'spread': ("spread", "传播，蔓延｜病毒、消息、火都能 spread。the rapid spread of a disease = 疾病的迅速传播。spread quickly to Europe = 很快传到欧洲｜spread 过去式还是 spread（三态同形）。作文好用：Fake news spreads fast."),
@@ -16,7 +17,7 @@ T = {
  'conducted': ("conducted", "进行，开展（研究、调查）｜conduct a study / a survey / an experiment = 做一项研究 / 调查 / 实验。比 do 正式｜高考阅读、作文里写调查常用：A survey was conducted among 200 students."),
  'study': ("study", "研究｜这里不是「学习」，是名词「研究」。conduct a study = 做一项研究。a study of bird flu = 对禽流感的研究｜高考阅读常见：A recent study shows that... 最近一项研究表明……"),
  'compare': ("compare", "比较，对比｜compare A with B = 把 A 和 B 放一起比。compare the bird flu epidemic with other deadly epidemics = 拿禽流感疫情和别的致命疫情比｜这里 to compare 是「为了比较」，说明研究的目的。compared with 和……相比，作文好用"),
- 'birdflu': ("bird flu", "禽流感｜bird 鸟，flu 是 influenza（流感）的简称，你感冒发烧时医生说的 flu 就是它。bird flu = 鸟传人的流感｜the Great Flu = 那场大流感（后面还会遇到）"),
+ 'birdflu': ("bird flu", "禽流感｜bird 鸟，flu 是「流行性感冒」的简称，你感冒发烧时医生说的 flu 就是它。bird flu = 鸟传人的流感｜the Great Flu = 那场大流感（后面还会遇到）"),
  'occurred': ("occurred", "发生｜和 happen 意思差不多，但更正式，常用于事件、疫情。the epidemic which occurred in 1997 = 1997 年发生的那场疫情（which 后面是在说明是哪一场）｜过去式 occurred 要双写 r。高考写作：It occurred to me that... 我突然想到……"),
  'deadly': ("deadly", "致命的｜dead（死了的）+ -ly，能把人弄死的 = 致命的。deadly disease 致命的疾病｜注意 -ly 在这里是形容词后缀，不是副词（friendly 友好的也是这种）。同一家：die → dead → death → deadly"),
  'history': ("history", "历史｜in our history 在我们的历史上。这里说的是人类历史，不只是一国的历史｜in human history 在人类历史上（作文好用，写「有史以来最……」）"),
@@ -126,7 +127,7 @@ A = {
 
 PARAS = [
  dict(id='s1', head=None, zh="流行病是指一种传染病在短时间内迅速传播，造成大量人员死亡，不同疾病造成的死亡人数各不相同。",
-  sents=[("An {epidemic:epidemic} is the {rapid:rapid} {spread:spread} of an {infectious:infectious disease} over a short {period:period} of time, {causing:causing} a large number of {deaths:deaths}, the number of which {differs:differs} for different diseases.", 'def')]),
+  sents=[("An {epidemic:epidemic} is the {rapid:rapid} {spread:spread} of an {infectious:infectious disease} over a short {period:period} of time, {causing:causing} a large number of {deaths:deaths}, the number of which {differs:differs} for different {disease:diseases}.", 'def')]),
 
  dict(id='s2', head=None, zh="吉姆·史密斯教授做了一项研究，把1997年发生的禽流感疫情与我们历史上其他致命的流行病作比较。他发现，最早的疫情早在公元500到550年就发生了，造成该地区一半的人口死亡。同一种疫情，被称为“黑死病”，在14世纪30年代又在亚洲出现，并迅速传到欧洲。几百年后，1918年大流感爆发，也就是所谓的西班牙流感，夺走了5000万人的生命。这被认为是人类历史上最严重的疫情。1997年夺走一百多人生命的禽流感，是1918年大流感的一个变种。",
   sents=[("{professor:Professor} Jim Smith {conducted:conducted} a {study:study} to {compare:compare} the {birdflu:bird flu} {epidemic:epidemic} which {occurred:occurred} in 1997 with other {deadly:deadly} {epidemic:epidemics} in our {history:history}.", 'study'),
@@ -138,7 +139,7 @@ PARAS = [
 
  dict(id='s3', head=None, zh="21世纪初，出现了两场重大疫情：非典（SARS）和埃博拉（EVD）。较晚发现的非典疾病感染了大约8000人。根据官方记录，仅在西非，埃博拉就已造成11310多人死亡。",
   sents=[("At the start of the 21st {century:century}, there were two {major:major} {epidemic:epidemics}: {sars:SARS} and {evd:EVD}.", None),
-         ("The more {recently:recently} {discovered:discovered} SARS disease {infected:infected} about 8,000 people.", None),
+         ("The more {recently:recently} {discovered:discovered} SARS {disease:disease} {infected:infected} about 8,000 people.", None),
          ("{according:According to} {official:official records} EVD has killed more than 11,310 people in {westafrica:West Africa} {alone:alone}.", 'official')]),
 
  dict(id='s4', head=None, zh="在全球范围内，研究人员正在携手合作，努力找出疫情的成因，并帮助找到有效的治疗方法。",

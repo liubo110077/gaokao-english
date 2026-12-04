@@ -25,7 +25,7 @@ T = {
  'completely': ("completely", "完全地｜complete 是「完整的」，加 -ly 变副词：完完整整地 = 完全。not completely 不完全，just 有一点点｜I did not completely believe = 我不是完全相信｜同类：totally, entirely"),
  'comfort': ("comfort", "安慰，使宽心｜comfortable 舒服的，你认识吧？去掉 -able 就是 comfort：让人舒服 = 安慰。comfort sb 安慰某人｜名词：a comfort 一种安慰｜同一家：comfort → comfortable"),
  'returned': ("returned", "回来，返回｜return 是「回」：return home 回家，return a book 还书。re- 是「回」｜同一家：return → returned → return（名词）｜在作文里 return 比 come back 更书面"),
- 'biscuits': ("biscuits", "饼干｜英式说法。美式叫 cookies 或 crackers｜dry biscuits = 干饼干，是最简单的食物｜后面 Hardly a large meal = 根本算不上一顿饭，说的就是这点东西"),
+ 'biscuits': ("biscuits", "饼干｜英式说法。美式叫 cookies（曲奇）或 crackers（薄脆饼干）｜dry biscuits = 干饼干，是最简单的食物｜后面 Hardly a large meal = 根本算不上一顿饭，说的就是这点东西"),
  'hardly': ("Hardly", "几乎不，根本算不上｜hardly 的意思是「几乎没有」，不是 hard（努力）的副词。Hardly a large meal = 根本算不上一顿大餐｜hardly any 几乎没有，hardly ever 几乎从不｜高考常考"),
  'realise': ("realise", "意识到，认识到｜real 是「真的」，realise = 真的明白了。I realised how hungry I was = 我才发现自己有多饿｜英式拼写 -ise，美式 realize｜同一家：real → realise → realisation｜作文好用：It made me realise ..."),
  'silence': ("in silence", "默默地，一声不响地｜silence 是「安静」，in silence = 一点声音也没有。sit in silence 默默坐着。in + 名词表示状态：in surprise 吃惊地｜形容词：silent 安静的｜同一家：silent → silence"),

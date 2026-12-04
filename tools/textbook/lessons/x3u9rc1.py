@@ -3,6 +3,13 @@
 META = dict(desc='中医是什么：历史、基本想法（阴阳、五行、气）和常见疗法（草药、针灸）')
 
 T = {
+ 'system': ('system', '体系，系统｜system 是一整套互相配合的东西。a system of medical care = 一整套看病治病的办法｜the education system 教育体系，a computer system 电脑系统。高考高频词'),
+ 'version': ('version', '版本，样子｜version 是同一个东西的某一种样子。a miniature version of the universe = 缩小版的宇宙｜the new version of the game 游戏的新版本，the English version 英文版。高考阅读常见'),
+ 'energy': ('energy', '能量，精力｜你累了说没力气，就是 no energy。这里 Qi 是在身体里流动的能量｜full of energy 精力充沛，save energy 节约能源。同一家：energy → energies（复数）。作文里 clean energy 清洁能源常用'),
+ 'performs': ('performs', '起（作用），执行｜perform 是「做、完成」。performs functions = 起各种作用，发挥好几种功能｜perform a task 完成任务，perform a song 表演一首歌。同一家：perform → performance（表演；表现）。高考常考'),
+ 'functions': ('functions', '功能，作用｜function 是「东西能干什么」。手机有拍照、打电话的 function = 功能。multiple functions = 好几种作用｜同一家：function → functions → functioning（运作）。play a role 是「起作用」，意思相近'),
+ 'lower': ('lower', '下面的，较低的｜low 是「低」，加 -er 是「更低」。lower back 就是腰背的下半部分，lower back pain = 腰痛｜the lower floor 下面的楼层，lower the price 降价'),
+ 'movement': ('movement', '运动，活动｜move 是「动」，加 -ment 变名词。movement exercises = 活动身体的练习，比如拉伸、太极｜同一家：move → movement。a movement of the arm 手臂的动作'),
  'tcm': ("Traditional Chinese Medicine", "中医｜traditional 是「传统的」，Chinese 中国的，medicine 是「药；医学」。合起来 = 中国传统医学，简称 TCM（三个单词的首字母）｜高考话题阅读、作文常碰到传统文化和医学"),
  'medical': ("medical care", "医疗，医疗服务｜medical 是「医学的」（medicine 的形容词），care 是「照顾」：medical care = 给人看病、照顾身体的那一套 = 医疗｜medical care system 医疗体系，provide medical care 提供医疗服务。作文好用"),
  'originated': ("originated in", "起源于｜origin 是「起源」，originate 是它的动词，originate in + 地点 = 起源于某地。originated in ancient China = 起源于古代中国｜同一家：origin 起源，original 原来的、最初的，originally 起初。高考常考 originate from / in"),
@@ -135,7 +142,7 @@ A = {
 
 PARAS = [
  dict(id='h1', head='History', zh="中医（TCM）是一套起源于古代中国、并在几千年间不断发展的医疗体系。它发展出了一套独特的疗法组合，与帮助人们保持健康以及预防和治疗疾病有关。",
-  sents=[("{tcm:Traditional Chinese Medicine} (TCM) is a system of {medical:medical care} which {originated:originated in} {ancient:ancient} China and has {evolved:evolved} over thousands of years.", 'tcm'),
+  sents=[("{tcm:Traditional Chinese Medicine} (TCM) is a {system:system} of {medical:medical care} which {originated:originated in} {ancient:ancient} China and has {evolved:evolved} over thousands of years.", 'tcm'),
          ("It has developed a {unique:unique} {combination:combination} of {treatment:treatments} {related:related to} helping {wellbeing:well-being} and the {prevention:prevention} and {treatment:treatment} of {diseases:diseases}.", 'tcm2')]),
 
  dict(id='b1', head='Belief', zh="中医师认为，身体和心灵之间没有分隔。他们看的是心灵、身体和环境之间的相互作用。古老的观念包括以下几点：",
@@ -144,7 +151,7 @@ PARAS = [
          ("The {ancient:ancient} beliefs {include:include} the following:", None)]),
 
  dict(id='b2', head=None, zh="人体是更大的、环绕着人的宇宙的缩小版。",
-  sents=[("The human body is a {miniature:miniature} version of the larger, {surrounding:surrounding} {universe:universe}.", None)]),
+  sents=[("The human body is a {miniature:miniature} {version:version} of the larger, {surrounding:surrounding} {universe:universe}.", None)]),
 
  dict(id='b3', head=None, zh="两种相互对立又相互补充的力量之间的和谐，称为阴和阳，它维持着健康；而疾病则源于这两种力量之间的失衡。",
   sents=[("{harmony:Harmony} between two {opposing:opposing} {yet:yet} {complementary:complementary} {forces:forces}, called {yinyang:yin and yang}, {supports:supports} health, and {diseases:disease} {results:results from} an {imbalance:imbalance} between these {forces:forces}.", 'yinyang')]),
@@ -153,18 +160,18 @@ PARAS = [
   sents=[("Five {elements:elements}—{metal:metal}, wood, water, fire and {earth:earth} —{symbolically:symbolically} {represent:represent} all {phenomena:phenomena}, including the {stages:stages} of human life, and explain the {functioning:functioning} of the body and how it changes during an {illness:illness} or {diseases:disease}.", 'elements')]),
 
  dict(id='b5', head=None, zh="气是一种在体内流动的至关重要的能量，在维持健康方面发挥着多种作用。",
-  sents=[("{qi:Qi}, a {vital:vital} energy that {flows:flows} through the body, performs {multiple:multiple} functions in {maintaining:maintaining} health.", None)]),
+  sents=[("{qi:Qi}, a {vital:vital} {energy:energy} that {flows:flows} through the body, {performs:performs} {multiple:multiple} {functions:functions} in {maintaining:maintaining} health.", None)]),
 
  dict(id='t1', head='Treatments', zh="中医治疗的目的是通过恢复能量的平衡来治愈各种问题。草药和针灸是最受欢迎的疗法。中草药使用的原料超过一万种。植物的不同部分及其提取物是最常用的原料，不过也会用到一些动物和矿物原料。",
-  sents=[("TCM {treatment:treatments} {aim:aim to} {cure:cure} problems by {restoring:restoring} the {balance:balance} of energies.", None),
+  sents=[("TCM {treatment:treatments} {aim:aim to} {cure:cure} problems by {restoring:restoring} the {balance:balance} of {energy:energies}.", None),
          ("{herbal:Herbal medicine} and {acupuncture:acupuncture} are the most {popular:popular} {treatment:treatments}.", None),
          ("There are over 10,000 {ingredients:ingredients} used in {herbalmed:Chinese herbal medicine}.", None),
          ("Different parts of plants and their {extracts:extracts} are the most {commonly:commonly} used {ingredients:ingredients}, {although:although} some animal and {mineral:mineral} {ingredients:ingredients} are also used.", None)]),
 
  dict(id='t2', head=None, zh="针灸是一种疗法，通过把极细的针插入皮肤来刺激身体上的特定穴位。它常被用来缓解下背痛、肩部僵硬和膝盖酸痛等病症。其他疗法还包括呼吸和运动练习、按摩疗法以及饮食调理。",
   sents=[("{acupuncture:Acupuncture} is a {treatment:treatment} that {stimulates:stimulates} {specific:specific} points on the body by {inserting:inserting} {extremely:extremely} thin {needles:needles} into the {skin:skin}.", 'acupuncture'),
-         ("It is often used to provide {relief:pain relief} for {conditions:conditions} like lower back pain, shoulder {stiffness:stiffness}, and knee {soreness:soreness}.", None),
-         ("Other {practices:practices} include {breathing:breathing} and movement exercises, {massage:massage therapy}, and {diet:diet}.", None)]),
+         ("It is often used to provide {relief:pain relief} for {conditions:conditions} like {lower:lower} back pain, shoulder {stiffness:stiffness}, and knee {soreness:soreness}.", None),
+         ("Other {practices:practices} include {breathing:breathing} and {movement:movement} exercises, {massage:massage therapy}, and {diet:diet}.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：先看小标题，再读句子'

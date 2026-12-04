@@ -4,6 +4,7 @@
 META = dict(desc='三位中国学生在国外、三位外国学生在中国，说说各自遇到的文化小麻烦：交朋友、吃饭、练语言、买单')
 
 T = {
+ 'pizza': ("pizza", "比萨饼｜意大利来的圆饼，上面铺奶酪和肉，你肯定吃过，读音近似「皮萨」｜和 hamburger 一样，是西餐里最常见的快餐。order a pizza 订一份比萨，a pizza restaurant 比萨店"),
  'fitin': ("fit in", "融入，合群｜fit 是「合适」，fit in = 让自己嵌进去、合得来。fit in with another culture = 适应并融入另一种文化｜转学到新班级，努力和大家合得来，就是 fit in。写留学、适应新环境时好用"),
  'foreign': ("foreign", "外国的｜a foreign country 外国，foreign language 外语｜同一家：foreign → foreigner 外国人（名词）。foreign 说的是「别国的」，不是「陌生的」"),
  'exciting': ("exciting", "令人兴奋的｜excite 是「使兴奋」，exciting 说事（令人兴奋的），excited 说人（感到兴奋的）。sounds exciting = 听起来很刺激｜同一家：excite → exciting → excited → excitement"),
@@ -133,7 +134,7 @@ PARAS = [
  dict(id='lini', head="Li Ni",
   zh="“美国文化里有很多东西我喜欢，但我不喜欢美国的食物。起初，我早餐吃玉米片，午餐吃汉堡，晚餐吃披萨。这些食物尝起来不错，但过了几天，我就觉得难受了。现在我在家做饭，或者在当地的中餐馆吃晚饭。”",
   sents=[("“I like many things about {american:American} {culture:culture}, but I don't like American food.", None),
-         ("{atfirst:At first}, I had {cornflakes:cornflakes} for breakfast, a hamburger for lunch, and pizza for dinner.", None),
+         ("{atfirst:At first}, I had {cornflakes:cornflakes} for breakfast, a hamburger for lunch, and {pizza:pizza} for dinner.", None),
          ("The food tasted good, but after {couple:a couple of} days, I felt {sick:sick}.", None),
          ("Now I cook at home or have dinner in a {local:local} Chinese restaurant.”", None)]),
 

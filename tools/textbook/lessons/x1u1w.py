@@ -3,6 +3,7 @@
 META = dict(desc='学生会主席赵铮写给外教的邀请信：请他来当演讲比赛决赛的评委，五段各管一件事')
 
 T = {
+ 'fiveminute': ("five-minute", "五分钟的｜five 是五，minute 是分钟，连起来当「……的」用：a five-minute speech = 五分钟的演讲｜数字 + 单位名词中间加连字符，名词要用单数：a ten-minute walk 十分钟的路程，a two-hour class 两小时的课。写应用文介绍活动规则时好用"),
  'dear': ("Dear", "亲爱的（书信称呼）｜Dear Mr Jenson, = 尊敬的詹森先生，。写信第一行就是它，后面加人名，再加逗号｜给不熟的人、长辈、老师写信，Dear + Mr/Ms/Miss + 姓；熟人才用 Dear Tom"),
  'behalf': ("on behalf of", "代表……｜behalf 单独很少见，记住整组：on behalf of sb = 替某人（某个集体）说话、办事。on behalf of the Student Union = 代表学生会｜高考写作超实用：On behalf of all the students, I would like to thank you. 我代表全体同学感谢您"),
  'union': ("Student Union", "学生会｜student 是学生，union 是「联合起来的组织」，Student Union = 学生们联合起来的组织 = 学生会。学校里办活动、搞比赛经常是它出面｜写邀请信时，说自己是学生会的人，对方一下就明白你代表谁"),
@@ -107,7 +108,7 @@ PARAS = [
   sents=[("Since March, we have already had two {rounds:rounds} of the {competition:competition}, with more than 100 students.", None),
          ("Now we have 12 students {left:left} for the {final:final}.", None),
          ("The {topic:topic} of the {final:final} {speech:speech} is “{innovation:Education for Innovation}”.", None),
-         ("Students have to give a five-minute {speech:speech} on the {topic:topic} in English.", None)]),
+         ("Students have to give a {fiveminute:five-minute} {speech:speech} on the {topic:topic} in English.", None)]),
 
  dict(id='p3', head='第 3 段：对评委的要求', zh="决赛当天，作为评委，您的任务是听完所有演讲，并记下每位选手好的和不好的方面。评判选手要看发音、清晰度和流利度，还要看思路是否层层推进、有没有和观众互动。然后您将和另外三位评委讨论您的记录，并就谁获得第一、第二、第三名作出决定。",
   sents=[("During the final round, as a {judgen:judge}, you would be {responsible:responsible for} listening to all the {speech:speeches}, {notingdown:noting down} any {positive:positive} or {negative:negative} {aspects:aspects} for each one.", 'judge'),

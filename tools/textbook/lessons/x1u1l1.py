@@ -3,6 +3,7 @@
 META = dict(desc='一个学生和他的老师各写一篇：从前学不进科学的男孩，怎样被一位老师改变，又怎样成了科学作家')
 
 T = {
+ 'adult': ("adult", "成年人，大人｜child 是孩子，长大了就是 adult。such a successful adult = 这么成功的一个大人｜adults and children 大人和孩子，常成对出现。高考阅读常见：adult 也可当形容词，adult education 成人教育"),
  'suppose': ("suppose", "我想，我猜｜suppose 是「推测」。I suppose I was a bit lazy = 我想我当时有点懒，带着「说起来是这样」的语气，不那么肯定｜高考常考：be supposed to do 应该做，I suppose so. 我想是的"),
  'lazy': ("lazy", "懒的｜lazy 就是不想动、不想做事。a lazy boy 懒男孩，a lazy afternoon 懒洋洋的下午｜名词 laziness 懒惰；反义词 hard-working 勤奋的"),
  'maths': ("maths", "数学｜英国人把 mathematics 缩写成 maths，美国人说 math。就是你天天上的数学课｜school maths 学校里的数学"),
@@ -23,7 +24,7 @@ T = {
  'fuel': ("fuel", "燃料｜让东西能烧、能动的东西，比如汽油。这里是让火箭飞起来的燃料｜fuel 在高考话题阅读里很常见：fuel a car 给汽车加油"),
  'lit': ("lit a match", "划着一根火柴｜lit 是 light（点燃）的过去式。match 是火柴｜light a candle 点蜡烛，light up 点亮。light 作名词是「光」，作动词是「点燃」"),
  'setoff': ("set off", "引爆，使启动｜set off 本来是「出发」（set off for Beijing 动身去北京）。这里是「让它出发、让它飞出去」= 点燃火箭｜set off 还能指引发：set off a quarrel 引起争吵"),
- 'willing': ("willing", "愿意的，乐意的｜will 你认识（意愿），willing = 有意愿去做的。a willing student = 肯配合、肯学的学生｜be willing to do sth 愿意做某事（高考常考），反义 unwilling"),
+ 'willing': ("willing", "愿意的，乐意的｜will 你认识（意愿），willing = 有意愿去做的。a willing student = 肯配合、肯学的学生｜be willing to do sth 愿意做某事（高考常考），反义 unwilling 不愿意的"),
  'slowto': ("slow to learn", "学得慢｜be slow to do sth = 做某事慢、反应慢。I wasn't slow to learn = 我学东西并不慢（只是不愿意学）｜别以为 slow 只能指速度：slow in / slow to 说「反应慢」"),
  'lacked': ("lacked", "缺少，缺乏｜lack sth = 没有足够的某物。I lacked confidence = 我缺自信｜lack of 缺少（名词）：a lack of sleep 睡眠不足。作文好用：lack confidence / lack experience"),
  'confidence': ("confidence", "自信，信心｜confident（自信的）你可能见过，confidence 是名词。lack confidence 缺乏自信，have confidence in oneself 对自己有信心｜高考常考：confidence → confident → confidently 自信地，一家人"),
@@ -211,7 +212,7 @@ PARAS = [
  dict(id='s3', head=None, zh="我知道我选了一份压力很大的工作，但我热爱我做的事。做老师的特别之处在于，当孩子们思想开放、渴望学习的时候，你能走进他们的内心。如果我作为老师所做的事，能帮助像 Graham 这样的孩子变成如此成功的大人，那么我知道我做的事是值得的。正如著名教育家约翰·杜威所说：“教育不是为生活做准备；教育就是生活本身。”",
   sents=[("I know I have chosen a job with a lot of {stress:stress} but I love what I do.", None),
          ("The thing about being a teacher is that you have {access:access to} children's minds when they are open and {eager:eager} to learn.", 'thing'),
-         ("If what I do as a teacher can help {turninto:turn} a child like Graham into such a {successful:successful} adult, then I know what I'm doing is {worthwhile:worthwhile}.", 'if'),
+         ("If what I do as a teacher can help {turninto:turn} a child like Graham into such a {successful:successful} {adult:adult}, then I know what I'm doing is {worthwhile:worthwhile}.", 'if'),
          ("As {johndewey:John Dewey}, the famous {educationalist:educationalist}, said, “Education is not {preparation:preparation} for life; education is life itself.”", None)]),
 ]
 

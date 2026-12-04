@@ -7,6 +7,13 @@ META = dict(desc='游记文学简介，加上一段游记选段：作者在希�
             header='选必三 · Unit 9 · The Shepherd Andreas', subtitle='The Shepherd Andreas')
 
 T = {
+ 'nails': ("Nails", "指甲｜手指和脚趾上硬硬的那一片就是 nail。cut my nails 剪指甲｜另一个意思你也见过：钉子，墙上钉的那种又细又尖的 nail，是同一个词。这里指指甲：作者写一个人的手有多粗糙，指甲都劈裂了"),
+ 'lower': ('lower', '下面的，较低的｜low 是「低」，加 -er 是更低的位置。his lower left leg = 他左腿的下半截，膝盖往下那一段｜lower the price 降价，the lower floor 楼下'),
+ 'melon': ('melon', '瓜，甜瓜｜夏天吃的又甜又多汁的瓜。watermelon = water（水）+ melon，就是西瓜｜a slice of melon 一片瓜。同一家：melon → watermelon'),
+ 'shadow': ('shadow', '影子，阴影｜太阳下跟在你身后的黑影就是 shadow。gray shadow = 灰色的暗影，山坡背光的地方｜in the shadow of ... 在……的阴影里。同一家：shade 是树下的「阴凉」'),
+ 'entire': ('entire', '整个的，全部的｜entire 和 whole 差不多，更强调「一点不剩」。the entire island = 整座岛｜the entire day 一整天，the entire world 整个世界。高考作文好用'),
+ 'chest': ('chest', '胸，胸口｜身体正前方、心脏所在的那一块。pokes his finger against his chest = 用手指戳自己的胸口｜chest pain 胸痛，hit his chest 拍胸口'),
+ 'cheese': ('cheese', '奶酪｜牛奶做成的黄色的块，披萨上拉丝的那个就是。make cheese = 做奶酪｜cheese pizza 奶酪披萨。cheese 不可数，说「一块」要用 a piece of cheese'),
  # ───── 专有名词 ─────
  'pn_mandeville': ("Sir John Mandeville", "约翰·曼德维尔爵士｜14 世纪的英国作家。Sir 是对有爵位的男士的称呼｜后面斜体的 Travels 是他那本书的名字"),
  'pn_travels': ("Travels", "《游记》｜书名。Travels 是 travel（旅行）的复数，意思是「一次又一次的旅行」。课本里书名用斜体"),
@@ -270,8 +277,8 @@ PARAS = [
   sents=[("“Kaleemera,” I {returngreeting:return the greeting} and {reachfor:reach for} my dictionary.", None)]),
 
  dict(id='s4', head=None, zh="他从鞍子的绳圈里抽出他的拐杖，小心地把马科斯牵到一块石头旁，在那里他把拐杖对准石头，然后从驴背上滑下来。他的左小腿和左脚是变了形的；那只脚套进一只被割开的黑靴子里，好容得下它的尺寸。怎么形容老牧羊人巴巴·安德烈亚斯呢？一块黄布缠在他白发苍苍的头上。他有一撇白色的大胡子，蓝色的眼睛，绿色军装外套的翻领上插着一朵花，像个讲究的老先生。手。我在这里最爱的是什么，多年以后我会梦到什么，把我带回这个地方？是岛民们的手。它们的粗大，它们的粗糙，它们的丑陋。指甲断到了嫩肉下面。伤疤。缺了的指尖和一道道泥垢。",
-  sents=[("He pulls his {cane:cane} from its resting place in the ropes of the {saddle:saddle}, {maneuvers:maneuvers} Marcos to a stone, where he {aims:aims} the cane, then {slidesoff:slides off} the donkey’s back.", None),
-         ("His lower left leg and foot are {deformed:deformed}; the foot fits into a black boot cut open to {accommodate:accommodate} its {dimensions:dimensions}.", None),
+  sents=[("He pulls his {cane:cane} from its resting place in the ropes of the {saddle:saddle}, {maneuvers:maneuvers} Marcos to a stone, where he {aims:aims} the cane, then {slidesoff:slides off} the {donkey:donkey}’s back.", None),
+         ("His {lower:lower} left leg and foot are {deformed:deformed}; the foot fits into a black boot cut open to {accommodate:accommodate} its {dimensions:dimensions}.", None),
          ("How to {describe:describe} {pn_barba:Barba} Andreas, the old {shepherd:shepherd}?", None),
          ("A yellow piece of {cloth:cloth} is {wrappedaround:wrapped around} his head of white hair.", None),
          ("He has a big white {moustache:moustache}, blue eyes, a {dandy:dandy}’s flower {stuckin:stuck in} the {lapel:lapel} of his green army jacket.", None),
@@ -279,7 +286,7 @@ PARAS = [
          ("What will I love most here, what will I {dreamabout:dream about} years later, {returnme:to return me to} this place?", None),
          ("The hands of the {islanders:islanders}.", None),
          ("Their {thickness:thickness}, their {roughness:roughness}, their {ugliness:ugliness}.", None),
-         ("Nails {quick:broken below the quick}.", None),
+         ("{nails:Nails} {quick:broken below the quick}.", None),
          ("{scars:Scars}.", None),
          ("Missing {fingertips:fingertips} and lines of {dirt:dirt}.", None)]),
 
@@ -287,9 +294,9 @@ PARAS = [
   sents=[("Barba Andreas {names:names} the plants for me, pointing with his cane and {leaningdown:leaning down} to {pluckoff:pluck off} the {chamomile:chamomile} {blooms:blooms}.", None),
          ("Sitting on a {crate:milk crate}, he {lifts:lifts} his bad leg up to {reston:rest on} a stone.", None),
          ("I {remain:remain} sitting against the house in the {shade:shade}.", None),
-         ("We both {takein:take in} the view before us: {slender:slender} Marcos, eating my melon {rinds:rinds} and {shifting:shifting} in what is, {effectively:effectively} my front yard: {poppies:poppies}; {olive:olive trees}; the {curved:curved} and {plummeting:plummeting} body of the land, its shapes of green, {sagegreen:sage-green}, yellow, {almond:almond}; rose and purple and gray shadow.", 'view'),
+         ("We both {takein:take in} the view before us: {slender:slender} Marcos, eating my {melon:melon} {rinds:rinds} and {shifting:shifting} in what is, {effectively:effectively} my front yard: {poppies:poppies}; {olive:olive trees}; the {curved:curved} and {plummeting:plummeting} body of the land, its shapes of green, {sagegreen:sage-green}, yellow, {almond:almond}; rose and purple and gray {shadow:shadow}.", 'view'),
          ("The sky opens over everything like wide blue hands.", None),
-         ("And all around us, {lassoing:lassoing} the entire island, the sea.", None)]),
+         ("And all around us, {lassoing:lassoing} the {entire:entire} island, the sea.", None)]),
 
  dict(id='s6', head=None, zh="巴巴·安德烈亚斯的喉咙里发出像熊一样的声音。他好像对这风景看腻了——对他来说这一定再熟悉不过——转过身来对我说了句我听不懂的话。他用拐杖指着我这边。他是在指我们之间那张矮桌子吗？我看看桌子。他是在指我放在桌上的书吗？我递给他一本书，他明智地不肯碰。他比划了一个动作，但我还是不明白。他又一次直接开口要东西，还用手指戳自己的胸口。我还是不明白。最后，他面带微笑，却明显很着急，一只大手抓起茶壶，把茶倒进另一只手的手心里，举到嘴边。“Ena poteeri（一杯）！”他喊道，用拐杖在地上砰砰敲着，要一杯茶。",
   sents=[("A {bearish:bearish} sound comes from Barba Andreas’ {throat:throat}.", None),
@@ -300,7 +307,7 @@ PARAS = [
          ("Is he pointing to my books on the table?", None),
          ("I offer him a book, which he {wisely:wisely} {refuses:refuses} to touch.", None),
          ("He {pantomimes:pantomimes} a {motion:motion}, but I don’t understand.", None),
-         ("Once more, he {directly:directly} asks for something and {pokes:pokes} his finger against his chest.", None),
+         ("Once more, he {directly:directly} asks for something and {pokes:pokes} his finger against his {chest:chest}.", None),
          ("I don’t understand.", None),
          ("Finally, smiling but clearly {frustrated:frustrated}, he {grabs:grabs} the {teapot:tea-pot} with one large hand, {pours:pours} tea into the {palm:palm} of the other, and {raises:raises} it to his {lips:lips}.", None),
          ("“{pn_enapoteeri:Ena poteeri}!” he {cries:cries}, and {bangs:bangs} his cane on the ground, {demanding:demanding} a cup.", None)]),
@@ -317,7 +324,7 @@ PARAS = [
          ("I want, I want, I want.", None),
          ("Every {desire:desire} begins and ends with a word.", None),
          ("I want to ask a thousand questions.", None),
-         ("Where does the {path:path} behind the house {lead:lead} and who lived here before and how do you make cheese and are the sheep in the {neighbouring:neighbouring} field yours and what is this place, {truly:truly}, and how do I go to the mountains behind the house?", 'questions'),
+         ("Where does the {path:path} behind the house {lead:lead} and who lived here before and how do you make {cheese:cheese} and are the sheep in the {neighbouring:neighbouring} field yours and what is this place, {truly:truly}, and how do I go to the mountains behind the house?", 'questions'),
          ("Because there is a gate {closingoff:closing off} the field that leads to the mountains, and I am afraid to walk through it.", None)]),
 
  dict(id='s8', head=None, zh="他听懂了我那最后一个乱七八糟的问题。“你怎么去山里？”他像鹦鹉学舌一样对我重复，几乎是在喊。这是一种全世界都有的想法：人家听不见、听不懂我们的语言时，我们就以为他们根本听不见。“你怎么上山里去？”这时一阵低低的笑声在他喉咙里滚动。“Me ta podia！”他喊道。他脸上每一道皱纹都在宣告着笑。他拍着自己的膝盖，哈哈大笑。",
