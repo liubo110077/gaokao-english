@@ -199,8 +199,8 @@ def _save_cache(cache):
         json.dump(cache, f, ensure_ascii=False, indent=2)
 
 
-async def synthesize_with_speaker(text, speaker):
-    """Like synthesize() but with a custom speaker."""
+async def synthesize_with_speaker(text, speaker, speech_rate=None):
+    """Like synthesize() but with a custom speaker (and optional speech_rate, e.g. -15 for slower single words)."""
     from websockets.legacy.client import connect
 
     session_id = str(uuid.uuid4())
@@ -215,9 +215,11 @@ async def synthesize_with_speaker(text, speaker):
         await ws.send(frame(E_START_CONN))
         parse_frame(await ws.recv())
 
+        _ap = {"format": "pcm", "sample_rate": SAMPLE_RATE}
+        if speech_rate is not None: _ap["speech_rate"] = speech_rate
         start_payload = json.dumps({"req_params": {
             "speaker": speaker,
-            "audio_params": {"format": "pcm", "sample_rate": SAMPLE_RATE},
+            "audio_params": _ap,
         }}).encode()
         await ws.send(frame(E_START_SESSION, start_payload, session_id))
         parse_frame(await ws.recv())
@@ -253,7 +255,9 @@ async def generate_one(item, force=False, cache=None, speaker=None):
 
     try:
         spk = speaker or SPEAKER
-        pcm = await synthesize_with_speaker(item["text"], spk)
+        pcm = await synthesize_with_speaker(item["text"], spk, item.get("speech_rate"))
+        if item.get("tail_silence_ms"):                      # 单个词合成出来太短时，结尾补一点静音
+            pcm += b"\x00" * int(SAMPLE_RATE * 2 * item["tail_silence_ms"] / 1000)
         pcm_to_mp3(pcm, SAMPLE_RATE, path)
         if cache is not None:
             cache[item["slug"]] = current_hash

@@ -26,6 +26,12 @@ DICT_DIR = os.environ.get('EUDIC_DICT_DIR', '/Volumes/新加卷/欧路拓展词�
 MDX = DICT_DIR + '/Longman/LDOCE5++ V 1-35.mdx'
 MDD = DICT_DIR + '/Longman/LDOCE5++ V 1-35.mdd'
 CACHE = os.path.expanduser('~/.cache/gaokao-english/longman_sounds.json')
+import glob
+def _find(sub, ext):
+    c = [f for f in glob.glob(DICT_DIR + '/' + sub + '/**/*.' + ext, recursive=True) if '(1)' not in f]
+    return sorted(c, key=lambda f: -os.path.getsize(f))[0] if c else None
+COLLINS_MDX, COLLINS_MDD = _find('Collins', 'mdx'), _find('Collins', 'mdd')
+COLLINS_CACHE = os.path.expanduser('~/.cache/gaokao-english/collins_sounds.json')
 
 
 def slug(phrase):                      # 必须和页面里 speakWord 的算法一致
@@ -70,6 +76,23 @@ def sound_index():
     return idx
 
 
+def collins_index():
+    """Collins COBUILD：词头 → COLmp3/NNNNN.mp3（英式真人录音，10 万多个）。跳转词条记为 link。"""
+    if COLLINS_MDX and os.path.exists(COLLINS_CACHE) and os.path.getmtime(COLLINS_CACHE) > os.path.getmtime(COLLINS_MDX):
+        return json.load(open(COLLINS_CACHE, encoding='utf-8'))
+    from mdict_utils.reader import MDX as MDXReader
+    pat = re.compile(r'sound://(COLmp3/[^"\'<> ]+\.mp3)'); idx = {}
+    for k, v in MDXReader(COLLINS_MDX).items():
+        key = (k.decode() if isinstance(k, bytes) else k).lower().strip()
+        val = v.decode('utf-8', 'ignore') if isinstance(v, bytes) else v
+        if val.strip().startswith('@@@LINK='): idx.setdefault(key, {'link': val.strip()[8:].strip().lower()}); continue
+        m = pat.search(val); e = {'mp3': m.group(1) if m else None}
+        if key not in idx or (e['mp3'] and not idx[key].get('mp3')): idx[key] = e
+    os.makedirs(os.path.dirname(COLLINS_CACHE), exist_ok=True)
+    json.dump(idx, open(COLLINS_CACHE, 'w', encoding='utf-8'), ensure_ascii=False)
+    return idx
+
+
 class FastMDD:
     """.mdd 的随机读取：key 列表一次读入（哈希表），记录块表一次读入（二分定位），每次只解压一个块。"""
     def __init__(self, path):
@@ -109,53 +132,87 @@ def candidates(phrase):
     return seen
 
 
+_INFL = ('s', 'es', 'd', 'ed', 'ing', 'ly', 'er', 'est', 'ier', 'iest', 'ily', 'ies', 'ied', 'ers', 'ings')
+_SAFE_VARIANTS = {'role-playing', 'fishermen', 'recognise', 'organised', 'popstar', 'enquiring', 'visualise', 'judgement', 'neighbor', 'seamen', 'policemen', 'restroom'}  # 拼写变体 / 读音相同
+def ok_borrow(word, base):
+    """只有「规则的词形变化」（-s/-ed/-ing/-ly/比较级…）和拼写变体才借用原形的录音；
+    不规则变化（grandchildren→grandchild）、派生词（brightness→bright）读音会明显不对，不借用。"""
+    w, b = word.lower(), base.lower()
+    if w in _SAFE_VARIANTS: return True
+    for st in (b, b[:-1], b[:-2], b + b[-1:]):
+        if st and w.startswith(st) and w[len(st):] in _INFL: return True
+    return False
+
+
 def dict_phase(dry=False):
-    phrases = collect_phrases(); idx = sound_index(); mdd = FastMDD(MDD)
+    """优先级：Longman 英音 → Collins（英式）→ Longman 美音 → Longman 按文件名找到的词形录音。
+    词条只是跳转（wolves→wolf、dining→dine）的不借用原形的读音——读音不一样。"""
+    phrases = collect_phrases(); idx = sound_index(); cidx = collins_index()
+    mddL = FastMDD(MDD); mddC = FastMDD(COLLINS_MDD)
     plan, missing = {}, {}
     for sl, ph in phrases.items():
-        hit = None
-        for c in candidates(ph):
-            e = idx.get(c)
-            if e and not e.get('link') and (e.get('bre') or e.get('ame')):
-                hit = ('longman-bre', e['bre']) if e.get('bre') else ('longman-ame', e['ame']); break
+        cands = candidates(ph); hit = None
+        lon = next((idx[c] for c in cands if idx.get(c) and not idx[c].get('link') and (idx[c].get('bre') or idx[c].get('ame'))), None)
+        col = next((cidx[c] for c in cands if cidx.get(c) and not cidx[c].get('link') and cidx[c].get('mp3')), None)
+        if lon and lon.get('bre'): hit = ('longman-bre', 'L', lon['bre'], None)
+        elif col: hit = ('collins', 'C', col['mp3'], None)
+        elif lon and lon.get('ame'): hit = ('longman-ame', 'L', lon['ame'], None)
         if not hit and ' ' not in ph.strip():           # 词头没命中：有些词形（worried、boring…）在资源包里有独立录音，按文件名找
             w = re.sub(r'[^a-z]', '', ph.lower())
             for src, rel in (('longman-bre', 'media/english/breProns/%s.mp3' % w), ('longman-ame', 'media/english/ameProns/%s.mp3' % w)):
-                if w and mdd.has(rel): hit = (src, rel); break
+                if w and mddL.has(rel): hit = (src, 'L', rel, None); break
+        if not hit and ' ' not in ph.strip():           # 词形变化（imagined→imagine）：词典里只有原形的录音，借用原形（用户同意，不再调火山）
+            for c in cands:
+                e = idx.get(c)
+                if e and e.get('link'):
+                    t = re.split(r'[,;]', e['link'])[0].strip(); b = idx.get(t)
+                    if b and not b.get('link') and (b.get('bre') or b.get('ame')) and ok_borrow(ph, t):
+                        hit = ('longman-bre-base' if b.get('bre') else 'longman-ame-base', 'L', b.get('bre') or b.get('ame'), t); break
+            if not hit:
+                for c in cands:
+                    e = cidx.get(c)
+                    if e and e.get('link'):
+                        t = re.split(r'[,;]', e['link'])[0].strip(); b = cidx.get(t)
+                        if b and not b.get('link') and b.get('mp3') and ok_borrow(ph, t): hit = ('collins-base', 'C', b['mp3'], t); break
         if hit: plan[sl] = (ph,) + hit
         else: missing[sl] = ph
-    print('不同的 tooltip 词/短语：%d；词典有英音/美音：%d（%.0f%%）；需要 TTS：%d' % (len(phrases), len(plan), 100 * len(plan) / max(1, len(phrases)), len(missing)))
-    report = {sl: dict(phrase=ph, source=src) for sl, (ph, src, _) in plan.items()}
+    import collections
+    cnt = collections.Counter(v[1] for v in plan.values())
+    nb = sum(1 for v in plan.values() if v[4])
+    print('不同的 tooltip 词/短语：%d；词典有真人录音：%d（%.0f%%，%s；其中借用原形 %d 个）；没有：%d' % (len(phrases), len(plan), 100 * len(plan) / max(1, len(phrases)), dict(cnt), nb, len(missing)))
+    report = {sl: (dict(phrase=ph, source=src, base=base) if base else dict(phrase=ph, source=src)) for sl, (ph, src, _, _, base) in plan.items()}
     report.update({sl: dict(phrase=ph, source='missing') for sl, ph in missing.items()})
     if dry:
         multi = sum(1 for ph in missing.values() if ' ' in ph.strip())
         print('  没找到的里：多词短语 %d，单词 %d' % (multi, len(missing) - multi)); return
     os.makedirs(OUT, exist_ok=True); wrote = 0
-    for sl, (ph, src, rel) in plan.items():
-        data = mdd.get(rel)
+    for sl, (ph, src, pack, rel, base) in plan.items():
+        data = (mddL if pack == 'L' else mddC).get(rel)
         if not data: missing[sl] = ph; report[sl] = dict(phrase=ph, source='missing'); continue
         open(os.path.join(OUT, 'en-word-%s.mp3' % sl), 'wb').write(data); wrote += 1
     old = json.load(open(REPORT, encoding='utf-8')) if os.path.exists(REPORT) else {}
-    for sl, v in old.items():                                  # 已经用 TTS 生成过的不要丢
+    for sl, v in old.items():                                  # 已经用 TTS 生成过、词典仍然没有的，保留
         if v.get('source') == 'tts' and sl in report and report[sl]['source'] == 'missing' and os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl)): report[sl] = v
     json.dump(report, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('已从词典取出 %d 个录音 → %s；TTS 待补 %d' % (wrote, OUT, sum(1 for v in report.values() if v['source'] == 'missing')))
+    print('已从词典取出 %d 个录音 → %s；其余 %d 个词典里没有' % (wrote, OUT, sum(1 for v in report.values() if v['source'] in ('missing', 'tts'))))
 
 
 # ───────────── TTS 补缺（火山引擎，少年梓辛之外的英文发音人 EN_SPEAKER） ─────────────
-async def _tts(limit=None, conc=4):
+async def _tts(limit=None, conc=4, redo_single=False):
     sys.path.insert(0, ROOT)
     import volc_tts_gen as V
     from volc_config import EN_SPEAKER
     V.AUDIO_DIR = OUT
     report = json.load(open(REPORT, encoding='utf-8'))
-    todo = [(sl, v['phrase']) for sl, v in report.items() if v['source'] == 'missing' and not os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl))]
+    todo = [(sl, v['phrase']) for sl, v in report.items() if v['source'] == 'missing' or (redo_single and v['source'] == 'tts' and ' ' not in v['phrase'].strip())]
     if limit: todo = todo[:limit]
     print('TTS 待生成：', len(todo)); os.makedirs(OUT, exist_ok=True); sem = asyncio.Semaphore(conc); done = 0
     async def one(sl, ph):
         nonlocal done
         async with sem:
-            await V.generate_one({'slug': 'en-word-' + sl, 'text': ph}, force=True, cache=None, speaker=EN_SPEAKER)
+            item = {'slug': 'en-word-' + sl, 'text': ph}
+            if ' ' not in ph.strip(): item.update(speech_rate=-15, tail_silence_ms=300)   # 单个词合成容易读得太短（用户的规则）
+            await V.generate_one(item, force=True, cache=None, speaker=EN_SPEAKER)
             if os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl)) and os.path.getsize(os.path.join(OUT, 'en-word-%s.mp3' % sl)) > 0:
                 report[sl] = dict(phrase=ph, source='tts'); done += 1
                 if done % 50 == 0: json.dump(report, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -169,5 +226,5 @@ if __name__ == '__main__':
     if cmd == 'dict': dict_phase(dry='--dry' in sys.argv)
     elif cmd == 'tts':
         lim = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else None
-        asyncio.run(_tts(lim))
+        asyncio.run(_tts(lim, redo_single='--redo-single' in sys.argv))
     else: print(__doc__)
