@@ -41,7 +41,7 @@ T = {
  'aswellas': ("as well as", "和，还有｜A as well as B = 除了 B，还有 A。Running trains your mind as well as your body. = 跑步训练的不只是身体，还有头脑｜as well as 连接两样地位相同的东西，高考常考"),
  'illnesses': ("illnesses", "疾病，小病｜ill 你认识（生病的），加 -ness 变名词 illness。more common illnesses like colds = 更常见的小毛病，比如感冒｜同一家：ill → illness（-ness 把形容词变名词：sad → sadness）"),
  'colds': ("colds", "感冒｜catch a cold 得了感冒，have a cold 感冒着。这里用复数 colds，指一次又一次的感冒｜a bad cold 重感冒"),
- 'besides': ("Besides", "此外，而且｜放在句首、后面接逗号，意思是「另外还有」，再补一个好处｜别和 except（除了……，不包括）混。作文连接词，比 and 好看"),
+ 'besides': ("Besides", "此外，而且｜放在句首、后面接逗号，意思是「另外还有」，再补一个好处｜别和 except（除了……，不包括）混。作文连接词，比 and 好看｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'feelingdown': ("feeling down", "心情低落｜down 是「往下」，心情往下掉就是低落。be feeling down = 有点情绪低｜下面的 cheer up 正好相反：把心情往上提"),
  'cheerup': ("cheer themselves up", "让自己高兴起来，打起精神｜cheer 是欢呼，cheer up = 把心情往上提，和 feeling down 对着来。Cheer up! 高兴点！｜cheer sb up 让某人开心。这里 themselves 指前面的 anybody"),
  'relief': ("relief", "缓解，解脱｜relieve（使缓解）的名词。provide relief from aches = 带来酸痛的缓解｜同一家：relieve → relief。What a relief! 终于松口气！作文好用：relieve stress 缓解压力"),

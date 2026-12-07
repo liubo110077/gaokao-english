@@ -54,7 +54,7 @@ T = {
  'tough': ("tough", "艰难的，辛苦的｜a tough year = 很不容易的一年。tough 也有「坚强的」的意思：a tough man 硬汉｜同义：hard，difficult。作文里写困难时期很好用：It was a tough time."),
  'satisfied': ("satisfied", "满意的，满足的｜satisfy 是「使满意」，satisfied 是「感到满意的」。feel satisfied = 觉得心满意足｜be satisfied with sth 对某事满意。形容词 satisfying 令人满意的（和 surprising / surprised 一样的区分：人是 satisfied，事是 satisfying）"),
  'confident': ("confident", "自信的｜confidence 是「自信」，confident = 有自信的。become more confident in learning = 在学习上更有自信了。be confident in / about sth 对某事有信心｜作文好用：It helps students become more confident."),
- 'besides': ("Besides", "除了……之外（还有）｜Besides teaching, ... also ... = 除了教书，他还……（两件都做了）｜别和 except 混：except 是「除了……不包括」。在 Lesson 1 里你见过 Besides doing all my schoolwork，是同一个用法。作文好用的连接词"),
+ 'besides': ("Besides", "除了……之外（还有）｜Besides teaching, ... also ... = 除了教书，他还……（两件都做了）｜别和 except 混：except 是「除了……不包括」。在 Lesson 1 里你见过 Besides doing all my schoolwork，是同一个用法。作文好用的连接词｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'contacted': ("contacted", "联系｜contact 是「联系」，contact sb 联系某人（后面直接跟人，不加 with）。contact charity organisations = 联系公益组织｜名词也是 contact：keep in contact with 保持联系。高考作文书信常用：contact me by email"),
  'charity': ("charity organisations", "公益组织，慈善机构｜charity 是「慈善，公益」，organisation 是「组织」（organise 的名词）。charity organisations = 专门做公益的组织｜charity 另有搭配：raise money for charity 为慈善募捐，charity show 慈善演出。作文话题常见"),
  'rebuilding': ("rebuilding", "重建｜re-（再一次）+ build（建）= 重新建。rebuild the playground = 把操场重新修一下｜re- 表示「再」：redo 重做，rewrite 重写，retell 复述。名词 rebuilding 重建，作介词 about 后面的 doing"),

@@ -19,7 +19,7 @@ T = {
  'hall': ("halls", "大厅，殿堂｜学校的礼堂、古代的大殿都叫 hall。halls and rooms = 一座座大殿和房间｜dining hall 食堂，concert hall 音乐厅，town hall 市政厅"),
  'ground': ("On the ground", "在地面上｜ground 是地面、土地。这里说的是地面上能看到的建筑，不包括后面说的石碑和坟墓｜ground floor（英式）一层，playground 操场（play + ground）"),
  'building': ("building", "建筑物｜build 是「建造」，building = 建好的东西，房子、大殿都是。注意：The building that people visit most = 人们参观得最多的那座建筑｜build → building → builder 建筑工人"),
- 'besides': ("Besides", "除了……（还有）｜Besides the temple, visitors can... = 除了庙，游客还能……（庙和后面的东西都能看）｜别和 except 混：except 是除了……（不包括）。高考常考这个区别"),
+ 'besides': ("Besides", "除了……（还有）｜Besides the temple, visitors can... = 除了庙，游客还能……（庙和后面的东西都能看）｜别和 except 混：except 是除了……（不包括）。高考常考这个区别｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'grounds': ("the grounds", "场地，庭园｜grounds 是一座大建筑旁边的一大片地，常有草地、树。这里指庙外面那片大场地｜school grounds 校园，football grounds 足球场。注意加了 s，和上面单数的 ground（地面）不一样"),
  'tablets': ("stone tablets", "石碑｜tablet 是平平的一块板。stone tablets = 石头板子，古人在上面刻字，立在庙里，就是碑。你熟悉的 tablet 还有「平板电脑」，也是平平的一块｜超纲词，靠上下文和 stone 猜"),
  'tombs': ("tombs", "坟墓｜超纲词，认识就好。和 100,000 连在一起，说明这里埋了很多人。靠前面的 stone tablets（石碑）和后面的数字猜：墓地里的墓｜同一家：tomb 坟墓，tombstone 墓碑（tomb + stone）"),

@@ -91,7 +91,7 @@ T = {
  'excessive': ("excessive", "过多的，过分的｜书上注释：excessive adj. 过多的，过分的。excess 是「过量」，加 -ive 变形容词，指比该有的多得多｜excess → excessive；高考阅读常考。和前面 far too much 是同一个意思"),
  'limit': ("limit", "限制，上限｜a limit on payouts = 对赔偿金额设一个上限。limit 就是「到此为止」的线｜speed limit 限速；limited 有限的；动词：limit the time 限制时间。高考作文好用"),
  'certain': ("certain", "确定的，无疑的｜certain 是「很有把握」。the only certain winner = 唯一确定的赢家｜for certain 肯定地；be certain that ... 确信……。同义：sure。注意：certain 也有「某个」的意思（a certain man），这里是「确定」"),
- 'besides': ("besides", "再说，而且｜在已经说了一个理由之后，再加一个理由。and besides, it's not the shop's fault = 而且这也不是店的错｜注意 besides 是「另外」，不是 beside（在……旁边），多一个 s 意思就变了。作文里引出补充理由很好用"),
+ 'besides': ("besides", "再说，而且｜在已经说了一个理由之后，再加一个理由。and besides, it's not the shop's fault = 而且这也不是店的错｜注意 besides 是「另外」，不是 beside（在……旁边），多一个 s 意思就变了。作文里引出补充理由很好用｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'company': ("company", "公司｜很多人一起做生意的单位。tobacco companies = 烟草公司，a fast-food company = 一家快餐公司｜company 还有「陪伴」的意思；同一家：company → companion 同伴（后面会碰到）。keep sb company 陪着某人"),
  'recent': ("recent", "最近的｜不久前才发生的。in recent years = 近几年｜同一家：recent → recently 最近。作文开头引出一种现象很好用：In recent years, ..."),
  'teenager': ("teenagers", "青少年｜thirteen 到 nineteen 都以 teen 结尾，这个年龄段的人就叫 teenager。overweight teenagers = 体重超标的青少年｜teen 加上 -er 表示「人」，和 teacher 一个路数；写青少年话题常用"),

@@ -20,7 +20,7 @@ T = {
  'noise': ("noise", "噪音，嘈杂声｜你不想听的、吵人的声音。city noise 城市噪音，make a noise 发出响声｜形容词 noisy 吵闹的，反义 quiet 安静的。高考话题：noise pollution 噪音污染"),
  'traffic': ("traffic", "交通，车流｜路上来来往往的车。heavy traffic 交通繁忙，a traffic jam 堵车｜traffic 不可数，没有 traffics。traffic lights 红绿灯，traffic rules 交通规则，高考作文常见"),
  'middle': ("in the middle of things", "处在事情的中心，身处热闹之中｜in the middle of 是「在……中间」，things 是各种事情。in the middle of things = 身处各种热闹和事情的中心，一点不冷清｜in the middle of the night 在半夜，in the middle of a meeting 开会开到一半"),
- 'besides': ("Besides", "此外，而且｜Besides 放在句首，是「除此之外，还有……」，用来再加一个理由。前面说「我喜欢热闹」，Besides 后面再补一个好处｜别和 except 混：except 是「除了……（不包括）」。作文连接词，比 and 好看，也可以放在句首当「而且」"),
+ 'besides': ("Besides", "此外，而且｜Besides 放在句首，是「除此之外，还有……」，用来再加一个理由。前面说「我喜欢热闹」，Besides 后面再补一个好处｜别和 except 混：except 是「除了……（不包括）」。作文连接词，比 and 好看，也可以放在句首当「而且」｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'peace': ("peace and calm", "安宁平静｜peace 是「和平」，也是「安宁」。calm 是「平静的」，peace and calm 两个词连着说，加强「很安静很放松」的感觉｜calm down 冷静下来。作文好用：find peace and calm"),
  'lovely': ("lovely", "可爱的，美好的｜love 是爱，加 -ly 变成形容词 lovely = 让人喜爱的。lovely parks = 惹人喜欢的公园｜lovely weather 好天气，a lovely day 美好的一天。英国人很爱用 lovely 夸东西"),
  'peaceful': ("peaceful", "宁静的，平和的｜peace 是「安宁」，加 -ful（充满……的）= peaceful 充满安宁的。peaceful parks = 安安静静的公园｜同一家：peace → peaceful → peacefully。peaceful 和 peace and calm 呼应：公园里没人吵，只有平静"),
