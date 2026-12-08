@@ -47,6 +47,9 @@ def validate(L):
             rest = re.sub(r'\{(\w+):([^}]+)\}', '', text)
             if '{' in rest or '}' in rest: errs.append('花括号没配对: ' + text[:50])
             if akey and akey not in L.A: errs.append('未定义的长难句 key: ' + akey)
+    for k, shown in re.findall(r'\{(\w+):([^}]+)\}', getattr(L, 'META', {}).get('subtitle', '')):   # 标题里的 tooltip
+        used.add(k)
+        if k not in L.T: errs.append('标题里未定义的 tooltip key: %s' % k)
     for k, (phrase, expl) in L.T.items():
         if '|' in expl or '|' in phrase: errs.append('tooltip %s 里含半角竖线 |（只能用全角｜分段）' % k)
         if '"' in expl or '"' in phrase: errs.append('tooltip %s 里含英文双引号（改用「」或 “”）' % k)
@@ -98,7 +101,10 @@ def build(key):
     # ── 英文发音：所有课文共用 课本/audio/en-words/（词典真人录音优先，缺的用 TTS，见 en_audio.py） ──
     EN_DIR = os.path.join(ROOT, '课本', 'audio', 'en-words')
     def _slug(p): return re.sub(r'[^a-z0-9]+', '-', p.lower()).strip('-')
-    en_have = sorted({_slug(ph) for ph, _ in T.values() if os.path.exists(os.path.join(EN_DIR, 'en-word-%s.mp3' % _slug(ph)))})
+    _has_en = lambda w: os.path.exists(os.path.join(EN_DIR, 'en-word-%s.mp3' % _slug(w)))
+    # 本页能播的发音：tooltip 的词/短语，加上从短语拆出的词卡词头（点词头播它自己的录音，不播整个短语）
+    en_have = sorted({_slug(ph) for ph, _ in T.values() if _has_en(ph)} |
+                     {_slug(v[0]) for v in getattr(L, 'SPLIT', {}).values() if _has_en(v[0])})
     en_slugs_js = 'new Set(' + json.dumps(['en-word-' + x for x in en_have], ensure_ascii=False, separators=(',', ':')) + ')'
 
     # ── 正文 ──
@@ -185,7 +191,73 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>""", 1)
+
+    # ── 句子发音 + 逐句中文：点一句，读这一句（只认已有的 en-sNN.mp3），并在句子上方弹出中文（课文里有 SENT_ZH 才弹） ──
+    sent_idx = sorted(int(m.group(1)) for f in glob.glob(os.path.join(AUDIO_DIR, 'en-s*.mp3'))
+                      for m in [re.match(r'en-s(\d+)\.mp3$', os.path.basename(f))] if m)
+    SENT_ZH = list(getattr(L, 'SENT_ZH', None) or [])
+    if SENT_ZH and len(SENT_ZH) != len(sentences_plain):
+        raise SystemExit('SENT_ZH 数量(%d)和句子数(%d)不一致' % (len(SENT_ZH), len(sentences_plain)))
+    SENT_JS = ("const SENT_ZH = %s;          // 逐句中文，下标 = 句子序号（没有就是空数组）\n"
+               "const SENT_AUDIO = new Set(%s);          // 本页已有句子发音的句子序号\n"
+               "const SENT_DIR = '%s/';\n"
+               "let sentPlayer = null, sentEl = null, sentBubble = null;\n"
+               "function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }\n"
+               "function showSentZh(el, idx) {\n"
+               "  hideSentZh();\n"
+               "  const zh = SENT_ZH[idx];\n"
+               "  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文\n"
+               "  const b = document.createElement('div');\n"
+               "  b.className = 'sent-zh-bubble'; b.textContent = zh;\n"
+               "  document.body.appendChild(b);\n"
+               "  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置\n"
+               "  const vw = document.documentElement.clientWidth;\n"
+               "  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));\n"
+               "  let top = r.top - b.offsetHeight - 8;\n"
+               "  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面\n"
+               "  b.style.left = (left + window.scrollX) + 'px';\n"
+               "  b.style.top = (top + window.scrollY) + 'px';\n"
+               "  sentBubble = b;\n"
+               "}\n"
+               "window.addEventListener('resize', hideSentZh);\n"
+               "function playSentence(el) {\n"
+               "  const idx = parseInt(el.dataset.idx);\n"
+               "  showSentZh(el, idx);\n"
+               "  if (!SENT_AUDIO.has(idx)) return;\n"
+               "  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }\n"
+               "  if (enPlayer) { enPlayer.pause(); enPlayer = null; }\n"
+               "  if (sentEl) sentEl.classList.remove('playing');\n"
+               "  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');\n"
+               "  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };\n"
+               "  a.onended = done; a.onerror = done;\n"
+               "  sentPlayer = a; sentEl = el; el.classList.add('playing');\n"
+               "  a.play().catch(done);\n"
+               "}\n\n") % (json.dumps(SENT_ZH, ensure_ascii=False), json.dumps(sent_idx), AUDIO_REL)
 
     # ── JS ──
     def cut(s, a, b, repl):
@@ -195,9 +267,9 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     sent_js = 'const sentences = [\n' + ',\n'.join('  "%s"' % x.replace('"', '\\"') for x in sentences_plain) + '\n];'
     js = cut(js, 'const sentences = [', '// ── Tooltip system ──', sent_js + '\n\n')
     js = cut(js, '// ── Playbar ──', '// ── Other UI ──',
-             "let enPlayer = null;\n\ndocument.addEventListener('click', function(e) {\n  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;\n  const sentence = e.target.closest('.sentence.complex');\n  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));\n});\n\n")
+             "let enPlayer = null;\n\n" + SENT_JS + "document.addEventListener('click', function(e) {\n  if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;\n  const any = e.target.closest('.sentence');\n  const sentence = e.target.closest('.sentence.complex');\n  if (any) {\n    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文\n    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);\n    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);\n  } else hideSentZh();\n  if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));\n});\n\n")
     js = cut(js, 'function setMode(mode) {', '// ── LocalStorage review ──',
-             "function setMode(mode) {\n  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');\n  if (mode !== 'study') document.body.classList.add('mode-' + mode);\n  document.querySelectorAll('.mode-step').forEach(btn => {\n    btn.classList.toggle('active', btn.dataset.mode === mode);\n  });\n  hideTooltip();\n}\n\n")
+             "function setMode(mode) {\n  document.body.classList.remove('mode-raw', 'mode-study', 'mode-quiz', 'mode-annotate');\n  if (mode !== 'study') document.body.classList.add('mode-' + mode);\n  document.querySelectorAll('.mode-step').forEach(btn => {\n    btn.classList.toggle('active', btn.dataset.mode === mode);\n  });\n  hideTooltip();\n  hideSentZh();\n}\n\n")
     js = js.replace("pbUpdateUI();\n\n// ── Spaced", "\n// ── Spaced")
     new_speak = """const EN_AUDIO = %s;                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
@@ -227,6 +299,58 @@ window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
 
 """ % en_slugs_js
     js = cut(js, 'function speakWord(word) {', 'function highlightWord', new_speak)
+    NEW_SRS = """function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
+function srsUpdateCard(card) {
+  const state = srsLoad(card.dataset.srsWord);
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
+}
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
+function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
+  const badge = document.getElementById('srs-badge');
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
+  }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
+}
+
+"""
+    js = cut(js, 'function srsUpdateCard(card) {', 'function srsClick(', NEW_SRS)
     js = js.replace('review-a-passage', 'review-' + META['srs_prefix']).replace('srs_2023_jia_A_', META['srs_prefix']).replace('audio/2023-甲卷-A/', AUDIO_REL + '/')
     an_js = 'const ANALYSIS_AUDIO = {\n' + ''.join('  "%s": "%s",\n' % kv for kv in an.items()) + '};'
     js = cut(js, 'const ANALYSIS_AUDIO = {', 'let analysisPlayer = null;', an_js + '\n')
@@ -250,6 +374,7 @@ window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
     assert 'pbUpdateUI' not in js and 'pbStop' not in js and 'resetQuiz' not in js, 'leftover playbar/quiz JS'
 
     # ── 组装 ──
+    META['subtitle'] = re.sub(r'\{(\w+):([^}]+)\}', tipspan, META['subtitle'])   # 标题里的词也能加 tooltip
     page = css + '''
 </head>
 <body class="mode-study">
@@ -282,6 +407,14 @@ window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
 @@VOCAB@@
     </div>
@@ -342,7 +475,8 @@ window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
             if phrase in split:
                 w, mean, extra = split[phrase]
                 if w not in EXPANDED: skipped.append((phrase, '拆出的词 %s 不在词表' % w)); continue
-                g = LV2G[EXPANDED[w]]; groups[g].append(card(w, phrase, mean, extra, g))
+                g = LV2G[EXPANDED[w]]
+                groups[g].append(card(w, w if _has_en(w) else phrase, mean, extra, g))   # 词头有自己的词典录音就播它，否则才播整个短语
             else:
                 skipped.append((phrase, '短语不在词表'))
             continue
@@ -357,6 +491,10 @@ window.addEventListener('load', () => setTimeout(() => EN_AUDIO.forEach(s => {
     counts = json.load(open(COUNTS, encoding='utf-8')) if os.path.exists(COUNTS) else {}
     counts[key] = len(cards)
     json.dump(counts, open(COUNTS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    try:
+        import vocab_index; vocab_index.build_index()      # 刷新 课本/vocab-index.js（生词本用）
+    except Exception as e:
+        print('  !! 生词本索引没刷新：', str(e)[:80])
     print('%s: %d 句 · %d 个 tooltip · %d 个长难句 · %d 张词卡 %s · 音频 tooltip %d / 分析 %d' % (
         key, idx, len(T), len(analysis_ids), len(cards), {k: len(v) for k, v in groups.items()}, len(zh), len(an)))
     print('  不建卡的：', skipped)
