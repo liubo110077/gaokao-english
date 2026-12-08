@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选择性必修三 Unit 7 写作范文 "A Letter of Application"（求职信）
-META = dict(desc='写作范文：李梅玲写信申请学校报纸的兼职记者。看一封正式求职信怎么分五步写：为什么写、为什么想做、人品、能力、结尾')
+META = dict(subtitle='A Letter of {ttl_application:Application}', desc='写作范文：李梅玲写信申请学校报纸的兼职记者。看一封正式求职信怎么分五步写：为什么写、为什么想做、人品、能力、结尾')
 
 T = {
+ 'ttl_application': ('application', '申请，申请书｜apply 是「申请」，加 -tion 变成名词。a letter of application = 申请信，比如申请工作、申请学校｜同一家：apply → application → applicant（申请人）'),
  'dear': ("Dear Mr Cowle", "亲爱的考尔先生｜英文书信开头固定写 Dear + 称呼 + 逗号。Dear 在信里只是礼貌的「尊敬的」，不是真的「亲爱」｜Mr 是先生（后面不加点也行，英国写法）。作文里写给不认识的人：Dear Sir or Madam,"),
  'applyfor': ("apply for", "申请｜apply for a position = 申请一个职位，apply for a visa 申请签证。名词 application = 申请（这封信就叫 letter of application），applicant 申请人｜同一家：apply → application → applicant。作文写申请信，第一句就用 I am writing to apply for ..."),
  'position': ("position", "职位，岗位｜这里不是「位置」，是工作里的「一个位子」= 职位。apply for a position 申请职位｜同义：post，job（post 在广告里也是「岗位」）。position 还有「位置」「立场」的意思，看上下文"),

@@ -4,7 +4,7 @@
 
 META = dict(desc='游记文学简介，加上一段游记选段：作者在希腊小岛上，语言不通的牧羊人靠比划向她要一杯茶',
             title='The Shepherd Andreas', title_zh='牧羊人安德烈亚斯（游记选段）',
-            header='选必三 · Unit 9 · The Shepherd Andreas', subtitle='The Shepherd Andreas')
+            header='选必三 · Unit 9 · The Shepherd Andreas', subtitle='The {shepherd:Shepherd} Andreas')
 
 T = {
  'nails': ("Nails", "指甲｜手指和脚趾上硬硬的那一片就是 nail。cut my nails 剪指甲｜另一个意思你也见过：钉子，墙上钉的那种又细又尖的 nail，是同一个词。这里指指甲：作者写一个人的手有多粗糙，指甲都劈裂了"),
@@ -88,7 +88,7 @@ T = {
  'wrappedaround': ("wrapped around", "缠在……周围，裹着｜wrap 是「包、裹」，包礼物就是 wrap a gift。A yellow piece of cloth is wrapped around his head = 一块黄布缠在他头上｜wrap up 包好，wrapped in 裹在……里"),
  'moustache': ("moustache", "小胡子，上唇的胡子｜长在上嘴唇上方的胡子。a big white moustache = 一大撇白胡子｜美式拼写 mustache｜beard 是下巴上的大胡子，别混"),
  'dandy': ("dandy", "讲究穿着的男人｜dandy 是特别爱打扮、把自己收拾得很漂亮的人。a dandy flower 是这种人才会别的花——老人穿的是绿色旧军装外套，却别着一朵花｜超纲词，靠上下文猜"),
- 'stuckin': ("stuck in", "插在……里｜stick 是「插、粘」，stuck 是它的过去分词（stick - stuck - stuck）。a flower stuck in the lapel = 插在翻领上的一朵花｜get stuck 被卡住，高考常见"),
+ 'stuckin': ("stuck in", "插在……里｜stick 是「插、粘」，stuck 是它的过去式（stick - stuck - stuck）。a flower stuck in the lapel = 插在翻领上的一朵花｜get stuck 被卡住，高考常见"),
  'lapel': ("lapel", "（西装、外套的）翻领｜衣服胸前翻出来的那一块，花常常别在这里｜超纲词，靠上下文猜：a flower stuck in the ... of his jacket，一定是衣服上的某个部位"),
  'dreamabout': ("dream about", "梦到，（想起来就）梦到｜dream about sth = 梦见某事。what will I dream about years later = 多年以后，我会梦到什么？｜dream of 是「梦想」，dream about 是「做梦梦到」，高考常考区别"),
  'returnme': ("to return me to", "把我带回……｜return 平时是「回去」，这里当「使……回去」用：return me to this place = 把我带回这个地方。意思是：多年后会梦到、会想念的东西，能让我再回到这里｜return sth to sb 把东西还给某人"),

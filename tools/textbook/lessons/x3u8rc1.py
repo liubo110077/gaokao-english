@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选择性必修三 Unit 8 Reading Club 1 "Romanticism in Poetry" —— 内容数据（注释栏的词义已融进 tooltip）
-META = dict(desc='什么是浪漫主义，以及英国诗人华兹华斯和中国诗人李白各自的成长和诗歌特点')
+META = dict(subtitle='{romanticism:Romanticism} in {poetry:Poetry}', desc='什么是浪漫主义，以及英国诗人华兹华斯和中国诗人李白各自的成长和诗歌特点')
 
 T = {
  'romanticism': ("Romanticism", "浪漫主义｜Romantic 你可能只在「浪漫的约会」里见过，其实它还有一个大意思：18 世纪末起的一场文艺潮流，主张把真实的感情写出来。Romantic 加上 -ism（……主义）= Romanticism｜课本注释：n. 浪漫主义。后面的 Romantic Movement 就是这场「浪漫主义运动」"),

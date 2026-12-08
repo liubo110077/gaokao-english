@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选择性必修第三册 Unit 8 写作范文 "A Continuation of a Story" —— 《海底两万里》续写范文
-META = dict(desc='给《海底两万里》选段续写的范文：被带进黑暗的潜艇，被关、被查看、吃饼干，最后一句有感悟')
+META = dict(subtitle='A {continuation:Continuation} of a Story', desc='给《海底两万里》选段续写的范文：被带进黑暗的潜艇，被关、被查看、吃饼干，最后一句有感悟')
 
 T = {
+ 'continuation': ("Continuation", "继续，续写｜continue 是「继续」，去掉 e 加 -ation 变成名词 continuation = 继续下去的部分，接在后面的那一段。a continuation of a story = 一个故事的续篇｜这篇就是学生给《海底两万里》选段写的续写：前面的情节停在哪，它就接着往下写"),
  'aboard': ("aboard", "在船上，在（交通工具）上｜a- 是「在……上」，board 是「木板、甲板」，aboard = 在甲板上，也就是上了船。Welcome aboard! 欢迎登船/登机｜高考阅读常见：aboard the ship 在船上"),
  'machine': ("machine", "机器｜这里指前面故事里那艘神秘的水下船，叙述者还不知道它是什么，就只称它为「机器」｜washing machine 洗衣机"),
  'shook': ("shook", "发抖，颤抖｜shake（摇、抖）的过去式：shake → shook → shaken。shake hands 握手。shook with cold = 冷得直哆嗦｜还可以是 shake with fear 吓得发抖，写紧张的场面好用"),
@@ -14,7 +15,7 @@ T = {
  'ned': ("Ned", "内德，《海底两万里》里的人物之一｜是个人名，和叙述者一起被困"),
  'conseil': ("Conseil", "康塞尔，《海底两万里》里的人物之一｜是个人名，和叙述者一起被困"),
  'prison': ("prison", "监狱，牢房｜关犯人的地方。这里是比喻：叙述者觉得自己被关起来了，所以说 our prison｜go to prison 坐牢，prisoner 犯人｜同一家：prison → prisoner"),
- 'lit': ("lit", "被照亮｜light 除了「光」，还是动词「点亮」：light → lit → lit。Our prison was suddenly lit = 牢房一下子亮了｜lit 是 light 的过去分词，在这里表被动｜同一家：light → lighter → lighten"),
+ 'lit': ("lit", "被照亮｜light 除了「光」，还是动词「点亮」：light → lit → lit。Our prison was suddenly lit = 牢房一下子亮了｜lit 是 light 的另一种样子，意思是「被点亮了」｜同一家：light → lighter → lighten"),
  'painfully': ("painfully", "痛苦地，疼地｜pain 是「疼」，painful 疼的，painfully 疼地。closed our eyes painfully = 眼睛被光刺得发疼，只好闭上｜同一家：pain → painful → painfully｜作文好用：用副词写出动作的感受"),
  'seamen': ("seamen", "水手，海员｜sea 海 + man 人，seaman 是水手，复数 seamen（man 变 men）。two seamen = 两个水手"),
  'examined': ("examined", "仔细查看，检查｜exam 是考试，examine 本来是「考查」，也指认真看清楚。examine sb = 上下打量某人｜医生检查身体也是 examine｜同一家：exam → examine → examination"),

@@ -2,6 +2,7 @@
 # 必修三 Unit 7 Lesson 1 "Masterpieces" —— 三幅名画的介绍（只做三段描述文字）
 
 T = {
+ 'masterpieces': ("Masterpieces", "杰作，代表作｜master 是「大师、高手」，piece 是「一件作品」，masterpiece = 大师做出来的作品 = 杰作。画、音乐、文章都能叫 masterpiece｜加 -s 是复数，因为课文讲了三幅名画：梵高、蒙克、马格里特各一幅。超纲词，认识就好"),
  'starry': ("The Starry Night", "《星月夜》，梵高的名画｜starry 是 star（星星）加 y，意思是「满是星星的」。画名就是「满天星斗的夜晚」"),
  'vangogh': ("Vincent van Gogh", "文森特·梵高，荷兰画家｜十九世纪后期的画家，以颜色浓烈的画闻名"),
  'mentally': ("the mentally ill", "精神有病的人｜mental 是「精神的、心理的」，mind（头脑）的亲戚。mentally = 在精神方面。the + 形容词 = 一类人，the mentally ill = 精神上生病的人们｜类似：the old 老年人，the poor 穷人。mental health 心理健康，作文里常写"),
@@ -187,6 +188,7 @@ PARAS = [
 ]
 
 META = dict(
+    subtitle='{masterpieces:Masterpieces}',
     desc='三幅名画的介绍：梵高《星月夜》、蒙克《呐喊》、马格里特《光之帝国》，每幅讲画了什么、画家怎么想',
 )
 

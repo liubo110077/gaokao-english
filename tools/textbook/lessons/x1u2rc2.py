@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # 选择性必修第一册 Unit 2 Reading Club 2 "The Importance of Failure"
-META = dict(desc='拓展阅读：罗琳、乔布斯、王薇薇、李安都经历过失败，却靠 grit（毅力）走了出来。失败怎么变成成功的台阶')
+META = dict(desc='拓展阅读：罗琳、乔布斯、王薇薇、李安都经历过失败，却靠 grit（毅力）走了出来。失败怎么变成成功的台阶',
+            subtitle='The Importance of {failure:Failure}')
 
 T = {
  'worldfamous': ("world-famous", "世界闻名的｜world 世界 + famous 出名，连起来就是出名到全世界都知道。同类：world-class 世界一流的｜作文好用：a world-famous scientist 世界著名的科学家"),
@@ -8,7 +9,8 @@ T = {
  'rowling': ("J. K. Rowling", "J. K. 罗琳｜英国作家，写了《哈利·波特》系列小说"),
  'speech': ("speech", "演讲，讲话｜give a speech 发表演讲，make a speech 也行。a graduation speech 毕业演讲｜speak 说话 → speech 演讲，口头表达，作文里常见：give a speech at the school"),
  'harvard': ("Harvard University", "哈佛大学｜美国一所世界著名的大学，在波士顿附近"),
- 'graduation': ("graduation ceremony", "毕业典礼｜graduate 是「毕业」，加 -ion 变名词 graduation = 毕业。ceremony 是「典礼，仪式」，opening ceremony 开幕式，wedding ceremony 婚礼｜同一家：graduate 毕业（动词）→ graduation 毕业 → graduate 毕业生"),
+ 'graduation': ("graduation", "毕业｜graduate 是动词「毕业」，加 -ion 变名词 graduation = 毕业。graduation speech 毕业演讲｜同一家：graduate 毕业（动词）→ graduation 毕业（名词），graduate 也可指毕业生。和下一个词连用：graduation ceremony = 毕业典礼"),
+ 'ceremony': ("ceremony", "典礼，仪式｜隆重、正式的活动叫 ceremony，大家聚在一起庆祝或纪念某件事。opening ceremony 开幕式，wedding ceremony 婚礼，graduation ceremony 毕业典礼｜高考阅读里常出现 award ceremony 颁奖典礼"),
  'topic': ("topic", "话题，主题｜演讲、文章、聊天围绕的那个事。the topic of the speech = 演讲的话题｜choose a topic 选个话题，change the topic 换话题。作文题目就是 topic"),
  'chose': ("chose", "选择了（choose 的过去式）｜choose - chose - chosen。the topic she chose = 她选的话题（she chose 补充说明是哪个话题）｜名词 choice 选择，高考常考变形"),
  'benefit': ("Benefits", "好处，益处｜benefit 是「对你有好处的东西」。the benefits of exercise 运动的好处。benefit from sth = 从某事中受益｜高考作文高频词，写「好处」比 good things 好得多"),
@@ -171,7 +173,7 @@ A = {
 PARAS = [
  dict(id='p1', head=None,
   zh="当世界著名作家 J. K. 罗琳在哈佛大学毕业典礼上发表演讲时，有些人可能对她选择的话题有点惊讶：“失败的好处”。",
-  sents=[("When the {worldfamous:world-famous} {author:author} {rowling:J. K. Rowling} gave a {speech:speech} at a {harvard:Harvard University} {graduation:graduation ceremony}, some may have been a little surprised by the {topic:topic} she {chose:chose}: “The {benefit:Benefits} of {failure:Failure}”.", None)]),
+  sents=[("When the {worldfamous:world-famous} {author:author} {rowling:J. K. Rowling} gave a {speech:speech} at a {harvard:Harvard University} {graduation:graduation} {ceremony:ceremony}, some may have been a little surprised by the {topic:topic} she {chose:chose}: “The {benefit:Benefits} of {failure:Failure}”.", None)]),
  dict(id='p2', head=None,
   zh="罗琳的第一部小说被 12 家出版社拒绝，才终于出版。可说也奇怪，恰恰是这段经历帮助她取得了成功：“失败教给我一些关于自己的事，是用别的办法学不到的。我发现自己的意志很坚强，自律能力也比我预想的更强。”",
   sents=[("Rowling's first {novel:novel} was {rejected:rejected} by 12 {publisher:publishers} before it was finally {published:published}, yet {paradoxically:paradoxically}, it was this experience that helped her to {succeed:succeed}: “{failure:Failure} taught me things about myself that I could have {learnt:learnt} no other way.", 'rowling'),

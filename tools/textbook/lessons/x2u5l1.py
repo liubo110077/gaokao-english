@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选必二 Unit 5 Lesson 1 "Enlightening a Mind" —— 内容数据（只做故事正文）
-META = dict(desc='海伦·凯勒又盲又聋，老师安妮·沙利文怎样用 doll、water 打开词语的世界，又怎样让她弄懂 love 和 think')
+META = dict(subtitle='{enlighten:Enlightening} a Mind', desc='海伦·凯勒又盲又聋，老师安妮·沙利文怎样用 doll、water 打开词语的世界，又怎样让她弄懂 love 和 think')
 
 T = {
+ 'enlighten': ("Enlightening", "启迪，使人开窍｜en- 有「使……」的意思，light 是「光」，enlighten = 给人心里点上一盏灯 = 让人明白、开窍。标题 Enlightening a Mind = 点亮一颗心灵｜enlightening 是「很有启发的」，an enlightening talk 一场让人受启发的谈话"),
  'exceptionally': ("exceptionally", "格外地，特别地｜except 你认识（除了），exception 是「例外」，exceptional 是「例外的、杰出的」，加 -ly 变副词 exceptionally = 比一般人例外得多 = 格外。exceptionally special = 格外特别｜同一家：except → exception → exceptional → exceptionally。作文好用，比 very 高级"),
  'bythetime': ("By the time", "到……的时候（已经）｜By the time she was seven = 等她到了七岁的时候。后面常配「到那时还没做到」的事：still could not speak = 到那时还不会说话｜高考常考"),
  'haveeverything': ("needed to have everything done for her", "需要别人替她把一切都办好｜have sth done = 请别人把某事办好：have my hair cut 请人剪头发。have everything done for her = 什么事都要别人代办，自己什么也干不了｜高考语法常考"),

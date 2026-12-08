@@ -39,7 +39,7 @@ T = {
  'cameup': ("came up", "出现，冒出来｜come up 本来是「走上来」，这里指问题「冒出来了」。problems came up = 出现了问题｜别和 come up with 混：come up 是自己冒出来，come up with 是你想出来"),
  'disappear': ("disappeared", "消失，不见了｜appear 是「出现」，dis- 表示「相反」，disappear = 消失。the bikes all disappeared = 车全不见了｜同一家：appear → disappear → appearance 外表。类似 dis-：dislike 不喜欢，disagree 不同意"),
  'thief': ("thieves", "小偷们｜thief 是偷东西的人，复数 thieves（f 变 v 加 es，和 leaf → leaves 一样）｜同一家：steal（偷）→ stole → stolen；thief → thieves；theft（偷窃）。写小偷、被偷的事用这一家"),
- 'stole': ("stole", "偷（steal 的过去式）｜steal 是「偷」，过去式 stole，过去分词 stolen。steal sth from sb = 偷某人的东西｜同一家：steal → stole → thief（小偷）→ thieves → theft（偷窃）。注意 steal 后面接被偷的东西，不接人"),
+ 'stole': ("stole", "偷（steal 的过去式）｜steal 是「偷」，变化是 steal - stole - stolen。steal sth from sb = 偷某人的东西｜同一家：steal → stole → thief（小偷）→ thieves → theft（偷窃）。注意 steal 后面接被偷的东西，不接人"),
  'matter': ("in a matter of weeks", "只用了几周｜in a matter of + 时间 = 才不过几（天/周/分钟）就……，强调时间短、速度快。这里 matter 是「事情」，不是「物质」｜in a matter of minutes 几分钟内。写「变化很快」时好用"),
  'tracking': ("tracking system", "追踪系统｜track 是顺着足迹或路线跟着走。tracking system = 能一路跟着车的位置的系统，有点像手机定位。system 系统你认识｜track 还有「跑道」「轨道」的意思，这里是动词「追踪」"),
  'record': ("record", "记录｜这里是动词：把发生的事记下来。record their every move = 把它们的一举一动都记下来｜名词 record 是「记录」：keep a record 做记录。写调查、数据时常用 record"),

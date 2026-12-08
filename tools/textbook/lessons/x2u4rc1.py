@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选择性必修二 Unit 4 Reading Club 1 "The Little Tramp Who Conquered the World of Comedy"（卓别林）
-META = dict(desc='卓别林的一生：从伦敦穷孩子到好莱坞喜剧大师，他怎样把「穷人的苦」变成让全世界笑出来的电影')
+META = dict(subtitle='The {tramp:Little Tramp} Who {conquered:Conquered} the World of {comedy:Comedy}', desc='卓别林的一生：从伦敦穷孩子到好莱坞喜剧大师，他怎样把「穷人的苦」变成让全世界笑出来的电影')
 
 T = {
  'bowler': ("bowler hat", "圆顶礼帽｜一种黑色的、顶部圆圆的硬礼帽，老式英国绅士爱戴。hat 是帽子，bowler 说的是它「圆圆像碗」的样子｜看图就懂：卓别林头上那顶黑帽子"),
@@ -9,6 +9,7 @@ T = {
  'allittakes': ("all it takes", "所需要的全部｜take 在这里是「需要」：It takes time. 需要时间。all it takes = 它需要的全部 = 只要这些就够了｜all it takes to do sth 只要……就行：All it takes is a smile. 只要一个微笑就够了。作文好用"),
  'image': ("image", "形象，画面｜脑子里或眼前看到的「样子」。make an image of sb = 塑造出某人的形象｜高考常考：public image 公众形象，positive image 正面形象。和 picture 相比，image 更偏「留在人心里的样子」"),
  'tramp': ("Little Tramp", "「小流浪汉」，卓别林演的人物｜tramp 是流浪汉，指没家没钱、到处走的人。这是卓别林扮演的角色的名字：头戴礼帽、留小胡子、拄手杖，穿得破旧却努力保持体面｜超纲词，认识就好；后文 the Little Tramp character 说的是同一个角色"),
+ 'conquered': ("Conquered", "征服了｜conquer 是「征服、战胜」，用力量或本事赢下一个地方或一群人，过去式加 -ed。标题的意思：这个小流浪汉靠表演赢得了全世界观众的心｜conquer the world 征服世界，conquer fear 战胜恐惧（作文好用）"),
  'comedy': ("comedy", "喜剧｜让人笑的戏或电影。comedy character = 喜剧角色，comedy film 喜剧片｜同一家：comedy 喜剧（名词）→ comic 喜剧的、滑稽的（形容词）→ comedian 喜剧演员。反义：悲剧（tragedy，认识就好）"),
  'chaplin': ("Charlie Chaplin", "查理·卓别林｜英国出生的电影演员、导演，是默片时代最有名的喜剧大师之一｜Charlie 是 Charles 的昵称，后文会说他全名"),
  'london': ("London", "伦敦，英国首都｜英国最大的城市，泰晤士河从中间流过"),
@@ -59,7 +60,7 @@ T = {
  'perfection': ("perfection", "完美，完善｜perfect 是「完美的」，加上 -ion 变名词 perfection = 完美。go after perfection 追求完美｜同一家：perfect 完美的 → perfectly 完美地 → perfection 完美。高考作文：strive for perfection 追求完美（strive 是努力，认识就好）"),
  'effortless': ("effortless", "毫不费力的，轻松的｜effort 是「努力」（make an effort 努力），-less 是「没有」，effortless = 没有费力气的 = 看起来很轻松。look effortless 看上去毫不费劲｜-less 变「没有……的」：careless 粗心的（没有 care），homeless 无家可归的。同一家：effort → effortless"),
  'genius': ("genius", "天才，天赋｜genius 是一个人在某方面特别厉害的天赋。part of his genius = 他天才的一部分，意思是这正是他厉害的地方｜a genius 一位天才，He is a math genius. 他是数学天才。高考常考"),
- 'loosely': ("loosely woven together", "松松散散地编在一起｜loose 是「松的」，loosely 是「松松地」；woven 是 weave（编织）的过去分词，像织布一样把东西编在一起。a series of slapstick scenes loosely woven together = 一堆打闹场景松散地凑在一起，没有内容｜loose 松的，lose 丢失，别拼错"),
+ 'loosely': ("loosely woven together", "松松散散地编在一起｜loose 是「松的」，loosely 是「松松地」；woven 是 weave（编织）的另一种样子，表示「被编起来的」，像织布一样把东西编在一起。a series of slapstick scenes loosely woven together = 一堆打闹场景松散地凑在一起，没有内容｜loose 松的，lose 丢失，别拼错"),
  'underdog': ("underdog", "弱者，处于劣势的人｜under 是「下面」，dog 是狗。打架时被压在下面的那条狗 = 弱势的一方、不被看好的人。后面破折号直接举例：hunger, poverty, laziness｜高考阅读常见。the underdog 常翻译成「小人物」「弱者」"),
  'hunger': ("hunger", "饥饿｜hungry 你认识（饿的），hunger 是名词「饥饿」。hunger 和 poverty 一起说，是穷人日子的写照｜同一家：hungry → hunger。die of hunger 饿死"),
  'poverty': ("poverty", "贫穷｜poor 你认识（穷的），poverty 是名词「贫穷」。live in poverty 生活贫困，fight against poverty 与贫穷作斗争｜同一家：poor → poverty。高考话题常见：reduce poverty 减少贫困"),
@@ -74,7 +75,7 @@ T = {
  'satisfaction': ("satisfaction", "满足，满意｜satisfy 是「使满意」，satisfied 是「感到满意的」，satisfaction 是名词「满足感」。get satisfaction out of sth = 从某事里获得满足感｜同一家：satisfy → satisfied → satisfaction。作文好用：a sense of satisfaction"),
  'relief': ("relief", "如释重负，松口气｜relieve 是「减轻」，relief 是名词。I get relief = 我只觉得松了口气，说他做完作品不是开心，而是「终于完成」的解脱感｜高考常考：What a relief! 总算松口气了！to my relief 让我松了口气的是"),
  'ordinary': ("ordinary", "普通的，平常的｜order 是顺序，ordinary 是「顺着常规的」= 不特别的。an ordinary man = 普通人｜反义：extraordinary 非凡的（extra- = 超出）。高考常考：ordinary people 普通百姓"),
- 'overcome': ("overcome", "克服，战胜｜over 是「越过」，come 是「来」，overcome = 越过去 = 克服。overcome difficulties 克服困难，overcome fear 战胜恐惧｜高考作文必备：overcome the difficulties。注意过去式 overcame、过去分词 overcome"),
+ 'overcome': ("overcome", "克服，战胜｜over 是「越过」，come 是「来」，overcome = 越过去 = 克服。overcome difficulties 克服困难，overcome fear 战胜恐惧｜高考作文必备：overcome the difficulties。注意它的变化是 overcome - overcame - overcome"),
  'roses': ("came up smelling of roses", "全身而退，反而落得好｜smell 是「闻起来」，rose 是玫瑰。掉进臭水沟，爬出来却一身玫瑰香 = 倒了霉，最后居然不但没事，还落了个好。习惯说法，记整句｜这里说卓别林演的小人物总是从倒霉事里脱身，最后还落得好结果"),
  'criticised': ("criticised", "批评，指责｜critic 是「批评家」，criticise 是「批评」，英国拼写 -ise，美国拼写 criticize。be criticised for sth = 因某事被批评｜同一家：critic → criticise → criticism（批评）。高考常考：be criticised for"),
  'overly': ("overly", "过分地，太……｜over 是「过度」，overly = 过度地。overly sentimental = 太过多愁善感｜后面常接形容词：overly careful 过于小心，overly worried 太担心。比 too 更书面"),

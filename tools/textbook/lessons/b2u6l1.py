@@ -29,7 +29,7 @@ T = {
  'graduation': ("graduation", "毕业｜graduate 是动词「毕业」，graduation 是名词。After graduation = 毕业以后｜graduation ceremony 毕业典礼，graduate from 从……毕业（高考常考）"),
  'expert': ("experts", "专家｜某个领域特别懂行的人。experts in the field = 这个领域的专家｜an expert in/on sth 某方面的专家。同义：specialist（课本后面也会遇到）"),
  'field': ("field", "领域，行业｜field 本来是田野，这里是「一个方面的领域」。experts in the field = 这一行的专家。in the field of medicine 在医学领域｜别只记「田野」，高考阅读里这个意思更常见"),
- 'whom': ("from whom", "从他们那里｜whom 是 who 的宾语形式，这里等于 from them。experts in the field from whom she gained ... = 她向这些专家学到了……｜介词 + whom 是比较正式的写法，读的时候就当成 from them"),
+ 'whom': ("from whom", "从他们那里｜whom 是 who 换了个样子，这里等于 from them。experts in the field from whom she gained ... = 她向这些专家学到了……｜介词 + whom 是比较正式的写法，读的时候就当成 from them"),
  'gained': ("gained", "获得，得到｜gain 是慢慢得到好东西：gain knowledge 获得知识，gain weight 长胖，gain experience 积累经验｜名词 gain = 收获。作文里比 get 高级｜gained a deep knowledge = 获得了深入的知识"),
  'traditional': ("traditional", "传统的｜tradition 是「传统」（春节吃饺子就是一个 tradition），加 -al 变形容词 traditional = 传统的。traditional Chinese medicine = 中医｜同一家：tradition 传统 → traditional 传统的"),
  'practices': ("practices", "做法，实践｜practice 你学过「练习」，这里是「实际的做法」。traditional practices = 传统的做法（古人治病的办法）｜practice makes perfect 熟能生巧｜put into practice 付诸实践（作文好用）"),

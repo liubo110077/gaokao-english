@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 9 Reading Club 1 "Studying Abroad" —— 内容数据（只做课文，不做注释栏和任务题）
 
-META = dict(desc='三位中国学生在国外、三位外国学生在中国，说说各自遇到的文化小麻烦：交朋友、吃饭、练语言、买单')
+META = dict(desc='三位中国学生在国外、三位外国学生在中国，说说各自遇到的文化小麻烦：交朋友、吃饭、练语言、买单',
+            subtitle='Studying {abroad:Abroad}')
 
 T = {
  'pizza': ("pizza", "比萨饼｜意大利来的圆饼，上面铺奶酪和肉，你肯定吃过，读音近似「皮萨」｜和 hamburger 一样，是西餐里最常见的快餐。order a pizza 订一份比萨，a pizza restaurant 比萨店"),

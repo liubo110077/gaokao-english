@@ -3,6 +3,7 @@
 # 约定：tooltip 第一段(phrase)不含撇号；data-tip 里不出现半角竖线和英文双引号。
 
 T = {
+ 'ttl_underdog': ('underdog', '没人看好的弱者｜拆开看：under 是「在……下面」，dog 是「狗」，underdog = 打架时被压在下面的那只狗 = 处于弱势、没人看好的一方。比赛里大家都觉得会输的队伍，就是 the underdog｜反义是 favourite（被看好的、夺冠热门）'),
  'lions': ("The Lions", "狮队，学校篮球队的名字｜球队常用动物当名字，这里是「我」和 Paul 所在的校队"),
  'nba': ("NBA", "美国职业篮球联赛｜全称 National Basketball Association，是世界上水平最高的篮球联赛"),
  'huge': ("huge fans", "超级球迷，铁杆粉丝｜huge = 特别大，比 big 更夸张。fan 是「迷」，a football fan 足球迷｜huge fans of the NBA = NBA 的忠实球迷。huge 还能说 a huge difference 巨大的差别（作文好用）"),
@@ -196,7 +197,7 @@ PARAS = [
          ("“Well,” said the coach as he {hitshoulder:hit Paul on the shoulder}, “you've just {earned:earned your place} on the team, {bigguy:big guy}!”", None)]),
 ]
 
-META = dict(desc='一个个子很矮的篮球队员 Paul，靠独自苦练，在关键比赛里等到机会、赢得教练认可的故事')
+META = dict(subtitle='The {ttl_underdog:Underdog}', desc='一个个子很矮的篮球队员 Paul，靠独自苦练，在关键比赛里等到机会、赢得教练认可的故事')
 
 TIP_TITLE = '阅读技巧：故事类文章怎么读'
 TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇小故事，没有考题。高考阅读里的记叙文常考「事情发生的顺序」「人物的变化」「从故事里学到什么」。精读的时候，可以自己问 3 个问题：</p>

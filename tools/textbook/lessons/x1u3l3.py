@@ -2,6 +2,7 @@
 # 选择性必修第一册 Unit 3 Lesson 3 "The Road to Destruction" —— 内容数据（Part 1 + Part 2 正文）
 
 T = {
+ 'destruction': ("Destruction", "毁灭，破坏｜destroy 是「毁掉」，destruction 是它的名词，意思是「被毁掉的过程或结果」。de-（拆掉）+ struct（建造），建造的反面就是拆毁，所以是毁灭｜同一家：destroy 毁坏，construction 建设（con-+struct，一起建造）。课文标题 The Road to Destruction = 通向毁灭的路，指汽车交通给人和环境带来的伤害"),
  'downtown': ("downtown", "市中心｜down 是「向下」，town 是城镇，downtown = 城里最热闹的中心区，商店、办公楼最多的地方。go downtown 去市中心｜这是美式说法，英国人常说 the city centre / town centre（后文的 shopping centre 就是商业中心）"),
  'roadworks': ("roadworks", "道路施工｜road 是路，works 是「工程」，roadworks = 修路。路上摆着围栏、挖开路面，车只能慢慢挪｜英式说法，美式多说 road work。More roadworks = 又在修路了，所以堵车"),
  'a10': ("A10", "A10 公路，英国一条主要公路的编号｜英国的大路用字母加数字命名，A 是主干道，M 是高速公路（后面的 M11）。这里只是说话人抱怨的那条路"),
@@ -206,7 +207,7 @@ PARAS = [
 ]
 
 META = dict(
-    title='The Road to Destruction', title_zh='毁灭之路',
+    title='The Road to Destruction', subtitle='The Road to {destruction:Destruction}', title_zh='毁灭之路',
     desc='汽车让人堵、让人病、让地球变暖：英国的数据，加上一个自己也戒不掉开车的作者给的五条建议',
 )
 

@@ -67,7 +67,7 @@ T = {
  'sothat': ("so that", "以便，为的是｜so that + 句子（常带 can/could）= 为了能够……。前面是做法，后面是目的：I'm attentive so that I can have more free time = 我上课专心，这样就能多出空闲时间｜别和 so...that（如此……以至于）混"),
  'ofallkinds': ("of all kinds", "各种各样的｜kind 在这里是「种类」。books of all kinds = 各种各样的书，同 all kinds of books｜同义：various，of every sort，作文里比 many 好"),
  'readinglist': ("reading list", "阅读书单｜list 是清单，reading list = 想读的书的清单。top 10 reading list = 前十名的阅读书单｜类似：shopping list 购物清单，to-do list 待办事项"),
- 'updated': ("keep it updated", "让它保持最新｜update 是「更新」，手机提示「更新系统」就是 update。keep it updated = 让它一直是最新的｜keep + 宾语 + 形容词/过去分词 = 让……保持某状态：keep the room clean 保持房间干净"),
+ 'updated': ("keep it updated", "让它保持最新｜update 是「更新」，手机提示「更新系统」就是 update。keep it updated = 让它一直是最新的｜keep + 东西 + 描述它状态的词 = 让……保持某状态：keep the room clean 保持房间干净"),
  'meanwhile': ("Meanwhile", "与此同时，另一方面｜mean + while（一段时间）= 在这期间。用来连接句子，说「同时还有另一件事」｜同义：at the same time，in the meantime。作文里的连接词，比 and 好看｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'active': ("active", "积极的，活跃的｜这家人你认识：act（行动）→ action（行动，名词）→ active = 爱行动的、动起来的 = 积极的、活跃的。an active member = 常常动手参加的成员｜同一家：actor 演员（做动作的人）、activity 活动、actively 积极地｜反义：inactive 不活跃的（in- = 不）"),
  'longdistance': ("long-distance", "长距离的｜distance 是距离，long-distance running = 长跑。long-distance call 长途电话，long-distance relationship 异地恋｜short-distance 短距离"),

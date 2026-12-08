@@ -37,7 +37,7 @@ T = {
  'achieve': ("achieve", "实现，达到｜achieve your goals = 实现你的目标。achieve 强调「努力之后做成了」｜同一家：achieve → achievement 成就（-ment 变名词）｜高考写作常用：achieve success 获得成功，achieve one dream 实现梦想"),
  'goals': ("goals", "目标｜足球里的进球叫 goal，进球就是达成目标。set a goal 设定目标，reach a goal 达到目标｜goal 和 aim、target 意思相近，作文里可以换着用"),
  'descriptions': ("Descriptions", "描述，说明｜describe 是「描述」，description 是名词。这里指每个动作配的文字说明｜-tion 变名词：describe → description｜高考写作：give a description of ... 对……做描述"),
- 'range': ("a wide range of", "各种各样的｜range 是「范围」，a wide range of = 范围很广的 = 各种各样的。a wide range of exercises = 种类很多的锻炼动作｜同义：a variety of，all kinds of（作文好用，比 many 高级）"),
+ 'range': ("a wide range of", "各种各样的｜wide 是「宽的」（a wide road 宽路），range 是「范围」，a wide range of = 范围很宽的 = 各种各样的。a wide range of exercises = 种类很多的锻炼动作｜同义：a variety of，all kinds of（作文好用，比 many 高级）"),
  'workout': ("workout", "锻炼，健身训练｜work out 本来是「锻炼」，连成一个词 workout 是名词：一次健身训练。workout routines = 一套套健身训练安排｜work out 还有「想出办法、算出来」：work out a plan 想出一个计划（高考常考）"),
  'adapt': ("adapt", "调整，改编｜adapt A to suit B = 把 A 调整一下，让它合 B。这里：把训练安排改一改，让它合你的情况｜adapt to 适应：adapt to new life 适应新生活（高考常考，作文好用）｜形容词 adaptable 容易适应的"),
  'suit': ("suit", "适合，满足｜suit 在这里是动词：suit your needs = 合你的需要，满足你。suit 还是「一套西装」：a suit｜The colour suits you. 这颜色很适合你。别和 fit 混：fit 说大小合适，suit 说风格、情况合适"),

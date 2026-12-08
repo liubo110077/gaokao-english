@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选必一 Unit 1 Reading Club 2 "Extroverts and Introverts" —— 内容数据
-META = dict(desc='外向者和内向者有什么不同：怎么做事、怎么给自己充电、适合什么工作，以及性格是天生的还是环境塑造的')
+META = dict(subtitle='{extrovert:Extroverts} and {introvert:Introverts}', desc='外向者和内向者有什么不同：怎么做事、怎么给自己充电、适合什么工作，以及性格是天生的还是环境塑造的')
 
 T = {
  'thinking': ("thinking", "思考，想法｜think 你认识，这里 thinking 当名词用，指「思考这件事本身」。enjoy ideas and thinking = 喜欢各种想法，也喜欢琢磨｜thinking 还可以指「思路、想法」：creative thinking 有创意的思路。同一家：think → thinking"),

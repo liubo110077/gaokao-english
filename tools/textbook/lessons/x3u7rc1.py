@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选择性必修三 Unit 7 Reading Club 1 "How to Be Successful in a New Environment?"
-META = dict(desc='拓展阅读：到了新环境，怎样让别人认可你、尊重你？五条建议：好学、有判断力、自信、目标清楚、乐于帮人')
+META = dict(subtitle='How to Be Successful in a New {environment:Environment}?', desc='拓展阅读：到了新环境，怎样让别人认可你、尊重你？五条建议：好学、有判断力、自信、目标清楚、乐于帮人')
 
 T = {
  'perhaps': ("Perhaps", "也许，可能｜perhaps = maybe，说的是「不一定，但有可能」。Perhaps you are a smart person = 也许你是个聪明人。这里是作者先让步：就算你很聪明……后面 but 才是重点｜作文里 perhaps 比 maybe 书面"),

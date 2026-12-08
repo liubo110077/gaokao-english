@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选必二 Unit 4 Lesson 3 "My Favourite Comedian" —— Text 1 Mr Bean / Text 2 The Contemporary Chaplin
-META = dict(desc='Text 1 写憨豆先生在高级餐厅里狼狈吃“生牛肉”的名场面；Text 2 介绍扮演他的演员 Rowan Atkinson，真人和憨豆完全不一样')
+META = dict(subtitle='My Favourite {comedian:Comedian}', desc='Text 1 写憨豆先生在高级餐厅里狼狈吃“生牛肉”的名场面；Text 2 介绍扮演他的演员 Rowan Atkinson，真人和憨豆完全不一样')
 
 T = {
  # ───── Text 1：Mr Bean ─────

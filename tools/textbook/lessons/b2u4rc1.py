@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 必修二 Unit 4 Reading Club 1 "Digitising Ancient Art" —— 清明上河图动起来、敦煌石窟数字化
-META = dict(desc='拓展阅读：古画《清明上河图》和敦煌石窟，靠数字技术「活」了过来。数字化给古代艺术带来什么好处')
+META = dict(subtitle='{digitising:Digitising} Ancient Art', desc='拓展阅读：古画《清明上河图》和敦煌石窟，靠数字技术「活」了过来。数字化给古代艺术带来什么好处')
 
 T = {
  'ancient': ("Ancient", "古代的，古老的｜ancient 指很久很久以前的：ancient Egypt 古埃及，ancient China 古代中国。和 old 比，ancient 年代远得多｜ancient art 古代艺术，ancient treasures 古代珍宝。高考阅读常见"),

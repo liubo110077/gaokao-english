@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 # 必修二 Unit 5 Reading Club 1 "New Zealand"（Fact File / Geography / Wildlife / Places to Visit and Things to Do）
 
-META = dict(desc='新西兰概况：人口和羊比人多、会不了飞的几维鸟、一天四季的天气，还有适合徒步和滑雪的好去处')
+META = dict(subtitle='{nz:New Zealand} {factfile:Fact File}', desc='新西兰概况：人口和羊比人多、会不了飞的几维鸟、一天四季的天气，还有适合徒步和滑雪的好去处')
 
 T = {
+ 'factfile': ("Fact File", "资料卡，概况介绍｜fact 是「事实」，file 是「档案、文件夹」，fact file = 把事实一条条整理好的资料夹。课文把新西兰的人口、地形、天气、好去处分块列出来｜以后写介绍某个地方的文章，也可以这样分块写"),
  'nz': ("New Zealand", "新西兰｜南半球的一个岛国，在澳大利亚的东南方向，由两个大岛和许多小岛组成｜后面的 Geography 部分会详细说它的位置"),
  'homeof': ("home to", "是……的家，有（很多）……｜home 你当然认识。be home to = 家在这里 = 这里住着、这里有。New Zealand is home to 30 million sheep = 这里住着三千万只羊｜作文介绍地方很好用：China is home to the giant panda. 中国是大熊猫的家乡"),
  'nearly': ("nearly", "几乎，差不多｜nearly 5 million = 差不多五百万，还没到五百万。和 almost 差不多｜nearly every day 几乎每天"),
@@ -22,7 +23,8 @@ T = {
  'northisland': ("North Island", "北岛｜新西兰两个大岛之一，在北边"),
  'southisland': ("South Island", "南岛｜新西兰两个大岛里的另一个，在南边，面积更大"),
  'aswellas': ("as well as", "除……之外还有，和……一样｜A as well as B = B 之外还有 A，意思跟 and 差不多，但重点放在前面的 A。two large islands, as well as other smaller islands = 两个大岛，还有其他一些小岛｜高考写作好用：比一直 and 好看"),
- 'geographical': ("geographical feature", "地理特征，地形地貌｜geography 是「地理」（geo- = 大地，graph = 画、写：把大地画下来的学问），geographical 是它的形容词，就是「地理的」。feature 是「特征」。geographical feature = 山、河、沙漠这些地形｜同一家：geography 地理 → geographical 地理的｜feature 还有「（脸的）特征」：facial features"),
+ 'geographical': ("geographical", "地理的｜geography 是「地理」（geo- = 大地，graph = 画、写：把大地画下来的学问），geographical 是它的形容词，就是「地理的」｜同一家：geography 地理 → geographical 地理的，和下一个词连用：geographical feature = 山、河、沙漠这些地形"),
+ 'feature': ("feature", "特征，特点｜一样东西最显眼、最有特色的地方。geographical feature = 地理特征，也就是山、河、沙漠、海滩这些地形｜feature 还有「（脸的）特征」：facial features 五官｜高考阅读常见"),
  'deserts': ("deserts", "沙漠｜desert 你可能在地理课见过，Sahara Desert 撒哈拉沙漠。注意：名词 desert 重音在前面；另一个动词 desert 是「抛弃」，意思不同，这里只是沙漠｜和 dessert（甜点）拼写很像，别混"),
  'volcanoes': ("volcanoes", "火山｜会喷出红色岩浆的山。volcano 的复数是 volcanoes（加 -es，和 potatoes tomatoes 一样）｜active volcano 活火山，volcanic eruption 火山喷发"),
  'range': ("mountain range", "山脉｜range 是「范围」，一座座山排成一长串，就是 mountain range。A mountain range runs down the middle = 一条山脉从中间纵贯下去｜range 还有「范围」：a wide range of 各种各样的（作文好用）"),
@@ -52,7 +54,7 @@ T = {
  'madeupof': ("made up of", "由……组成｜make up 是「组成」。be made up of = 被……组成，是由……构成的。one third of the country is made up of national parks = 全国三分之一的地方都是国家公园｜高考常考，和 be made of（用什么材料做的）有区别"),
  'nationalparks': ("national parks", "国家公园｜national 是「国家的」，nation 是国家。national park = 国家出面保护起来的大片自然公园。Yellowstone 就是有名的国家公园｜同一家：nation 国家 → national 国家的 → international 国际的"),
  'fullof': ("full of", "充满，到处都是｜be full of = 里面装满了。The room is full of people. 屋里挤满了人｜which are full of hiking trails = 这些公园里到处是徒步小路｜同义：be filled with"),
- 'trails': ("hiking trails", "徒步小径｜trail 是人走出来的小路，不是大马路。hiking trail = 专门给徒步的人走的路｜nature trail 自然小径｜名词 trail 也可以指动物走过留下的痕迹"),
+ 'trails': ("trails", "小路，小径｜trail 是人走出来的小路，不是大马路。hiking trails = 专门给徒步的人走的路（hiking 见上一条）｜nature trail 自然小径｜名词 trail 也可以指动物走过留下的痕迹"),
  'campsites': ("campsites", "营地｜camp 露营 + site 地点 = 搭帐篷过夜的地方。beautiful campsites = 风景好的营地｜site 是「地点、场所」：building site 建筑工地，website 网站（网上的地点）"),
  'skiing': ("skiing", "滑雪｜ski 是「滑雪板」，也是动词「滑雪」，skiing 是滑雪这项运动。go skiing 去滑雪，ski fields 滑雪场｜If you love skiing 假如你爱滑雪，是个建议的开头"),
  'skifields': ("ski fields", "滑雪场｜ski 滑雪 + field 场地。ski field = 专门滑雪的场地，英美也常说 ski resort（滑雪胜地，认识就好）｜amazing = 令人惊叹的，amaze（使惊讶）的家人"),
@@ -104,7 +106,7 @@ PARAS = [
  dict(id='g1', head='Geography', zh="新西兰是南太平洋上的一个国家。它的总面积约 27 万平方公里，有两个大岛（北岛和南岛），还有其他一些较小的岛屿。世界上几乎所有的地理特征在新西兰都能找到——森林、山脉、沙漠、海滩和火山。一条山脉从南岛中部纵贯而下，其中包括全国最高的山：库克山（高 3500 多米）。",
   sents=[("New Zealand is a country in the {southpacific:South Pacific}.", None),
          ("It has a {area:total area} of about 270,000 {square:square kilometres} and has two large islands (the {northisland:North Island} and the {southisland:South Island}), {aswellas:as well as} other smaller islands.", None),
-         ("Almost every {geographical:geographical feature} in the world can be found in New Zealand — forests, mountains, {deserts:deserts}, beaches and {volcanoes:volcanoes}.", None),
+         ("Almost every {geographical:geographical} {feature:feature} in the world can be found in New Zealand — forests, mountains, {deserts:deserts}, beaches and {volcanoes:volcanoes}.", None),
          ("A mountain {range:range} {runsdown:runs down} the middle of the South Island, and {includes:includes} the country's highest mountain: {mountcook:Mount Cook} (over 3,500 metres).", None)]),
  dict(id='g2', head=None, zh="新西兰的气候多种多样，各地差别很大。事实上，新西兰有句俗话：你能在一天之内经历四个季节！总的来说，越往南走，天气越冷。",
   sents=[("New Zealand has a {varied:varied} {climate:climate} that changes a lot {placetoplace:from place to place}.", None),
@@ -120,7 +122,7 @@ PARAS = [
 
  dict(id='v1', head='Places to Visit and Things to Do', zh="新西兰的森林很适合徒步和露营。事实上，全国有三分之一的土地是国家公园，里面到处是徒步小径和漂亮的营地。如果你喜欢滑雪，南岛是最好的去处，不过北岛也有一些很棒的滑雪场。这个国家的海滩、湖泊和河流，则最适合划船和水上运动。",
   sents=[("New Zealand's forests are great for {hiking:hiking} and {camping:camping}.", None),
-         ("In fact, {onethird:one third} of the country is {madeupof:made up of} {nationalparks:national parks}, which are {fullof:full of} {trails:hiking trails} and beautiful {campsites:campsites}.", None),
+         ("In fact, {onethird:one third} of the country is {madeupof:made up of} {nationalparks:national parks}, which are {fullof:full of} {hiking:hiking} {trails:trails} and beautiful {campsites:campsites}.", None),
          ("If you love {skiing:skiing}, the South Island is the best place to go, but there are some {amazing:amazing} {skifields:ski fields} on the North Island, too.", None),
          ("The country's beaches, lakes and rivers are {perfectfor:perfect for} {boating:boating} and {watersports:water sports}.", None)]),
 ]

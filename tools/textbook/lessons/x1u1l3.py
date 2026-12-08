@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 # 选择性必修一 Unit 1 Lesson 3 "So Close, Yet So Far" —— Mark 的网络社交自述
 META = dict(desc='大学生 Mark 有 500 个网友、整天刷手机，却觉得自己从没这么孤单：一篇讲社交网络利弊的自述',
-            title='So Close, Yet So Far', title_zh='近在咫尺，远在天涯')
+            title='So Close, Yet So Far', subtitle='So Close, {yet:Yet} So Far', title_zh='近在咫尺，远在天涯')
 
 T = {
+ 'yet': ("Yet", "可是，然而｜Yet 放在两个意思相反的话中间，和 but 差不多，但语气更重一点。So close, yet so far = 这么近，可又那么远｜近在眼前却够不着，就是这个味道。还能说 rich yet unhappy 有钱却不快乐"),
  'accordingto': ("According to", "根据……，据……所说｜According to + 人或资料，用来告诉别人这个消息是从哪儿来的。According to research = 据研究表明｜别说 according to me，说自己的想法用 in my opinion。作文引用数据好用：According to a survey, ..."),
  'laptop': ("laptop", "笔记本电脑｜lap 是大腿，top 是上面，laptop = 能放在大腿上用的电脑，就是笔记本。My phone and laptop = 我的手机和笔记本电脑｜同一家：desktop 台式电脑（desk 桌子 + top）。作文写「电子设备」时常和 phone 放在一起"),
  'media': ("media", "媒体｜social media = 社交媒体，微信、微博这类让大家发消息、看消息的平台。on social media 在社交媒体上｜media 是「传递信息的东西」的总称，电视、报纸、网络都算。高考话题常见：the influence of social media 社交媒体的影响"),
  'networking': ("networking", "社交网络，网上交往｜net 是网，work 是工作，network 是「网络」，networking = 通过网络和人建立联系。social networking = 社交网络｜social networking apps 社交软件。同一家：network 网络 → networking。作文话题好用：social networking"),
  'emails': ("emails", "电子邮件（复数）｜e 代表「电子」，mail 是邮件，email = 电子邮件。read my emails 看我的邮件｜send an email 发邮件，write an email to sb 给某人写邮件。高考应用文常考：write an email 写电子邮件，也可以写成 e-mail"),
  'updates': ("updates", "最新动态，更新的消息｜update 手机提示「更新系统」就是它：把旧的换成新的。updates = 一条条新消息、新动态。news updates 新闻快讯｜update 也能当动词：update my phone 更新手机"),
- 'socialising': ("socialising", "社交，和人交往｜social 是「社交的」，social + -ise（做……）= socialise 「和人交往」，现在分词 socialising。socialising with his friends online = 在网上和朋友们交往｜英式拼写，美式是 socializing。同一家：society 社会 → social 社交的 → socialise 交往 → social media 社交媒体"),
+ 'socialising': ("socialising", "社交，和人交往｜social 是「社交的」，social + -ise（做……）= socialise 「和人交往」，加 -ing 就是 socialising。socialising with his friends online = 在网上和朋友们交往｜英式拼写，美式是 socializing。同一家：society 社会 → social 社交的 → socialise 交往 → social media 社交媒体"),
  'online': ("online", "在网上，在线｜on（在上面）+ line（线）= 在网线上。chat online 网上聊天，online friends 网友｜反义：offline"),
  'touching': ("touching distance", "伸手就够得着的距离｜touch 是「摸」，touching distance = 伸手就能摸到的距离。never out of touching distance = 手机电脑永远在手边｜画面感很强：一伸手就拿得到，所以随时在刷"),
  'constantly': ("constantly", "不断地，总是｜constant 是「不变的、持续的」，加 -ly 变副词。constantly posting = 一直在发｜同义：always，all the time。作文里 always 的高级替换"),

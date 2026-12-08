@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 7 写作范文 "A Formal Email" —— 刘泽写给电影节的正式询问邮件
-META = dict(desc='写作范文：刘泽想参加青年短片电影节，写邮件向主办方询问。称呼、礼貌提问、结尾致谢，一封正式邮件怎么写')
+META = dict(subtitle='A {ttl_formal:Formal} Email', desc='写作范文：刘泽想参加青年短片电影节，写邮件向主办方询问。称呼、礼貌提问、结尾致谢，一封正式邮件怎么写')
 
 T = {
+ 'ttl_formal': ('formal', '正式的｜form 是「形式」，加 -al 变成「讲究形式的」= 正式的。对老师、领导、陌生人写信，用词要礼貌规矩，就是 formal｜a formal email 正式邮件；反义词 informal 非正式的、随便的'),
  'subject': ("Subject", "邮件主题｜发邮件时填的那一行标题，对方最先看到它。subject 在学校里是「科目」，在邮件里是「主题」｜Questions About ... = 关于……的几个问题，一看就知道是来问事的"),
  'festival': ("Festival", "节，庆典，（电影）节｜festival 你见过 Spring Festival 春节。Film Festival = 电影节，很多人拿自己的片子来参加、比赛、放映｜music festival 音乐节，food festival 美食节"),
  'dearsir': ("Dear Sir / Madam", "尊敬的先生/女士｜不知道对方是谁、是男是女时，正式信的开头就这么写。Sir 是对男士的尊称，Madam 是对女士的尊称｜知道名字时改成 Dear Mr Li / Dear Ms Li。比朋友间的 Hi 郑重得多，一看就是正式信"),
  'entering': ("entering a film", "把一部片子送去参赛｜enter 你认识是「进入」，进入比赛就是「参加」。enter a film = 拿自己的片子去参赛｜同一家：enter 进入 → entry 参赛作品 → entrance 入口。enter a competition 参加比赛，高考作文里常用"),
  'sixteen': ("sixteen years old", "十六岁｜书信里介绍自己的年龄，说 I am sixteen years old 就行｜写作文介绍自己时，年龄、学校、爱好是最基本的三样"),
- 'secondary': ("No. 1 Senior Secondary School", "第一高级中学｜学校名字。No. 1 读作 Number One，Senior Secondary School = 高中，Lesson 1 里你见过｜写信介绍自己时，学校名要写全"),
+ 'secondary': ("No. 1 Senior Secondary School", "第一高级中学｜学校名字。No. 1 读作 Number One，Senior Secondary School = 高中。secondary 是「第二阶段的」（小学是第一阶段 primary），senior 是「高年级的」，所以是高年级的中学 = 高中｜写信介绍自己时，学校名要写全"),
  'musicvideos': ("music videos", "音乐视频｜music 音乐加 video 视频，一看就懂：给一首歌配上画面做成的小视频｜make music videos 拍音乐视频，说自己的爱好和经历时很具体"),
  'fond': ("very fond of", "非常喜欢｜be fond of + 名词或 doing = 喜欢，比 like 更温柔、更长久，常指「一直都喜欢」｜I am fond of reading. 我爱读书。作文好用：be fond of 和 be keen on、be interested in 轮着用，别老写 like"),
  'shortfilm': ("short film", "短片｜film 是电影，short 是短的，short film = 时间不长的小电影，几分钟到二十分钟左右｜Youth Short Film Festival = 青少年短片电影节"),

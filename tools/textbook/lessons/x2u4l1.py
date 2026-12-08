@@ -43,7 +43,7 @@ T = {
  'atmosphere': ("atmosphere", "大气，空气状况｜包着地球的那一层空气。the current atmosphere = 现在空气的状态，也就是天气情况｜还有「气氛」的意思：a happy atmosphere 愉快的气氛，高考作文常用。这里是前一个意思"),
  'forecast': ("forecast", "预测，预报｜fore- 是「提前」，cast 是「投」，提前把话丢出来 = 预测。weather forecast 天气预报｜动词和名词同形：I forecast rain. 我预测会下雨。同一家：fore- 开头的词：forehead 前额（脸的前面）"),
  'silent': ("silent", "沉默的，没声音的｜silence 是「安静」，加 -t 变形容词。be silent 不说话｜同一家：silence 安静 → silent 沉默的，反义词 noisy 吵闹的。笑点就在这一下沉默之后"),
- 'stolen': ("stolen", "被偷走的｜steal（偷）的过去分词，steal → stole → stolen。someone has stolen our tent = 有人把我们的帐篷偷走了｜笑点在这儿：华生看到满天星星，说了一大堆。福尔摩斯的意思是，我们能看见星星，是因为头顶上没有帐篷了——帐篷被偷了！华生推理半天，却漏掉了最明显的事实。高考常考：steal sth from sb"),
+ 'stolen': ("stolen", "被偷走的｜steal（偷）的变形，steal → stole → stolen，stolen 表示「被偷走了」。someone has stolen our tent = 有人把我们的帐篷偷走了｜笑点在这儿：华生看到满天星星，说了一大堆。福尔摩斯的意思是，我们能看见星星，是因为头顶上没有帐篷了——帐篷被偷了！华生推理半天，却漏掉了最明显的事实。高考常考：steal sth from sb"),
  # ───── Story C ─────
  'middleaged': ("middle-aged", "中年的｜middle（中间）+ age（年龄）= 年龄在中间的 = 四五十岁的。a middle-aged man 一个中年男人｜young 年轻，old 年老，middle-aged 中年。这种「词 + 词 + ed」的写法还有：kind-hearted 好心的"),
  'feelingdown': ("feeling very down", "心情很低落｜down 是「向下」，心情往下掉 = 情绪低落。feel down = 不开心｜反义：feel up（不常说），常用 cheer up 高兴起来。作文写「情绪不好」很好用：I felt down after the exam."),

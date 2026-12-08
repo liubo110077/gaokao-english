@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 # 选必三 Unit 9 Lesson 1 "To Clone or Not to Clone?" —— 内容数据
-META = dict(desc='克隆是什么？从天然克隆到多莉羊，再到中国的两只克隆猴，以及人们的支持和担忧')
+META = dict(subtitle='To {tclone:Clone} or Not to Clone?', desc='克隆是什么？从天然克隆到多莉羊，再到中国的两只克隆猴，以及人们的支持和担忧')
 
 T = {
+ 'gene': ("genes", "基因｜gene 是基因，决定一个生命长什么样、有什么特点的「说明书」。edited genes = 被人改过的基因，monkeys with identical genes = 基因完全相同的猴子｜gene → genetic 基因的"),
+ 'tclone': ("Clone", "克隆，无性繁殖复制｜clone 动词是「克隆」：照着一个生命复制出一个一模一样的。标题 To Clone or Not to Clone? = 要克隆，还是不要克隆？｜本课正文里的 clone 都是这个意思"),
  'cloning': ("cloning", "克隆｜clone 是「复制出一个一模一样的生物」。cloning 是这件事，cloned 是被克隆出来的，clone 也可以是名词：克隆体。文章里 cloning / cloned / clone 都是这一家｜高考科技话题阅读常见，记住 clone 就行"),
  'process': ("process", "过程，步骤｜the process of making = 制造的整个过程。process 是「一步接一步走下来」｜the process of learning 学习的过程，in the process of 在……的过程中（作文好用）"),
  'exact': ("exact copy", "一模一样的复制品｜exact 是「精确的，完全一样的」，copy 你认识。an exact copy = 一点不差的副本。克隆的核心意思就在这儿｜the exact time 准确的时间，exactly 正是，确切地"),
@@ -16,7 +18,8 @@ T = {
  'suitable': ("suitable", "合适的｜suit 是「适合」，加 -able（能……的）变形容词：能适合的 = 合适的。a suitable medium = 合适的环境｜be suitable for 适合……：a book suitable for children 适合孩子读的书（高考常考）。反义：unsuitable 不合适的"),
  'medium': ("medium", "介质，培养的环境｜medium 平时是「中等的」（medium size 中号）。这里是生物里的意思：让枝条生长的东西，后面 such as soil 已经告诉你了，就是土｜靠 such as 后面的举例就能猜出来"),
  'soil': ("soil", "土壤，泥土｜花草长在里面的土。good soil 肥沃的土，in the soil 在土里｜近义 earth，ground。高考环保、农业话题常见"),
- 'identicaltwins': ("identical twins", "同卵双胞胎｜twin 是双胞胎，identical 是「一模一样的」。identical twins = 长得一模一样的双胞胎，他们来自同一个受精卵，所以是天然的克隆｜be identical to 和……一模一样；twins 双胞胎，twin brother 孪生兄弟"),
+ 'identical': ("identical", "一模一样的｜identical = 完全相同、分不出区别。identical twins 同卵双胞胎，是长得一模一样的双胞胎；monkeys with identical genes 基因完全相同的猴子｜be identical to 和……一模一样"),
+ 'twins': ("twins", "双胞胎｜twin 是双胞胎之一，two 的变形，成对出现所以常用复数 twins。identical twins = 长得一模一样的双胞胎，他们来自同一个受精卵，所以是天然的克隆｜twin brother 孪生兄弟"),
  'attempts': ("attempts", "尝试，企图｜attempt = try 的书面说法，名词。attempts to clone animals = 想克隆动物的各种尝试｜make an attempt to do sth 尝试做某事，at the first attempt 第一次尝试时。作文里比 try 正式"),
  'successfully': ("successfully", "成功地｜success 成功 → successful 成功的 → successfully 成功地。the first successfully cloned animal = 第一只被成功克隆出来的动物｜同一家：succeed 动词，success 名词，successful 形容词，successfully 副词（高考考词性转换）"),
  'dolly': ("Dolly", "多莉，一只羊的名字｜1996 年诞生在英国，是世界上第一只用成年动物的细胞克隆出来的哺乳动物。Dolly 是人给它起的名字"),
@@ -51,8 +54,9 @@ T = {
  'numberof': ("a number of", "一些，许多｜a number of + 复数 = 好几个、不少。a number of failures = 好几次失败｜注意区别：a number of 后面用复数动词；the number of（……的数量）后面用单数动词（高考常考）"),
  'failures': ("failures", "失败｜fail 是「失败」，failure 是名词，failures 是失败的次数。success 的反义词｜Failure is the mother of success. 失败是成功之母（作文可用）"),
  'eventually': ("eventually", "最终，终于｜经过很长时间、很多波折，最后才发生。There had been a number of failures before they eventually found a way = 失败了好多次，他们最终才找到办法｜近义 finally，in the end。eventually 更强调「等了很久」"),
- 'barrier': ("technical barrier", "技术障碍，技术难关｜barrier 是挡在路上的栏杆、墙。break this technical barrier = 打破这堵技术上的墙，也就是攻克这个技术难题｜language barrier 语言障碍（作文常用），break the barrier 打破障碍"),
- 'editedgenes': ("edited genes", "经过修改的基因｜gene 是基因，决定一个生命长什么样、有什么特点的「说明书」。edit 是「编辑，修改」（电脑上的 edit 键）。edited genes = 被人改过的基因｜gene → genetic 基因的；editor 编辑"),
+ 'technical': ("technical", "技术上的｜technology 是「技术」，technical 是它的形容词。a technical problem 技术难题｜technical barrier 要和下一个词连起来看"),
+ 'barrier': ("barrier", "障碍｜barrier 是挡在路上的栏杆、墙。break this technical barrier = 打破这堵技术上的墙，也就是攻克这个技术难题｜language barrier 语言障碍（作文常用），break the barrier 打破障碍"),
+ 'edited': ("edited", "被修改过的｜edit 是「编辑，修改」（电脑上有 edit 键）。edited genes = 被人改过的基因｜editor 编辑，edition 版本"),
  'models': ("animal models", "实验动物模型｜model 平时是「模型，模特」。animal models = 用来代替人做试验的动物，让科学家能看到某种病是怎么回事。读的时候知道是「实验用动物」就够了｜后面 helpful for medical research 说的就是它的用处"),
  'medical': ("medical", "医学的，医疗的｜medicine 是药和医学，加 -al 变形容词。medical research 医学研究，medical care 医疗服务，medical staff 医护人员｜同一家：medicine → medical，doctor → medical（都和看病有关）。高考话题阅读高频词"),
  'praise': ("praise", "称赞，表扬｜praise 是说别人好话。worldwide praise = 全世界的称赞｜praise sb for sth 因某事表扬某人。动词名词同形，高考写作夸人好用"),
@@ -65,7 +69,6 @@ T = {
  'prevent': ("prevent", "预防，防止｜pre- 是「提前」，prevent = 提前拦住。prevent sb from doing sth = 阻止某人做某事，prevent the disease 预防疾病｜prevention 预防（名词）。高考常考：prevent ... from doing"),
  'aging': ("aging process", "衰老过程｜age 是「年龄」，aging 是「变老」。the aging process = 人一天天变老的过程。anti-aging 抗衰老｜进一步：aged 年老的，an aging society 老龄化社会（高考话题阅读常见）"),
  'potential': ("the potential to", "（做成某事的）潜力，可能性｜have the potential to do sth = 有可能做成某事。we have the potential to raise a large number of monkeys = 我们有能力在短时间里养出一大批｜potential 也是形容词「潜在的」：potential danger 潜在危险。作文：have great potential 很有潜力"),
- 'identicalgenes': ("identical genes", "一模一样的基因｜identical 是「完全相同的」（identical twins 刚学过），genes 是基因。monkeys with identical genes = 基因完全相同的一批猴子，做实验时变量少，结果更准确｜be identical to 与……相同"),
  'suit': ("suit", "适合，满足（需要）｜suit 最常见的是「西装」，这里是动词：适合。change their genes to suit research needs = 改变它们的基因，让它们适合研究的需要｜suit sb 适合某人：The red dress suits you. 红裙子很适合你；suitable 是它的形容词"),
  'accurate': ("accurate", "准确的，精确的｜accurate results = 准确的结果。和 exact 差不多：exact 是「分毫不差」，accurate 是「没有错误」｜反义 inaccurate；名词 accuracy。作文：accurate information 准确的信息"),
  'effective': ("effective", "有效的，起作用的｜effect 是「效果」，加 -ive 变形容词：有效果的。effective treatments = 真能治好病的疗法｜同一家：effect → effective → effectively（有效地）；反义 ineffective。高考话题常考"),
@@ -76,7 +79,7 @@ T = {
  'provokes': ("provokes", "引起，激起｜provoke 是「点燃」某种强烈反应（愤怒、争论、笑声）。provokes strong emotions = 激起强烈的情绪｜provoke sb to do sth 激怒某人去做某事。书面词，认识就行"),
  'greatdeal': ("a great deal of", "大量的，很多｜a great deal of + 不可数名词 = 很多。a great deal of disagreement = 很多分歧｜和 a lot of 一样，但更书面；a number of 接可数复数，a great deal of 接不可数。作文好用"),
  'crucial': ("crucial", "至关重要的｜crucial 比 important 更强：缺了它就不行。It is crucial for scientific advancement = 对科学进步至关重要｜be crucial to / for sth 对……很关键，crucial 同义 vital，key。高考作文常用"),
- 'advancement': ("advancement", "进步，发展｜advance 是「前进」，advancement 是前进的结果 = 进步。scientific advancement 科学进步｜advance in technology 技术进步，in advance 提前。后面 be further explored and advanced 里 advanced 是动词的过去分词：被推进"),
+ 'advancement': ("advancement", "进步，发展｜advance 是「前进」，advancement 是前进的结果 = 进步。scientific advancement 科学进步｜advance in technology 技术进步，in advance 提前。后面 be further explored and advanced 里 advanced 在这里是「被推进」的意思"),
  'moral': ("moral concerns", "道德上的担忧｜moral 是「道德的」，说的是对错好坏。concern 是「担心」（这个词你也会常见）。moral concerns = 觉得这样做不对而产生的担忧｜同一家：moral → morality 道德；a moral issue 道德问题"),
  'boundto': ("bound to", "一定会，必然｜be bound to do sth = 肯定会做某事，说话人很有把握。They believe it is bound to lead to cloning of other species = 他们认为这必定会导致克隆别的物种｜= be sure to / certain to。高考完形填空常考 be bound to"),
  'ethical': ("ethical questions", "伦理问题｜ethical 和 moral 差不多，指「对错好坏的规则」。ethical questions = 该不该这样做的问题｜同一家：ethics 伦理学，ethical 伦理的，反义 unethical（un- = 不）。高考科技话题常考"),
@@ -172,7 +175,7 @@ PARAS = [
   sents=[("{cloning:Cloning} is the {process:process} of making an {exact:exact copy} of a plant or animal and developing it either {naturally:naturally} or {artificially:artificially}.", None),
          ("{natural:Natural} {cloning:cloning} has been going on for {generations:generations}.", None),
          ("For example, {gardeners:gardeners} have been using {aform:a form of} {cloning:cloning} when they take a {cutting:cutting} from a plant and place it in a {suitable:suitable} {medium:medium}, such as {soil:soil}.", None),
-         ("Another example of {natural:natural} {cloning:cloning} is {identicaltwins:identical twins}, who are produced from the same egg.", None)]),
+         ("Another example of {natural:natural} {cloning:cloning} is {identical:identical} {twins:twins}, who are produced from the same egg.", None)]),
 
  dict(id='p2', head=None, zh="多年来，人们一直在尝试人工克隆动物。1996 年，第一只被成功克隆的动物诞生了，是一只名叫多莉的羊。起初，多莉长得很正常，但后来它得了一种通常多见于老得多的动物身上的病。它活了六年半，只有被克隆的那只羊寿命的一半。在多莉之后，科学家已经克隆了 20 多种哺乳动物，包括骆驼、牛、鹿、狗、山羊和老鼠。然而，他们发现这些动物也出现了类似的健康问题。由此引出了一些疑问：“这会是所有克隆动物都面临的重大问题吗？”“它会永远这样发生下去吗？”",
   sents=[("For years, there had been {attempts:attempts} to {clone:clone} animals {artificially:artificially}.", None),
@@ -189,11 +192,11 @@ PARAS = [
          ("{comparison:In comparison with} other {species:species}, {cloning:cloning} {primates:primates} has {proved:proved to be} “much harder”, and doing so with {nonrepro:non-reproductive cells} was even more {complicated:complicated}.", 'comparison'),
          ("{sunqiang:Dr. Sun Qiang}, {director:director} of the {research:research} team, said they had been {devoted:wholly devoted to} the {research:research} and had been {takingcare:taking care of} more than 1,000 monkeys 24 hours a day, 7 days a week for more than 5 years.", None),
          ("There had been {numberof:a number of} {failures:failures} before they {eventually:eventually} found a way to {successfully:successfully} {clone:clone} a monkey.", None),
-         ("The reason they worked so hard to break this {barrier:technical barrier} was to get animals with {editedgenes:edited genes} and produce {models:animal models} that are helpful for {medical:medical} {research:research} and human health.", 'reason')]),
+         ("The reason they worked so hard to break this {technical:technical} {barrier:barrier} was to get animals with {edited:edited} {gene:genes} and produce {models:animal models} that are helpful for {medical:medical} {research:research} and human health.", 'reason')]),
 
  dict(id='p4', head=None, zh="灵长类动物克隆成功，被全世界誉为一项巨大的突破：它也许能带来各种疾病的疗法，还可能为如何延缓衰老提供线索。有了这项技术，我们就有可能在短时间内培育出大量基因完全相同的猴子，甚至可以改变它们的基因来满足研究的需要。这有助于节省研究时间，减少测试所需的动物数量，得出更准确的结果，并带来更有效的治疗方法。",
   sents=[("The successful {cloning:cloning} of {primates:primates} has led to {worldwide:worldwide} {praise:praise} as a huge {breakthrough:breakthrough} that might lead to {cures:cures} for {various:various} {diseases:diseases} and may also offer {clues:clues} on how to {prevent:prevent} the {aging:aging process}.", 'breakthrough'),
-         ("With this technology, we have {potential:the potential to} raise a large number of monkeys with {identicalgenes:identical genes} in a short amount of time, and we can even change their genes to {suit:suit} {research:research} needs.", None),
+         ("With this technology, we have {potential:the potential to} raise a large number of monkeys with {identical:identical} {gene:genes} in a short amount of time, and we can even change their genes to {suit:suit} {research:research} needs.", None),
          ("This could help save {research:research} time, {reduce:reduce} the number of animals {required:required} for testing, produce more {accurate:accurate} results, and lead to more {effective:effective} {treatments:treatments}.", None)]),
 
  dict(id='p5', head=None, zh="然而，克隆仍然是一个引发大量分歧、激起强烈情绪的话题。一些人认为它对科学进步至关重要，另一些人则提出了道德上的担忧。他们认为这必然会导致其他物种也被克隆，并担心由此引出的伦理问题。比如，他们想知道克隆体应该被当作物品，还是当作有自己身份的独立个体。此外，克隆体可能被看作只是原版的复制品，因而被视为低人一等。最后，他们担心某些机构会把这项技术滥用于不道德的目的。",

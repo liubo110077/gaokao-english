@@ -24,7 +24,7 @@ T = {
  # ── 第 2 段 ──
  'jewish': ("Jewish", "犹太人的｜Jew 是犹太人，Jewish 是形容词「犹太的」。her family was Jewish = 她家是犹太人家庭。犹太人是一个古老的民族，二战时遭到纳粹的迫害｜课文里的 Jews 就是「犹太人们」"),
  'ww2': ("World War II", "第二次世界大战｜1939 年到 1945 年的世界大战，德国是发起方之一｜读作 World War Two"),
- 'hidingplace': ("hiding place", "藏身处｜hide 是「躲、藏」，hiding 是它加 -ing，hiding place = 躲起来的地方。secret hiding place = 秘密藏身处｜同一家：hide（躲）→ hid（过去式）→ hidden（过去分词）→ hiding（正在躲）。hide-and-seek 捉迷藏"),
+ 'hidingplace': ("hiding place", "藏身处｜hide 是「躲、藏」，hiding 是「躲着的」，hiding place = 躲起来的地方。secret hiding place = 秘密藏身处｜同一家：hide（躲）→ hid（躲过）→ hidden（被藏起来的）→ hiding（正在躲）。hide-and-seek 捉迷藏"),
  'escape': ("escape", "逃脱，躲开｜escape the Nazi Holocaust = 躲开纳粹的大屠杀。escape from prison 从监狱逃出来｜高考常考：escape + 名词，也可以 escape from + 地方。名词也是 escape：a narrow escape 死里逃生"),
  'nazi': ("Nazi", "纳粹｜二战时统治德国的政党和它的成员，脚注写：纳粹主义者。他们发动战争，还杀害了大量犹太人｜读作 /ˈnɑːtsi/。the Nazis 纳粹们，Nazi Germany 纳粹德国｜认识就好"),
  'nazis': ("Nazis", "纳粹分子们｜Nazi 是纳粹，加 s 表示好多个。the German Nazis = 德国的纳粹们，他们当时掌握着德国的权力｜这个词认识就好，读历史类文章会遇到"),
@@ -39,7 +39,7 @@ T = {
  'olders': ("older sister", "姐姐｜old 加 -er 是「更老的」，older sister = 年纪更大的姐妹，也就是姐姐。younger sister = 妹妹｜英语里 sister 不分姐妹，要说清楚就加 older / younger；older brother 哥哥"),
  # ── 第 4 段 ──
  'crowded': ("crowded", "拥挤的｜crowd 是「人群」，加 -ed 变形容词，crowded = 里面全是人，挤得很。a crowded bus 拥挤的公交车｜想象：八个人挤在几间小屋里，连走路都要小心｜同一家：crowd → crowded"),
- 'caught': ("caught", "被抓住｜catch 是「抓住」，caught 是它的过去分词。afraid of being caught = 怕被抓到。be caught 被发现、被逮到｜画面：外面一有脚步声，屋里所有人都不敢出声。高考常考：catch 的变化 catch—caught—caught"),
+ 'caught': ("caught", "被抓住｜catch 是「抓住」，caught 是它变出来的样子（catch—caught—caught）。afraid of being caught = 怕被抓到。be caught 被发现、被逮到｜画面：外面一有脚步声，屋里所有人都不敢出声。高考常考：catch 的这种变化"),
  'tokeepbusy': ("To keep busy", "为了让自己有事做｜To do sth, ... 放在句首，是在说目的：为了……。keep busy = 让自己一直忙着，别闲下来胡思乱想｜在这么憋屈的地方，写日记就是 Anne 给自己找的「事做」。作文好用：To keep fit, I run every morning."),
  'described': ("described", "描述，描写｜describe = 用话把东西画出来、写出来。described her daily life = 把她每天的生活写了下来｜名词 description 描述。高考写作常用：describe sth in detail 详细描述"),
  'struggles': ("struggles", "挣扎，艰难的斗争｜struggle 是「费很大力气去对付困难」。her struggles = 她遇到的种种难处，和内心的挣扎｜搭配：struggle with sth 与……搏斗，struggle for freedom 为自由而奋斗。作文写克服困难很好用"),
@@ -84,7 +84,7 @@ T.update({
  'pn_anne': ("Anne Frank", "安妮·弗兰克（1929—1945）｜德国出生的犹太女孩，写下了世界闻名的日记｜The Diary of Anne Frank 是日记的书名"),
  'pn_frankfurt': ("Frankfurt", "法兰克福｜德国中西部的一座大城市｜Germany 德国"),
  'pn_amsterdam': ("Amsterdam", "阿姆斯特丹｜荷兰首都，以运河闻名｜the Netherlands 荷兰"),
- 'pn_otto': ("Otto Frank", "奥托·弗兰克｜安妮的爸爸"),
+ 'pn_otto': ("Otto Frank", "奥托·弗兰克｜安妮的爸爸，一家人躲藏时的主心骨。名字不用背，知道他是安妮的爸爸就行"),
  'pn_margot': ("Margot", "玛戈｜安妮的姐姐，全名 Margot Frank"),
  'pn_house': ("Anne Frank House", "安妮·弗兰克之家｜阿姆斯特丹的一座博物馆"),
 })

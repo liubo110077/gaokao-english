@@ -68,7 +68,7 @@ T = {
  'leading': ("leading", "领先的，一流的｜lead 是「带领」，leading expert = 走在最前面的专家。a leading company 龙头企业｜作文好用"),
  'expert': ("expert", "专家，行家｜an expert in/on sth = 某方面的专家｜according to experts 专家表示（作文好用）"),
  'announced': ("announced", "宣布，公布｜announce = 公布，announcement 通知。recently announced the results = 最近公布了结果｜机场的广播通知就是 announcement"),
- 'senior': ("senior secondary school", "高中｜secondary school 是中学，senior 是高年级的，senior secondary school = 高中｜教材里常见，美国人更爱说 high school"),
+ 'senior': ("senior secondary school", "高中｜secondary 是 second（第二）的变形，意思是「第二阶段的」：小学叫 primary school（primary 有「第一」的意思），读完小学再上的中学，就是第二阶段，所以叫 secondary school。senior 是「年纪大的、高年级的」，junior 是「年纪小的、低年级的」，所以 senior secondary school = 高年级的中学 = 高中，junior secondary school = 初中｜教材和英国英语里常这么说，美国人更爱说 high school（高中）"),
  'introducedto': ("introduced to", "被介绍认识｜introduce sb to sb = 把某人介绍给某人认识。students were introduced to those who had disabilities = 学生们被介绍去认识残障的同学｜高考常考 introduce A to B；introduction 介绍"),
  'disabilities': ("disabilities", "残疾，障碍｜able 是「能够的」，dis- 表否定，disability = 某方面做不了。those who had disabilities = 有残疾的人｜同一家：able → ability 能力 → disability 残疾 → disabled 有残疾的 → non-disabled 没有残疾的。提到残疾人时要用尊重的词"),
  'disabled': ("disabled", "有残疾的｜able 是「能够的」，dis- 表否定，disabled = 某方面「不能」的。the disabled students = 有残疾的学生｜同一家：able → ability 能力 → disability 残疾 → disabled → non-disabled 没有残疾的"),

@@ -2,7 +2,7 @@
 # 必修一 Unit 3 Literature Spot "A Christmas Carol" —— 内容数据（作者简介 + 故事选段）
 # 约定：tooltip 第一段(phrase)不含撇号；data-tip 里不出现半角竖线和英文双引号。
 
-META = dict(desc='狄更斯《圣诞颂歌》选段：吝啬鬼 Scrooge 在圣诞夜被三个鬼带着看过去、现在和未来，第二天彻底变了个人。')
+META = dict(subtitle='{acc:A Christmas Carol}', desc='狄更斯《圣诞颂歌》选段：吝啬鬼 Scrooge 在圣诞夜被三个鬼带着看过去、现在和未来，第二天彻底变了个人。')
 
 T = {
  'merry': ("Merry", "快乐的，欢乐的｜Merry Christmas = 圣诞快乐，圣诞节见面最常说的一句祝福。merry 是 happy 比较老式的说法，现在基本只在这句祝福里见到｜对比：新年说 Happy New Year，圣诞说 Merry Christmas，别搭错。写圣诞贺卡直接用"),
@@ -14,7 +14,7 @@ T = {
  'despite': ("Despite", "尽管，不管｜Despite his success = 尽管他成功了。后面接名词，不接句子，和 in spite of 一个意思。Despite 一出现，后面一定有转弯：but 的意思｜作文好用：Despite the rain, we had a great time. 尽管下雨，我们玩得很开心"),
  'success': ("success", "成功｜succeed 是「成功」（动词），success 是名词，successful 是形容词「成功的」。同一家：succeed → success → successful｜success 一般不加 a：his success 他的成功；a success 才是「一个成功的事例」"),
  'teenage': ("teenage", "十几岁的｜teen 是十几岁，thirteen 到 nineteen 都有 -teen。teenage years = 十几岁那几年。teenager 是十几岁的孩子｜一页里同一家：teen → teenage → teenager"),
- 'putinprison': ("put in prison", "被关进监狱｜prison 是监狱，go to prison 进监狱。was put in prison = 被关进去。这里 put 是过去分词，和 put 长得一样，是「被……放进」的意思｜prisoner 囚犯"),
+ 'putinprison': ("put in prison", "被关进监狱｜prison 是监狱，go to prison 进监狱。was put in prison = 被关进去。was put = 被放进去，put 在这里的样子没变，但意思是「被……放」，所以整体就是被关进去｜prisoner 囚犯"),
  'debt': ("debt", "债务，欠的钱｜欠别人的钱就是 debt。in debt 欠着债，pay off debts 还清债。字母 b 不发音，读 det｜这个词是课本脚注里的词，认识就好。他爸爸因为欠钱被抓，所以全家日子很难"),
  'leaveschool': ("leave school", "离开学校，不再上学｜leave school 不是「放学」，是「不再读了，退学」。他得赶紧去赚钱，所以只能离开学校｜对比：leave the school 是离开那栋楼；school 前面没有 the，说的是「上学」这件事"),
  'factory': ("factory", "工厂｜fact 想成 make（做），工厂就是做东西的地方。work in a factory 在工厂里干活，factory worker 工人｜car factory 汽车厂。这里说十几岁的孩子就要进工厂干活，很辛苦"),
@@ -64,7 +64,7 @@ T = {
  'ghostpast': ("Ghost of Christmas Past", "圣诞过去之灵｜故事里一个鬼的名字。Past 是「过去」，这个鬼会带 Scrooge 回到过去看事情｜这三个鬼：Past 过去，Present 现在，Future 未来"),
  'scenes': ("scenes", "场景，情景｜scene 是电影里的一个场景，一段画面。scenes of Christmases from the past = 过去几个圣诞节的画面｜in one scene 在其中一幕里。scenery 风景是同一家，但意思不同"),
  'sawhimself': ("saw himself as", "看到作为……的自己｜saw himself as a boy = 看到自己小时候的样子。see oneself as = 看到自己是……，常见于回忆画面｜himself 就是 Scrooge 自己，和 Scrooge 是同一个人"),
- 'hadgone': ("had gone home", "早就回家了｜had + gone = 在那个时候之前已经回去了。All the other boys had gone home = 其他孩子都已经回家了，只剩 Scrooge 一个人留在学校｜had + 过去分词：说的是比「那时候」更早发生的事"),
+ 'hadgone': ("had gone home", "早就回家了｜had + gone = 在那个时候之前已经回去了。All the other boys had gone home = 其他孩子都已经回家了，只剩 Scrooge 一个人留在学校｜had + gone 这种形式，说的是比「那时候」更早发生的事"),
  'marry': ("marry", "和……结婚，娶｜marry sb 直接接人，不加 with。he didn’t marry her = 他没有和她结婚｜get married 结婚，be married to sb 和某人结了婚。高考常考：marry sb；wedding 婚礼是同一家"),
  'sadder': ("sadder and sadder", "越来越难过｜比较级 + and + 比较级 = 越来越……。sadder and sadder 越来越伤心，colder and colder 越来越冷，better and better 越来越好｜作文里写变化过程好用：The weather got hotter and hotter."),
  'cried': ("cried", "大喊｜cry 最常见是「哭」，但在引语后面，he cried 是「他喊道」。Stop! Show me no more! he cried. = 他大声喊：别放了！｜看上下文：说话时用 cried 是喊，眼泪流下来才是哭"),
@@ -73,7 +73,7 @@ T = {
  'pudding': ("pudding", "布丁｜一种软软的、甜的点心。Christmas pudding 是英国人圣诞节必吃的传统点心。a very small pudding = 很小的一个，说明他们家吃不起大的｜画面里能看到：这家人很穷"),
  'sitaround': ("sitting around", "围坐在……周围｜around 是「周围」，sitting around a pudding = 围着布丁坐着。sit around the table 围着桌子坐｜sit around 单独用有时是「无所事事地闲坐」，这里是围着坐"),
  'whata': ("What a wonderful pudding", "多好吃的布丁啊｜What a + 形容词 + 名词 = 多么……啊！感叹句。What a nice day! 多好的天气！｜注意：名词是可数单数才加 a；Bob 家只有这么一点，还这么夸，说明他心态好"),
- 'howpoor': ("how poor the Cratchits were", "看出 Cratchit 一家有多穷｜how + 形容词 + 他们怎么样 = 多么……。could see how poor ... were = 看出他们有多穷。这里 how poor 先说，后面再讲谁穷｜I know how important it is. 我知道这有多重要"),
+ 'howpoor': ("how poor the Cratchits were", "看出 Cratchit 一家有多穷｜how poor = 有多穷。could see how poor the Cratchits were = 看得出 Cratchit 一家有多穷，how poor 放前面，后面才说是谁穷｜I know how important it is. 我知道这有多重要"),
  'weak': ("weak", "虚弱的，弱的｜strong 的反义词。weak and ill = 又虚弱又生病。a weak voice 微弱的声音｜同一家：weak → weakness 弱点。高考常考：weak 也能说成绩不好：weak in maths"),
  'ill': ("ill", "生病的｜ill = sick。be ill 生病，fall ill 病倒，illness 疾病（名词）。ill 一般放在 be 后面，不放在名词前面｜Tiny Tim 又弱又病，是后面剧情的一个伏笔"),
  'youngest': ("youngest", "最小的，最年轻的｜young 加 -est 变成最高级，youngest = 在几个孩子里最小的。Bob’s youngest child = Bob 最小的孩子｜两个人比较用 younger，三个以上用 youngest"),

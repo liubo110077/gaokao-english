@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选择性必修第三册 Unit 8 Lesson 3 "20,000 Leagues Under the Sea" —— 作者小档案 + 小说选段
-META = dict(desc='凡尔纳《海底两万里》选段：教授落水、仆人康塞尔救他，醒来发现脚下的“大鲸鱼”其实是一艘铁船')
+META = dict(subtitle='{leagues:20,000 Leagues Under the Sea}', desc='凡尔纳《海底两万里》选段：教授落水、仆人康塞尔救他，醒来发现脚下的“大鲸鱼”其实是一艘铁船')
 
 T = {
  'novelist': ("novelist", "小说家｜novel 是「小说」，加 -ist 表示「干这行的人」：novelist = 写小说的人。同类：artist 画家，pianist 钢琴家｜同一家：novel → novelist"),
@@ -22,7 +22,7 @@ T = {
  'appear': ("appeared", "出现｜appear 是「出现」，反义是 disappear（dis- 表示反过来）。a man appeared = 突然出现了一个人｜还有「看起来」的意思：He appears tired｜同一家：appear → disappear"),
  'lost': ("lost", "完了，没救了；迷路的｜lost 常见是「丢了、迷路」：I am lost 我迷路了。这里是更重的意思：船走了，我没救了｜选词好用：feel lost 感到迷茫"),
  'desperation': ("in desperation", "绝望地，拼命地｜in + 名词 = 带着某种状态。in desperation = 带着绝望的心情，什么办法都顾不上，只好拼命。同类：in silence 默默地，in surprise 吃惊地｜作文描写动作和心情好用"),
- 'sink': ("sinking", "下沉｜sink 的变形：sink → sank（过去式）→ sunk（过去分词）。船会 sink，人没力气游也会 sink｜sink 的反义感觉：float 漂浮｜同一家：sinking（正在沉）→ sank（沉下去了）"),
+ 'sink': ("sinking", "下沉｜sink 的变形：sink（沉）→ sank（沉了）→ sunk（已经沉了）。船会 sink，人没力气游也会 sink｜sink 的反义感觉：float 漂浮｜同一家：sinking（正在沉）→ sank（沉下去了）"),
  'sank': ("sank", "沉下去了｜sink（下沉）的过去式。sink → sank → sunk。I raised my head for the last time, then I sank = 最后一次抬头，然后就沉下去了，画面很绝望"),
  'breathe': ("breathe", "呼吸｜名词 breath（气息）读 [breθ]，动词 breathe 末尾多个 e，读 [briːð]。take a deep breath 深吸一口气｜I couldn't breathe = 喘不上气，一口水一口水地呛"),
  'struggled': ("struggled", "挣扎，奋力对抗｜想象他在水里拼命扑腾。struggle against = 和……对着干，struggle to do 费力地去做｜高考阅读常见：struggle with difficulties 与困难作斗争｜这里 struggled against being drawn down = 拼命对抗往下沉的力量"),

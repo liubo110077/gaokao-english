@@ -2,6 +2,7 @@
 # 选择性必修第四册 Unit 12 Literature Spot：The Martian Chronicles（科幻简介 + 小说选段）
 META = dict(
     title='The Martian Chronicles', title_zh='《火星编年史》（科幻简介与小说选段）',
+    subtitle='{pn_martian:The Martian Chronicles}',
     desc='什么是科幻小说，再读布拉德伯里《火星编年史》里的一段：火星上的 Mr K 和 Mrs K，和一个关于地球人的梦',
 )
 
@@ -54,13 +55,15 @@ T = {
  'colonisation': ("colonisation", "殖民，移民开拓｜colony 是殖民地。the colonisation of Mars by Earth people = 地球人到火星上去建立定居点、占领它｜书页下面的注释也写着：殖民。英式拼写，美式 colonization"),
  'forbidden': ("forbidden", "被禁止的｜for + bid，forbid 是「不准」。the written word is forbidden = 写下来的文字被禁止｜forbid sb to do sth 禁止某人做某事，高考常考"),
  'setin': ("set in", "以……为背景｜a story set in a future = 故事发生在未来。set 在这里是「放置」的意思：把故事放在某个时间或地点｜The film is set in Beijing. 电影背景在北京"),
- 'writtenword': ("the written word", "书面文字｜written 是 write 的过去分词，the written word = 写下来的字，不是说出来的话。这里指书本、文章｜the spoken word 口头的话"),
+ 'writtenword': ("the written word", "书面文字｜written 是 write（写）变来的，意思是「写下来的」，the written word = 写下来的字，不是说出来的话。这里指书本、文章｜the spoken word 口头的话"),
 
  # ── 故事：开头的火星生活 ──
- 'crystal': ("crystal pillars", "水晶柱子｜crystal 是水晶，透明又闪光；pillar 是撑着屋顶的大柱子（像古代神庙里的）。想象一座用水晶柱撑起来的房子，阳光一照满屋闪光｜pillar 也可以说是「支柱」，a pillar of society 社会的栋梁"),
+ 'dust': ("dust", "灰尘｜桌子久不擦就会落的那层灰。magnetic dust = 有磁性的灰，像磁铁一样把脏东西全吸走｜dust 当动词是「掸灰、打扫」：dust the table 擦桌子"),
+ 'electric': ("electric", "电的｜electricity 是电，electric 是「用电的、和电有关的」。electric car 电动汽车，electric light 电灯｜这里 electric spiders 是科幻里用电驱动的机器蜘蛛"),
+ 'crystal': ("crystal", "水晶｜透明又闪光的石头，常用来做首饰和吊灯。crystal pillars = 水晶柱子，想象一座用水晶柱撑起来的房子，阳光一照满屋闪光｜crystal clear 像水晶一样清楚（作文好用）"),
  'emptysea': ("an empty sea", "一片空空的海｜海里没有水了，只剩一个海床，后面说 the dead sea、the fossil sea 都是同一个意思。想象一个又干又静的大海坑，这里是火星，水早就没了"),
  'handfuls': ("handfuls", "一把（的量）｜hand 加 -ful = 一满手的量。a handful of dust = 一把灰｜spoonful 一勺，cupful 一杯，都是「装满什么」"),
- 'magnetic': ("magnetic dust", "有磁性的灰｜magnet 是磁铁，加 -ic 变形容词，就是「像磁铁一样的」。这种尘土像磁铁一样把脏东西全吸住，一阵风吹来，一起带走。火星人的神奇扫帚｜dust 灰尘，dirt 脏东西（泥、污垢）"),
+ 'magnetic': ("magnetic", "有磁性的｜magnet 是磁铁，加 -ic 变形容词，就是「像磁铁一样的」。这种尘土像磁铁一样把脏东西全吸住，一阵风吹来，一起带走。火星人的神奇扫帚｜dust 灰尘，dirt 脏东西（泥、污垢）"),
  'dirt': ("dirt", "脏东西，污垢｜地上的泥、灰、脏。dirty 是脏的，dirt 是名词｜dirt cheap 便宜得像泥巴（口语）"),
  'fossil': ("fossil sea", "已经成化石的海｜fossil 是化石，是几百万年前的生物变成的石头。fossil sea = 古老得变成化石的海，早就干了、凝固了。这是在用比喻：这片海死了很久了｜fossil fuel 化石燃料（煤、石油）"),
  'motionless': ("motionless", "一动不动的｜motion 是动，-less 是「没有」，motionless = 没有动。和 homeless 无家可归的、useless 没用的一个套路｜同一家：motion → motionless，emotion 情感（心里在动的东西）"),
@@ -77,8 +80,8 @@ T = {
  'tales': ("tales", "故事，传说｜tale 是比较古老、讲出来给人听的故事。fairy tale 童话，folk tale 民间故事｜tale 有口耳相传的味道，这里是书里唱出来的传说"),
  'steamshore': ("red steam on the shore", "岸边红色的蒸汽｜传说里，很久以前火星的海不是海水，而是一团团红色的蒸汽。想象一片红色的雾贴着海岸翻腾｜shore 海岸、岸边"),
  'battle': ("battle", "战斗，战役｜carried ... into battle = 带去打仗。the Battle of ... 某某战役｜fight 打架，battle 是更大规模的战斗"),
- 'insects': ("metal insects", "金属做的昆虫｜insect 是昆虫（蚂蚁、蜜蜂、蚊子都是）。metal insects 是古代火星人造出来打仗的机器虫子，一大群像乌云，所以说 clouds of｜这是科幻味很足的一笔：古代战争用的是金属虫子"),
- 'spiders': ("electric spiders", "电蜘蛛｜spider 是蜘蛛，electric 是电的。又是古代火星人用来打仗的机器，一边是铁虫子，一边是电蜘蛛，是很奇怪、很科幻的画面"),
+ 'insects': ("insects", "昆虫｜蚂蚁、蜜蜂、蚊子都是 insects。metal insects = 金属虫子，是古代火星人造出来打仗的机器虫子，一大群像乌云，所以说 clouds of｜这是科幻味很足的一笔：古代战争用的是金属虫子"),
+ 'spiders': ("spiders", "蜘蛛｜spider 是八条腿的蜘蛛。electric spiders = 电蜘蛛，又是古代火星人用来打仗的机器，一边是铁虫子，一边是电蜘蛛，是很奇怪、很科幻的画面"),
  'deadsea': ("the dead sea", "已经死掉的海｜海里的水早就没了，所以叫 dead sea。前面说 empty sea、fossil sea，都是在说这片海：曾经有水，现在什么都没有了｜dead 死的，dead end 死胡同"),
  'ancestors': ("ancestors", "祖先｜ancestor 是很久以前的家人，爷爷的爷爷，一路往上数。their ancestors had lived in the same house = 他们的祖祖辈辈住在同一座房子里｜反义词 descendant 后代"),
  'flowerlike': ("flower-like", "像花一样的｜-like 放在名词后面，变成「像……一样的」：childlike 像孩子一样的，catlike 像猫一样的。flower-like 的房子，会像向日葵一样朝着太阳转｜这个房子是活的、会转的，很有魔幻味"),
@@ -103,7 +106,7 @@ T = {
  'grip': ("grip in on itself", "（天空）向内收紧｜grip 是「紧紧抓住」。grip in on itself = 向自己里面收紧，像一只手慢慢握拳。她盼着天空像握拳一样收起来，把一个奇迹挤出来｜grip the rope 紧抓绳子"),
  'contract': ("contract", "收缩｜和 expand（膨胀）正好相反。天空收缩一下，再 expel（吐出）一个奇迹，像个大口袋一挤，东西掉下来｜这里是动词，读 /kənˈtrækt/；名词 contract 是合同，读音不同"),
  'expel': ("expel", "排出，吐出｜ex- 是向外，pel 有「推」的意思，expel = 向外推出去。天空一收缩，把奇迹向外挤出来，掉到沙漠上｜expel a student 开除一名学生"),
- 'misting': ("misting pillars", "冒着薄雾的柱子｜mist 是薄雾，加 -ing 就是「正冒着雾」。她走过冒着水雾的柱子，因为屋顶的柱头在洒水降温，这是火星人家的空调｜mist 是薄雾，fog 是浓雾"),
+ 'misting': ("misting", "冒着薄雾的｜mist 是薄雾，加 -ing 就是「正冒着雾」。她走过冒着水雾的柱子，因为屋顶的柱头在洒水降温，这是火星人家的空调｜mist 是薄雾，fog 是浓雾"),
  'fluted': ("fluted pillar-tops", "有凹槽的柱顶｜flute 是笛子，也是柱子上的竖直凹槽，希腊神殿的柱子就有。fluted = 带这种凹槽的，水就从凹槽里洒下来。超纲词，认识就好，想象柱顶像雕花的杯口"),
  'sprang': ("sprang from", "涌出，冒出｜spring 是「跳、弹出」，sprang 是它的过去式。rain sprang from the pillar-tops = 雨水从柱顶一下涌出来，不是天上落下来的｜sprang up 一下子冒出来，spring 也有「春天、泉水」的意思：泉水就是一下涌出来的"),
  'scorching': ("scorching", "灼热的，烫人的｜scorch 是「烤焦」，scorching = 烫得能把东西烤焦的。the scorching air = 烫人的空气｜a scorching day 炎热的一天，同类：burning hot"),
@@ -113,7 +116,7 @@ T = {
  'steadily': ("steadily", "稳稳地，不间断地｜steady 是「稳的」，steadily 是「稳稳地」。playing his book steadily = 一直不停地读他的书（像弹琴），手指从不停下来｜work steadily 稳步工作"),
  'tired': ("never tired of", "从不厌倦｜be tired of sth 是「对……厌烦了」，别和 be tired（累了）搞混。his fingers never tired of the old songs = 他的手指永远听不腻老歌｜高考常考 be tired of，be sick of 也是厌烦"),
  'incredible': ("incredible", "不可思议的，了不起的｜credit 信用，credible 是可信的，in- 是不，incredible = 难以相信的。这里 his incredible books 带着一点点酸意：他对书这么着迷，对我却不是｜同一家：credit → credible → incredible"),
- 'shrug': ("imperceptible, forgiving shrug", "几乎看不出的、带着原谅的耸肩｜shrug 是耸耸肩，意思是「算了、没办法」。imperceptible = 几乎察觉不到（im- 不 + perceive 察觉）。她摇头，轻轻耸耸肩，原谅了他，其实心里有点失落｜shrug off 不当回事"),
+ 'shrug': ("imperceptible, forgiving shrug", "几乎看不出的、带着原谅的耸肩｜shrug 是耸耸肩，意思是「算了、没办法」。imperceptible = 小到几乎看不出来的。她摇头，轻轻耸耸肩，原谅了他，其实心里有点失落｜shrug off 不当回事"),
  'eyelids': ("Her eyelids", "她的眼皮｜eye 眼睛，lid 是盖子，eyelid = 眼睛的盖子 = 眼皮。closed softly down = 眼皮轻轻地合下来，像盖子盖上｜lid 是锅盖、瓶盖的盖"),
  'familiar': ("familiar", "熟悉的｜family 家人，familiar 是像家人一样熟的。Marriage made people old and familiar = 婚姻让人变老，彼此熟悉得没了新鲜感｜be familiar with 对……熟悉，高考常考"),
  'nervously': ("nervously", "紧张地，不安地｜nerve 是神经，nervous 是紧张的，加 -ly 变副词。closed her eyes tightly and nervously = 紧紧地、不安地闭上了眼睛，像在期待什么、又怕什么｜同一家：nerve → nervous → nervously"),
@@ -243,11 +246,11 @@ PARAS = [
          ("His most famous {novels:novels} are {pn_martian:The Martian Chronicles}, which describes the {colonisation:colonisation} of {pn_mars:Mars} by Earth people, and {pn_fahrenheit:Fahrenheit 451}, {setin:set in} a future where {writtenword:the written word} is {forbidden:forbidden}.", None)]),
 
  dict(id='st-1', head='The Martian Chronicles · 小说选段', zh="他们有一座水晶柱子撑起来的房子，建在火星上一片空荡荡的海边。每天早上，你都能看见 K 太太在吃从水晶墙上长出来的金色水果，或者用一把一把的磁性灰尘打扫房子——那灰尘带走所有的脏东西，随着热风吹远了。",
-  sents=[("They had a house of {crystal:crystal pillars} on the planet {pn_mars:Mars} by the edge of {emptysea:an empty sea}, and every morning you could see {pn_mrsk:Mrs K} eating the {goldenfruits:golden fruits} that grew from the crystal walls, or cleaning the house with {handfuls:handfuls} of {magnetic:magnetic dust} which, taking all {dirt:dirt} with it, blew away on the hot wind.", 'house')]),
+  sents=[("They had a house of {crystal:crystal} {pillars:pillars} on the planet {pn_mars:Mars} by the edge of {emptysea:an empty sea}, and every morning you could see {pn_mrsk:Mrs K} eating the {goldenfruits:golden fruits} that grew from the crystal walls, or cleaning the house with {handfuls:handfuls} of {magnetic:magnetic} {dust:dust} which, taking all {dirt:dirt} with it, blew away on the hot wind.", 'house')]),
 
  dict(id='st-2', head=None, zh="午后，干涸的海又暖又静，酒树僵直地立在院子里，骨头做的小镇门窗紧闭，没有一个人晃出家门。这时你能看见 K 先生本人在他的房间里，读一本金属做的书，书上的字是凸起的，他的手在字上拂过，就像人弹竖琴一样。随着他的手指抚过，书里唱出了一个声音，一个柔和而古老的声音，唱着很久以前的故事：那时海是岸边红色的蒸汽，古代的人把一团团金属昆虫和电蜘蛛带上战场。",
   sents=[("Afternoons, when the {fossil:fossil sea} was warm and {motionless:motionless}, and the {winetrees:wine trees} stood {stiff:stiff} in the yard, and the little Martian bone town was all {enclosed:enclosed}, and no one {drifted:drifted out} their doors, you could see {pn_mrk:Mr K} himself in his room, reading from a {metal:metal} book with {raised:raised} {hieroglyphs:hieroglyphs} over which he {brushed:brushed his hand}, as one might play a {harp:harp}.", 'afternoons'),
-         ("And from the book, as his fingers {stroked:stroked}, a voice sang, {ancientvoice:a soft ancient voice}, which told {tales:tales} of when the sea was {steamshore:red steam on the shore} and ancient men had carried clouds of {insects:metal insects} and {spiders:electric spiders} into {battle:battle}.", None)]),
+         ("And from the book, as his fingers {stroked:stroked}, a voice sang, {ancientvoice:a soft ancient voice}, which told {tales:tales} of when the sea was {steamshore:red steam on the shore} and ancient men had carried clouds of {metal:metal} {insects:insects} and {electric:electric} {spiders:spiders} into {battle:battle}.", None)]),
 
  dict(id='st-3', head=None, zh="K 先生和 K 太太在这片死海边住了二十年，他们的祖先也在同一座房子里住了十个世纪——那房子像花一样追着太阳转。他们并不老。他们有真正火星人那种白皙泛褐的皮肤，金币一样的黄眼睛，轻柔如音乐的嗓音。他们曾经喜欢用化学火焰画画，喜欢在酒树把运河灌满绿色美酒的季节里游泳，喜欢在谈话室里，就着蓝色发光的画像，聊到天亮。",
   sents=[("Mr and Mrs K had lived by {deadsea:the dead sea} for 20 years and their {ancestors:ancestors} had lived in the same house, which turned and followed the sun, {flowerlike:flower-like}, for ten centuries.", None),
@@ -266,7 +269,7 @@ PARAS = [
          ("Nothing happened.", None)]),
 
  dict(id='st-6', head=None, zh="等得没了耐心，她穿过雾气蒙蒙的柱子往前走。一阵柔和的细雨从有凹槽的柱顶涌出来，使灼热的空气凉了下来，轻轻落在她身上。大热天里，那感觉就像在小溪里走。屋里的地板上闪着凉凉的水流。远处，她听见丈夫不停地“弹”着他的书，他的手指从不厌倦那些老歌。她悄悄希望，有一天他能像对他那些了不起的书一样，再花同样多的时间来抱着她、抚摸她，把她当一架小竖琴。可是没有。她摇了摇头，那是一个几乎看不出来的、带着原谅的耸肩。她的眼皮轻轻合在金色的眼睛上。婚姻让人还年轻，却已经变得苍老而熟悉。她仰躺在一把椅子里，椅子会随着她的动作改变形状来贴合她。她紧紧地、不安地闭上了眼睛。",
-  sents=[("Tired of waiting, she walked through the {misting:misting pillars}.", None),
+  sents=[("Tired of waiting, she walked through the {misting:misting} {pillars:pillars}.", None),
          ("A {gentle:gentle} rain {sprang:sprang from} the {fluted:fluted pillar-tops}, cooling the {scorching:scorching} air, falling {gentle:gently} on her.", None),
          ("On hot days, it was like walking in a {creek:creek}.", None),
          ("The floors of the house {glittered:glittered} with cool {streams:streams}.", None),

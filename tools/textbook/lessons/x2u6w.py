@@ -17,7 +17,8 @@ T = {
 
  'directed': ("directed by", "由……导演｜direct 本来是「指挥、指导」，director 就是导演（指挥大家拍电影的人）。directed by Jean Cocteau = 由让·科克托导演｜这是「被导演」的说法：电影被他导。作文介绍电影：a film directed by ..."),
  'basedon': ("is based on", "根据……改编，以……为基础｜base 是「基础」，be based on = 以……为基础 = 根据……改编。这部电影是以一个童话故事为基础拍出来的｜高考常考：be based on facts 以事实为依据。影评、书评好用：The film is based on a true story. 根据真实故事改编"),
- 'fairytale': ("fairy tale", "童话故事｜fairy 是小仙子，tale 是故事，仙子的故事 = 童话。灰姑娘、白雪公主都是 fairy tale｜tale 单独用也是「故事」"),
+ 'fairy': ("fairy", "小仙子｜童话里会飞、会魔法、背上长着小翅膀的小精灵就是 fairy。和下一个词连起来：fairy tale = 童话故事｜fairy 单独用也行：the tooth fairy 牙仙子（小孩换牙时传说里来送礼物的小仙子）"),
+ 'tale': ("tale", "故事｜tale 就是 story，但多指流传下来的、带点传奇味道的故事。fairy（小仙子）+ tale（故事）= 仙子的故事 = 童话，灰姑娘、白雪公主都是 fairy tale｜a folk tale 民间故事，a true tale 真事儿"),
  'trader': ("trader", "商人，做买卖的人｜trade 是「做买卖、贸易」，加 -er 表示「做这件事的人」：trader = 做买卖的人。和 teach → teacher 一个道理｜同一家：trade 贸易 → trader 商人。foreign trade 对外贸易"),
  'treat': ("treat A as B", "把 A 当作 B 对待｜treat Beauty as a servant = 把 Beauty 当仆人使唤。treat 还有「对待」的意思：treat people well 好好待人｜高考常考：treat sb as ... / be treated as ..."),
  'servant': ("servant", "仆人，用人｜serve 是「伺候、服务」，加 -ant 表示做这事的人：servant = 伺候别人的人，在老故事里负责干家务｜同一家：serve → server 服务员 → service 服务"),
@@ -151,7 +152,7 @@ A = {
 PARAS = [
  dict(id='p1', head='Beauty and the Beast',
   zh="《美女与野兽》（1946），由让·科克托导演，改编自博蒙夫人写的童话故事。让·马雷饰演野兽，若塞特·戴饰演美女。",
-  sents=[("{film:Beauty and the Beast} (1946), {directed:directed by} {cocteau:Jean Cocteau}, {basedon:is based on} the {fairytale:fairy tale} by {beaumont:Madame Le Prince de Beaumont}.", 'opening'),
+  sents=[("{film:Beauty and the Beast} (1946), {directed:directed by} {cocteau:Jean Cocteau}, {basedon:is based on} the {fairy:fairy} {tale:tale} by {beaumont:Madame Le Prince de Beaumont}.", 'opening'),
          ("{marais:Jean Marais} is {beast:the Beast} and {day:Josette Day} is {beauty:Beauty}.", None)]),
 
  dict(id='p2', head=None,

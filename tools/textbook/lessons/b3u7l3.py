@@ -180,7 +180,7 @@ PARAS = [
          ("The one person in the room who didn't hear the {symphony:symphony} — and never would — was {veryman:the very man} who {composed:composed} it.”", 'oneperson')]),
 ]
 
-META = dict(
+META = dict(subtitle='A Musical {genius:Genius}', 
     title='A Musical Genius', title_zh='音乐天才',
     desc='贝多芬耳聋之后指挥《第九交响曲》首演的故事：全场疯狂鼓掌，他自己却什么也听不见',
 )

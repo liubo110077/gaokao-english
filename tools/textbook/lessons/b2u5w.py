@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 必修二 Unit 5 写作范文 "A Brochure" —— 《How to Survive an Earthquake》地震自救宣传册
-META = dict(desc='写作范文：一份地震自救宣传册，分「在室内、在室外、在车里」三种情况，用祈使句告诉你该做什么、不该做什么')
+META = dict(subtitle='A {ttl_brochure:Brochure}', desc='写作范文：一份地震自救宣传册，分「在室内、在室外、在车里」三种情况，用祈使句告诉你该做什么、不该做什么')
 
 T = {
+ 'ttl_brochure': ('brochure', '宣传册，小册子｜几页纸订起来的小册子，用来介绍一个地方、一家公司或一件产品，旅游景点常常免费发｜a travel brochure 旅游宣传册'),
  'survive': ("Survive", "（在危险中）活下来，幸存｜survive an earthquake = 在地震中活下来。看到 how to survive 就知道：这是教你怎么保命的指南｜名词 survival 生存。同一家：survive → survival。作文好用：survive in the wild 在野外生存"),
  'earthquake': ("Earthquake", "地震｜earth 是「大地」，quake 是「发抖」，earthquake = 大地在发抖 = 地震。后面你会看到单独的 quake，意思一样，是短的说法｜同类：flood 洪水，fire 火灾，都是 disaster（灾难）"),
  'safety': ("Safety", "安全｜safe 是「安全的」，加 -ty 变名词 = 安全。Earthquake Safety = 地震安全（知识）｜safety first 安全第一，safety rules 安全规则。同一家：safe → safely → safety"),

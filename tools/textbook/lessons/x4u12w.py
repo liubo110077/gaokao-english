@@ -2,9 +2,11 @@
 # 选择性必修四 Unit 12 Writing Workshop 范文 "James Watt and the Steam Engine"
 META = dict(desc='一篇介绍发明家和发明的范文：瓦特是谁、看水壶冒蒸汽想到了什么、蒸汽机怎样改变了世界',
             title='An Introduction of an Inventor and His / Her Invention',
-            title_zh='介绍一位发明家和他/她的发明')
+            title_zh='介绍一位发明家和他/她的发明',
+            subtitle='An {introduction:Introduction} of an {inventor:Inventor} and His / Her {invention:Invention}')
 
 T = {
+ 'introduction': ("introduction", "介绍｜introduce 是「介绍」（introduce A to B 把 A 介绍给 B），加 -tion 变名词 = 介绍。an introduction of sb = 对某人的介绍，这篇就是介绍一位发明家｜同一家：introduce → introduction。作文里写介绍类文章的题目很常见"),
  'types': ("types", "种类，类型｜type = 同一类的东西。new types of jobs 新种类的工作｜a type of … 是……的一种；what type of music 什么类型的音乐。同义：kind，sort。作文里 different types of 比 different kinds of 更书面一点"),
  'lower': ("lower", "更低的｜low 是「低」，lower 是「更低」。lower costs 更低的成本，lower prices 更低的价格｜和 high → higher（更高）正好相反。lower 也能当「降低」用：lower your voice 压低声音。作文：at lower costs 以更低的成本"),
  'watt': ("James Watt", "詹姆斯·瓦特｜18 世纪的英国发明家，这篇就是在介绍他"),

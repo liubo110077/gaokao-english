@@ -41,7 +41,7 @@ T = {
  'turnedback': ("turned our back now on", "（已经）背对着｜turn your back on = 转身背对着，说明已经离开它了。这里的目标是南极点，他们已经到了又转身往回走｜turn your back on sb 有时还指「不管某人」，这里不是这个意思"),
  'face': ("face", "面对｜face 你认识是「脸」，作动词是「脸朝着它」= 面对。must face 800 miles = 必须面对 800 英里（的路）｜face difficulties 面对困难，作文好用"),
  'miles': ("miles", "英里｜长度单位，1 英里约 1.6 公里。800 miles 约 1300 公里｜英国、美国用 mile，中国用公里 kilometre"),
- 'solid': ("solid dragging", "一个劲儿地拖（雪橇）｜solid 是「实心的、硬的」，这里指「没有停顿、一直不断」。drag 是「拖，拽」，drag 是用力拖｜solid dragging = 一路上全是拖着雪橇硬走，没有轻松的时候"),
+ 'solid': ("solid dragging", "一个劲儿地拖（雪橇）｜solid 是「实心的、硬的」，这里指「没有停顿、一直不断」。drag 是「用力拖，拽」｜solid dragging = 一路上全是拖着雪橇硬走，没有轻松的时候"),
  'goodbyeto': ("good-bye to", "向……告别｜say good-bye to = 和……说再见。这里不是真的挥手，是说「再也不想那些美好的事了」｜good-bye to the daydreams = 美梦破灭了，放弃那些幻想"),
  'daydreams': ("daydreams", "白日梦，幻想｜day（白天）+ dream（做梦）= 大白天做的梦 = 美好的幻想。比如他们在路上想着「成功后会多风光」｜作文里：daydream about the future 幻想未来"),
  'exploration': ("exploration", "探险，探索｜explore 探索 → explorer 探险家 → exploration（名词，探索这件事）。the history of exploration = 探险的历史｜同一家：explore，explorer，exploration"),

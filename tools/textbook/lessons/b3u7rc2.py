@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 7 Reading Club 2 "Graffiti: From Vandalism to Street Art" —— 内容数据
 
-META = dict(desc='涂鸦是什么？它怎么从被人痛恨的「破坏公物」变成被美术馆收藏的「街头艺术」，两派观点和两个真人例子')
+META = dict(subtitle='{g:Graffiti}: From {vandalism:Vandalism} to Street Art', desc='涂鸦是什么？它怎么从被人痛恨的「破坏公物」变成被美术馆收藏的「街头艺术」，两派观点和两个真人例子')
 
 T = {
  'nowadays': ("Nowadays", "现在，如今｜now 是现在，days 是日子，Nowadays = 现在这些日子，说的是和过去不一样的「如今」｜常放在句首，后面加逗号：Nowadays, ... 作文里对比过去和现在、写变化很好用，同义 these days。读到它，就知道后面说的是眼下的情况"),
@@ -48,6 +48,7 @@ T = {
  'messy': ("messy", "乱七八糟的，脏乱的｜mess 是「一团糟」（What a mess!），加 -y 变形容词 messy｜反义：tidy 整洁的。clean up the mess 收拾烂摊子"),
  'slogans': ("slogans", "标语，口号｜写在墙上或举在手里的短句，如「保护环境，人人有责」。advertising slogan 广告语｜作文里写宣传标语就是 slogan"),
  'rough': ("rough", "粗糙的，粗野的｜rough 本来是「不光滑」，摸着扎手。这里说涂鸦的字写得潦草、粗野，不精致｜rough road 坑坑洼洼的路；高考常考另一个意思：a rough idea 大概的想法"),
+ 'vandalism': ("Vandalism", "故意破坏公物｜vandal 是故意把公共东西弄坏、弄脏的人，加 -ism 变成这种行为：在墙上乱涂乱画、砸坏公共长椅，都是 vandalism。标题的意思：涂鸦从「破坏公物」变成了「街头艺术」｜同一家：vandal → vandalism"),
  'vandals': ("vandals", "故意破坏公共财物的人｜不是小偷，是专门去弄坏、弄脏公共东西的人，比如在公园长椅上乱刻字｜vandalism 故意破坏公物（本课标题里的 Vandalism）｜同一家：vandal → vandalism（-ism 表示行为、现象）"),
  'express': ("express", "表达｜ex-（向外）+ press（压、挤）= 把心里的话挤出来。express themselves = 表达自己｜同一家：express → expression 表达（前面出现过）。express one's thanks 表达谢意"),
  'seeking': ("seeking to", "想要，试图｜seek 是「寻找、追求」，seek to do = 想要去做。seeking to express themselves = 想要表达自己｜seek 变形：seek-sought-sought。同义 try to"),

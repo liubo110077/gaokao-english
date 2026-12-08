@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选择性必修一 Unit 1 Reading Club 1 "Peer Pressure" —— 内容数据（注释栏的词义已融进 tooltip）
-META = dict(desc='什么是同伴压力、它怎样影响青少年、会不会引出欺凌，以及怎样抵挡它')
+META = dict(subtitle='{peer:Peer} {pressure:Pressure}', desc='什么是同伴压力、它怎样影响青少年、会不会引出欺凌，以及怎样抵挡它')
 
 T = {
  'teenager': ("teenager", "青少年｜thirteen、nineteen 里都带 teen，十三到十九岁这个阶段就叫 teens，teenager = 十几岁的人，就是你这个年纪。teens 是复数口语说法，意思一样｜同一家：teen → teens → teenager。高考阅读和作文很常见：teenagers problems 青少年的烦恼"),

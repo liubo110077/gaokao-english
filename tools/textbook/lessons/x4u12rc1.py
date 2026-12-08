@@ -11,7 +11,7 @@ T = {
  'invention': ("invention", "发明，发明物｜invent（发明）+ -ion = 发明出来的东西｜同一家：invent 发明 → inventor 发明家 → invention 发明（物）。the invention of paper 造纸术的发明"),
  'bamboo': ("bamboo", "竹子｜熊猫爱吃的那种，细长、中间是空的。bamboo tube = 竹管，竹筒｜中国古代的好多东西都用到它：bamboo fibre 竹纤维"),
  'fibre': ("fibre", "纤维｜像丝一样细细长长的东西，竹子、棉花、麻里都有。bamboo fibre = 竹子里的纤维｜英式拼写 fibre，美式 fiber；这本书用英式"),
- 'beaten': ("beaten", "被捣烂，被捶打（beat 的过去分词）｜beat 你可能知道是「打败」，这里是「不停地捶」。was beaten to a pulp = 被捶成了糊｜beat → beat → beaten。beat 还指心跳 heart beat"),
+ 'beaten': ("beaten", "被捣烂，被捶打｜beat 你可能知道是「打败」，这里是「不停地捶」。was beaten to a pulp = 被捶成了糊｜变化：beat → beat → beaten，was beaten 表示「被捶」。beat 还指心跳 heart beat"),
  'pulp': ("pulp", "纸浆，糊状物｜把植物捣烂、泡在水里，就成了软软的一团浆，这就是 pulp。书页下面的注释：pulp = 纸浆｜beaten to a pulp = 捣成浆。就像你把水果打成果泥的样子"),
  'fine': ("fine", "薄的，细的｜fine 你知道是「好」，这里是「细」：fine sheets = 又薄又平整的纸张。fine sand 细沙，fine hair 细头发｜别翻成「好的」，看上下文"),
  'sheets': ("sheets", "（一张张的）薄片，纸张｜a sheet of paper = 一张纸。bed sheet 床单也是一大片薄薄的布｜作文好用：a sheet of paper"),

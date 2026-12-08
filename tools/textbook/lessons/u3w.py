@@ -2,6 +2,7 @@
 # 必修一 Unit 3 写作范文 "An Event Description" —— 内容数据（只做范文本身）
 
 T = {
+ 'description': ("Description", "描述，说明｜describe 是「描述」（de- 往下 + scribe 写 = 一点一点写下来），description 是名词。An Event Description = 对一次活动的描述，也就是把一次活动怎么回事写清楚｜describe → description，作文里 give a description of ... 好用"),
  'awesome': ("awesome", "太棒了，了不起｜口语里表示「特别好」，比 good 有劲多了。That day was awesome = 那天太棒了｜同义：great，wonderful。写作文开头点出整体感受，再慢慢讲细节，这是描写类作文的好套路"),
  'hadbeen': ("had been preparing", "（一直）在筹备｜had been + doing 表示「在这之前已经做了一段时间了」。The whole family had been preparing for it = 全家早就开始为它准备了，说明这一天不是临时起意｜写「事前已经努力了很久」时好用：I had been practising for weeks. 我已经练了好几周"),
  'quitesome': ("quite some time", "相当长一段时间｜quite 是「相当」，quite some time = 好一阵子。for quite some time = 很长时间了｜quite a long time 也是同一个意思。写准备过程之长，一笔带过很方便"),
@@ -24,7 +25,7 @@ T = {
  'justbefore': ("Just before", "就在……之前｜just 加强语气，just before lunchtime = 马上就要吃午饭之前。just after 就在……之后｜写时间的紧凑感：Just before the bell rang, ... 就在铃响之前……"),
  'guests': ("guests", "客人，来宾｜guest 是被邀请来的人。hotel guest 旅馆客人，a guest of honour 贵宾｜host 是主人，guest 是客人。生日聚会、婚礼上的人都叫 guests"),
  'surprisingly': ("Surprisingly", "令人吃惊的是｜surprise 是「惊喜」，surprising 是「令人惊讶的」，加 -ly 变副词，放句首表示「出人意料的是」。Surprisingly, they were... = 没想到，他们竟然是……｜同一家：surprise → surprising → surprisingly。作文好用：Luckily，Surprisingly，Sadly 这类句首副词"),
- 'secondary': ("secondary school", "中学｜secondary 是「第二位的、中等的」，secondary school = 小学之后的学校，初中和高中都算。教材里常用这个词，美国人说 high school｜primary school 小学"),
+ 'secondary': ("secondary school", "中学｜secondary 是 second（第二）的变形，「第二阶段的」：primary school 小学是第一阶段，读完小学再上的就是第二阶段，secondary school = 中学，初中和高中都算｜教材里常用这个词，美国人更爱说 high school"),
  'seventies': ("seventies", "七十多岁｜seventy 去掉 y，加 ies 变成 seventies = 70 到 79 岁。in their seventies = 他们都七十来岁｜in his twenties 二十多岁，in my forties 四十多岁，同样的变化。高考常见：in the 1990s 在九十年代"),
  'believeeyes': ("believe his eyes", "不敢相信自己的眼睛｜眼睛看到的东西太意外，不敢信。惊喜或吃惊时的固定说法｜这是描写人物反应的万能句：I couldn't believe my eyes! 我简直不敢相信。比 He was surprised. 生动得多"),
  'calmdown': ("calm down", "平静下来，冷静｜calm 是「平静的」，calm down = 让自己（或别人）从激动里平静下来。Calm down! 冷静点！｜这里是高兴过头、激动太久。作文里写人物情绪起伏很好用：it took them a while to calm down"),
@@ -138,7 +139,7 @@ PARAS = [
   sents=[("{towards:Towards the end of} the party, Grandpa said {excitedly:excitedly}, “It is a wonderful birthday {celebration:celebration} and I've got the best gift I have ever {received:received}. Now I am {lookingforward:looking forward to} my {eightieth:eightieth, ninetieth and even one hundredth} birthdays already!”", None)]),
 ]
 
-META = dict(desc='写作范文：爷爷七十岁生日——开头点题、准备、最精彩的部分、感受，四段讲清一次活动')
+META = dict(subtitle='An Event {description:Description}', desc='写作范文：爷爷七十岁生日——开头点题、准备、最精彩的部分、感受，四段讲清一次活动')
 
 TIP_TITLE = '写作技巧：怎么写一次活动'
 TIP_PANEL = '''<p style="margin-bottom:14px;">这是课本里的写作范文，没有练习。描写类、记叙类的作文，写法和它很接近。读的时候留意 3 件事：</p>

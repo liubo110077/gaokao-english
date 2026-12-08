@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选必一 Unit 3 Reading Club 1 "World Heritage Sites in China" —— 内容数据
-META = dict(desc='介绍中国的三处世界遗产：曲阜孔庙孔府孔林、丽江古城、九寨沟')
+META = dict(subtitle='World {heritage:Heritage} {site:Sites} in China', desc='介绍中国的三处世界遗产：曲阜孔庙孔府孔林、丽江古城、九寨沟')
 
 T = {
  'official': ("official", "官方的，正式的｜office 是办公室，official = 办公室里（官方机构）定下来的，正式的。the official title = 正式的名称｜official language 官方语言，official website 官方网站。名词 official 还可以指「官员」"),
