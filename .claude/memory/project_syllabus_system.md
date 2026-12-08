@@ -87,3 +87,5 @@ python3 mark_levels.py --passage D  # 只更新D篇
 [[feedback-tooltip-depth]]
 
 **⚠️ 命名和官方课标错一档（2026-12-07 核对课标 PDF 附录2 说明）**：官方词表 3000 词＝义务教育 1500（无星）+ 必修新增 500（**一个 \***）+ 选必新增 1000（**两个 \*\***）。CSV 的星号和官方一一吻合，但项目把 `*` 叫「选必」、`**` 叫「拓展」，官方词表里并没有「拓展」这一档；高考范围是必修+选必，词表外才是超纲。页面的「高频」也不是词频，只是无星基础词。用户尚未决定要不要全项目改名（涉及 `mark_levels.py`、徽章 CSS、所有课文页），改之前先问。
+
+**2026-12-08 词表数据修正（词表/高考词表_含变形.csv）**：拿官方课标附录2逐词核对后发现，词表**最开头的 15 个词**处理错了——abandon、aboard、about、above、abroad、absence、absent、absolutely、absorb、abstract、abuse、academic 这 12 个词族整个缺失（导致 worry about、talk about、abroad、abstract、academic 等被错标「超纲」），ability/able 家族被错标 `*`（官方无星）、abnormal 家族被错标 `*`（官方 `**`）。已补 36 行并改正 10 行；从 accent 往后全部和官方一致。修后重建全部课文，32 个 tooltip 的级别标签变了，11 页多一张词卡。仍有的小差异（不改）：china/pole/turkey（大小写同形，小写词义是瓷器/极/火鸡，lowercase 后撞在一起）、官方带连字符的词条（ice-cream、t-shirt、wi-fi、x-ray）CSV 没有。**CSV 里另外约 2.1 万行变形/派生词没有官方来源可核对**，它们沿用词族原形的级别。页面上的「高频」不是词频统计。
