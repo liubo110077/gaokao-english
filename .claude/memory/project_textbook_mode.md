@@ -50,3 +50,12 @@ metadata:
 
 **Why:** 孩子高二英语薄弱，课本课文是更基础的精读材料。
 **How to apply:** 新增一课：先读 AUTHORING.md 和范例，写 lessons/<key>.py，跑 build.py 和 make_index.py，截图检查；不要自己改真题 A–D 篇。
+
+**2026-12-07 更新（只在必修一 U1L1 重建过，其余 110 篇重建后才有）**
+- 点句子：读该句 + 句子上方弹中文气泡（`lessons/u1l1.py` 的 `SENT_ZH`，逐句译文拼起来必须等于整段译文，只允许标点不同）；长难句面板已展开时再点只收起、不重读；「原文」模式不给中文。`build.py` 里只有存在 `en-sNN.mp3` / 写了 `SENT_ZH` 才启用。
+- 词卡：从短语拆出的词卡（SPLIT，如 tend ← tend to）点词头播**词头自己的**词典录音（没有就补，用 `en_audio.py heads`）。
+- 标题也能加 tooltip：`META['subtitle']='{key:文字}'`。
+- 复习：每张词卡有 不会/该复习/认识/未标记 实心标签、染色、筛选条、「去生词本」链接；新增 `课本/review.html` 跨课生词本（清单 + 闪卡「开始复习」），数据来自 `tools/textbook/vocab_index.py` 汇总生成的 `课本/vocab-index.js`（`build.py` 每次构建后自动刷新）。状态存浏览器 localStorage，键 `SRS_PREFIX+词头`，`streak===0` 表示「还不会」。
+- tooltip 写法见用户新增要求：短语/复合词要拆开讲每个组成词（digital+native、all+time），简单词（teens）要短。
+- **词表标签命名和官方课标错一档**：官方 `*`=必修、`**`=选必，项目叫 `*`=选必、`**`=拓展，见 [[project-syllabus-system]]；是否改名等用户决定。
+- 待用户跑：火山中文讲解音频（teens、senior-secondary-school、a-wide-range-of、all-the-time、digital、native、addict、revise、favourite、lifestyle）。

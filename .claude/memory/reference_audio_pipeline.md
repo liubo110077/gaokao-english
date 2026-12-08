@@ -20,3 +20,9 @@ metadata:
 - Phrases (≈100 items such as manage to, put up) are not in the dictionary → they stay Volcano TTS.
 - Very short single words sounded too short with Volcano; for words with no dictionary entry (`dining`, `personalise`) use speech_rate -15 and `additions={"silence_duration":300}`.
 - B篇 sentence audio `en-s00..14` came from ElevenLabs (`gen_en_tts.py`, Daniel); all other passages use Volcano for sentences.
+
+**课本页补充（2026-12-07）**
+- 句子发音：`ELEVENLABS_API_KEY=… python3 tools/textbook/gen_sentence_audio.py 课本/必修一 U1L1-Lifestyles.html U1L1 [--test] [--force]`，句子取自页面里的 `const sentences`，输出 `<书目录>/audio/<KEY>/en-sNN.mp3`；之后重跑 `build.py <key>` 才会把 `SENT_AUDIO` 写进页面。
+- 词卡点词头 → 播词头自己的录音：`/tmp/mdv/env/bin/python tools/textbook/en_audio.py heads <页面.html> [--words=a,b]`（先 `export EUDIC_DICT_DIR=词典文件夹`）。**只补缺、绝不覆盖**。
+- ⚠️ **不要再跑 `en_audio.py dict`**：它会把词典里能找到的几千个词全部重写，改掉仓库里已有的几百个 mp3（2026-12-07 踩过，已 git checkout 还原）。
+- 构建只认已存在的音频；改了 tooltip 文字后，该词的火山中文讲解音频要重新生成（`gen_audio.py 课本/必修一 U1L1-Lifestyles.html U1L1 --only=slug,slug`，要读 `~/.volc_tts.env`），否则点喇叭读的是旧内容。
