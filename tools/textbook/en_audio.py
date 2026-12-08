@@ -197,6 +197,45 @@ def dict_phase(dry=False):
     print('已从词典取出 %d 个录音 → %s；其余 %d 个词典里没有' % (wrote, OUT, sum(1 for v in report.values() if v['source'] in ('missing', 'tts'))))
 
 
+def heads_phase(pages, dry=False):
+    """词卡点词头 → 播「词头自己」的词典录音。
+    有些词卡是从短语拆出来的（tend to → tend），旧逻辑点词头会播整个短语（火山合成）。
+    这里只处理 pages 里词卡的词头：词典里有它自己的词条、而 en-words 里还没有文件的，补进去。
+    只补缺：已有文件一律不动，report 只追加新条目。"""
+    heads = {}
+    for p in pages:
+        src = open(p, encoding='utf-8').read()
+        for m in re.finditer(r'<span class="vocab-word" data-w="([^"]*)"[^>]*>([^<]*)</span>', src):
+            shown = m.group(2).strip()
+            if shown and slug(shown) != slug(m.group(1)): heads.setdefault(slug(shown), shown)
+    for a in sys.argv:
+        if a.startswith('--words='):
+            for w in a[8:].split(','):
+                if w.strip(): heads.setdefault(slug(w), w.strip())
+    idx = sound_index(); cidx = collins_index(); mddL = FastMDD(MDD); mddC = FastMDD(COLLINS_MDD)
+    report = json.load(open(REPORT, encoding='utf-8')) if os.path.exists(REPORT) else {}
+    todo = {sl: ph for sl, ph in heads.items() if not os.path.exists(os.path.join(OUT, 'en-word-%s.mp3' % sl))}
+    print('词卡词头（和点击内容不同的）%d 个，其中还没有自己录音的 %d 个：%s' % (len(heads), len(todo), ', '.join(todo.values())))
+    wrote, none = [], []
+    for sl, ph in todo.items():
+        cands = candidates(ph)
+        lon = next((idx[c] for c in cands if idx.get(c) and not idx[c].get('link') and (idx[c].get('bre') or idx[c].get('ame'))), None)
+        col = next((cidx[c] for c in cands if cidx.get(c) and not cidx[c].get('link') and cidx[c].get('mp3')), None)
+        if lon and lon.get('bre'): src_, pack, rel = 'longman-bre', mddL, lon['bre']
+        elif col: src_, pack, rel = 'collins', mddC, col['mp3']
+        elif lon and lon.get('ame'): src_, pack, rel = 'longman-ame', mddL, lon['ame']
+        else: none.append(ph); continue
+        data = pack.get(rel)
+        if not data: none.append(ph); continue
+        if not dry:
+            open(os.path.join(OUT, 'en-word-%s.mp3' % sl), 'wb').write(data)
+            report.setdefault(sl, dict(phrase=ph, source=src_))
+        wrote.append('%s(%s)' % (ph, src_))
+    if not dry and wrote:
+        json.dump(report, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('%s：%s；词典里没有：%s' % ('将补' if dry else '已补', ', '.join(wrote) or '无', ', '.join(none) or '无'))
+
+
 # ───────────── TTS 补缺（火山引擎，少年梓辛之外的英文发音人 EN_SPEAKER） ─────────────
 async def _tts(limit=None, conc=4, redo_single=False):
     sys.path.insert(0, ROOT)
@@ -224,6 +263,7 @@ async def _tts(limit=None, conc=4, redo_single=False):
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'dict': dict_phase(dry='--dry' in sys.argv)
+    elif cmd == 'heads': heads_phase([a for a in sys.argv[2:] if not a.startswith('--')], dry='--dry' in sys.argv)
     elif cmd == 'tts':
         lim = int(sys.argv[sys.argv.index('--limit') + 1]) if '--limit' in sys.argv else None
         asyncio.run(_tts(lim, redo_single='--redo-single' in sys.argv))
