@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -583,7 +607,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 <div class="container">
 <div class="passage" id="passage">
   <div class="passage-title">北师大版必修第三册 · Unit 9 Learning · 写作范文</div>
-  <div class="passage-subtitle">A Learning Reflection</div>
+  <div class="passage-subtitle">A Learning <span class="tip" data-tip="Reflection|反思，心得｜reflect 本来是「反射」，镜子把你的样子照回来；人也一样，把自己做过的事在脑子里「照回来」想一想，就是反思。a learning reflection = 学习之后写的心得体会｜写完一件事回头想一想，学到了什么、以后怎么做，就是 reflection" data-level="选必">Reflection</span></div>
 
   <div class="restaurant-name">My Reflection on “The Secrets of Your Memory”</div>
   <div class="paragraph" id="para-p1">
@@ -633,10 +657,18 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 
 <div class="panel" id="vocabPanel">
   <div class="panel-header" onclick="togglePanel('vocabPanel')">
-    <span>生词与短语（19个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span>生词与短语（20个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -728,6 +760,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Reflection" onclick="vocabClick(this.dataset.w)">Reflection</span>
+          <span class="vocab-meaning">反思，心得</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">reflect 本来是「反射」，镜子把你的样子照回来；人也一样，把自己做过的事在脑子里「照回来」想一想，就是反思。a learning reflection = 学习之后写的心得体会<br>写完一件事回头想一想，学到了什么、以后怎么做，就是 reflection</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
           <span class="vocab-word" data-w="memory" onclick="vocabClick(this.dataset.w)">memory</span>
           <span class="vocab-meaning">记忆，记忆力</span>
           <span class="vocab-tag tag-exam">考纲内</span>
@@ -752,7 +792,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="make an effort" onclick="vocabClick(this.dataset.w)">effort</span>
+          <span class="vocab-word" data-w="effort" onclick="vocabClick(this.dataset.w)">effort</span>
           <span class="vocab-meaning">努力，力气</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -1089,14 +1129,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["《你的记忆的秘密》帮助我更好地理解了我的记忆是怎么运转的。", "读这篇课文之前，我不知道关于我们的记忆，竟然有这么多有趣的事。", "现在我明白了，为什么我们对童年发生的事记得比最近发生的事更清楚。", "我还了解到，有些人的记忆力好得惊人，", "他们记东西比大多数人都好。", "对我来说，知道没有人拥有过目不忘的记忆是件好事。", "也就是说，我们大多数人在努力记东西的时候，都得花力气。", "更重要的是，知道一个人的记忆会随着年龄变化，真让人惊讶。", "我们的记忆在25岁时达到最强！", "这是不是很让人吃惊？", "这意味着我的记忆现在正处于最佳状态，", "我应该充分利用它。", "了解记忆的秘密，意味着不仅要学关于记忆的知识，还要学改善记忆的办法。", "我想我会听从课文给出的建议，努力增强我的记忆。", "在获取新知识的时候，我会试着把它和我已经学过的东西联系起来。", "此外，我必须学会做“间隔复习”，尤其是在学习后的第一天。", "比如说，这就是要在学完不久和睡觉前，把学过的内容再过一遍。", "另外，对我来说，给自己要做的功课制订计划也很重要。", "我相信这些方法会帮助我提高学习成绩。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/B3U9W/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-acquiring","en-word-advice","en-word-amazing","en-word-at-the-age-of-25","en-word-at-the-moment","en-word-better-understand","en-word-changes-with-age","en-word-childhood","en-word-especially","en-word-events","en-word-facts","en-word-follow","en-word-getting-to-know","en-word-going-over","en-word-how-my-memory-works","en-word-improve","en-word-in-addition","en-word-knowledge","en-word-make-an-effort","en-word-make-connections-with","en-word-make-plans-for","en-word-make-the-best-use-of","en-word-memory","en-word-moreover","en-word-photographic-memory","en-word-provided","en-word-reaches-its-full-power","en-word-recently","en-word-secrets","en-word-soon-after","en-word-spaced-review","en-word-state","en-word-strengthen","en-word-sure","en-word-surprising","en-word-that-is-to-say","en-word-the-secrets-of-your-memory","en-word-what-s-more"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-acquiring","en-word-advice","en-word-amazing","en-word-at-the-age-of-25","en-word-at-the-moment","en-word-better-understand","en-word-changes-with-age","en-word-childhood","en-word-effort","en-word-especially","en-word-events","en-word-facts","en-word-follow","en-word-getting-to-know","en-word-going-over","en-word-how-my-memory-works","en-word-improve","en-word-in-addition","en-word-knowledge","en-word-make-an-effort","en-word-make-connections-with","en-word-make-plans-for","en-word-make-the-best-use-of","en-word-memory","en-word-moreover","en-word-photographic-memory","en-word-provided","en-word-reaches-its-full-power","en-word-recently","en-word-reflection","en-word-secrets","en-word-soon-after","en-word-spaced-review","en-word-state","en-word-strengthen","en-word-sure","en-word-surprising","en-word-that-is-to-say","en-word-the-secrets-of-your-memory","en-word-what-s-more"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1218,6 +1301,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1262,26 +1346,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

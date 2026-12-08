@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -602,7 +626,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
   </div>
   <div class="paragraph" id="para-p2">
     <span class="sentence" data-idx="8">“Help, help!” I shouted, swimming towards the boat <span class="tip" data-tip="in desperation|绝望地，拼命地｜in + 名词 = 带着某种状态。in desperation = 带着绝望的心情，什么办法都顾不上，只好拼命。同类：in silence 默默地，in surprise 吃惊地｜作文描写动作和心情好用" data-level="超纲">in desperation</span>.</span>
-    <span class="sentence" data-idx="9">I was <span class="tip" data-tip="sinking|下沉｜sink 的变形：sink → sank（过去式）→ sunk（过去分词）。船会 sink，人没力气游也会 sink｜sink 的反义感觉：float 漂浮｜同一家：sinking（正在沉）→ sank（沉下去了）" data-level="拓展">sinking</span>!</span>
+    <span class="sentence" data-idx="9">I was <span class="tip" data-tip="sinking|下沉｜sink 的变形：sink（沉）→ sank（沉了）→ sunk（已经沉了）。船会 sink，人没力气游也会 sink｜sink 的反义感觉：float 漂浮｜同一家：sinking（正在沉）→ sank（沉下去了）" data-level="拓展">sinking</span>!</span>
     <span class="sentence" data-idx="10">I couldn't <span class="tip" data-tip="breathe|呼吸｜名词 breath（气息）读 [breθ]，动词 breathe 末尾多个 e，读 [briːð]。take a deep breath 深吸一口气｜I couldn't breathe = 喘不上气，一口水一口水地呛" data-level="选必">breathe</span>!</span>
     <span class="sentence" data-idx="11">“Help!”</span>
     <span class="sentence" data-idx="12">My mouth filled with water; I <span class="tip" data-tip="struggled|挣扎，奋力对抗｜想象他在水里拼命扑腾。struggle against = 和……对着干，struggle to do 费力地去做｜高考阅读常见：struggle with difficulties 与困难作斗争｜这里 struggled against being drawn down = 拼命对抗往下沉的力量" data-level="选必">struggled</span> against being <span class="tip" data-tip="drawn|拉｜draw 你知道是「画画」，还有「拉」的意思：draw-drew-drawn。drawn deeper = 被拉得更深；drawn up = 被拉上来；drew us down = 把我们拉下去｜draw 家族：draw a picture 画画，draw attention 吸引注意，draw a conclusion 得出结论">drawn</span> deeper, deeper down.</span>
@@ -717,6 +741,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -904,7 +936,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="more correctly speaking" onclick="vocabClick(this.dataset.w)">correctly</span>
+          <span class="vocab-word" data-w="correctly" onclick="vocabClick(this.dataset.w)">correctly</span>
           <span class="vocab-meaning">正确地</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -1144,7 +1176,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="science fiction" onclick="vocabClick(this.dataset.w)">fiction</span>
+          <span class="vocab-word" data-w="fiction" onclick="vocabClick(this.dataset.w)">fiction</span>
           <span class="vocab-meaning">虚构的故事，小说</span>
           <span class="vocab-tag tag-extend">拓展</span>
         </div>
@@ -1172,7 +1204,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
           <span class="vocab-meaning">下沉</span>
           <span class="vocab-tag tag-extend">拓展</span>
         </div>
-        <div class="vocab-extra">sink 的变形：sink → sank（过去式）→ sunk（过去分词）。船会 sink，人没力气游也会 sink<br>sink 的反义感觉：float 漂浮<br>同一家：sinking（正在沉）→ sank（沉下去了）</div>
+        <div class="vocab-extra">sink 的变形：sink（沉）→ sank（沉了）→ sunk（已经沉了）。船会 sink，人没力气游也会 sink<br>sink 的反义感觉：float 漂浮<br>同一家：sinking（正在沉）→ sank（沉下去了）</div>
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -1658,14 +1690,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["儒勒·凡尔纳（1828–1905），法国小说家，被称为“科幻小说之父”。", "他写了一系列广受欢迎的科幻小说，包括《地心游记》（1864）、《海底两万里》（1870）和《八十天环游地球》（1873）。", "撞击太猛烈了，我完全不记得自己是怎么从船上掉下去的。", "我还有希望获救吗？", "四周一片漆黑。", "我看到一团黑影正在东边渐渐消失。", "那是船！", "我完了。", "“救命，救命！”我一边喊，一边拼命朝船游去。", "我在往下沉！", "我喘不上气！", "“救命！”", "我嘴里灌满了水；我拼命挣扎，不想被拖得越来越深。", "突然，我觉得自己被迅速拉向海面；接着我听到这样一句话：", "“如果老爷肯好心抓住我的肩膀，老爷就能游得轻松得多。”", "我用一只手抓住了忠心的康塞尔的胳膊。", "“是你吗？”我说。", "“是我。”康塞尔回答。", "“那次撞击把你和我都扔进海里了吗？”", "“没有；不过我是老爷的仆人，所以我跟着老爷跳了下来。”", "康塞尔冷静而镇定。", "可是，我们的处境一样糟糕。", "凌晨一点左右，我突然累得要命。", "康塞尔不得不托着我，我们能不能活下来，全靠他一个人。", "“别管我！别管我！”我对他说。", "“绝不！”", "他回答，“我宁可先淹死。”", "“救命！救命！”康塞尔喊道。", "我觉得好像有一声呼喊在回应他。", "没错！", "是人的声音在回应我们！", "这时，我不知道为什么，第一次想到了那只奇怪而可怕的动物！", "可是，那声音！", "我几乎一点力气都没有了；手指几乎动不了；我的嘴一张一合，灌满了咸咸的海水。", "我越来越冷。", "我最后一次抬起头，然后就沉了下去。", "就在这时，一个坚硬的东西撞到了我。", "我抓住它；接着我觉得自己正被拉上去，被带到了水面，我的胸口一松——眼睛闭着，失去了知觉。", "不久我醒了过来，半睁开眼睛。", "我看见一张脸，立刻认出来了。", "“内德！”我叫道。", "“正是我，先生！”那位加拿大人回答。", "“船撞的时候，你也被扔进海里了吗？”", "“是的，教授。不过我比您幸运，几乎一下子就在海里这座“岛”上找到了安全的地方。", "或者说得更准确些，是在这头大鲸鱼身上。", "只是我很快就发现了为什么我的武器没有刺进它的皮，反而弹开了。”", "“为什么，内德，为什么？”", "“因为这家伙是钢做的。”", "我迅速爬到这个“生物”的背上，踢了它一脚。", "它显然是个硬邦邦的实心家伙。", "托着我的黑色脊背又光滑又发亮，一点也不像动物。", "这一击发出了金属声；难以置信的是，它好像是用金属板做的。", "这个“怪物”是人造的东西。", "我们躺在一艘水下船的背上。", "我在外面到处找入口，找洞口，什么也没找到。", "这漫长的一夜终于过去了。", "天亮了。", "突然，船里传来一阵响动。", "一块铁板被移开，一个人出现了，发出一声怪叫，又立刻消失了。", "过了一会儿，八个强壮的男人，蒙着脸，悄无声息地出现，把我们拉进了他们那台不可思议的机器里。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/X3U8L3/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-20-000-leagues-under-the-sea","en-word-alone","en-word-answered","en-word-appeared","en-word-around-the-world-in-eighty-days","en-word-as-well-as","en-word-at-this-moment","en-word-being","en-word-blow","en-word-bounced-off","en-word-breathe","en-word-calm","en-word-came-into-my-head","en-word-canadian","en-word-chest","en-word-colder-and-colder","en-word-collapsed","en-word-conseil","en-word-construction","en-word-crash","en-word-creature","en-word-daybreak","en-word-depended-on","en-word-disappearing","en-word-drawn","en-word-drown","en-word-ease","en-word-evidently","en-word-faithful","en-word-fortunate","en-word-grabbed","en-word-hardly","en-word-hold-onto","en-word-human","en-word-i-know-not-why","en-word-immediately","en-word-in-desperation","en-word-incredible","en-word-intense","en-word-iron","en-word-island","en-word-journey-to-the-centre-of-the-earth","en-word-jules-verne","en-word-keep-me-up","en-word-kicked","en-word-lost","en-word-machine","en-word-mass","en-word-master","en-word-metal","en-word-mistake","en-word-monster","en-word-more-correctly-speaking","en-word-myself","en-word-ned","en-word-nevertheless","en-word-no-less-terrible","en-word-noise","en-word-noiselessly","en-word-novelist","en-word-odd","en-word-only","en-word-opening","en-word-plates","en-word-polished","en-word-preservation","en-word-produced","en-word-professor","en-word-raised","en-word-recognised","en-word-recollection","en-word-responded","en-word-safety","en-word-said-i","en-word-salt","en-word-sank","en-word-saved","en-word-science-fiction","en-word-seemed-as-if","en-word-series","en-word-service","en-word-sinking","en-word-situation","en-word-so-good-as-to","en-word-solid","en-word-steel","en-word-strange","en-word-strength","en-word-struck","en-word-struggled","en-word-supported","en-word-surface","en-word-terrible","en-word-terribly","en-word-the-same","en-word-unconscious","en-word-underwater","en-word-upon","en-word-uttered","en-word-violent","en-word-weapon","en-word-whale","en-word-widely"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-20-000-leagues-under-the-sea","en-word-alone","en-word-answered","en-word-appeared","en-word-around-the-world-in-eighty-days","en-word-as-well-as","en-word-at-this-moment","en-word-being","en-word-blow","en-word-bounced-off","en-word-breathe","en-word-calm","en-word-came-into-my-head","en-word-canadian","en-word-chest","en-word-colder-and-colder","en-word-collapsed","en-word-conseil","en-word-construction","en-word-correctly","en-word-crash","en-word-creature","en-word-daybreak","en-word-depended-on","en-word-disappearing","en-word-drawn","en-word-drown","en-word-ease","en-word-evidently","en-word-faithful","en-word-fiction","en-word-fortunate","en-word-grabbed","en-word-hardly","en-word-hold-onto","en-word-human","en-word-i-know-not-why","en-word-immediately","en-word-in-desperation","en-word-incredible","en-word-intense","en-word-iron","en-word-island","en-word-journey-to-the-centre-of-the-earth","en-word-jules-verne","en-word-keep-me-up","en-word-kicked","en-word-lost","en-word-machine","en-word-mass","en-word-master","en-word-metal","en-word-mistake","en-word-monster","en-word-more-correctly-speaking","en-word-myself","en-word-ned","en-word-nevertheless","en-word-no-less-terrible","en-word-noise","en-word-noiselessly","en-word-novelist","en-word-odd","en-word-only","en-word-opening","en-word-plates","en-word-polished","en-word-preservation","en-word-produced","en-word-professor","en-word-raised","en-word-recognised","en-word-recollection","en-word-responded","en-word-safety","en-word-said-i","en-word-salt","en-word-sank","en-word-saved","en-word-science-fiction","en-word-seemed-as-if","en-word-series","en-word-service","en-word-sinking","en-word-situation","en-word-so-good-as-to","en-word-solid","en-word-steel","en-word-strange","en-word-strength","en-word-struck","en-word-struggled","en-word-supported","en-word-surface","en-word-terrible","en-word-terribly","en-word-the-same","en-word-unconscious","en-word-underwater","en-word-upon","en-word-uttered","en-word-violent","en-word-weapon","en-word-whale","en-word-widely"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1787,6 +1862,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1831,26 +1907,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

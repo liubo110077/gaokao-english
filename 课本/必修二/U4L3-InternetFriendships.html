@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -673,6 +697,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -892,7 +924,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="In my opinion" onclick="vocabClick(this.dataset.w)">opinion</span>
+          <span class="vocab-word" data-w="opinion" onclick="vocabClick(this.dataset.w)">opinion</span>
           <span class="vocab-meaning">意见，看法</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -972,7 +1004,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="parenting expert" onclick="vocabClick(this.dataset.w)">expert</span>
+          <span class="vocab-word" data-w="expert" onclick="vocabClick(this.dataset.w)">expert</span>
           <span class="vocab-meaning">专家，行家</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -996,7 +1028,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="In addition" onclick="vocabClick(this.dataset.w)">addition</span>
+          <span class="vocab-word" data-w="addition" onclick="vocabClick(this.dataset.w)">addition</span>
           <span class="vocab-meaning">增加；附加</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -1028,7 +1060,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="focus on" onclick="vocabClick(this.dataset.w)">focus</span>
+          <span class="vocab-word" data-w="focus" onclick="vocabClick(this.dataset.w)">focus</span>
           <span class="vocab-meaning">集中，焦点</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -1124,7 +1156,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="an authority on" onclick="vocabClick(this.dataset.w)">authority</span>
+          <span class="vocab-word" data-w="authority" onclick="vocabClick(this.dataset.w)">authority</span>
           <span class="vocab-meaning">权威；权力</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -1464,14 +1496,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["虽然互联网能让人们更亲近，但它也会损害友谊。", "首先，在网上交谈不能取代面对面的接触——图片根本无法取代现实生活中的一个微笑或一个拥抱。", "据育儿专家丹尼斯·丹尼尔斯说，隔着屏幕交流会让孩子更难集中注意力，也更难对他人表示善意。", "我们都知道，重要的社交能力是通过与他人的直接接触培养出来的。", "正是这些能力让我们能够培养终身的友谊。", "其次，互联网会让人变得以自我为中心——除了自己，不想别的任何人和事。", "比如，有些人不好好和朋友交谈，却只在乎自己在网上有多受欢迎——我得了多少个“赞”？我有多少粉丝？——尽管我们知道，“赞”或粉丝的数量根本比不上拥有长久而有回报的友谊。", "此外，社交媒体上发布的很多内容都肤浅而琐碎。", "发一些搞笑的猫咪图片，并不一定有助于建立有意义的关系。", "第三，网上的关系可能并不是它们看上去的样子。", "友谊是建立在信任的基础上的，而通过网络交流，你永远不能百分之百确定和你聊天的人对自己的真实身份是否诚实。", "因此，上网对那些容易受影响或过于轻信的人来说尤其危险。", "在我看来，朋友之间应该更多地注重面对面的交流，少一些网上的交流。", "这是维持健康关系的最佳方式。", "互联网能在很多方面帮助人们培养友谊。", "首先，互联网让交流方便得多。", "无论你在哪里、在做什么，都可以和朋友保持联系。", "用智能手机、平板电脑或电脑，你在家里可以保持联系，在路上也可以。", "其次，互联网也让交流更有趣了。", "像信件和电话这样的传统交流方式可能有局限，而且很费时间。", "然而，你可以在网上和朋友分享照片、视频、新闻报道和网站。", "你可以用一个表情符号或一张图片对信息作出简短的回应。", "有这么多网上工具可以让你发挥创造力！", "第三，网上交流其实能让人们彼此更亲近。", "如今，你的朋友只要点一下就能找到。", "每当有人需要帮助，来自世界各地的朋友可以立即提供有用的建议或信息。", "这让朋友们感到被爱和被关心。", "在我看来，这是一个非常发人深省的论点，因为它指出了网上友谊的好处。", "正如这方面的权威艾琳·肯尼迪-摩尔所指出的，网友能“填补现实中的朋友无法填补的空缺”。", "最后，我相信互联网让人们更紧密地联系在一起，让与朋友的交流更加方便、有趣。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/B2U4L3/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-100-percent-sure","en-word-a-click-away","en-word-according-to","en-word-actually","en-word-an-authority-on","en-word-appear-to-be","en-word-argument","en-word-be-in-contact","en-word-benefits","en-word-brief","en-word-but-themselves","en-word-chat-to","en-word-communicate","en-word-compare-to","en-word-concentrate","en-word-concerned-with","en-word-contact","en-word-content","en-word-convenient","en-word-conversations","en-word-creative","en-word-denise-daniels","en-word-develop","en-word-direct","en-word-eileen-kennedy-moore","en-word-emoji","en-word-enable","en-word-face-to-face","en-word-fill-holes","en-word-finally","en-word-firstly","en-word-focus-on","en-word-followers","en-word-form","en-word-harm","en-word-honest","en-word-hug","en-word-images","en-word-immediately","en-word-in-addition","en-word-in-my-opinion","en-word-influenced","en-word-kindness","en-word-lifelong","en-word-likes","en-word-limiting","en-word-long-term","en-word-loved-and-cared-for","en-word-maintain","en-word-meaningful","en-word-no-matter-where","en-word-no-replacement-for","en-word-not-necessarily","en-word-nowadays","en-word-on-the-basis-of","en-word-on-the-move","en-word-parenting-expert","en-word-particularly","en-word-points-out","en-word-popularity","en-word-posted","en-word-posts","en-word-proper","en-word-provide","en-word-real-life","en-word-relationships","en-word-response","en-word-rewarding","en-word-screen","en-word-secondly","en-word-self-centred","en-word-shallow","en-word-smartphone","en-word-social-media","en-word-social-skills","en-word-stay-in-touch","en-word-suggestions","en-word-tablet","en-word-the-subject","en-word-think-of","en-word-thirdly","en-word-thought-provoking","en-word-tools","en-word-traditional","en-word-trivial","en-word-trust","en-word-trusting","en-word-whenever","en-word-while"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-100-percent-sure","en-word-a-click-away","en-word-according-to","en-word-actually","en-word-addition","en-word-an-authority-on","en-word-appear-to-be","en-word-argument","en-word-authority","en-word-be-in-contact","en-word-benefits","en-word-brief","en-word-but-themselves","en-word-chat-to","en-word-communicate","en-word-compare-to","en-word-concentrate","en-word-concerned-with","en-word-contact","en-word-content","en-word-convenient","en-word-conversations","en-word-creative","en-word-denise-daniels","en-word-develop","en-word-direct","en-word-eileen-kennedy-moore","en-word-emoji","en-word-enable","en-word-expert","en-word-face-to-face","en-word-fill-holes","en-word-finally","en-word-firstly","en-word-focus","en-word-focus-on","en-word-followers","en-word-form","en-word-harm","en-word-honest","en-word-hug","en-word-images","en-word-immediately","en-word-in-addition","en-word-in-my-opinion","en-word-influenced","en-word-kindness","en-word-lifelong","en-word-likes","en-word-limiting","en-word-long-term","en-word-loved-and-cared-for","en-word-maintain","en-word-meaningful","en-word-no-matter-where","en-word-no-replacement-for","en-word-not-necessarily","en-word-nowadays","en-word-on-the-basis-of","en-word-on-the-move","en-word-opinion","en-word-parenting-expert","en-word-particularly","en-word-points-out","en-word-popularity","en-word-posted","en-word-posts","en-word-proper","en-word-provide","en-word-real-life","en-word-relationships","en-word-response","en-word-rewarding","en-word-screen","en-word-secondly","en-word-self-centred","en-word-shallow","en-word-smartphone","en-word-social-media","en-word-social-skills","en-word-stay-in-touch","en-word-suggestions","en-word-tablet","en-word-the-subject","en-word-think-of","en-word-thirdly","en-word-thought-provoking","en-word-tools","en-word-traditional","en-word-trivial","en-word-trust","en-word-trusting","en-word-whenever","en-word-while"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1593,6 +1668,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1637,26 +1713,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {
