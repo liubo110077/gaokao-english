@@ -44,7 +44,7 @@ def book_index(B):
                           desc=(mt or {}).get('desc', ''), total=counts.get(L['key'], 0), prefix=(mt or {}).get('srs_prefix', '')))
     nb = sum(1 for i in items if not i['planned'])
     s = base_page('%s · 课文精读' % B['full'], '%s · 课文精读' % B['full'],
-                  '课文 · 词汇 &amp; 长难句精讲 · 已做 %d / %d 篇 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 全部课本</a>' % (nb, len(items)))
+                  '课文 · 词汇 &amp; 长难句精讲 · 已做 %d / %d 篇 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 全部课本</a> · <a href="../review.html" style="color:var(--accent);text-decoration:none">📒 生词本</a>' % (nb, len(items)))
     a = s.index('const PASSAGES = ['); b = s.index('];', a) + 2
     s = s[:a] + 'const PASSAGES = ' + json.dumps(items, ensure_ascii=False, indent=1) + ';' + s[b:]
     old_loop = "  PASSAGES.forEach(p => {\n    const st = getSrsStats(p.prefix, p.total);"
@@ -77,7 +77,7 @@ def book_index(B):
 
 def master_index(rows):
     s = base_page('北师大版课本 · 课文精读', '北师大版课本 · 课文精读',
-                  '选一本书开始 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 高考真题精读</a>')
+                  '选一本书开始 · <a href="../index.html" style="color:var(--accent);text-decoration:none">← 高考真题精读</a> · <a href="review.html" style="color:var(--accent);text-decoration:none">📒 生词本</a>')
     a = s.index('const PASSAGES = ['); b = s.index('];', a) + 2
     s = s[:a] + 'const BOOKS = ' + json.dumps(rows, ensure_ascii=False, indent=1) + ';' + s[b:]
     ra = s.index('// ── Render cards ──'); rb = s.index('// ── Theme ──')

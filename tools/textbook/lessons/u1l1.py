@@ -5,16 +5,17 @@
 # ───────── tooltip 词典：key -> (phrase, 讲解)  ─────────
 # phrase 就是 data-tip 第一段；讲解用「｜」分段（第一段=中文核心意思）
 T = {
- 'senior': ("senior secondary school", "高中｜secondary 是「中等的」，senior 是「高年级的」，senior secondary school = 高级中等学校 = 高中。初中就是 junior secondary school（junior = 低年级的）｜教材和英国英语里常这么说，美国人更爱说 high school"),
- 'teens': ("Teens", "《Teens》，一本面向青少年的杂志｜teen 是十几岁的孩子，teens = 青少年们。这里是杂志的名字，邀请两位同学来写日常生活"),
+ 'senior': ("senior secondary school", "高中｜secondary 是 second（第二）的变形，意思是「第二阶段的」：小学叫 primary school（primary 有「第一」的意思），读完小学再上的中学，就是第二阶段，所以叫 secondary school。senior 是「年纪大的、高年级的」，junior 是「年纪小的、低年级的」，所以 senior secondary school = 高年级的中学 = 高中，junior secondary school = 初中｜教材和英国英语里常这么说，美国人更爱说 high school（高中）、junior high school（初中）"),
+ 'teens': ("Teens", "《Teens》，一本面向青少年的杂志｜teens = 13 到 19 岁。为什么？因为 twelve 之后，thirteen 到 nineteen 的结尾都是 -teen，所以这个年纪就叫 teens。这里是杂志的名字"),
  'daily': ("daily", "每天的，日常的｜day 加 -ly 变成 daily，是「每天都有的」。daily life 日常生活，daily news 每天的新闻｜高考常考：daily 既是形容词也是副词（每天），还能指 daily newspaper = 日报"),
  'london': ("London", "伦敦，英国首都｜Joe 是英国学生，所以说的是英国的高中生活"),
  'laptop': ("laptop", "笔记本电脑｜lap 是你坐着时的大腿，top 是上面——放在大腿上用的电脑，就是笔记本电脑。画面感很强，一次就记住｜desktop 台式电脑（桌子 desk 上的）"),
  'findsit': ("find me sitting", "看到我坐着｜find + 人 + doing = 发现某人正在做某事。You will often find me sitting... = 你经常会看到我坐在……，是一种俏皮的说法，意思是「我老是在电脑前」｜类似：I found him crying. 我发现他在哭"),
  'online': ("online", "在线的，网上的｜on（在上面）+ line（线）= 在网线上。online shopping 网购，online friends 网友，chat online 在网上聊天｜反义词：offline 不在线、线下"),
- 'digital': ("digital native", "数字原住民｜digital 是「数字的」（digital camera 数码相机）；native 是「土生土长的」（native speaker 母语使用者）。digital native = 一生下来身边就有电脑、手机、网络的人，对这些东西「天生就熟」。后半句 I've been using the computer since I was a kid 就在解释它"),
+ 'digital': ("digital", "数字的，数码的｜digit 是「数字」（0 到 9 这些），加上 -al 变成「数字的、数码的」。digital camera 数码相机，digital age 数字时代｜这里和下一个词连用：digital native = 数字原住民，看 native 那一条"),
+ 'native': ("native", "土生土长的人｜native 当名词是「在某地出生长大的人」，a native of Beijing = 土生土长的北京人，native speaker = 母语使用者（native language 母语）。nat 是「出生」，nation 国家、natural 天生的，都是这一家｜合在一起：digital native = 在数字世界里「土生土长」的人，像原住民熟悉自己的家乡一样，从小身边就有电脑、手机、网络，天生就熟。后半句 I've been using the computer since I was a kid 就在解释它。反过来，中途才学着用电脑的人，叫「数字移民」"),
  'since': ("since I was a kid", "从我还是个孩子的时候起｜since + 过去的某个时间点，表示「从那时起一直到现在」，前面常用现在完成时：I've been using = 我一直在用｜高考常考：I have known him since I was five. 我从五岁起就认识他"),
- 'range': ("a wide range of", "各种各样的｜range 是「范围」，a wide range of = 范围很广的 = 各种各样的。I do a wide range of things online = 我在网上做的事五花八门｜同义：a variety of，all kinds of（作文好用，比 many 高级）"),
+ 'range': ("a wide range of", "各种各样的｜拆开看：wide 是「宽的」（a wide road 宽路），range 是「范围」，a wide range of = 范围很宽的 = 种类很多的 = 各种各样的。I do a wide range of things online = 我在网上做的事五花八门｜同义：a variety of，all kinds of（作文好用，比 many 高级）。range from A to B = 范围从 A 到 B"),
  'besides': ("Besides", "除了……之外（还有）｜Besides English, I also study French. = 除了英语，我还学法语（两个都学）｜别和 except 混：except = 除了……（不包括），Everyone came except Tom. 除了汤姆，大家都来了。高考常考这个区别｜课标词表里没收，课本词汇表也标了 *，但这个词特别常用，阅读和作文里天天见，要会用"),
  'schoolwork': ("schoolwork", "学校里的功课｜school + work，一看就懂。和 homework（回家做的作业）差不多，schoolwork 范围更大，包括在学校做的一切学习任务"),
  'dailynews': ("daily news", "每天的新闻｜daily 是「每天的」，daily news = 每天更新的新闻。read the daily news = 看每日新闻"),
@@ -30,8 +31,8 @@ T = {
  'screen': ("screen", "屏幕｜TV screen 电视屏幕，computer screen 电脑屏幕，phone screen 手机屏幕｜screen time 看屏幕的时间（高考话题：减少 screen time）"),
  'livingroom': ("living room", "客厅｜living 是「生活」，living room = 全家日常生活起居的房间 = 客厅。不是「活着的房间」｜bedroom 卧室，dining room 餐厅，classroom 教室，都是「做某事的房间」"),
  'worried': ("worried", "担心的｜be worried that... / be worried about... = 担心……。My parents are worried that I may... = 爸妈担心我会……｜worry 是动词，Don't worry! 别担心。高考作文常用：be worried about the exam"),
- 'addict': ("Internet addict", "网瘾者，沉迷上网的人｜addict 是「上瘾的人」。Internet addict = 对上网上了瘾、离不开的人。引号说明这是爸妈的说法｜形容词：addicted，be addicted to sth = 对某事上瘾，高考话题阅读常见"),
- 'alltime': ("all the time", "一直，总是，老是｜all the time = 每时每刻，听上去夸张。They think I'm playing games all the time = 他们觉得我老在打游戏，这是爸妈的夸张说法｜同义：always，constantly"),
+ 'addict': ("addict", "上瘾的人｜addict 是「对某事上了瘾、离不开的人」，Internet addict = 网瘾者（Internet 放前面，说明是对上网上瘾）。引号说明这是爸妈的说法｜形容词：addicted，be addicted to sth = 对某事上瘾，高考话题阅读常见"),
+ 'alltime': ("all the time", "一直，总是，老是｜拆开看：all 是「所有的」，time 在这里是「时间」，all the time = 所有的时间 = 每时每刻 = 一直、总是（听上去夸张）。They think I'm playing games all the time = 他们觉得我老在打游戏，这是爸妈的夸张说法｜同义：always，constantly。同一类：all day 一整天，all night 一整夜"),
  'according': ("According to", "根据……所说，按……的说法｜According to them = 照他们的说法，用来引出别人的看法或资料。注意：不能说 according to me，说自己的想法用 in my opinion｜高考阅读常考，作文里引用数据也用：According to a survey, ..."),
  'danger': ("danger", "危险，风险｜dangerous 是「危险的」，danger 是名词。in danger 处于危险中，out of danger 脱离危险｜there is a danger that... = 有一种危险是……（后面的 that 句子在说明这个危险具体是什么）"),
  'tellwhether': ("tell whether", "分辨是不是｜tell 在这里不是「告诉」，是「分辨、看出」。can't tell whether... = 分不出是不是……。可以说 tell A from B = 分辨 A 和 B｜whether = 是否，高考常考"),
@@ -56,6 +57,8 @@ T = {
  'aim': ("aim", "目标，目的｜My aim is to do... = 我的目标是做……。aim 还可作动词：aim to do sth = 打算做某事，aim at 瞄准｜同义：goal，target。作文里表达「我想要……」用它很正式"),
  'dowellin': ("do well in", "在……方面做得好｜do well in sth = 在某方面成绩好、表现好。do well in every subject = 每一科都学得好｜do well in the exam 考得好，近义 be good at（侧重「擅长」），do well in 侧重「成绩好」"),
  'biology': ("biology", "生物学｜bio 是「生命」，logy 是「学科」：研究生命的学科 = 生物。biography 传记也有 bio（写一个人的一生）｜选修课表常见的几门：biology 生物，physics 物理，chemistry 化学"),
+ 'lifestyle': ("lifestyle", "生活方式｜拆开看：life 是「生活」，style 是「方式、风格」，lifestyle = 生活的方式。课文标题用复数 Lifestyles，因为后面两位同学的生活方式各不相同｜课标词表里没收这个词，但很常用：a healthy lifestyle 健康的生活方式，作文好用"),
+ 'favourite': ("favourite", "最喜欢的｜favour 是「偏爱、喜爱」，favourite = 被偏爱的 = 最喜欢的。my favourite subject 我最喜欢的科目；也能单独当名词：Biology is my favourite｜英式拼写 favourite，美式写 favorite，两种都认；作文常用：my favourite + 名词"),
  'target': ("target", "目标，指标｜target 本来是射箭用的靶子，瞄准的就是目标。my target is to... = 我的目标是……｜hit the target 命中目标，meet the target 达到指标。近义 aim，goal"),
  'prepare': ("prepare myself for", "为……做好准备｜prepare for sth = 为某事做准备。prepare myself for = 让自己准备好迎接……｜be prepared for 已经做好准备，preparation 准备（名词）。作文常用：prepare for the exam"),
  'degree': ("degree", "学位｜degree in biology = 生物学学位。读完大学，拿到毕业证书就有 degree｜degree 另一个高考常考的意思是「程度」：to some degree 在某种程度上；还有「度」：20 degrees 20 度"),
@@ -73,7 +76,7 @@ T = {
  'alliwant': ("all I want", "我想要的一切｜all 后面省略了 that：all (that) I want = 我想要的全部。这是在补充说明 all 具体是什么｜类似：everything I need 我需要的一切"),
  'sparetime': ("spare time", "业余时间，空闲时间｜spare 是「多余的、备用的」，spare time = 多出来的、没安排的时间。同 free time｜spare tyre 备用轮胎，spare room 空房间。Li Ying 说的是：作业写完剩下的零碎时间"),
  'anypossible': ("any possible time", "任何可能用上的时间｜any possible time = 只要有可能，哪怕是零碎时间，都抓来用。强调她很会挤时间｜any possible chance 任何可能的机会"),
- 'revise': ("revise", "复习｜re-（再）+ vis（看）= 再看一遍 = 复习，英国英语常用，美国人多说 review。revise for the exam 为考试复习｜revise 还有「修改」的意思：revise your essay 修改作文。作文写「修改」也能用"),
+ 'revise': ("revise", "复习｜re-（再）+ vis（看）= 再看一遍 = 复习，英国英语常用，美国人多说 review。revise for the exam 为考试复习。同一个词根 vis（看）还藏在 television 里：tele-（远）+ vis（看）+ -ion = 远处看到的东西 = 电视。都是「看」：revise 是「再看一遍」，television 是「隔着远处看」｜revise 还有「修改」的意思：revise your essay 修改作文。作文写「修改」也能用"),
  'ittakes': ("it usually takes me 20 minutes to", "我通常要花20分钟去……｜It takes sb + 一段时间 + to do sth = 某人做某事花了多长时间。高考必会句型，作文超好用：It took me an hour to finish it. 我花了一个小时完成｜注意：主语是 it，花时间的人用 me/him"),
  'review': ("review", "复习，回顾｜re-（再）+ view（看）= 再看一遍 = 复习，和上面的 revise（re- + vis，也是「再看」）是一家人，都是「再看一遍」。review English words = 复习英语单词｜同一家：view 看法、preview 预习（pre- = 提前）｜review 还可以是名词「评论」：book review 书评（阅读里常考）"),
  'saying': ("As the popular saying goes", "俗话说｜saying 是「说法、谚语」，popular saying = 大家都在说的话。go 在这里是「（话）这样说」。作文开头、结尾引用名言很好用｜例：As the saying goes, practice makes perfect. 俗话说，熟能生巧"),
@@ -191,7 +194,7 @@ PARAS = [
 
  dict(id='joe-1', head=None, zh="网络世界是我生活的重要部分。我是个“数字原住民”——从小就一直在用电脑。",
   sents=[("The {online:online} world is a big part of my life.", None),
-         ("I'm a “{digital:digital native}” — I've been using the computer {since:since I was a kid}.", None)]),
+         ("I'm a “{digital:digital} {native:native}” — I've been using the computer {since:since I was a kid}.", None)]),
 
  dict(id='joe-2', head=None, zh="我在网上做的事情五花八门。除了做完所有的功课，我还和朋友聊天、看电影、看每日新闻和其他有趣的文章；我也在网上买各种各样的东西，比如书、电脑硬件和其他必需品。在买之前，能比较不同网店的质量和价格，真的非常方便。我偶尔也玩电脑游戏，甚至还会在客厅的电视屏幕上打网球！",
   sents=[("I do {range:a wide range of} things {online:online}.", None),
@@ -200,7 +203,7 @@ PARAS = [
          ("I also play computer games {timetotime:from time to time} and I even play {tennis:tennis} on my television {screen:screen} in my {livingroom:living room}!", None)]),
 
  dict(id='joe-3', head=None, zh="我的父母担心我会变成“网瘾少年”。他们觉得我一直在玩电脑游戏，还和网友聊得太多。照他们的说法，有一种危险是：我可能分不清这些网友是不是真朋友。我妈妈总是叫我多和学校里的朋友出去玩。也许她是对的。偶尔当面见见朋友很重要，不能只在社交媒体上交往。其实我也确实知道，我有时需要把自己从网络世界里拉出来，尤其是因为现实生活也同样有趣。",
-  sents=[("My parents are {worried:worried} that I may become an “{addict:Internet addict}”.", None),
+  sents=[("My parents are {worried:worried} that I may become an “Internet {addict:addict}”.", None),
          ("They think I'm playing computer games {alltime:all the time} and I chat too much with {online:online} friends.", None),
          ("{according:According to} them, there is a {danger:danger} that I may not be able to {tellwhether:tell whether} these friends are real friends.", 'danger'),
          ("My mum {keepsaying:keeps telling} me to go out with my school friends {instead:instead}.", None),
@@ -218,7 +221,7 @@ PARAS = [
          ("Studying is {definitely:definitely} a big part of my life.", None),
          ("I {tend:tend to} {goals:set a goal} for every {subject:subject} {beginning:at the beginning of} each {term:term}.", None),
          ("My {aim:aim} is to {dowellin:do well in} every {subject:subject} this {term:term}.", None),
-         ("{biology:Biology} is my favourite {subject:subject}, and my {target:target} is to {prepare:prepare myself for} my {degree:degree} in {biology:biology} at university.", 'biology'),
+         ("{biology:Biology} is my {favourite:favourite} {subject:subject}, and my {target:target} is to {prepare:prepare myself for} my {degree:degree} in {biology:biology} at university.", 'biology'),
          ("I am always {attentive:attentive} in all classes and think {actively:actively}, {sothat:so that} I can have more free time to do other things that I'm interested in after school.", 'sothat')]),
 
  dict(id='ly-2', head=None, zh="我喜欢读各种各样的书。我有一份“前十名”阅读书单，并且努力让它保持更新。同时，我还是学校长跑队和志愿者社团的积极成员。和大家一起努力、实现团队目标，总是让我兴奋。",
@@ -244,7 +247,7 @@ META = dict(
     desc='两位同学的自我介绍：Joe 是“数字原住民”，Li Ying 是“说干就干的人”',
     header='必修一 · Unit 1 · Lifestyles',
     passage_title='北师大版必修第一册 · Unit 1 Life Choices · Lesson 1',
-    subtitle='Lifestyles',
+    subtitle='{lifestyle:Lifestyles}',
     file='U1L1-Lifestyles.html', audio='U1L1', srs_prefix='srs_bixiu1_u1l1_',
 )
 
@@ -279,3 +282,46 @@ SPLIT = {
  'shop for': ('shop', '购物；商店', 'shop 作动词 = 购物，shop for sth = 去买/挑某样东西。<br>go shopping 去逛街 &nbsp;·&nbsp; online shopping 网购 &nbsp;·&nbsp; shop 也是名词：商店'),
  'spare time': ('spare', '多余的，空闲的', 'spare 是「多余的、备用的」。spare time = 多出来的、没安排的时间 = 空闲时间。<br>spare room 空房间 &nbsp;·&nbsp; spare tyre 备用轮胎'),
 }
+
+
+# 逐句中文：下标 = 句子序号（和页面 data-idx 一致）。点句子时显示在句子上方。
+# 每一段的逐句译文拼起来，必须等于 PARAS 里该段的整段译文（只允许标点不同）。
+SENT_ZH = [
+    "现在是九月，对每个学生来说都是新的开始。",                                   # 00
+    "《Teens》杂志邀请了两位学生，写一写他们在高中的日常生活。",                   # 01
+    "我是乔，来自伦敦的学生。",                                                   # 02
+    "你经常会看到我坐在笔记本电脑前。",                                           # 03
+    "网络世界是我生活的重要部分。",                                               # 04
+    "我是个“数字原住民”——从小就一直在用电脑。",                                   # 05
+    "我在网上做的事情五花八门。",                                                 # 06
+    "除了做完所有的功课，我还和朋友聊天、看电影、看每日新闻和其他有趣的文章；我也在网上买各种各样的东西，比如书、电脑硬件和其他必需品。",  # 07
+    "在买之前，能比较不同网店的质量和价格，真的非常方便。",                       # 08
+    "我偶尔也玩电脑游戏，甚至还会在客厅的电视屏幕上打网球！",                     # 09
+    "我的父母担心我会变成“网瘾少年”。",                                           # 10
+    "他们觉得我一直在玩电脑游戏，还和网友聊得太多。",                             # 11
+    "照他们的说法，有一种危险是：我可能分不清这些网友是不是真朋友。",             # 12
+    "我妈妈总是叫我多和学校里的朋友出去玩。",                                     # 13
+    "也许她是对的。",                                                             # 14
+    "偶尔当面见见朋友很重要，不能只在社交媒体上交往。",                           # 15
+    "其实我也确实知道，我有时需要把自己从网络世界里拉出来，尤其是因为现实生活也同样有趣。",  # 16
+    "我是李颖。",                                                                 # 17
+    "我喜欢给自己设定目标。",                                                     # 18
+    "我是个“go-getter”——一旦我着手做一件事，就会尽全力把它做成。",               # 19
+    "高中是一个新的开始。",                                                       # 20
+    "学习绝对是我生活的重要部分。",                                               # 21
+    "我往往会在每学期开始时给每一门课设定一个目标。",                             # 22
+    "我的目标是这学期每门课都学好。",                                             # 23
+    "生物是我最喜欢的科目，我的目标是为将来在大学读生物学位做好准备。",           # 24
+    "我在所有的课上总是很专心，积极思考，这样放学后我就能有更多的空闲时间，去做我感兴趣的其他事情。",  # 25
+    "我喜欢读各种各样的书。",                                                     # 26
+    "我有一份“前十名”阅读书单，并且努力让它保持更新。",                           # 27
+    "同时，我还是学校长跑队和志愿者社团的积极成员。",                             # 28
+    "和大家一起努力、实现团队目标，总是让我兴奋。",                               # 29
+    "为了实现我想要的一切，我必须好好利用时间。",                                 # 30
+    "在学校，有空闲时间我就写作业。",                                             # 31
+    "放学后，我尽量利用一切可能的时间，复习当天学过的内容。",                     # 32
+    "比如，我坐公交车回家通常要花20分钟。",                                       # 33
+    "我常常用这段时间复习英语单词。",                                             # 34
+    "俗话说得好：“每一分钟都很重要！”",                                           # 35
+    "定下目标，你就能走在前面！",                                                 # 36
+]
