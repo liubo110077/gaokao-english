@@ -224,7 +224,20 @@ def heads_phase(pages, dry=False):
         if lon and lon.get('bre'): src_, pack, rel = 'longman-bre', mddL, lon['bre']
         elif col: src_, pack, rel = 'collins', mddC, col['mp3']
         elif lon and lon.get('ame'): src_, pack, rel = 'longman-ame', mddL, lon['ame']
-        else: none.append(ph); continue
+        else:
+            hit = None
+            w = re.sub(r'[^a-z]', '', ph.lower())          # 词形变化在资源包里有独立录音的（按文件名找）
+            for s_, r_ in (('longman-bre', 'media/english/breProns/%s.mp3' % w), ('longman-ame', 'media/english/ameProns/%s.mp3' % w)):
+                if w and mddL.has(r_): hit = (s_, mddL, r_); break
+            if not hit:                                      # 规则的词形变化：借原形的录音（和 dict 模式同一套规则 ok_borrow）
+                for c in cands:
+                    e = idx.get(c)
+                    if e and e.get('link'):
+                        t = re.split(r'[,;]', e['link'])[0].strip(); b = idx.get(t)
+                        if b and not b.get('link') and (b.get('bre') or b.get('ame')) and ok_borrow(ph, t):
+                            hit = ('longman-bre-base' if b.get('bre') else 'longman-ame-base', mddL, b.get('bre') or b.get('ame')); break
+            if not hit: none.append(ph); continue
+            src_, pack, rel = hit
         data = pack.get(rel)
         if not data: none.append(ph); continue
         if not dry:
