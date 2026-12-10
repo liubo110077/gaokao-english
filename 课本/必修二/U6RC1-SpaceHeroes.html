@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -651,6 +675,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -670,7 +702,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="in order to" onclick="vocabClick(this.dataset.w)">order</span>
+          <span class="vocab-word" data-w="order" onclick="vocabClick(this.dataset.w)">order</span>
           <span class="vocab-meaning">顺序；命令；点（菜）</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -678,7 +710,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="calls for" onclick="vocabClick(this.dataset.w)">call</span>
+          <span class="vocab-word" data-w="call" onclick="vocabClick(this.dataset.w)">call</span>
           <span class="vocab-meaning">叫；打电话；需要</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -1331,14 +1363,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["在太空探索的历史上，已有数百名宇航员踏上了进入太空的旅程。", "来自世界各地的男男女女，为了进入太空，不断学习、训练、刻苦工作。", "这份工作需要技能、天赋和勇气的特别组合，也需要强大的体力和精神力量。", "这项工作有许多风险和危险，但它极其重要，而我们通过探索太空所能获得的知识，更是无价之宝。", "有时候，即使是计划得最周密的太空任务，也可能出大问题。", "挑战者号任务就是一个例子。", "1986 年 1 月 28 日，美国航天飞机挑战者号在发射后不久爆炸，七名美国宇航员（五男两女）遇难。", "他们当中有莎伦·克里斯塔·麦考利夫，一位中学教师，她本来要成为太空中的第一位教师。", "全世界数百万人，包括许多中小学生，在电视上直播看到了这场灾难的发生。", "下面是美国总统罗纳德·里根在 1986 年挑战者号灾难之后发表的部分讲话：", "“你们的亲人勇敢无畏，他们有那种特别的风度，那种特别的精神，它说：‘给我一个挑战，我会带着喜悦去迎接它。’", "他们渴望探索宇宙，发现它的奥秘。", "他们愿意奉献，而且他们做到了。", "他们为我们所有人奉献了一切。”", "2003 年 10 月 15 日，中国第一艘载人飞船升空。", "这艘名为神舟五号的飞船，载着中国第一位宇航员杨利伟。", "在 21 小时的太空飞行中，神舟五号绕地球飞行了 14 圈。", "飞船绕地球飞行期间，杨利伟完成了许多科学任务，还有机会和家人说话。", "他还带着中国国旗和联合国旗帜飞行，象征着中国探索和和平利用太空的愿望。", "10 月 16 日，神舟五号在内蒙古安全着陆。", "全世界数百万人通过电视观看了着陆过程。", "杨利伟爬出飞船时，微笑着向等候他的人群挥手。", "虽然他很高兴回家，但他觉得 21 小时待在太空里太短了。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/B2U6RC1/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-a-number-of","en-word-although","en-word-among-them","en-word-as-well-as","en-word-astronaut","en-word-astronauts","en-word-best-planned","en-word-blend","en-word-bravery","en-word-calls-for","en-word-carrying","en-word-challenge","en-word-challenger","en-word-circled","en-word-circling","en-word-crowds","en-word-dangers","en-word-daring","en-word-disaster","en-word-exploded","en-word-explore","en-word-extremely","en-word-flags","en-word-flew","en-word-flight","en-word-gain","en-word-grace","en-word-hunger","en-word-in-order-to","en-word-including","en-word-inner-mongolia","en-word-invaluable","en-word-journey","en-word-landed","en-word-launched","en-word-lifted-off","en-word-live","en-word-loved-ones","en-word-manned","en-word-meet-it-with-joy","en-word-mental","en-word-missions","en-word-peacefully","en-word-performed","en-word-physical","en-word-risks","en-word-ronald-reagan","en-word-safely","en-word-scientific","en-word-secondary-school","en-word-serve","en-word-sharon-christa-mcauliffe","en-word-shenzhou-v","en-word-space-exploration","en-word-space-shuttle","en-word-spaceship","en-word-speech","en-word-spirit","en-word-strength","en-word-symbolising","en-word-talent","en-word-tasks","en-word-terribly","en-word-the-united-nations","en-word-too-short","en-word-trained","en-word-truths","en-word-universe","en-word-waved-to","en-word-wished-to","en-word-yang-liwei"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-a-number-of","en-word-although","en-word-among-them","en-word-as-well-as","en-word-astronaut","en-word-astronauts","en-word-best-planned","en-word-blend","en-word-bravery","en-word-call","en-word-calls-for","en-word-carrying","en-word-challenge","en-word-challenger","en-word-circled","en-word-circling","en-word-crowds","en-word-dangers","en-word-daring","en-word-disaster","en-word-exploded","en-word-explore","en-word-extremely","en-word-flags","en-word-flew","en-word-flight","en-word-gain","en-word-grace","en-word-hunger","en-word-in-order-to","en-word-including","en-word-inner-mongolia","en-word-invaluable","en-word-journey","en-word-landed","en-word-launched","en-word-lifted-off","en-word-live","en-word-loved-ones","en-word-manned","en-word-meet-it-with-joy","en-word-mental","en-word-missions","en-word-order","en-word-peacefully","en-word-performed","en-word-physical","en-word-risks","en-word-ronald-reagan","en-word-safely","en-word-scientific","en-word-secondary-school","en-word-serve","en-word-sharon-christa-mcauliffe","en-word-shenzhou-v","en-word-space-exploration","en-word-space-shuttle","en-word-spaceship","en-word-speech","en-word-spirit","en-word-strength","en-word-symbolising","en-word-talent","en-word-tasks","en-word-terribly","en-word-the-united-nations","en-word-too-short","en-word-trained","en-word-truths","en-word-universe","en-word-waved-to","en-word-wished-to","en-word-yang-liwei"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1460,6 +1535,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1504,26 +1580,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

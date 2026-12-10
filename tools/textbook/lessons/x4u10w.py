@@ -2,7 +2,8 @@
 # 选择性必修四 Unit 10 写作范文 "A News Report"（街头节新闻报道）
 
 META = dict(desc='一篇新闻报道范文：街头节办得怎么样、谁来了、演了什么、带来了什么。学新闻的四段套路和报道常用句型。',
-            title='Street Festival Builds Community Spirit', title_zh='《街头节凝聚社区精神》')
+            title='Street Festival Builds Community Spirit', title_zh='《街头节凝聚社区精神》',
+            subtitle='{festival:Street Festival} {builds:Builds} {spirit:Community Spirit}')
 
 T = {
  'event': ("event", "事件，活动｜发生的一件事，尤其是有很多人参加的活动。People attending the event = 参加这次活动的人｜sports event 体育赛事，a big event 一件大事。写活动报道最常用的词之一"),

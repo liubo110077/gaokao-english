@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -583,7 +607,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 <div class="container">
 <div class="passage" id="passage">
   <div class="passage-title">北师大版选择性必修第一册 · Unit 1 Relationships · 拓展阅读 2</div>
-  <div class="passage-subtitle">Extroverts and Introverts</div>
+  <div class="passage-subtitle"><span class="tip" data-tip="extrovert|性格外向的人｜extro- = 向外（和 out 是一家），vert 有「转」的意思：整个人朝外转。外向的人精力往外走，爱热闹，爱和人在一起｜同一家：extrovert（外向者）→ extroverts（复数）→ extroversion（外向性格）；反过来 introvert → introversion。文章里的小注释也写了：extrovert n. 性格外向的人。超纲词，认识就好" data-level="超纲">Extroverts</span> and <span class="tip" data-tip="introvert|性格内向的人｜intro- = 向内（和 in 是一家），vert 是「转」：整个人朝里转。内向的人精力往内走，喜欢一个人静一静想一想｜同一家：introvert（内向者）→ introverts → introversion（内向性格）→ introverted（内向的，形容词）；和 extrovert 正好相反。超纲词，认识就好" data-level="超纲">Introverts</span></div>
 
   <div class="paragraph" id="para-p1">
     <span class="sentence" data-idx="0">Everyone has a different <span class="tip" data-tip="personality|性格，个性｜person 是「人」，加上 -ality 变成名词：一个人是什么样的人 = 性格。a strong personality 个性很强｜personal 个人的，也是 person 一家：person → personal → personality。作文描写人物很常用：a cheerful personality 开朗的性格" data-level="选必">personality</span>.</span>
@@ -653,6 +677,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -912,7 +944,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="a range of" onclick="vocabClick(this.dataset.w)">range</span>
+          <span class="vocab-word" data-w="range" onclick="vocabClick(this.dataset.w)">range</span>
           <span class="vocab-meaning">范围；各种各样</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -920,7 +952,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="tend to" onclick="vocabClick(this.dataset.w)">tend</span>
+          <span class="vocab-word" data-w="tend" onclick="vocabClick(this.dataset.w)">tend</span>
           <span class="vocab-meaning">倾向于，往往会</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -1340,14 +1372,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["每个人的性格都不一样，", "正是性格让人各有特色、独一无二。", "不过，有些共同的性格特点，让我们能够谈论性格的“类型”。", "最基本的性格差异之一，就是外向者和内向者的区别。", "在很多有关性格类型的理论中都用到了这两个词。", "重要的瑞士精神病学家卡尔·荣格（1875—1961）让它们广为人知，虽然这两个词并不是他发明的。", "外向和内向，是描述一个人对待世界的态度的两种方式：他们是朝世界走近，还是离它远去？", "外向者是眼睛向外看的人。", "他们友好、爱交际、爱说话、热情，也很自信。", "他们对各种各样的经历都感兴趣，喜欢和别人待在一起。", "他们往往先做再想。", "当外向者心情不好、没有干劲或没精神的时候，他们会向外寻找：", "比如去逛街、给朋友打电话，或者办个聚会。", "典型的外向者的工作在政治、销售、教学和管理领域。", "另一方面，内向者是眼睛向内看的人。", "他们独处时感觉更自在，喜欢思想和思考。", "他们含蓄、安静、爱思考，也可能害羞。", "他们喜欢先想一想、掂量一下再行动，而且常常在开口之前先分析一遍。", "和外向者不同，他们看重的是数量更少但更深入的体验。", "心情不好或压力大的时候，内向者会向自己的内心寻找精力和动力。", "内向者常常从事艺术家、作家、工程师和发明家的工作。", "虽然性格类型各不相同，但大多数人的性格中既有外向的特点，也有内向的特点，只是往往更偏向其中一种。", "关于人们为什么基本上是外向者或者内向者，已经有一些有趣的研究。", "有些人说，外向者和内向者是天生的，而不是后天造成的。", "另一些人则认为，环境对塑造一个人的性格更重要。", "不同文化对内向者和外向者的态度各不相同。", "例如，美国人看重外向的品质。", "然而，像中欧和东南亚这样的文化，则更看重内向的特点。", "有意思的是，研究表明，住在岛上的人往往更内向。", "研究还发现，外向者的幸福感比内向者更高。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/X1U1RC2/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-a-range-of","en-word-act-first-then-think-later","en-word-analyse","en-word-attitude","en-word-basically","en-word-born-not-made","en-word-carl-jung","en-word-central-europe","en-word-characteristics","en-word-comfortable","en-word-consider","en-word-cultures","en-word-deeper","en-word-describing","en-word-energy","en-word-enthusiastic","en-word-environment","en-word-experiences","en-word-extroversion","en-word-extrovert","en-word-fewer","en-word-happiness-levels","en-word-in-contrast-to","en-word-individual","en-word-interestingly","en-word-introversion","en-word-introvert","en-word-introverted","en-word-invent","en-word-inventors","en-word-inwards","en-word-islands","en-word-made-popular","en-word-management","en-word-motivation","en-word-on-the-other-hand","en-word-outside-themselves","en-word-outwards","en-word-personality","en-word-politics","en-word-psychiatrist","en-word-qualities","en-word-regard","en-word-research","en-word-reserved","en-word-sales","en-word-self-confident","en-word-shaping","en-word-shared","en-word-shy","en-word-sociable","en-word-southeast-asia","en-word-stressed","en-word-studies","en-word-swiss","en-word-taking-action","en-word-talkative","en-word-tend-to","en-word-theories","en-word-thinking","en-word-thoughtful","en-word-towards","en-word-types","en-word-typical","en-word-unique","en-word-unmotivated","en-word-value","en-word-vary"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-a-range-of","en-word-act-first-then-think-later","en-word-analyse","en-word-attitude","en-word-basically","en-word-born-not-made","en-word-carl-jung","en-word-central-europe","en-word-characteristics","en-word-comfortable","en-word-confident","en-word-consider","en-word-cultures","en-word-deeper","en-word-describing","en-word-energy","en-word-enthusiastic","en-word-environment","en-word-experiences","en-word-extroversion","en-word-extrovert","en-word-fewer","en-word-happiness-levels","en-word-in-contrast-to","en-word-individual","en-word-interestingly","en-word-introversion","en-word-introvert","en-word-introverted","en-word-invent","en-word-inventors","en-word-inwards","en-word-islands","en-word-made-popular","en-word-management","en-word-motivation","en-word-on-the-other-hand","en-word-outside-themselves","en-word-outwards","en-word-personality","en-word-politics","en-word-psychiatrist","en-word-qualities","en-word-range","en-word-regard","en-word-research","en-word-reserved","en-word-sales","en-word-self-confident","en-word-shaping","en-word-shared","en-word-shy","en-word-sociable","en-word-southeast-asia","en-word-stressed","en-word-studies","en-word-swiss","en-word-taking-action","en-word-talkative","en-word-tend","en-word-tend-to","en-word-theories","en-word-thinking","en-word-thoughtful","en-word-towards","en-word-types","en-word-typical","en-word-unique","en-word-unmotivated","en-word-value","en-word-vary"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1469,6 +1544,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1513,26 +1589,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

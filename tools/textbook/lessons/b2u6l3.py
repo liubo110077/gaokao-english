@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 必修二 Unit 6 Lesson 3 "The Superhero Behind Superman" —— 只做阅读文章正文
-META = dict(desc='“超人”演员 Christopher Reeve 的人生：银幕上的超级英雄，坠马重伤后靠意志力成为现实中的英雄')
+META = dict(subtitle='The {superhero:Superhero} Behind Superman', desc='“超人”演员 Christopher Reeve 的人生：银幕上的超级英雄，坠马重伤后靠意志力成为现实中的英雄')
 
 T = {
  'reeve': ("Christopher Reeve", "克里斯托弗·里夫｜美国演员，本文的主人公"),
@@ -11,7 +11,7 @@ T = {
  'injury': ("injury", "受伤，伤害｜injure 是「使受伤」，injury 是名词，injuries 是复数。a back injury 背部受伤｜be injured 受伤的（动词形式：get injured）。同一家：injure → injured → injury，高考阅读里常见"),
  'experienced': ("experienced", "经历，遇到｜experience 作动词 = 亲身经历。Reeve experienced both = 两样都经历了（前面说的是最风光和最可怕两头）｜名词：an experience 一次经历"),
  'thus': ("Thus", "因此，所以｜Thus 放在句首，表示前面说的事带来这个结果。Thus, not only is he known as ... = 所以，他不仅……｜同义：therefore。作文里的连接词，比 so 好看"),
- 'notonlyis': ("not only is he", "他不仅……｜Not only 放在句首时，后面的 is he 要倒过来，不能写 he is。意思还是：他不仅……，而且……｜后半句 but he is also ... 是「但他也」。高考语法常考：Not only 开头，主谓倒装"),
+ 'notonlyis': ("not only is he", "他不仅……｜Not only 放在句首时，后面的 is he 要倒过来，不能写 he is。意思还是：他不仅……，而且……｜后半句 but he is also ... 是「但他也」。高考语法常考：Not only 放句首，is he 要倒过来写"),
  'superhero': ("superhero", "超级英雄｜super 是「超级」，hero 是「英雄」，合起来 = 超级英雄（比如超人、蜘蛛侠）。the Superman films = 超人系列电影｜同一家：super + man = Superman，super + market = supermarket（超级市场）"),
  'regarded': ("regarded as", "被看作，被认为是｜regard A as B = 把 A 看作 B。he is regarded as a superhero = 他被人们看作超级英雄｜和 think of ... as 差不多，regard as 更书面。高考常考：be regarded as"),
  'superman': ("Superman", "超人｜美国漫画和电影里的超级英雄，会飞，力气极大，是世界上最有名的超级英雄之一"),
@@ -41,7 +41,7 @@ T = {
  'struck': ("struck", "（灾难）降临，袭击｜strike 本来是「打、击」，struck 是过去式。disaster struck Reeve = 灾难一下子打到了他身上，突然的、没有预兆的｜strike 也能说「（时钟）敲响」，这里是「降临」"),
  'unfortunately': ("Unfortunately", "不幸的是｜fortune 是「运气」，fortunate 是「幸运的」，加 un- 变反义词 unfortunate，加 -ly 变副词：Unfortunately = 不幸的是｜反义：Fortunately 幸运的是（Word Builder 里那句正好出现）。写作文转折好用"),
  'horseback': ("horseback riding", "骑马｜horse 是马，back 是背，on horseback = 在马背上，horseback riding = 骑马运动｜While horseback riding = 在骑马的时候（while 后面省略了 he was）"),
- 'thrown': ("thrown off", "被甩下来｜throw 是「扔」，be thrown off his horse = 被马一下子甩下去。过去分词 thrown｜throw off 本来是「甩掉」，这里被马甩下来，是意外"),
+ 'thrown': ("thrown off", "被甩下来｜throw 是「扔」，be thrown off his horse = 被马一下子甩下去。throw - threw - thrown，被……时用 thrown｜throw off 本来是「甩掉」，这里被马甩下来，是意外"),
  'broke': ("broke", "摔断，弄断｜break 是「打破、弄断」，过去式 broke。broke his neck = 摔断了脖子｜break one's leg 摔断腿（别把 break a leg 当成字面意思，那是舞台上祝人好运的话）"),
  'neck': ("neck", "脖子｜头和身子之间的部分。broke his neck = 摔断了脖子，所以他后来身体动不了｜身体部位：head 头，neck 脖子，back 背"),
  'severe': ("severe", "严重的，剧烈的｜His injuries were so severe that ... = 他伤得那么重，以至于……｜severe 常和 injury、weather、pain 搭配：severe weather 恶劣天气，severe pain 剧痛。so ... that 是「如此……以至于」，高考常考"),
@@ -93,7 +93,7 @@ T = {
  'reallife': ('real-life', '现实生活中的，真实的｜real 真的 + life 生活，真实生活里的。a real-life superman = 现实里的超人（不是电影里演的）｜a real-life story 真实的故事。连字符连起来放在名词前当形容词用｜和电影里的 Superman 对照着读，意思就出来了'),
  'gained': ('gained', '获得，赢得｜gain 是一点一点得到好东西。gained a reputation = 赢得了名声｜gain experience 获得经验，gain knowledge 获得知识，gain weight 长胖。比 get 多一点「靠自己努力换来」的味道'),
  'energy': ('energy', '精力，活力｜有精神、有劲儿做事，就是有 energy。a new sense of energy = 重新有了精力，有劲儿了｜full of energy 精力充沛。energy 还可以指能源：solar energy 太阳能｜同一家：energetic 精力充沛的（这篇后面有）'),
- 'range': ('a wide range of', '各种各样的｜range 是「范围」，a wide range of = 范围很宽 = 种类很多。a wide range of exercises = 各式各样的练习｜a wide range of hobbies 各种各样的爱好。作文好用，比 many kinds of 更地道'),
+ 'range': ('a wide range of', '各种各样的｜wide 是「宽的」（a wide road 宽路），range 是「范围」，a wide range of = 范围很宽 = 种类很多。a wide range of exercises = 各式各样的练习｜a wide range of hobbies 各种各样的爱好。作文好用，比 many kinds of 更地道'),
 }
 
 PROPER = {'Christopher Reeve', 'Hollywood', 'Superman', 'Save the Children'}

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选必四 Unit 11 写作范文 "An Opinion Essay" —— 内容数据（电视上该不该禁止垃圾食品广告）
-META = dict(desc='一篇观点议论文：电视上该不该禁止不健康产品的广告？先说观点，再摆理由，驳回反对意见，最后重申')
+META = dict(subtitle='An Opinion {ttl_essay:Essay}', desc='一篇观点议论文：电视上该不该禁止不健康产品的广告？先说观点，再摆理由，驳回反对意见，最后重申')
 
 T = {
+ 'ttl_essay': ('essay', '文章，短文｜学校里写的、表达自己看法的一篇文章。an opinion essay = 表达自己观点的文章，要写出看法和理由｜作文题目里常见：write an essay about……'),
  'advert': ("Advertisements", "广告｜advertise 是做广告，advertisement 是一条广告（口语常缩成 ad）。TV advertisements = 电视广告｜同一家：advertise → advertisement → advertising（做广告这件事）"),
  'unhealthy': ("unhealthy", "不健康的｜healthy 你认识，前面加 un-（不）就反过来：unhealthy = 对身体不好的。unhealthy food 垃圾食品｜un- 表否定，和 unhappy、unable 一样"),
  'laws': ("laws", "法律，法规｜a law 一条法律，laws 是复数。there are laws which do not allow ... = 有法律不允许……｜break the law 违法。作文里说「有规定」就用 laws / rules"),
@@ -26,7 +27,7 @@ T = {
  'cause': ("cause", "原因；引起｜a cause of death = 死亡的原因之一。cause 还可以是动词：cause trouble 惹麻烦｜作文里：the cause of ... 是……的原因，result in ... 是导致……"),
  'inaddition': ("In addition", "此外，另外｜addition 是「增加的东西」，In addition = 再加一条。接在上一条理由后面｜同义：besides，moreover，what is more。议论文里用来把理由一条一条往上叠"),
  'resultsin': ("results in", "导致，造成｜result 是结果，result in 是「结果是……」，指某件事带来了什么。drinking alcohol results in diseases = 喝酒会导致疾病｜和 result from 相反：result from 是「由……引起」。高考常考"),
- 'range': ("a wide range of", "各种各样的｜range 是「范围」，a wide range of = 范围很广的 = 各种各样的。a wide range of diseases = 很多种病｜同义：a variety of，all kinds of（作文好用，比 many 高级）"),
+ 'range': ("a wide range of", "各种各样的｜wide 是「宽的」（a wide road 宽路），range 是「范围」，a wide range of = 范围很宽的 = 种类很多的 = 各种各样的。a wide range of diseases = 很多种病｜同义：a variety of，all kinds of（作文好用，比 many 高级）"),
  'diseases': ("diseases", "疾病｜disease 是病，比较严重的那种。heart disease 心脏病｜illness 是日常说的「病」，disease 常指某种具体的病"),
  'fewer': ("fewer", "更少的（数得出的东西）｜few 的比较级。fewer advertisements = 更少的广告｜可数名词用 fewer，不可数用 less：less time，fewer people。高考常考"),
  'activities': ("activities", "活动，行为｜activity 是「活动」，act（行动）+ -ive + -ity。这里指前面广告里人们在做的事（吃炸鸡、喝酒）｜同一家：act → active → activity"),

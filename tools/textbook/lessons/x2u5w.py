@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选必二 Unit 5 写作范文 "A Picture Description" —— 内容数据
-META = dict(desc='一篇看图写作范文：先说画里有什么，再分析，最后讲这幅画想教我们什么（雨中浇花的人）')
+META = dict(subtitle='A Picture {ttl_description:Description}', desc='一篇看图写作范文：先说画里有什么，再分析，最后讲这幅画想教我们什么（雨中浇花的人）')
 
 T = {
+ 'ttl_description': ('description', '描述，说明｜describe 是「描述」，加 -tion 变成名词。a picture description = 对一幅图的描述，把图上有什么、怎么样写清楚｜describe → description；作文里 give a description of 对……做描述'),
  'seem': ("seems to be", "似乎是，看上去是｜seem to be = 看起来是，但也许不是真的。it seems to be just a simple drawing = 乍一看只是一幅简单的画｜seem + 形容词 / to do。作文开头写「第一印象」好用，后面常跟 However 转折"),
  'prettysimple': ("pretty simple", "相当简单｜pretty 在这里不是「漂亮」，是副词「相当、挺」，放在形容词前面。pretty simple = 挺简单的｜pretty good 挺好，pretty hard 挺难。口语里很常用"),
  'drawing': ("drawing", "画，素描｜draw 你认识（画画），加 -ing 变名词 = 画出来的东西，常指线条画、插图。a simple drawing of a man = 一幅简单的画着一个人的画｜同一家：draw 画 → drawing 画"),
@@ -11,7 +12,7 @@ T = {
  'carrying': ("carrying", "拿着，带着｜carry 是「拿、带」，carry a bag 背包，carry an umbrella 拿着伞｜carry 是拿在身上走，不一定是提在手里。高考常考：carry out 实施"),
  'umbrella': ("umbrella", "伞｜下雨天用来挡雨的。carry an umbrella 带伞，take an umbrella 带把伞｜超纲词，认识就好；图里那个人手里举着的就是"),
  'heavily': ("heavily", "大，厉害地｜heavy 是「重的」，heavily 是副词。rain heavily = 下大雨（雨「重重」地下）｜heavy rain 大雨，heavy traffic 拥堵的交通。同一家：heavy → heavily。写天气作文好用"),
- 'backturned': ("has his back turned to us", "背对着我们｜turn 是转，his back turned to us = 他的背转向我们。have + 宾语 + 过去分词，意思是「让某部分处在某种状态」｜看图作文描述人物姿势很好用：with his back to us 也可以这样说"),
+ 'backturned': ("has his back turned to us", "背对着我们｜turn 是转，his back turned to us = 他的背转向我们。has his back turned = 他的背是转过去的状态，说的是他此刻的姿势｜看图作文描述人物姿势很好用：with his back to us 也可以这样说"),
  'watering': ("watering", "浇水｜water 作动词是「给……浇水」，water the flowers 浇花。is watering = 正在浇｜water 也是名词「水」，plant 植物，plants 需要 water。同一家：water → watering"),
  'wateringcan': ("watering can", "喷壶，洒水壶｜watering 浇水 + can（罐子）= 浇水用的罐子。图里那个红色的小罐子就是｜can 在这里是名词「罐」，不是「能」"),
  'entitled': ("entitled", "题名为……，名叫……｜be entitled + 名称 = 标题是……。The drawing is entitled It is Time to Water the Flowers = 这幅画的题目是「该浇花了」｜title 是标题，entitled 就是「被加上标题」，同一家。看图写作要先交代画的名字，用它"),

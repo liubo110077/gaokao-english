@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 # 选择性必修第一册 Unit 2 Reading Club 1 "Contribution and Sacrifice"（黄大年）
-META = dict(desc='拓展阅读：地球物理学家黄大年放弃国外的好生活回国，拼命工作，病中仍不放弃。读懂一个人为什么被记住')
+META = dict(subtitle='{ttl_contribution:Contribution} and {ttl_sacrifice:Sacrifice}', desc='拓展阅读：地球物理学家黄大年放弃国外的好生活回国，拼命工作，病中仍不放弃。读懂一个人为什么被记住')
 
 T = {
+ 'ttl_contribution': ('contribution', '贡献｜contribute 是「贡献」，加 -ion 变成名词「贡献」。make a contribution to 对……做出贡献｜同一家：contribute → contribution；作文常用：make great contributions to society 为社会做出巨大贡献'),
+ 'ttl_sacrifice': ('sacrifice', '牺牲，付出｜为了别人或更重要的事，舍弃自己很重要的东西（时间、利益，甚至生命）。make a sacrifice 做出牺牲｜sacrifice 当动词也行：sacrifice one’s time 牺牲自己的时间。超纲词，认识就好'),
  'huang': ("Huang Danian", "黄大年｜一位中国科学家的名字，姓 Huang（黄），名 Danian（大年）。后面文章里的 Huang 都是指他"),
  'renowned': ("renowned", "著名的，有名望的｜意思和 famous 差不多，但更正式、更有分量。be renowned for sth = 因某事而出名｜作文里想把 famous 换得高级一点，可以用它：a renowned writer"),
  'geo': ("geophysicist", "地球物理学家｜geo- 是「地」（geography 地理你认识吧），physics 是物理，-ist 是「做……的人」（scientist 科学家）。拼起来：研究地球的物理学家｜超纲词，认识就好，靠上下文猜：前面有 Chinese，后面是人的身份"),
@@ -46,7 +48,8 @@ T = {
  'worldleading': ("world-leading", "世界领先的｜world（世界）+ leading（领先的）。world-leading position = 世界领先的地位｜同类拼法：world-famous 世界著名的（下一篇里会出现）。作文里写「世界一流」的好词"),
  'dedication': ("dedication", "奉献，全心投入｜dedicate 是「把自己献给……」，dedication 是名词，说一个人把全部心力放在某件事上。Huang's dedication = 黄大年的全心投入｜同一家：dedicate → dedicated 专注投入的 → dedication 奉献。be dedicated to sth 致力于某事"),
  'contributedto': ("contributed to", "促成，对……有帮助｜注意：contribute to 不光是「贡献」，还有「促成」的意思。Huang's dedication contributed to ... = 他的投入促成了……｜上面那个 contribute 是他自己为国家出力，这个是他的努力带来了成果｜contribute to 高考里也常常是「导致，促成」"),
- 'lunarprobe': ("lunar probe", "月球探测器｜课文注释：lunar probe 月球探测器。lunar 是「月亮的」，probe 是「探测器」，是飞到天上去探测用的设备｜同一家：lunar（luna 是月亮）→ lunatic 疯子（上面刚出现过）"),
+ 'lunar': ("lunar", "月亮的｜luna 是拉丁语里的「月亮」，lunar 就是「和月亮有关的」。lunar calendar 农历（按月亮圆缺算日子的历法）｜同一家：lunatic 疯子（上面刚出现过，古人觉得月亮会让人发疯）"),
+ 'probe': ("probe", "探测器｜飞到天上或深处去探路、收集信息的设备。lunar probe = 月球探测器，课文注释也是这个意思｜probe 还可当动词「探查」，这里只要认识「探测器」就够了｜超纲词，看前面 lunar 和后面 landed on the moon，就能猜出来"),
  'yutu': ("Yutu", "玉兔号｜中国的月球车，Yutu 就是「玉兔」的拼音，是月亮上的玉兔传说"),
  'landed': ("landed", "（使）着陆｜land 你认识是「土地」，动词就是落到地面上：The plane landed. 飞机降落了。landed on the moon = 在月球上着陆｜being landed = 被送上去着陆｜例：land on Mars 登陆火星"),
  'launch': ("launch", "发射｜把火箭、卫星射出去叫 launch。the launch of the spacecraft = 飞船的发射｜launch 还可以是「推出、发起」：launch a new product 推出新产品，launch a plan 启动计划（作文好用）"),
@@ -161,7 +164,7 @@ PARAS = [
   sents=[("Huang was {named:named lead scientist} on China's deep earth {explore:exploration} {programme:programme}, {develop:developing} {advanced:advanced} cameras that can {seethrough:see through} the Earth's {crust:crust} so that it can be {analysed:analysed} without having to {dig:dig into} it.", 'crust'),
          ("He {setup:set up} a {sota:state-of-the-art} {lab:lab}, sometimes paying for {equipment:equipment} with his own money.", None),
          ("Some {describe:described} him as a “{lunatic:lunatic}” (a {madman:madman}), but this {passion:passion} and {drive:drive} {enable:enabled} Huang to {propel:propel} China's deep earth {explore:exploration} {tech:technology} into a {worldleading:world-leading} {position:position}.", 'propel'),
-         ("Huang's {dedication:dedication} {contributedto:contributed to} China's {lunarprobe:lunar probe} {yutu:Yutu} being {landed:landed} on the moon in 2013 and the {launch:launch} of the {spacecraft:spacecrafts} {shenzhou:Shenzhou-11} and {tiangong:Tiangong-2} in 2016.", 'dedication')]),
+         ("Huang's {dedication:dedication} {contributedto:contributed to} China's {lunar:lunar} {probe:probe} {yutu:Yutu} being {landed:landed} on the moon in 2013 and the {launch:launch} of the {spacecraft:spacecrafts} {shenzhou:Shenzhou-11} and {tiangong:Tiangong-2} in 2016.", 'dedication')]),
  dict(id='p4', head=None,
   zh="黄大年的健康也为他对工作的全身心投入付出了代价。2012 年他开始出现昏厥，但几乎没有理会，说自己没有时间去看医生——工作永远排第一。2016 年 11 月，黄大年倒下了，被送往医院，在那里被诊断出患有癌症。病情已经发展得很严重，他只剩下几个月的生命。",
   sents=[("Huang's health also {paidprice:paid the price for} his {commitment:commitment} to his work.", None),

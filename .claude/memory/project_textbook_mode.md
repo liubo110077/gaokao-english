@@ -51,11 +51,16 @@ metadata:
 **Why:** 孩子高二英语薄弱，课本课文是更基础的精读材料。
 **How to apply:** 新增一课：先读 AUTHORING.md 和范例，写 lessons/<key>.py，跑 build.py 和 make_index.py，截图检查；不要自己改真题 A–D 篇。
 
-**2026-12-07 更新（只在必修一 U1L1 重建过，其余 110 篇重建后才有）**
-- 点句子：读该句 + 句子上方弹中文气泡（`lessons/u1l1.py` 的 `SENT_ZH`，逐句译文拼起来必须等于整段译文，只允许标点不同）；长难句面板已展开时再点只收起、不重读；「原文」模式不给中文。`build.py` 里只有存在 `en-sNN.mp3` / 写了 `SENT_ZH` 才启用。
+**2026-12-07 更新（2026-12-08 已全量重建 111 篇；U1L1 是句子发音/讲解音频/tooltip 重写的样板，其余课文只有页面功能，没有这些音频）**
+- 点句子：读该句（仅 U1L1 有 en-sNN.mp3）+ 句子上方弹中文气泡。其余课文没手写 `SENT_ZH` 时由 `build.py` 的 `auto_sent_zh` 自动对齐（校验通过才逐句，否则显示「本段译文：整段」，约 29% 句子回退）；U1L1 的手写（`lessons/u1l1.py` 的 `SENT_ZH`，逐句译文拼起来必须等于整段译文，只允许标点不同）；长难句面板已展开时再点只收起、不重读；「原文」模式不给中文。`build.py` 里只有存在 `en-sNN.mp3` / 写了 `SENT_ZH` 才启用。
 - 词卡：从短语拆出的词卡（SPLIT，如 tend ← tend to）点词头播**词头自己的**词典录音（没有就补，用 `en_audio.py heads`）。
 - 标题也能加 tooltip：`META['subtitle']='{key:文字}'`。
 - 复习：每张词卡有 不会/该复习/认识/未标记 实心标签、染色、筛选条、「去生词本」链接；新增 `课本/review.html` 跨课生词本（清单 + 闪卡「开始复习」），数据来自 `tools/textbook/vocab_index.py` 汇总生成的 `课本/vocab-index.js`（`build.py` 每次构建后自动刷新）。状态存浏览器 localStorage，键 `SRS_PREFIX+词头`，`streak===0` 表示「还不会」。
 - tooltip 写法见用户新增要求：短语/复合词要拆开讲每个组成词（digital+native、all+time），简单词（teens）要短。
 - **词表标签命名和官方课标错一档**：官方 `*`=必修、`**`=选必，项目叫 `*`=选必、`**`=拓展，见 [[project-syllabus-system]]；是否改名等用户决定。
 - 待用户跑：火山中文讲解音频（teens、senior-secondary-school、a-wide-range-of、all-the-time、digital、native、addict、revise、favourite、lifestyle）。
+
+**2026-12-08 逐课精修机制（用户要求把 U1L1 的做法推到全部 111 篇，ElevenLabs 句子朗读和中文讲解朗读除外）**
+- 逐句中文：`build.py` 的 `auto_sent_zh` 先自动对齐（句数相等 + 数字/长度比校验），对不上的段落用手写精修文件 `tools/textbook/sent_zh_fix/<key>.json`（`{段落id: [逐句中文…]}`，`check_sent_fix` 校验：句数 = 英文句数，拼起来去标点后 = 整段译文，**只拆分不改字**），都没有才显示「本段译文：整段」。U1L1 手写 `SENT_ZH` 优先。
+- 逐课改 tooltip / 标题 / 逐句时用 `python3 tools/textbook/lesson_tools.py audit|fallback|check <key>`，写法规范见 `tools/textbook/TOOLTIP_STYLE.md`（短语拆词讲、复合名词拆两条、简单词要短、不用语法术语、标题 tooltip 用 `META['subtitle']` 标记）。并行改多课时不要各自跑 build.py，最后统一 `ls tools/textbook/lessons | grep -v __ | sed 's/\.py$//' | xargs python3 tools/textbook/build.py`（zsh 里变量不会拆分，要用 xargs）。
+- 全量重建前用旧版脚本在临时 worktree 重建过，页面与仓库零差异（页面是纯构建产物，无手改）。

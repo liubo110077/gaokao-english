@@ -19,7 +19,7 @@ T = {
  'judgev': ("judge", "评判，当评委｜judge 在这里是动词：对比赛里的人打分、评出名次。help us judge the final = 帮我们评决赛｜judge 也能说「判断」：Don't judge a book by its cover. 不要以貌取人（别看封面就评价一本书）"),
  'judgen': ("judge", "评委，裁判｜judge 当名词，是比赛里负责打分的人，法庭上的「法官」也是它。as a judge = 作为评委｜judge 一个词，名词动词一个样：judge（评委；评判），judged（被评判），judges（评委们）"),
  'rounds': ("rounds", "轮，回合｜比赛里，一轮选拔就是一个 round。two rounds = 两轮｜the final round 决赛那一轮，the first round 第一轮。拳击赛里一回合也叫 round"),
- 'left': ("left", "剩下的｜这里 left 不是「左边」，是 leave（留下）的过去分词 = 被留下的。12 students left = 还剩 12 个学生｜see how many are left 看看还剩几个。你认识的 left 是「左边」，这里要看上下文：比赛一轮轮淘汰，剩下的人进决赛"),
+ 'left': ("left", "剩下的｜这里 left 不是「左边」，是 leave（留下）变来的，意思是「被留下的」。12 students left = 还剩 12 个学生｜see how many are left 看看还剩几个。你认识的 left 是「左边」，这里要看上下文：比赛一轮轮淘汰，剩下的人进决赛"),
  'topic': ("topic", "话题，主题｜演讲、作文、讨论围绕的那个题目。the topic of the speech = 演讲的主题｜on the topic 就这个话题，change the topic 换个话题。高考作文、听力里都爱出现"),
  'innovation': ("Innovation", "创新｜innovation 是「想出新办法、新东西」，Education for Innovation = 为创新而教育（教育怎样培养创新）｜超纲词，认识就好。同一家：new 新的 → innovate 创新（动词）→ innovation（名词），记 inno = 新就好｜高考作文里「创新」常说 innovation"),
  'speech': ("speech", "演讲，讲话｜speak 说话 → speech 一次完整的讲话 = 演讲。give a speech 发表演讲，a five-minute speech = 五分钟的演讲｜同一家：speak → speaker 说话的人、演讲者 → speaking → speech｜speeches 是复数"),
@@ -33,7 +33,8 @@ T = {
  'clarity': ("clarity", "清晰度｜clear 是「清楚的」，clarity = 清楚的程度，说话条理清不清楚。clarity of speech 讲话的清晰度｜clear → clarity（名词），像 pure → purity。超纲词，靠 clear 猜"),
  'fluency': ("fluency", "流利｜fluent 是「流利的」，fluency 是名词 = 流利程度。speak English fluently 流利地说英语｜同一家：fluent 形容词 → fluently 副词 → fluency 名词。高考话题常考：fluent English"),
  'progression': ("progression", "推进，发展｜progress 是「进步、前进」，progression = 一步步往前走。progression of ideas = 思路一步步推进，讲得有层次、不乱跳｜超纲词，认识就好：progress → progression"),
- 'engagement': ("audience engagement", "和观众的互动｜audience 是观众，engagement 是「参与、投入」：观众有没有被你吸引、有没有互动。评委看你能不能抓住听众｜超纲词，认识就好。engage 吸引（engage attention）"),
+ 'engagement': ("engagement", "参与，投入｜合起来 audience engagement = 和观众的互动：观众有没有被你吸引、有没有参与进来。评委看你能不能抓住听众｜engage 是「吸引、使投入」，engage + ment 变名词"),
+ 'audience': ("audience", "观众，听众｜在剧场、会场里看和听的所有人。audience 是一个集体，所以前面常说 the audience。这里指听演讲的人｜a large audience 很多观众"),
  'comesfirst': ("comes first", "排第一，名列第一｜come first = 得第一名，come second 第二，come third 第三。who comes first, second and third = 谁排第一、第二、第三｜高考常考：come first in the race 赛跑得第一"),
  'decision': ("come to a decision", "作出决定｜decide 是「决定」，decision 是名词。come to a decision = 商量之后得出一个决定。make a decision 自己做决定，come to a decision 常指讨论后定下来｜动词 decide → 名词 decision（-ide 变 -ision）"),
  'discuss': ("discuss", "讨论｜discuss sth with sb = 和某人讨论某事。discuss your notes with three other judges = 和另外三位评委讨论您的记录｜注意：discuss 后面直接接事情，不加 about：不说 discuss about。名词 discussion"),
@@ -112,7 +113,7 @@ PARAS = [
 
  dict(id='p3', head='第 3 段：对评委的要求', zh="决赛当天，作为评委，您的任务是听完所有演讲，并记下每位选手好的和不好的方面。评判选手要看发音、清晰度和流利度，还要看思路是否层层推进、有没有和观众互动。然后您将和另外三位评委讨论您的记录，并就谁获得第一、第二、第三名作出决定。",
   sents=[("During the final round, as a {judgen:judge}, you would be {responsible:responsible for} listening to all the {speech:speeches}, {notingdown:noting down} any {positive:positive} or {negative:negative} {aspects:aspects} for each one.", 'judge'),
-         ("{competitors:Competitors} should be {judgen:judged} on their {pronunciation:pronunciation}, {clarity:clarity} and {fluency:fluency}, and also {progression:progression of ideas} and {engagement:audience engagement}.", None),
+         ("{competitors:Competitors} should be {judgen:judged} on their {pronunciation:pronunciation}, {clarity:clarity} and {fluency:fluency}, and also {progression:progression of ideas} and {audience:audience} {engagement:engagement}.", None),
          ("Then you will {discuss:discuss} your notes with three other {judgen:judges}, and {decision:come to a decision} about who {comesfirst:comes first}, second and third.", None)]),
 
  dict(id='p4', head='第 4 段：邀请开个短会', zh="您是否有时间在 5 月 8 日下午 4 点来学生会办公室参加一个简短的会议，以便我们把您介绍给其他评委，并商量具体细节？我们不会占用您太多时间。",

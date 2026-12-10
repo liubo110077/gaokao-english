@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选必一 Unit 3 写作范文 "A 'For' and 'Against' Essay" —— 内容数据
-META = dict(desc='一篇正反观点议论文：工厂化养殖，赞成怎么说、反对怎么说，最后「我」怎么选')
+META = dict(subtitle='A “For” and “Against” {essay:Essay}', desc='一篇正反观点议论文：工厂化养殖，赞成怎么说、反对怎么说，最后「我」怎么选')
 
 T = {
+ 'essay': ("Essay", "议论文，短文｜学校里要求写的、表达自己看法的一篇文章。a For and Against essay = 先讲赞成的理由，再讲反对的理由，最后说出自己的看法，也就是「正反观点议论文」｜写 essay 的万能步骤：开头亮话题，中间摆理由，结尾表态度"),
  'factory': ("Factory farming", "工厂化养殖｜factory 是工厂，farming 是农场里干的活（farm 农场 + -ing）。像工厂生产零件一样「批量生产」肉和蛋——把动物关在房子里养。这就是整篇文章要讨论的话题｜farm 农场，farmer 农民，同一家：farm → farmer → farming｜议论文第一句就要把话题交代清楚"),
  'factoryfarms': ("factory farms", "工厂化养殖场｜factory 工厂 + farm 农场，就是上面说的那种「工厂式」的养殖场｜同一家：farm → farmer → farming → factory farm"),
  'factoryfarmed': ("factory-farmed", "用工厂化方式养大的｜前面是 factory farming（工厂化养殖），这里把 farm 变成 farmed，中间加短横线，合成一个词来修饰动物：factory-farmed animals = 被工厂化养大的动物｜类似：home-made 自制的，hand-made 手工的"),

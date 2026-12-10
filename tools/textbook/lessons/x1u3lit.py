@@ -3,7 +3,8 @@
 # 约定：tooltip 第一段(phrase)不含撇号；data-tip 里不出现半角竖线和英文双引号。
 # 书中的脚注词（triumphant, intoxicated, frantically, odious, haggard）已并入各自的 tooltip。
 
-META = dict(desc='莫泊桑的短篇《项链》：一个爱慕虚荣的女人借了一条钻石项链去参加舞会，弄丢之后，用十年的辛苦去还。')
+META = dict(desc='莫泊桑的短篇《项链》：一个爱慕虚荣的女人借了一条钻石项链去参加舞会，弄丢之后，用十年的辛苦去还。',
+            subtitle='The {necklace:Necklace}')
 
 T = {
  # ───── 作者简介 ─────
@@ -131,7 +132,8 @@ T = {
  'misery': ("black misery", "黑暗的苦难｜misery 是「痛苦」（前面 miserable 的名词），black 说明很黑暗。black misery = 暗无天日的苦日子｜这是原文里的引用，说的是 Monsieur Loisel 担心的那种苦"),
  'sacrifices': ("sacrifices", "牺牲，付出的代价｜sacrifice 是「为了更重要的事，放弃自己想要的」。physical sacrifices = 身体上要吃的苦。make a sacrifice 做出牺牲｜高考话题常见：make sacrifices for the family 为家人做出牺牲"),
  'physical': ("physical", "身体的｜body 的形容词。physical sacrifices = 身体上的辛苦，比如干重活｜physical exercise 体育锻炼，physical health 身体健康。和 mental（精神的）一对，后面的 moral tortures 就是精神上的折磨"),
- 'tortures': ("moral tortures", "精神上的折磨｜torture 是「折磨」，moral 在这里是「精神上的、道义上的」。moral tortures = 内心的煎熬，比如欠债之后的愧疚、担心｜这是原文里的引用，对应前面的 physical sacrifices。torture 作动词：tortured by guilt 受内疚折磨"),
+ 'moral': ("moral", "精神上的，道德上的｜moral 说的是人心里、品德上的事，不是身体上的。这里 moral tortures 和前面的 physical sacrifices（身体上的辛苦）正好是一对：一个说身体，一个说内心｜名词 morals 道德，morality 道德｜高考常考：moral 也能做名词，指故事的寓意"),
+ 'tortures': ("tortures", "折磨，煎熬｜torture 名词和动词都是「折磨」。这里 tortures 指内心的煎熬，比如欠债之后的愧疚、担心，和前面的 moral（精神上的）连起来读 = 精神上的折磨｜这是原文里的引用｜torture 作动词：tortured by guilt 受内疚折磨"),
  'collects': ("collects", "取，领取｜collect 平时是「收集」，这里是「去把东西取回来」。collects the diamond necklace = 把那条钻石项链取了回来｜collect the kids from school 去学校接孩子。高考常考 collect 的两个意思"),
  # ───── 第八段 ─────
  'fears': ("fears", "担心，害怕｜fear 当动词 = 害怕。she fears her friend will discover... = 她怕朋友发现｜fear 后面跟一整句话，就是怕的内容。名词 fear：in fear 害怕地。同义 be afraid that"),
@@ -175,7 +177,7 @@ T = {
  'deeplymoved': ("deeply moved", "深受感动的｜move 平时是「移动」，这里是「触动」。be moved = 被打动了。deeply moved = 深深地被感动了｜be moved by sth 为某事感动。高考常考：moving 是「感人的」，moved 是「被感动的」，-ing 说事物，-ed 说人"),
  'loaned': ("loaned", "借出，借给（= lent）｜loan 是动词「借出」，也是名词「贷款」。The necklace that she had loaned Mathilde = 她借给玛蒂尔德的那条项链｜a bank loan 银行贷款。同 lend，美式常用 loan。that 后面说的是「她借出去的」"),
  'mere': ("mere", "仅仅的，只不过的｜mere 强调「才这么一点」。mere costume jewellery = 只不过是假首饰｜a mere child 只是个孩子，mere 放在名词前面。这句话是故事的转折：她拼了十年命去还的，竟然是一条假项链"),
- 'costume': ("costume jewellery", "仿制首饰，假首饰｜costume 是「戏服、服装」，costume jewellery = 配衣服戴的、不值钱的仿制首饰。worth only five hundred francs = 只值 500 法郎｜对比前面 36,000 法郎：差了几十倍。读到这里，故事的反转就出来了"),
+ 'costume': ("costume", "戏服，服装｜costume 本来是演戏、聚会时穿的特别服装（Halloween costume 万圣节服装）。这里 costume jewellery 合起来 = 配衣服戴的、不值钱的仿制首饰，也就是假首饰｜后半句 worth only five hundred francs = 只值 500 法郎，对比前面 36,000 法郎：差了几十倍。读到这里，故事的反转就出来了"),
  'worth': ("worth only", "只值……｜worth + 钱数 = 值多少钱。worth only five hundred francs = 只值 500 法郎｜worth doing 值得做，be worth it 值得。高考常考：be worth doing 的用法（不加 to）"),
  'mirror': ("mirror", "镜子｜每天早上你照的那个就是 mirror。look in the mirror 照镜子，look at herself in the mirror 看镜子里的自己｜这里她在镜子前最后看一眼自己，才发现项链没了，一下子从开心掉到害怕"),
  'route': ("route", "路线，路程｜从一个地方走到另一个地方所走的那条路。the whole route = 整条路线，从头到尾｜a bus route 公交线路，the shortest route 最短的路线。读 /ruːt/，注意拼写别和 root（根）混了"),
@@ -303,7 +305,7 @@ PARAS = [
   sents=[("When the Loisels are {unable:unable} to find the {necklace:necklace}, they use its {jewellery:jewellery} box to search for the {jeweller:jeweller} where it was {purchased:purchased}.", None),
          ("The {jeweller:jeweller} offers the {couple:couple} a {similar:similar} {necklace:necklace} for {thirtysix:thirty-six-thousand} {francs:francs} {understanding:with the understanding that} he will {buyback:buy it back} if they find the {necklace:necklace} before the end of February.", None),
          ("However, they do not find the {necklace:necklace}, and they {takeon:take on} huge {debt:debt} that {forever:forever} changes their lives.", None),
-         ("Monsieur Loisel, {frightened:frightened} by the trouble {yetto:yet to come}, by the “{misery:black misery}” that is about to fall upon him, by the {prospect:prospect} of all the {physical:physical} {sacrifices:sacrifices} and the “{tortures:moral tortures}” he is about to {suffering:suffer}, goes to pay the {jeweller:jeweller} {thirtysix:thirty-six-thousand} {francs:francs} and {collects:collects} the {diamond:diamond} {necklace:necklace}.", 'misery')]),
+         ("Monsieur Loisel, {frightened:frightened} by the trouble {yetto:yet to come}, by the “{misery:black misery}” that is about to fall upon him, by the {prospect:prospect} of all the {physical:physical} {sacrifices:sacrifices} and the “{moral:moral} {tortures:tortures}” he is about to {suffering:suffer}, goes to pay the {jeweller:jeweller} {thirtysix:thirty-six-thousand} {francs:francs} and {collects:collects} the {diamond:diamond} {necklace:necklace}.", 'misery')]),
 
  dict(id='s8', head=None, zh="玛蒂尔德把新买的项链送到福雷斯蒂埃夫人那里时，担心朋友会发现这条项链是顶替的，会把自己当成小偷。福雷斯蒂埃夫人虽然责备玛蒂尔德还项链还得太晚，却始终没有打开盒子看一眼。",
   sents=[("When Mathilde takes the newly {purchased:purchased} {necklace:necklace} to Madame Forestier, she {fears:fears} her friend will {discover:discover} that the {necklace:necklace} is a {replacement:replacement} and consider her a {thief:thief}.", None),
@@ -329,7 +331,7 @@ PARAS = [
 
  dict(id='s11', head=None, zh="福雷斯蒂埃夫人深受感动，握住玛蒂尔德的双手，告诉了她真相：她借给玛蒂尔德的那条项链，只不过是一件仿制首饰，只值五百法郎。",
   sents=[("Madame Forestier, {deeplymoved:deeply moved}, takes Mathilde’s hands in her own and tells her the truth.", None),
-         ("The {necklace:necklace} that she had {loaned:loaned} Mathilde was {mere:mere} {costume:costume jewellery} {worth:worth only} five hundred {francs:francs}.", None)]),
+         ("The {necklace:necklace} that she had {loaned:loaned} Mathilde was {mere:mere} {costume:costume} {jewellery:jewellery} {worth:worth only} five hundred {francs:francs}.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：读故事类文章，抓「想要什么、付出什么」'

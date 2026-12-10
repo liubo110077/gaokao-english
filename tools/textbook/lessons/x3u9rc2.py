@@ -2,7 +2,7 @@
 # 选必三 Unit 9 Reading Club 2 "DNA Detectives" —— 内容数据（只做文章；注释栏 NOTES 融进 tooltip，不含 General Understanding / Critical Thinking 任务题）
 # 约定：tooltip 第一段(phrase)不含撇号；data-tip 里不出现半角竖线和英文双引号。
 
-META = dict(desc='DNA 侦探怎么破案：一桩 31 年前的命案靠凶手女儿的 DNA 找到了凶手，天文学家哥白尼的墓地靠一本旧书里的头发确认了身份。')
+META = dict(subtitle='DNA {detectives:Detectives}', desc='DNA 侦探怎么破案：一桩 31 年前的命案靠凶手女儿的 DNA 找到了凶手，天文学家哥白尼的墓地靠一本旧书里的头发确认了身份。')
 
 T = {
  'nowadays': ("Nowadays", "现在，如今｜now 是现在，days 是日子，Nowadays = 现在这些日子，说的是和过去不一样的「如今」｜常放在句首，后面加逗号：Nowadays, ... 作文里对比过去和现在、写变化很好用，同义 these days。读到它，就知道后面说的是眼下的情况"),
@@ -65,7 +65,7 @@ T = {
  'skull': ("skull", "头盖骨，头骨｜人脑袋里的那一整块骨头，万圣节的骷髅头就是 skull。课本注释：skull n. 头盖骨｜skull 是超纲词，认识就好；课文后面 identification 就是靠它"),
  'incomplete': ("incomplete", "不完整的｜complete 是「完整的」，in- 表示「不」，incomplete = 不完整的。an incomplete skeleton = 缺了一些骨头的骨架｜in- 加在词前表否定：inactive 不活跃，incorrect 不正确，incomplete 不完整"),
  'skeleton': ("skeleton", "骨架，骨骼｜人全身的骨头拼在一起就是 skeleton，医院和博物馆里常见的人体骨架模型。课本注释：skeleton n. 骨架｜skeleton 是超纲词，认识就好"),
- 'buried': ("buried", "埋葬｜bury 是「把……埋起来」，人死后埋进土里 = bury。was buried in Frombork = 被葬在弗龙堡。bury 的过去式、过去分词是 buried｜词里的 u 读短音，bury 的读音像 berry（浆果）。buried again = 又被重新安葬一次"),
+ 'buried': ("buried", "埋葬｜bury 是「把……埋起来」，人死后埋进土里 = bury。was buried in Frombork = 被葬在弗龙堡。bury 的变化是 bury - buried - buried｜词里的 u 读短音，bury 的读音像 berry（浆果）。buried again = 又被重新安葬一次"),
  'identification': ("identification", "确认身份，鉴定｜identify 是「认出身份」，加 -ication 变名词。used for identification = 被用来确认身份｜同一家：identify → identity → identification。ID card 就是 identification card 的缩写，身份证"),
  'experts': ("experts", "专家｜expert 是在某一行特别懂的人。experts found that... = 专家发现……｜an expert in/on sth 某方面的专家。同一家：experience 经验。作文里引用「专家说」很常见：Experts say that..."),
  'belonged': ("belonged", "属于｜belong to 是固定搭配，belong to sb = 属于某人。the skull had belonged to a 70-year-old man = 这个头骨曾经是一位 70 岁男人的｜had belonged 说明发生在更早以前。注意：belong 不能用被动，不能说 be belonged to"),

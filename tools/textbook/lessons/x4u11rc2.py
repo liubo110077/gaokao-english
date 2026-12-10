@@ -5,11 +5,12 @@ META = dict(
     title='To Sue or Not to Sue? The Rise of the Compensation Culture',
     title_zh='要不要起诉？“赔偿文化”的兴起',
     header='选必四 · Unit 11 · To Sue or Not to Sue?',
-    subtitle='To Sue or Not to Sue? The Rise of the Compensation Culture',
+    subtitle='To {sue:Sue} or Not to {sue:Sue}? The {rise:Rise} of the {compensation:Compensation} Culture',
     desc='摔了一跤、吃胖了、度假不顺心，都能告上法庭要赔偿？几个真实案例，看“赔偿文化”怎样越来越普遍',
 )
 
 T = {
+ 'rise': ("Rise", "兴起，上升｜rise 是「升起」：the sun rises 太阳升起。the rise of ... = ……的兴起，指一种东西越来越多、越来越流行｜反义：fall 下降。作文写趋势好用：a rise in prices 物价上涨"),
  'imagine': ("Imagine", "想象一下｜让你在脑子里先看一幅画面。Imagine you are ... = 想象你正在……｜imagine doing sth 想象做某事；imagination 想象力。作文开头用 Imagine ... 能一下抓住读者"),
  'tripon': ("trip on", "被……绊倒｜trip 是「绊一下」，trip on sth = 被某个东西绊倒。后面 trip over 也是这个意思｜trip 还有「旅行」的意思，这里是「绊倒」，一看后面接的是地毯就能分清"),
  'loose': ("loose", "松的，没固定好的｜和 tight（紧的）相反。a loose piece of carpet = 一块没铺平、翘起来的地毯。这里 loose 读 /luːs/，别和 lose（丢失）混｜loose clothes 宽松的衣服；loose tooth 松动的牙"),
@@ -63,9 +64,9 @@ T = {
  'grade': ("top grade", "最高等级，最好成绩｜grade 是「成绩等级」，top 是「顶」。a top grade = 最高的那个档次，比如 A｜in Grade Three 三年级；good grades 好成绩"),
  'weird': ("weird", "奇怪的，怪异的｜比 strange 更怪，让人觉得「这也行？」。the most weird case of all = 所有案子里最离谱的一个｜weird 的拼写特殊：e 在 i 前面。同义：strange，odd"),
  'slipping': ("slipping on", "在……上滑倒｜slip 是「滑一下」，slip on sth = 踩到东西滑倒。slip on the ice 在冰上滑倒｜和 trip 不同：trip 是被绊倒，slip 是脚底打滑"),
- 'spilt': ("spilt", "洒出来的，泼出来的｜spill 是「洒出来」，spilt 是它的过去分词（英式拼写）。a spilt soft drink = 洒在地上的饮料｜spill the milk 把牛奶洒了；美式写 spilled"),
+ 'spilt': ("spilt", "洒出来的，泼出来的｜spill 是「洒出来」，spilt 是 spill 的另一种样子，意思是「已经洒出来的」（英式拼写）。a spilt soft drink = 洒在地上的饮料｜spill the milk 把牛奶洒了；美式写 spilled"),
  'softdrink': ("soft drink", "软饮料，不含酒的饮料｜soft 软，drink 饮料。可乐、橙汁这些没有酒精的饮料叫 soft drink，和酒（hard drink）相对｜soft drinks 超市里整排都是"),
- 'thrown': ("thrown it over", "把它泼到……身上｜throw 是「扔」，thrown 是过去分词。York had thrown it over her boyfriend = York 把饮料泼到了男友身上｜throw → threw → thrown，高考常考不规则动词"),
+ 'thrown': ("thrown it over", "把它泼到……身上｜throw 是「扔」，thrown 是 throw 的另一种样子，表示「已经扔出去了」。York had thrown it over her boyfriend = York 把饮料泼到了男友身上｜throw → threw → thrown，高考常考不规则动词"),
  'argument': ("argument", "争吵，争论｜argue 是「吵」，argument 是名词。during an argument = 吵架的时候｜have an argument with sb 和某人吵架；argue → argument，和前面 argue（认为）是同一家"),
  'trouble': ("trouble", "麻烦｜一个人遇到的烦心事。all this trouble = 这一堆麻烦事（指前面所有的案子和争吵）｜in trouble 有麻烦；take the trouble to do 费心去做"),
  'thinkagain': ("think again", "再想想，没那么简单｜先别急着下结论，重新想一想。If you think ..., think again = 如果你觉得……，那可想错了｜口语里用来泼冷水：Think again! 再想想！"),
@@ -108,7 +109,7 @@ PROPER = {'Roslyn Darch', 'Houston', 'New York', 'Sandra York', 'British Tourist
 T.update({
  'roslyn': ("Roslyn Darch", "罗斯琳·达奇，一位女士的名字｜后文只用 Roslyn（名字）或 she 代替她"),
  'houston': ("Houston", "休斯敦｜美国得克萨斯州的大城市"),
- 'newyork': ("New York", "纽约｜美国最大的城市"),
+ 'newyork': ("New York", "纽约｜美国东海岸的大城市，是美国人口最多的城市，在课文里是一群少年住的地方"),
  'sandra': ("Sandra York", "桑德拉·约克，一位女士的名字｜后文用姓 York 代指她"),
  'bta': ("British Tourist Authority", "英国旅游局｜英国官方的旅游机构"),
 })

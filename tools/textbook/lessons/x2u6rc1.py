@@ -2,9 +2,10 @@
 # 选择性必修第二册 Unit 6 Reading Club 1 "Media: Facts and Figures" —— 媒体信息图里有完整英文描述的文字
 # 课本 p.65（PDF 67）。不含注释栏、纯图表和任务题。
 
-META = dict(desc='一张关于报纸杂志、电视电影、网络的「媒体信息图」：各国人在看什么、看多久')
+META = dict(subtitle='{media:Media}: Facts and {figures:Figures}', desc='一张关于报纸杂志、电视电影、网络的「媒体信息图」：各国人在看什么、看多久')
 
 T = {
+ 'figures': ("Figures", "数据，数字｜figure 平时是「数字」，也是「人影、身材」。Facts and Figures = 事实和数据：fact 是真事，figure 是用数字摆出来的证据｜统计表里的 figures 就是一个个数字，这里是这个意思"),
  'research': ("Research", "研究，调查｜这里指研究得出的结果。Research has shown that ... = 研究表明……｜research 是不可数名词，不说 researches；做研究 do research。高考阅读里常拿它开头引出数据"),
  'shown': ("has shown that", "表明｜show 在这里不是「给……看」，是「证明、表明」。Research has shown that ... = 研究表明……，that 后面一整句话就是研究的结果｜高考阅读、作文引用数据都能用：Studies show that ..."),
  'waking': ("waking hours", "醒着的时间｜wake 是「醒来」，waking 是「醒着的」。waking hours = 一天里醒着的那些小时，不算睡觉的时间｜同一家：wake 醒来 → waking 醒着的；wake up 醒来，awake 醒着的"),
@@ -23,7 +24,7 @@ T = {
  'magazine': ("magazine", "杂志｜a cooking magazine 烹饪杂志，a car magazine 汽车杂志｜重音在最后一个音节：magazine"),
  'listings': ("TV listings", "电视节目单｜list 是清单，listings = 清单。TV listings = 电视台什么时候播什么节目的时间表｜TV listings magazine = 专门登节目时间表的杂志"),
  'cooking': ("cooking", "烹饪，做饭｜cook 是「做饭」，cooking 是「做饭这件事」。a cooking magazine = 教人做菜的杂志｜cook 作名词是厨师，cooker 是炊具"),
- 'mostwatched': ("most watched", "收看人数最多的｜watched 是「被看的」，the most watched TV show = 被看得最多的电视节目｜类似：the most popular 最受欢迎的。写数据时常用这种 the most + 过去分词"),
+ 'mostwatched': ("most watched", "收看人数最多的｜watched 是「被看的」，the most watched TV show = 被看得最多的电视节目｜类似：the most popular 最受欢迎的。写数据时常用 the most watched、the most read 这类说法"),
  'episode': ("episode", "（电视剧的）一集｜电视剧一集一集地播，每一集就是一个 episode。the first episode 第一集｜也能指生活中的一段经历：an episode in my life"),
  'soap': ("soap opera", "肥皂剧｜soap 是肥皂，opera 是歌剧。早年这类连续剧由肥皂公司出钱做广告，所以叫肥皂剧。指一集接一集、没完没了的家庭情感剧｜超纲词，靠上下文猜：TV show 里的一种"),
  'drama': ("drama series", "电视连续剧｜drama 是「戏剧」，series 是「系列」，drama series = 一部一部连着播的剧。a TV drama series 电视剧｜series 单复数同形：one series，two series，高考常考"),

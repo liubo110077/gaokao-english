@@ -2,9 +2,11 @@
 # 选择性必修第二册 Unit 6 Reading Club 2 "Letters in the Smartphone Era" —— 内容数据（妈妈和 Max 的两封信）
 # 约定：tooltip 第一段(phrase)不含撇号；data-tip 里不出现半角竖线和英文双引号。
 
-META = dict(desc='妈妈担心儿子 Max 一天到晚看手机，写了一封信；Max 也回信认了错，两人约好一起少看手机。')
+META = dict(subtitle='Letters in the {ttl_smartphone:Smartphone} {ttl_era:Era}', desc='妈妈担心儿子 Max 一天到晚看手机，写了一封信；Max 也回信认了错，两人约好一起少看手机。')
 
 T = {
+ 'ttl_smartphone': ('smartphone', '智能手机｜smart 是「聪明的」，phone 是「电话」，smartphone = 聪明的电话 = 智能手机，能上网、能装各种软件｜同类：smart watch 智能手表'),
+ 'ttl_era': ('era', '时代，年代｜一段有特点的、很长的时期。the Smartphone Era = 智能手机的时代，人人手机不离手｜the era of …… 的时代，作文里写时代变化很好用'),
  'odd': ("odd", "奇怪的，古怪的｜It must seem a little odd = 肯定会觉得有点怪。和 strange 差不多，说的是「不太正常、让人愣一下」｜an odd idea 古怪的想法，odd 的另一个意思是「奇数」"),
  'must': ("must seem", "肯定会觉得，一定显得｜must 不光是「必须」，还能表示有把握的推测：It must be a mistake. 那肯定是搞错了。这里妈妈是说：我想你一定会觉得……｜seem = 看起来，It seems that... = 看起来……"),
  'whom': ("whom", "（那个）……的人｜whom you see every day = 你每天都见的。whom 插进来介绍前面的 mother，意思和 who 差不多，只是介绍的人在后面做「被见到」的那一方｜口语里常直接写成 who，高考里 whom 多见于介绍人的句子"),

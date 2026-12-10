@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -583,7 +607,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 <div class="container">
 <div class="passage" id="passage">
   <div class="passage-title">北师大版选择性必修第四册 · Unit 12 Innovation · Lesson 1 · 阅读</div>
-  <div class="passage-subtitle">Scientific Breakthroughs</div>
+  <div class="passage-subtitle">Scientific <span class="tip" data-tip="breakthroughs|突破，重大发现｜break（打破）+ through（穿过）= 冲破障碍，一下子有了大进展。scientific breakthrough 科学上的突破（也是本课标题）｜make a breakthrough 取得突破。高考作文常用" data-level="超纲">Breakthroughs</span></div>
 
   <div class="paragraph" id="para-p1">
     <span class="sentence" data-idx="0">If you had to choose the <span class="tip" data-tip="single|唯一的，单独的一个｜single 你见过：single room 单人间。the single most important = 唯一最重要的那一个，把「最」说得更狠｜高考常考：not a single = 一个都没有（not a single word 一个字都没有）">single</span> most important <span class="tip" data-tip="discovery|发现｜discover 是动词「发现」：dis-（去掉）+ cover（盖子）= 把盖子拿掉，藏着的东西就露出来了。discovery 是名词（discoveries 是复数），discovering 是动词加 -ing｜同一家：cover 盖住 → discover 发现 → discovery 发现（名词）。高考话题常见：make a discovery 有所发现">discovery</span> of the 20th <span class="tip" data-tip="century|世纪，一百年｜the 20th century = 20 世纪（1901–2000）。century 里的 cent- 是「一百」，和 percent（百分之）是同一个来源｜in the 21st century 在 21 世纪，作文常用">century</span>, you would have <span class="tip" data-tip="a real problem on your hands|一个真正的难题落在你手上｜have a problem on your hands = 一个麻烦事摆在你面前，得你自己去解决，像手里捧着个烫手的东西。real 加强语气｜类似：have time on your hands 手头有大把时间">a real problem on your hands</span>.</span>
@@ -666,6 +690,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -765,7 +797,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="single out" onclick="vocabClick(this.dataset.w)">single</span>
+          <span class="vocab-word" data-w="single" onclick="vocabClick(this.dataset.w)">single</span>
           <span class="vocab-meaning">单一的；挑出</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -901,7 +933,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="deal with" onclick="vocabClick(this.dataset.w)">deal</span>
+          <span class="vocab-word" data-w="deal" onclick="vocabClick(this.dataset.w)">deal</span>
           <span class="vocab-meaning">处理；交易</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -1077,7 +1109,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="figured out" onclick="vocabClick(this.dataset.w)">figure</span>
+          <span class="vocab-word" data-w="figure" onclick="vocabClick(this.dataset.w)">figure</span>
           <span class="vocab-meaning">数字；弄明白</span>
           <span class="vocab-tag tag-exam">考纲内</span>
         </div>
@@ -1744,14 +1776,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["如果让你选出 20 世纪最重要的那一项发现，你可真要犯难了。", "短短一百年，世界已经完全变了样。", "医学、通信和交通方面都出现了惊人的发现，更不用说我们对地球和太空的了解了。", "医学上的进步，从在显微镜下找出疾病的原因，到做手术把有病的器官换成别人捐赠的器官，范围很广。", "手机的出现改变了通信，我们互相联系的方式，也从写信变成了发邮件和发即时消息。", "我们开始满世界飞行，把卫星发射上轨道，同时，科学家弄明白了怎么劈开原子——原子以前被认为是宇宙中物质的最小微粒。", "虽然不可能选出最重要的那一项发现，但可以挑出 20 世纪的几位先驱。", "下面就是其中几位。", "20 世纪最杰出的科学家之一是阿尔伯特·爱因斯坦。", "1905 年夏天，这位直言不讳的年轻人正抱着一岁的孩子轻轻摇晃，忽然灵感闪现。", "随后，“E=mc²”诞生了。", "它说明了一小块物质如何能产生难以置信的巨大能量。", "接着爱因斯坦在他的“相对论”中指出：就连时间、质量或长度都不是固定不变的——它们会随着我们的感受而变化。", "1928 年，生物学家亚历山大·弗莱明又做出了另一项重要发现。", "度假之前，弗莱明在实验室里留下了一碟细菌。", "回来以后，他注意到有些奇怪的现象。", "他又仔细查看了一遍，发现培养皿里有一团蓝色的霉，霉的周围，细菌都被消灭了。", "这团蓝霉其实就是青霉素的天然形态，弗莱明意识到它可以用来杀死细菌。", "几年后，青霉素开始被大批量生产，并且帮助挽救了千百万人的生命。", "对于自己发现带来的惊人成果，弗莱明依然很谦虚。", "“青霉素是大自然造出来的，”他说，“我只是发现了它。”", "第二次世界大战期间，弗莱明的发现刚开始用来治病，而美国海军正在想办法提高导弹的准确度。", "海军找到了工程师埃克特和物理学家莫奇利，请他们共同努力，解决这个问题，造出一台机器来干这件事。", "虽然他们直到战后的 1946 年才完成，但这并不要紧。", "这台庞然大物就是世界上第一台电脑，但它和我们今天的电脑完全不一样。", "它长 100 多英尺，高 10 多英尺，重 3 万多公斤。", "它有 18,000 根真空管、成千上万条电路和 6,000 个开关，用电量大得惊人，一开机，当地小镇的灯就全灭了！", "随着电脑的发展，人们希望能更高效地把更多事情办成。", "冷战期间，两位美国科学家提出了建立一个由电脑组成的“庞大网络”。", "电脑之间可以互相交流，政府领导人就能彼此沟通。", "到 20 世纪 60 年代末，一些小型网络建立起来了，但只有少数电脑能连上它们。", "1990 年，蒂姆·伯纳斯-李发明了万维网，使全世界的电脑可以互相通信。", "如今，对大多数人来说，没有互联网的生活简直无法想象。", "20 世纪的这些先驱，都致力于改善地球上人类生活的质量。", "这个星球上的人类生活，已经变成了一个“地球村”，各个国家被共同利益的链条连在一起。", "这一点毋庸置疑。", "如果没有这些科学和技术先驱的突破——不管是靠运气还是靠计划——我们今天所熟悉的世界将会是一个完全不同的地方。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/X4U12L1/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-a-real-problem-on-your-hands","en-word-according-to","en-word-accuracy","en-word-advances","en-word-albert-einstein","en-word-alexander-fleming","en-word-although","en-word-amazing","en-word-around-which","en-word-at-the-same-time","en-word-atom","en-word-bacteria","en-word-biologist","en-word-breakthroughs","en-word-causes","en-word-century","en-word-chain","en-word-circuits","en-word-cold-war","en-word-common","en-word-communicate","en-word-communications","en-word-completely","en-word-constant","en-word-correspond","en-word-cure","en-word-deal-with","en-word-dedicated","en-word-destroyed","en-word-development","en-word-discovery","en-word-diseases","en-word-donated","en-word-double-checked","en-word-e-mc","en-word-eckert","en-word-efficiently","en-word-effort","en-word-enable","en-word-energy","en-word-engineer","en-word-established","en-word-feet","en-word-figured-out","en-word-finding","en-word-global-village","en-word-holiday","en-word-huge","en-word-humble","en-word-improving","en-word-in-fact","en-word-inspired","en-word-instant","en-word-introduction","en-word-invented","en-word-joint","en-word-kilograms","en-word-knowledge","en-word-laboratory","en-word-launching","en-word-length","en-word-linked","en-word-local","en-word-mass","en-word-mass-produced","en-word-matter","en-word-mauchly","en-word-measured","en-word-medical","en-word-medicine","en-word-microscopes","en-word-millions","en-word-missiles","en-word-mobile","en-word-mould","en-word-natural","en-word-navy","en-word-network","en-word-no-doubt","en-word-not-to-mention","en-word-noticed","en-word-nowadays","en-word-one-year-old","en-word-operations","en-word-orbit","en-word-organs","en-word-outcome","en-word-outspoken","en-word-particle","en-word-penicillin","en-word-perceived","en-word-physicist","en-word-pioneers","en-word-premier","en-word-previously","en-word-produce","en-word-proposed","en-word-quality","en-word-ranged-from","en-word-remained","en-word-replace","en-word-rocking","en-word-satellites","en-word-save","en-word-single","en-word-single-out","en-word-space","en-word-split","en-word-staging","en-word-strange","en-word-subsequently","en-word-switches","en-word-technology","en-word-theory-of-relativity","en-word-tim-berners-lee","en-word-transformed","en-word-transport","en-word-tubes","en-word-unbelievable","en-word-unimaginable","en-word-universe","en-word-us-navy","en-word-weighed","en-word-went-out","en-word-whether-lucky-or-planned","en-word-without","en-word-world-war-ii","en-word-world-wide-web"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-a-real-problem-on-your-hands","en-word-according-to","en-word-accuracy","en-word-advances","en-word-albert-einstein","en-word-alexander-fleming","en-word-although","en-word-amazing","en-word-around-which","en-word-at-the-same-time","en-word-atom","en-word-bacteria","en-word-biologist","en-word-breakthroughs","en-word-causes","en-word-century","en-word-chain","en-word-circuits","en-word-cold-war","en-word-common","en-word-communicate","en-word-communications","en-word-completely","en-word-constant","en-word-correspond","en-word-cure","en-word-deal","en-word-deal-with","en-word-dedicated","en-word-destroyed","en-word-development","en-word-discovery","en-word-diseases","en-word-donated","en-word-double-checked","en-word-e-mc","en-word-eckert","en-word-efficiently","en-word-effort","en-word-enable","en-word-energy","en-word-engineer","en-word-established","en-word-feet","en-word-figure","en-word-figured-out","en-word-finding","en-word-global-village","en-word-holiday","en-word-huge","en-word-humble","en-word-improving","en-word-in-fact","en-word-inspired","en-word-instant","en-word-introduction","en-word-invented","en-word-joint","en-word-kilograms","en-word-knowledge","en-word-laboratory","en-word-launching","en-word-length","en-word-linked","en-word-local","en-word-mass","en-word-mass-produced","en-word-matter","en-word-mauchly","en-word-measured","en-word-medical","en-word-medicine","en-word-microscopes","en-word-millions","en-word-missiles","en-word-mobile","en-word-mould","en-word-natural","en-word-navy","en-word-network","en-word-no-doubt","en-word-not-to-mention","en-word-noticed","en-word-nowadays","en-word-one-year-old","en-word-operations","en-word-orbit","en-word-organs","en-word-outcome","en-word-outspoken","en-word-particle","en-word-penicillin","en-word-perceived","en-word-physicist","en-word-pioneers","en-word-premier","en-word-previously","en-word-produce","en-word-proposed","en-word-quality","en-word-ranged-from","en-word-remained","en-word-replace","en-word-rocking","en-word-satellites","en-word-save","en-word-single","en-word-single-out","en-word-space","en-word-split","en-word-staging","en-word-strange","en-word-subsequently","en-word-switches","en-word-technology","en-word-theory-of-relativity","en-word-tim-berners-lee","en-word-transformed","en-word-transport","en-word-tubes","en-word-unbelievable","en-word-unimaginable","en-word-universe","en-word-us-navy","en-word-weighed","en-word-went-out","en-word-whether-lucky-or-planned","en-word-without","en-word-world-war-ii","en-word-world-wide-web"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1873,6 +1948,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1917,26 +1993,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

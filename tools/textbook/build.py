@@ -35,6 +35,61 @@ def load_lesson(key):
     return m
 
 
+def _zh_split(z):
+    """把一段中文译文按句末标点切成句子（引号、括号跟在标点后面一起带走）。"""
+    return [x.strip() for x in re.findall(r'[^。！？!?]+[。！？!?]*[”」』）)]*', z) if x.strip()]
+
+
+_ZH_PUNCT = re.compile(r'[\s，。！？；：、“”‘’"\'（）()—…,.!?;:\-·《》〔〕\[\]【】「」『』]')
+
+
+def zh_norm(t):
+    """去掉标点和空白，用来比较「逐句拆开后拼起来」是否等于整段译文（只允许标点不同）。"""
+    return _ZH_PUNCT.sub('', t)
+
+
+def check_sent_fix(PARAS, fix):
+    """校验手工精修文件 {段落id: [逐句中文…]}：段落存在、句数 = 英文句数、拼起来 = 整段译文（仅标点可不同）。返回错误列表。"""
+    errs, by_id = [], {p['id']: p for p in PARAS}
+    for pid, zs in (fix or {}).items():
+        p = by_id.get(pid)
+        if p is None: errs.append('精修文件里的段落 id 不存在: %s' % pid); continue
+        n = len(p['sents'])
+        if not isinstance(zs, list) or len(zs) != n:
+            errs.append('段落 %s：精修句数 %s ≠ 英文句数 %d' % (pid, len(zs) if isinstance(zs, list) else '?', n)); continue
+        if any(not str(z).strip() for z in zs): errs.append('段落 %s：有空句' % pid); continue
+        if zh_norm(''.join(zs)) != zh_norm(p.get('zh') or ''):
+            errs.append('段落 %s：逐句拼起来和整段译文不一致（只允许标点不同，不能改字）' % pid)
+    return errs
+
+
+def auto_sent_zh(PARAS, sentences_plain, fix=None):
+    """给没有手写 SENT_ZH 的课文自动做逐句中文：把整段译文切开，只有「句数 = 英文句数」且通过校验才逐句对齐，
+    否则这一段的每个句子都显示整段译文（标记为「本段译文」），绝不把可能错位的中文贴到某一句上。
+    校验：1) 句数相等；2) 英文句子里的数字必须出现在对应中文句里；3) 每句「中文字数 / 英文词数」不能离整段中位数太远。
+    返回 (zh 列表, 是否整段回退 0/1 列表, 逐句对齐的段数, 回退的段数)。"""
+    zh_out, flag, k, ok_p, fb_p = [], [], 0, 0, 0
+    for p in PARAS:
+        n = len(p['sents']); ens = sentences_plain[k:k + n]; k += n
+        z = (p.get('zh') or '').strip(); zs = _zh_split(z)
+        if n == 1 and z: zs = [z]                         # 这一段只有一句英文：整段译文就是这一句的译文
+        good = bool(z) and len(zs) == n
+        if good and n > 1:
+            cnt = lambda t: len(re.sub(r'[^\u4e00-\u9fffA-Za-z0-9]', '', t))
+            r = [cnt(zs[i]) / max(1, len(ens[i].split())) for i in range(n)]
+            med = sorted(r)[len(r) // 2]
+            for i in range(n):
+                if any(d not in zs[i] for d in re.findall(r'\d+', ens[i])): good = False
+                if len(ens[i].split()) >= 5 and not (0.4 * med <= r[i] <= 2.5 * med): good = False
+        if good:
+            zh_out += zs; flag += [0] * n; ok_p += 1
+        elif fix and p['id'] in fix:                       # 手工精修过的段落：已经校验过「拼起来 = 整段译文」
+            zh_out += [str(x).strip() for x in fix[p['id']]]; flag += [0] * n; ok_p += 1
+        else:
+            zh_out += [z] * n; flag += [1 if z else 0] * n; fb_p += 1
+    return zh_out, flag, ok_p, fb_p
+
+
 def validate(L):
     """内容检查：发现问题直接报错，不要带病生成。"""
     errs = []
@@ -221,9 +276,18 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     sent_idx = sorted(int(m.group(1)) for f in glob.glob(os.path.join(AUDIO_DIR, 'en-s*.mp3'))
                       for m in [re.match(r'en-s(\d+)\.mp3$', os.path.basename(f))] if m)
     SENT_ZH = list(getattr(L, 'SENT_ZH', None) or [])
-    if SENT_ZH and len(SENT_ZH) != len(sentences_plain):
-        raise SystemExit('SENT_ZH 数量(%d)和句子数(%d)不一致' % (len(SENT_ZH), len(sentences_plain)))
+    if SENT_ZH:                                            # 手写的逐句译文优先（全部是精确逐句）
+        if len(SENT_ZH) != len(sentences_plain):
+            raise SystemExit('SENT_ZH 数量(%d)和句子数(%d)不一致' % (len(SENT_ZH), len(sentences_plain)))
+        SENT_P, zh_ok, zh_fb = [0] * len(SENT_ZH), len(PARAS), 0
+    else:                                                  # 否则按整段译文自动对齐，对不上的段落回退为整段译文
+        _fixp = os.path.join(HERE, 'sent_zh_fix', key + '.json')
+        _fix = json.load(open(_fixp, encoding='utf-8')) if os.path.exists(_fixp) else None
+        _errs = check_sent_fix(PARAS, _fix)
+        if _errs: raise SystemExit('逐句精修文件 %s 有问题：\n  - ' % _fixp + '\n  - '.join(_errs))
+        SENT_ZH, SENT_P, zh_ok, zh_fb = auto_sent_zh(PARAS, sentences_plain, _fix)
     SENT_JS = ("const SENT_ZH = %s;          // 逐句中文，下标 = 句子序号（没有就是空数组）\n"
+               "const SENT_ZH_P = %s;        // 1 = 这一段没能逐句对齐，显示的是整段译文\n"
                "const SENT_AUDIO = new Set(%s);          // 本页已有句子发音的句子序号\n"
                "const SENT_DIR = '%s/';\n"
                "let sentPlayer = null, sentEl = null, sentBubble = null;\n"
@@ -233,7 +297,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
                "  const zh = SENT_ZH[idx];\n"
                "  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文\n"
                "  const b = document.createElement('div');\n"
-               "  b.className = 'sent-zh-bubble'; b.textContent = zh;\n"
+               "  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;\n"
                "  document.body.appendChild(b);\n"
                "  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置\n"
                "  const vw = document.documentElement.clientWidth;\n"
@@ -257,7 +321,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
                "  a.onended = done; a.onerror = done;\n"
                "  sentPlayer = a; sentEl = el; el.classList.add('playing');\n"
                "  a.play().catch(done);\n"
-               "}\n\n") % (json.dumps(SENT_ZH, ensure_ascii=False), json.dumps(sent_idx), AUDIO_REL)
+               "}\n\n") % (json.dumps(SENT_ZH, ensure_ascii=False), json.dumps(SENT_P), json.dumps(sent_idx), AUDIO_REL)
 
     # ── JS ──
     def cut(s, a, b, repl):
@@ -495,6 +559,7 @@ function srsUpdateBadge() {
         import vocab_index; vocab_index.build_index()      # 刷新 课本/vocab-index.js（生词本用）
     except Exception as e:
         print('  !! 生词本索引没刷新：', str(e)[:80])
+    print('  逐句中文：%d 段逐句对齐、%d 段回退为整段译文' % (zh_ok, zh_fb))
     print('%s: %d 句 · %d 个 tooltip · %d 个长难句 · %d 张词卡 %s · 音频 tooltip %d / 分析 %d' % (
         key, idx, len(T), len(analysis_ids), len(cards), {k: len(v) for k, v in groups.items()}, len(zh), len(an)))
     print('  不建卡的：', skipped)

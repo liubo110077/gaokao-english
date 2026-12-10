@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选择性必修三 Unit 8 Reading Club 2 "The Prince of Denmark's Death"（《哈姆雷特》选段）—— 内容数据（注释栏的词义已融进 tooltip）
-META = dict(desc='《哈姆雷特》结尾的击剑比赛：毒酒、毒剑，一场阴谋让几个人接连倒下',
+META = dict(subtitle='The {prince:Prince} of {denmark:Denmark}\'s Death', desc='《哈姆雷特》结尾的击剑比赛：毒酒、毒剑，一场阴谋让几个人接连倒下',
             title="The Prince of Denmark's Death", title_zh='丹麦王子之死')
 
 T = {
@@ -15,6 +15,7 @@ T = {
  'ophelia': ("Ophelia", "奥菲莉亚｜剧中的一位年轻女子"),
  'exgf': ("ex-girlfriend", "前女友｜ex- 加在名词前表示「前任的」：ex-husband 前夫，ex-wife 前妻，ex-girlfriend 前女友，ex-president 前总统"),
  'cruel': ("cruel", "残忍的，冷酷的｜cruel to sb = 对某人残忍。说的是故意让别人难受的人或行为｜同一家：cruel → cruelty 残忍。反义词 kind 善良。高考阅读里表示人物态度，常见"),
+ 'prince': ("Prince", "王子｜国王的儿子。king 是国王，queen 是王后，prince 是他们的儿子，princess 是女儿｜标题里的 Prince of Denmark = 丹麦王子，指故事主角哈姆雷特"),
  'denmark': ("Denmark", "丹麦｜欧洲北部国家。这出戏发生在丹麦的王宫"),
  'position': ("position", "地位，职位｜position 是你「站」的位置，可以是实际位置，也可以是在社会里的位置。his position as King = 他作为国王的地位｜高考常考多义：位置、职位、立场（my position on this = 我在这件事上的立场）"),
  'inorder': ("in order to", "为了｜in order to do sth = 为了做某事，说的是目的。in order to protect = 为了保护｜作文好用：I get up early in order to catch the bus. 否定：in order not to be late"),
@@ -38,7 +39,7 @@ T = {
  'apology': ("apology", "道歉｜apologise 是「道歉」，apology 是名词。accept your apology = 接受你的道歉｜make an apology 道歉，同一家：apologise → apology。高考常考：apologise to sb for sth"),
  'play': ("play this fencing match", "来打这场击剑比赛｜play 在这里是「比赛」，play a match = 打一场比赛，play football 踢足球，和 play 游戏的 play 是一个词｜这里 Hamlet 的意思是：好，那我们就比吧"),
  'weaker': ("weaker fencer", "较弱的击剑手｜weak 弱，weaker 更弱，fencer = 击剑手。Hamlet is the weaker fencer = 哈姆雷特是比较弱的那个选手｜weak → weaker → weakest。反义 strong"),
- 'hit': ("hit", "击中；一剑（得分）｜hit 平时是「打」，在击剑里 a hit = 一次击中对方，得一分。three more hits = 再多三次得分｜hit 过去式、过去分词都是 hit。a hit 在音乐里还指「热门歌曲」，这里不是"),
+ 'hit': ("hit", "击中；一剑（得分）｜hit 平时是「打」，在击剑里 a hit = 一次击中对方，得一分。three more hits = 再多三次得分｜hit 的变化是 hit - hit - hit（三个形式一模一样）。a hit 在音乐里还指「热门歌曲」，这里不是"),
  'putout': ("put out", "拿出来，摆出来｜put out = 把东西拿出来摆好。put out some wine glasses = 摆几个酒杯｜put out 还有「扑灭」的意思：put out a fire。这里是前一种"),
  'appearsto': ("appears to be", "看起来是｜appear to be = 好像是，看起来。if Hamlet appears to be winning = 如果哈姆雷特看起来要赢了｜appear 本意是「出现」，appear to do 表示「看起来要……」。高考常见"),
  'pretend': ("pretend", "假装｜pretend to do sth = 假装做某事。I will pretend to drink to his health = 我会假装为他的健康干杯｜小孩玩过家家，就是 pretend。同一家：pretend → pretence 假装。高考常考：pretend to be asleep 假装睡着"),

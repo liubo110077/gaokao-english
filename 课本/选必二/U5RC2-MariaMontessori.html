@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -665,6 +689,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -684,7 +716,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="medical school" onclick="vocabClick(this.dataset.w)">medical</span>
+          <span class="vocab-word" data-w="medical" onclick="vocabClick(this.dataset.w)">medical</span>
           <span class="vocab-meaning">医学的</span>
           <span class="vocab-tag tag-core">高频</span>
         </div>
@@ -1384,14 +1416,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["玛丽亚·蒙台梭利（1870–1952）是一位著名的意大利教育家，她的教学方法影响了世界各地的人。", "1870 年，蒙台梭利出生在意大利安科纳省。1896 年她从医学院毕业后，成了她所在国家的第一位女医生。", "后来，她和贫困的孩子们一起工作，在罗马创办了一所“儿童之家”（Casa dei Bambini）。", "就是在这里，她创立了蒙台梭利教学法：一套提倡随意教学风格的教育体系。", "孩子们通过动手摆弄日常用品来学习，并按自己的节奏成长。", "蒙台梭利的教育理念很简单。", "比如，它的原则之一是：孩子是独一无二的个体，必须能自由学习，而不被批评或限制。", "是孩子在控制进度、话题和课程，而不是班里的其他人或老师。", "因此，孩子们喜欢学习，这给了他们自信，也让他们快乐。", "蒙台梭利教学法还教孩子们一些技能，帮助他们独立。", "很小的孩子学着自己穿衣服、做饭，把玩具和衣服收好。", "孩子们被鼓励想重复多少次活动就重复多少次，并且通过做不同的活动来培养观察能力。", "蒙台梭利老师会仔细观察孩子，以便为他们提供一对一的学习计划。", "老师是引导者，而不是课堂的领导者，帮助孩子们睁开眼睛，看到身边的奇妙事物。", "蒙台梭利想让孩子们的头脑自由，让他们能通过自学和自我纠正来学习。", "这是一种鼓励孩子通过动手做和试验来学习的教学方法。", "蒙台梭利学校里一间典型的教室，有很多孩子能用的东西，比如书、物品和游戏。", "家具很轻，所以孩子们可以按自己的想法摆放；柜子很矮，所以孩子们够得着。", "因为这个环境提供各种各样的活动，孩子们喜欢一起活动，并且发展出以合作而不是竞争为基础的社交生活。", "但现在很多人在学校里实施蒙台梭利教学法时，并没有完全理解她的理念，所以它的效果受到质疑。", "而且，因为这种方法提倡非正式的教学，正式的教学和老师的作用，在孩子的社会化过程中可能被忽视。", "玛丽亚·蒙台梭利走遍了世界，比如遍及整个欧洲、到美国，甚至到印度，她还培训老师如何使用她的方法。", "晚年，她建立了教师培训中心，使她的工作得以向前推进。", "现在亚洲、欧洲和北美有很多学校使用蒙台梭利的课程和方法。", "她写了很多关于教育的书和文章。", "她的两部重要著作是 1912 年写的《蒙台梭利教学法》和 1936 年写的《童年的秘密》。", "她的作品被翻译成许多种语言，使世界各地的人们都能更多地了解蒙台梭利的理念。", "晚年，她专注于用教育来促进世界和平。", "因为她的工作，她在几个国家获得了许多奖项，并在三个不同的年份被提名诺贝尔和平奖。", "1952 年，她在荷兰去世，享年 82 岁。"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/X2U5RC2/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-a-range-of","en-word-ancona","en-word-approach","en-word-arrange","en-word-as-a-result","en-word-at-the-age-of-82","en-word-awards","en-word-belief","en-word-cabinets","en-word-casa-dei-bambini","en-word-competition","en-word-confidence","en-word-controls","en-word-cooperation","en-word-criticised","en-word-curriculum","en-word-deprived","en-word-developed","en-word-dress-themselves","en-word-educational-system","en-word-educationalist","en-word-effects","en-word-encourages","en-word-environment","en-word-established","en-word-experimenting","en-word-female","en-word-focused-on","en-word-for-instance","en-word-formal-teaching","en-word-free-children-s-minds","en-word-fully","en-word-furniture","en-word-graduated-from","en-word-guide","en-word-handling","en-word-independent","en-word-individual-learning-programmes","en-word-individuals","en-word-influenced","en-word-informal","en-word-italy","en-word-maria-montessori","en-word-materials","en-word-medical-school","en-word-neglected","en-word-nobel-peace-prize","en-word-nominated","en-word-nowadays","en-word-observation-skills","en-word-observes","en-word-pace","en-word-peace","en-word-philosophy","en-word-practise","en-word-principles","en-word-promote","en-word-provide-them-with","en-word-province","en-word-put-their-toys-and-clothes-away","en-word-questioned","en-word-rather-than","en-word-reach","en-word-repeat","en-word-restricted","en-word-role","en-word-rome","en-word-self-teaching-and-self-correction","en-word-set-up","en-word-socialisation","en-word-style","en-word-teacher-training","en-word-the-montessori-method","en-word-the-netherlands","en-word-throughout","en-word-took-her-work-forward","en-word-topic","en-word-trained","en-word-translated","en-word-travelled","en-word-typical","en-word-unique","en-word-wonders"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-a-range-of","en-word-ancona","en-word-approach","en-word-arrange","en-word-as-a-result","en-word-at-the-age-of-82","en-word-awards","en-word-belief","en-word-cabinets","en-word-casa-dei-bambini","en-word-competition","en-word-confidence","en-word-controls","en-word-cooperation","en-word-criticised","en-word-curriculum","en-word-deprived","en-word-developed","en-word-dress-themselves","en-word-educational-system","en-word-educationalist","en-word-effects","en-word-encourages","en-word-environment","en-word-established","en-word-experimenting","en-word-female","en-word-focused-on","en-word-for-instance","en-word-formal-teaching","en-word-free-children-s-minds","en-word-fully","en-word-furniture","en-word-graduated-from","en-word-guide","en-word-handling","en-word-independent","en-word-individual-learning-programmes","en-word-individuals","en-word-influenced","en-word-informal","en-word-italy","en-word-maria-montessori","en-word-materials","en-word-medical","en-word-medical-school","en-word-neglected","en-word-nobel-peace-prize","en-word-nominated","en-word-nowadays","en-word-observation-skills","en-word-observes","en-word-pace","en-word-peace","en-word-philosophy","en-word-practise","en-word-principles","en-word-promote","en-word-provide-them-with","en-word-province","en-word-put-their-toys-and-clothes-away","en-word-questioned","en-word-rather-than","en-word-reach","en-word-repeat","en-word-restricted","en-word-role","en-word-rome","en-word-self-teaching-and-self-correction","en-word-set-up","en-word-socialisation","en-word-style","en-word-teacher-training","en-word-the-montessori-method","en-word-the-netherlands","en-word-throughout","en-word-took-her-work-forward","en-word-topic","en-word-trained","en-word-translated","en-word-travelled","en-word-typical","en-word-unique","en-word-wonders"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1513,6 +1588,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1557,26 +1633,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

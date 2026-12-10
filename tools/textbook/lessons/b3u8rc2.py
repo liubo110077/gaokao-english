@@ -4,7 +4,7 @@
 META = dict(desc='三个最严重的环境问题：空气污染、全球变暖、垃圾填埋场快满了，以及我们每个人能做什么',
             title='The Environment: A Local and Global Issue', title_zh='环境：一个地方性和全球性的问题',
             header='必修三 · Unit 8 · The Environment: A Local and Global Issue',
-            subtitle='The Environment: A Local and Global Issue')
+            subtitle='The {environment:Environment}: A Local and {global:Global} {issue:Issue}')
 
 T = {
  'comfortable': ("comfortable", "舒适的｜comfort 是「舒服」，加 -able 变成「能让人舒服的」。comfortable 是形容词：a comfortable chair 舒服的椅子，feel comfortable 觉得自在｜反义词：uncomfortable（un- 不）"),
@@ -34,6 +34,8 @@ T = {
  'absolutely': ("absolutely", "绝对地，完全地｜absolute 是「绝对的」，加 -ly 变副词。absolutely necessary = 绝对必要，一点商量余地都没有｜口语里 Absolutely! 表示「当然！完全同意」"),
  'necessary': ("necessary", "必要的｜necessary = 非有不可的。It is necessary to do sth 有必要做某事。when it's absolutely necessary = 当真正必要的时候｜反义词：unnecessary（un- 不）；名词：necessity 必需品"),
  'publictransport': ("public transport", "公共交通｜public 是「公共的」，transport 是「运输、交通」。public transport 指公交、地铁，大家一起坐的车。try using public transport 试试坐公交地铁｜美式常说 public transportation，环保作文必备"),
+ 'global': ("Global", "全球的｜globe 是地球仪、地球，加 -al 变成形容词 global = 地球范围的，整个世界的｜和 local（当地的、本地的）正好相反：local 是自己这一小块地方，global 是整个地球。标题里 A Local and Global Issue = 既是本地的、又是全球的问题｜global warming 全球变暖"),
+ 'issue': ("Issue", "问题，议题｜指大家都在讨论、需要解决的社会问题。environmental issues 环境问题｜比 problem 更像「社会话题」，高考阅读高频词"),
  'globalwarming': ("Global warming", "全球变暖｜global 是「全球的」，warming 是「变暖」（warm 暖 + -ing）。Global warming 是整页最重要的词｜高考环保话题常见：the effects of global warming"),
  'increase': ("increase", "增加，增长｜an increase in the temperature = 温度的上升。increase 可以当名词（an increase in），也可以当动词（increase 一点点）｜反义词：decrease 减少；同一家：increase ↔ decrease"),
  'temperature': ("temperature", "温度，气温｜发烧时量的就是 temperature。the temperature of the air 空气的温度｜高考常考：take one's temperature 量体温，high / low temperature 高温 / 低温"),
@@ -52,7 +54,7 @@ T = {
  'predict': ("predict", "预测，预计｜pre-（提前）+ dict（说）= 提前说出来。Scientists predict that ... = 科学家预测……。It is predicted that ... = 据预测……｜同一家：predict → prediction 预测；dictionary 字典（dict = 说）"),
  'further': ("further", "进一步的，更多的｜far 的比较级 further = 更远的 = 进一步的。rise by a further 1°C = 再多升 1 度｜further 在高考里常见：further study 进一步学习（深造），further information 更多信息"),
  'century': ("century", "世纪｜a century = 100 年。the 21st century = 21 世纪（2001–2100）｜century 一百年，decade 十年，注意不要弄混：the past few decades 过去几十年，the last century 上个世纪"),
- 'rangeof': ("a wide range of", "各种各样的｜range 是「范围」，a wide range of = 范围很广的 = 各种各样的。a wide range of problems = 各种各样的问题｜同义：a variety of，all kinds of。作文好用，比 many 高级"),
+ 'rangeof': ("a wide range of", "各种各样的｜wide 是「宽的」（a wide road 宽路），range 是「范围」，a wide range of = 范围很宽的 = 种类很多的 = 各种各样的。a wide range of problems = 各种各样的问题｜同义：a variety of，all kinds of。作文好用，比 many 高级"),
  'sealevels': ("Sea levels", "海平面｜level 是「水平线、高度」，sea level = 海面的高度。Sea levels are rising = 海平面在上升｜above sea level 海拔，高考地理阅读常见"),
  'dueto': ("due to", "由于，因为｜due to + 名词 = 因为……，后面不接整句话。due to the melting of polar ice sheets = 因为极地冰盖融化｜同义：because of，owing to；高考常考，别和 because 混（because 后面接句子）"),
  'melting': ("melting", "融化｜melt 是「融化」：ice melts 冰化了，snow melts 雪融了。the melting of polar ice sheets = 极地冰盖的融化｜melt 本来就是冰变成水的那个过程，一看就懂"),

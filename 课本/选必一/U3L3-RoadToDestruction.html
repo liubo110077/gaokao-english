@@ -562,6 +562,30 @@ body.mode-study .sb-block.sb-study:has(+ .analysis.open) {
   font-family: -apple-system, "PingFang SC", sans-serif; text-indent: 0;
 }
 body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mode-quiz .sb-block.sb-study { display: none !important; }
+.sent-zh-bubble {
+  position: absolute; z-index: 60; max-width: min(520px, calc(100vw - 16px));
+  background: #fff; color: var(--text);
+  border: 1px solid var(--accent-light); border-left: 3px solid var(--accent); border-radius: 8px;
+  padding: 7px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  font: 15px/1.65 -apple-system, "PingFang SC", sans-serif; text-indent: 0; pointer-events: none;
+}
+@media print { .sent-zh-bubble { display: none; } }
+.vocab-card.srs-forgot { background: #fef2f2; border-left: 6px solid #dc2626; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-due    { background: #fff7ed; border-left: 6px solid #ea580c; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-known  { background: #f0fdf4; border-left: 6px solid #16a34a; padding-left: 12px; border-radius: 6px; }
+.vocab-card.srs-forgot .vocab-word::after, .vocab-card.srs-due .vocab-word::after, .vocab-card.srs-known .vocab-word::after { content: none; }
+.srs-pill { font: 700 13px/1.5 -apple-system, "PingFang SC", sans-serif; padding: 2px 11px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.srs-pill.p-forgot { background: #dc2626; }
+.srs-pill.p-due    { background: #ea580c; }
+.srs-pill.p-known  { background: #16a34a; }
+.srs-pill.p-new    { background: #e5e7eb; color: #6b7280; font-weight: 600; }
+.srs-btn-know.on   { background: #16a34a; color: #fff; }
+.srs-btn-forget.on { background: #dc2626; color: #fff; }
+.srs-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+.srs-filter button { font-size: 12.5px; padding: 3px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer; }
+.srs-filter button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.srs-filter a { margin-left: auto; font-size: 13px; color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="mode-study">
@@ -583,7 +607,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 <div class="container">
 <div class="passage" id="passage">
   <div class="passage-title">北师大版选择性必修第一册 · Unit 3 Conservation · Lesson 3 · 阅读</div>
-  <div class="passage-subtitle">The Road to Destruction</div>
+  <div class="passage-subtitle">The Road to <span class="tip" data-tip="Destruction|毁灭，破坏｜destroy 是「毁掉」，destruction 是它的名词，意思是「被毁掉的过程或结果」。de-（拆掉）+ struct（建造），建造的反面就是拆毁，所以是毁灭｜同一家：destroy 毁坏，construction 建设（con-+struct，一起建造）。课文标题 The Road to Destruction = 通向毁灭的路，指汽车交通给人和环境带来的伤害" data-level="选必">Destruction</span></div>
 
   <div class="restaurant-name">Part 1</div>
   <div class="paragraph" id="para-p1-dialogue">
@@ -686,10 +710,18 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
 
 <div class="panel" id="vocabPanel">
   <div class="panel-header" onclick="togglePanel('vocabPanel')">
-    <span>生词与短语（33个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
+    <span>生词与短语（34个）<span id="srs-badge" class="srs-badge" style="margin-left:8px"></span></span>
     <span class="arrow">&#9660;</span>
   </div>
   <div class="panel-body">
+    <div class="srs-filter" id="srsFilter">
+      <button data-k="all" class="on" onclick="srsFilter('all')">全部</button>
+      <button data-k="forgot" onclick="srsFilter('forgot')">不会</button>
+      <button data-k="due" onclick="srsFilter('due')">待复习</button>
+      <button data-k="new" onclick="srsFilter('new')">未标记</button>
+      <button data-k="known" onclick="srsFilter('known')">已认识</button>
+      <a href="../review.html">📒 去生词本复习 →</a>
+    </div>
     <div class="vocab-list">
       <div class="vocab-card">
         <div class="vocab-card-head">
@@ -829,6 +861,14 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
+          <span class="vocab-word" data-w="Destruction" onclick="vocabClick(this.dataset.w)">Destruction</span>
+          <span class="vocab-meaning">毁灭，破坏</span>
+          <span class="vocab-tag tag-exam">考纲内</span>
+        </div>
+        <div class="vocab-extra">destroy 是「毁掉」，destruction 是它的名词，意思是「被毁掉的过程或结果」。de-（拆掉）+ struct（建造），建造的反面就是拆毁，所以是毁灭<br>同一家：destroy 毁坏，construction 建设（con-+struct，一起建造）。课文标题 The Road to Destruction = 通向毁灭的路，指汽车交通给人和环境带来的伤害</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-card-head">
           <span class="vocab-word" data-w="downtown" onclick="vocabClick(this.dataset.w)">downtown</span>
           <span class="vocab-meaning">市中心</span>
           <span class="vocab-tag tag-exam">考纲内</span>
@@ -933,7 +973,7 @@ body.mode-annotate .sb-block.sb-study, body.mode-raw .sb-block.sb-study, body.mo
       </div>
       <div class="vocab-card">
         <div class="vocab-card-head">
-          <span class="vocab-word" data-w="speed limit" onclick="vocabClick(this.dataset.w)">limit</span>
+          <span class="vocab-word" data-w="limit" onclick="vocabClick(this.dataset.w)">limit</span>
           <span class="vocab-meaning">限制，限度</span>
           <span class="vocab-tag tag-extend">拓展</span>
         </div>
@@ -1285,14 +1325,57 @@ document.addEventListener('click', function(e) {
 
 let enPlayer = null;
 
+const SENT_ZH = ["“今天早上，我花了 40 分钟才到市中心。A10 公路上又在修路了！”", "“真的吗？我花了一个多小时。M11 上出了事故。”", "你听到过多少次这样的对话？", "我们多久会被堵在路上一次？", "我们多久会压力很大、疲惫又愤怒地来到公司或学校？", "对很多人来说，答案是每天。", "但是，个人的愤怒和压力，和真正的社会代价比起来根本算不了什么。", "下面是一些关于英国的数据：", "过去 20 年里，路上的汽车数量增加了 25%，", "现在有 3200 万辆汽车。", "过去十年里，平均每年有 2500 人死于车祸。", "交通是全球变暖和气候变化的主要原因之一，因为汽车发动机会排放各种温室气体。", "每年有近 30000 人的死亡是空气污染造成的。", "某些种类的癌症与交通污染有关。", "我们都知道汽车对我们有害。", "但我们总是找借口：“公共汽车太糟糕了”；“火车总是晚点”；“我没有时间走路”。", "我说的也包括我自己。", "老实说，我对自己的车上了瘾。", "当我向一位在绿色生活组织工作的朋友请教怎样戒掉开车时，她告诉了我五件事：", "用你的腿。", "2014 年，超过 55% 的汽车出行不到八公里。", "与其短途开车，我们完全可以步行或骑车。", "靠腿的力量可以省钱、让你保持健康，还能让你活得更久。", "经常锻炼还能把患心脏病的风险降低 50%！", "使用公共交通。", "一辆公交车最多可以载 90 个人，而同样数量的人需要至少 18 辆汽车。", "有时候这会花多一点时间，但那又怎样？", "你可以放松，看看书，和别人聊聊天——谁知道会发生什么呢？", "出门前先想一想。", "你真的非得去城市另一头的那家购物中心吗？", "家门口转角的那些店怎么样？", "在你上车之前，先想一想你是不是真的需要走这一趟。", "合乘汽车。", "如果你确实必须用车，就和别人合乘。", "这样便宜得多，对环境也更友好。", "采取行动！", "我们常常觉得，对交通的噪音、污染和危险，我们什么也做不了。", "其实可以。", "如果你们那条街上车流拥挤，就和你的邻居们谈谈这件事。", "给报社写信。", "去找市政府。", "要求限速。", "这些事里哪件适合你就做哪件。", "别光坐着抱怨！", "都很简单，不是吗？", "五个改善我们环境的简单办法。", "好了，很抱歉我得结束这篇文章了，因为我下午 4 点要去学校接我女儿。", "然后我得开车去超市买东西。", "之后，我还得带儿子去参加一个聚会。", "路上肯定又要堵得一塌糊涂，但我又能怎么办呢？"];          // 逐句中文，下标 = 句子序号（没有就是空数组）
+const SENT_ZH_P = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];        // 1 = 这一段没能逐句对齐，显示的是整段译文
+const SENT_AUDIO = new Set([]);          // 本页已有句子发音的句子序号
+const SENT_DIR = 'audio/X1U3L3/';
+let sentPlayer = null, sentEl = null, sentBubble = null;
+function hideSentZh() { if (sentBubble) { sentBubble.remove(); sentBubble = null; } }
+function showSentZh(el, idx) {
+  hideSentZh();
+  const zh = SENT_ZH[idx];
+  if (!zh || document.body.classList.contains('mode-raw')) return;   // 原文模式不给中文
+  const b = document.createElement('div');
+  b.className = 'sent-zh-bubble'; b.textContent = (SENT_ZH_P[idx] ? '本段译文：' : '') + zh;
+  document.body.appendChild(b);
+  const r = el.getClientRects()[0] || el.getBoundingClientRect();   // 句子第一行的位置
+  const vw = document.documentElement.clientWidth;
+  const left = Math.max(8, Math.min(r.left, vw - b.offsetWidth - 8));
+  let top = r.top - b.offsetHeight - 8;
+  if (top < 4) top = r.bottom + 8;                                   // 上面放不下就放到句子下面
+  b.style.left = (left + window.scrollX) + 'px';
+  b.style.top = (top + window.scrollY) + 'px';
+  sentBubble = b;
+}
+window.addEventListener('resize', hideSentZh);
+function playSentence(el) {
+  const idx = parseInt(el.dataset.idx);
+  showSentZh(el, idx);
+  if (!SENT_AUDIO.has(idx)) return;
+  if (sentPlayer) { sentPlayer.pause(); sentPlayer = null; }
+  if (enPlayer) { enPlayer.pause(); enPlayer = null; }
+  if (sentEl) sentEl.classList.remove('playing');
+  const a = new Audio(SENT_DIR + 'en-s' + String(idx).padStart(2, '0') + '.mp3');
+  const done = () => { el.classList.remove('playing'); if (sentEl === el) sentEl = null; };
+  a.onended = done; a.onerror = done;
+  sentPlayer = a; sentEl = el; el.classList.add('playing');
+  a.play().catch(done);
+}
+
 document.addEventListener('click', function(e) {
   if (e.target.closest('.tip') || e.target.closest('.tooltip')) return;
+  const any = e.target.closest('.sentence');
   const sentence = e.target.closest('.sentence.complex');
+  if (any) {
+    // 长难句的讲解面板已经展开时，这一下点击是「收起」：不再重复朗读、也不弹中文
+    const panel = sentence && document.getElementById('analysis-' + sentence.dataset.idx);
+    if (panel && panel.classList.contains('open')) hideSentZh(); else playSentence(any);
+  } else hideSentZh();
   if (sentence) toggleAnalysis(parseInt(sentence.dataset.idx));
 });
 
 // ── Other UI ──
-const EN_AUDIO = new Set(["en-word-a10","en-word-accident","en-word-addicted-to","en-word-air-pollution","en-word-an-average-of","en-word-anger","en-word-are-related-to","en-word-around-the-corner","en-word-at-least","en-word-cancer","en-word-car-journeys","en-word-city-government","en-word-climate-change","en-word-complain","en-word-conversations","en-word-costs","en-word-cuts-the-risk","en-word-cycle","en-word-danger","en-word-deaths","en-word-decade","en-word-downtown","en-word-engines","en-word-environment","en-word-excuses","en-word-figures","en-word-fit","en-word-get-stuck","en-word-give-up","en-word-global-warming","en-word-gone-up-by","en-word-green-living-organisation","en-word-greenhouse-gases","en-word-heart-disease","en-word-heavy-traffic","en-word-horrible","en-word-improve","en-word-kilometres","en-word-kinder-to","en-word-leg-power","en-word-m11","en-word-major","en-word-neighbours","en-word-noise","en-word-nothing-compared-to","en-word-on-the-other-side-of-town","en-word-personal","en-word-pick-up","en-word-public-transport","en-word-regular-exercise","en-word-relax","en-word-roadworks","en-word-share","en-word-shopping-centre","en-word-sit-around","en-word-so-what","en-word-socially","en-word-speed-limit","en-word-stress","en-word-stressed-out","en-word-suit","en-word-terrible","en-word-the-papers","en-word-to-be-frank","en-word-traffic-jams","en-word-types","en-word-up-to-90-people","en-word-various-types-of","en-word-vehicle-accidents","en-word-whether","en-word-whichever","en-word-who-knows"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
+const EN_AUDIO = new Set(["en-word-a10","en-word-accident","en-word-addicted-to","en-word-air-pollution","en-word-an-average-of","en-word-anger","en-word-are-related-to","en-word-around-the-corner","en-word-at-least","en-word-cancer","en-word-car-journeys","en-word-city-government","en-word-climate-change","en-word-complain","en-word-conversations","en-word-costs","en-word-cuts-the-risk","en-word-cycle","en-word-danger","en-word-deaths","en-word-decade","en-word-destruction","en-word-downtown","en-word-engines","en-word-environment","en-word-excuses","en-word-figures","en-word-fit","en-word-get-stuck","en-word-give-up","en-word-global-warming","en-word-gone-up-by","en-word-green-living-organisation","en-word-greenhouse-gases","en-word-heart-disease","en-word-heavy-traffic","en-word-horrible","en-word-improve","en-word-kilometres","en-word-kinder-to","en-word-leg-power","en-word-limit","en-word-m11","en-word-major","en-word-neighbours","en-word-noise","en-word-nothing-compared-to","en-word-on-the-other-side-of-town","en-word-personal","en-word-pick-up","en-word-public-transport","en-word-regular-exercise","en-word-relax","en-word-roadworks","en-word-share","en-word-shopping-centre","en-word-sit-around","en-word-so-what","en-word-socially","en-word-speed-limit","en-word-stress","en-word-stressed-out","en-word-suit","en-word-terrible","en-word-the-papers","en-word-to-be-frank","en-word-traffic-jams","en-word-types","en-word-up-to-90-people","en-word-various-types-of","en-word-vehicle-accidents","en-word-whether","en-word-whichever","en-word-who-knows"]);                     // 本页用到、并且已有 mp3 的词（共用目录）
 const EN_DIR = '../audio/en-words/';
 const _enCache = {};
 function _enSlug(w) { return 'en-word-' + w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -1414,6 +1497,7 @@ function setMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
   hideTooltip();
+  hideSentZh();
 }
 
 // ── LocalStorage review ──
@@ -1458,26 +1542,54 @@ function srsIsDue(state) {
   return !state || Date.now() >= state.nextReview;
 }
 
+function srsStatus(state) {
+  if (!state) return 'new';                              // 没标记过
+  if ((state.streak || 0) === 0) return 'forgot';        // 最近一次点的是「还不会」
+  return Date.now() >= state.nextReview ? 'due' : 'known';
+}
 function srsUpdateCard(card) {
   const state = srsLoad(card.dataset.srsWord);
-  card.classList.remove('srs-due', 'srs-known');
-  if (!state) return;
-  card.classList.add(srsIsDue(state) ? 'srs-due' : 'srs-known');
+  const st = srsStatus(state);
+  card.classList.remove('srs-forgot', 'srs-due', 'srs-known');
+  if (st !== 'new') card.classList.add('srs-' + st);
+  card.dataset.status = st;
+  const head = card.querySelector('.vocab-card-head');
+  let pill = head.querySelector('.srs-pill');
+  if (!pill) { pill = document.createElement('span'); head.insertBefore(pill, head.querySelector('.srs-btns')); }
+  let t = '未标记';
+  if (st === 'forgot') t = '✗ 不会';
+  else if (st === 'due') t = '📌 该复习了';
+  else if (st === 'known') { const d = Math.ceil((state.nextReview - Date.now()) / 86400000); t = '✓ 认识 · ' + (d <= 1 ? '明天' : d + '天后') + '复习'; }
+  pill.className = 'srs-pill p-' + st; pill.textContent = t;
+  const kb = card.querySelector('.srs-btn-know'), fb = card.querySelector('.srs-btn-forget');
+  if (kb) kb.classList.toggle('on', st === 'known');          // 最近点的是哪个，哪个按钮就是实心
+  if (fb) fb.classList.toggle('on', st === 'forgot');
 }
-
+let srsFilterKind = 'all';
+function srsApplyFilter() {
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => {
+    c.style.display = (srsFilterKind === 'all' || c.dataset.status === srsFilterKind) ? '' : 'none';
+  });
+  document.querySelectorAll('#srsFilter button').forEach(b => b.classList.toggle('on', b.dataset.k === srsFilterKind));
+}
+function srsFilter(k) { srsFilterKind = k; srsApplyFilter(); }
 function srsUpdateBadge() {
+  const n = { forgot: 0, due: 0, known: 0, new: 0 };
+  document.querySelectorAll('.vocab-card[data-srs-word]').forEach(c => { n[c.dataset.status || 'new']++; });
   const badge = document.getElementById('srs-badge');
-  if (!badge) return;
-  const cards = document.querySelectorAll('.vocab-card[data-srs-word]');
-  let due = 0;
-  cards.forEach(c => { if (srsIsDue(srsLoad(c.dataset.srsWord))) due++; });
-  if (due === 0) {
-    badge.textContent = '全掌握 ✓';
-    badge.className = 'srs-badge all-done';
-  } else {
-    badge.textContent = due + '个待复习';
-    badge.className = 'srs-badge';
+  if (badge) {
+    if (n.forgot + n.due + n.new === 0) { badge.textContent = '全掌握 ✓'; badge.className = 'srs-badge all-done'; }
+    else {
+      badge.textContent = [n.forgot ? n.forgot + '个不会' : '', n.due ? n.due + '个待复习' : '', n.new ? n.new + '个未标记' : ''].filter(Boolean).join(' · ');
+      badge.className = 'srs-badge';
+    }
   }
+  const lab = { forgot: '不会', due: '待复习', new: '未标记', known: '已认识' };
+  document.querySelectorAll('#srsFilter button').forEach(b => {
+    const k = b.dataset.k;
+    b.textContent = k === 'all' ? '全部 ' + (n.forgot + n.due + n.known + n.new) : lab[k] + ' ' + n[k];
+  });
+  srsApplyFilter();
 }
 
 function srsClick(word, knew, btn) {

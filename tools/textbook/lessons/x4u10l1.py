@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选必四 Unit 10 Lesson 1 "How Closely Connected Are We?" —— 内容数据
-META = dict(desc='“六度分隔”理论：任何两个人之间，最多隔五个人——从米尔格拉姆的包裹实验讲到电影、游戏和社交媒体')
+META = dict(subtitle='How {closely:Closely} {connect:Connected} Are We?', desc='“六度分隔”理论：任何两个人之间，最多隔五个人——从米尔格拉姆的包裹实验讲到电影、游戏和社交媒体')
 
 T = {
  'theirs': ("theirs", "他们的（东西）｜their 是「他们的」，theirs 就是「他们的那一个」，后面不用再跟名词。a contact of theirs = 他们认识的一个人｜同一家：mine 我的，yours 你的，ours 我们的，hers 她的。This book is mine, that one is yours. 这本是我的，那本是你的"),
@@ -43,7 +43,8 @@ T = {
  'method': ("method", "方法｜和 way 差不多，更书面。a new method to do / of doing sth = 做某事的新方法｜作文好用：a good method of learning English"),
  'test': ("test", "检验，测试｜test 不只是考试。这里是动词：test the theory = 检验这个理论对不对，通过做实验去验证｜例：test a new phone 测试新手机"),
  'smallworld': ("“small-world problem”", "「小世界问题」｜small world 是「世界真小啊」——两个陌生人一聊，居然有共同认识的人，就会这么感叹。米尔格拉姆给自己的实验起的名字：想弄清人和人之间到底隔多远"),
- 'random': ("random sample", "随机样本｜random = 随便的，不挑的，碰到谁就是谁。sample 是样本，就像商店里的免费试用装，是从全体里拿出来的一小部分。random sample = 随便抽出来的一些人，用来代表所有人｜同一家：random → randomly（见下文）"),
+ 'random': ("random", "随便的，随机的｜random = 不挑、没有规律，碰到谁就是谁。a random sample = 随便抽出来的一些人｜同一家：random → randomly（见下文），at random 随便地"),
+ 'sample': ("sample", "样本，样品｜就像商店里的免费试用装，是从全体里拿出来的一小部分。a random sample of people = 随便抽出来的一些人，用来代表所有人｜free sample 免费试用品，blood sample 血样"),
  'stranger': ("stranger", "陌生人｜strange 是「陌生的、奇怪的」，加 -er 变成「陌生的人」。Don't talk to strangers. 别和陌生人说话｜反义：friend 朋友。the target stranger = 要找的那个陌生人"),
  'state': ("state", "州｜美国由五十个 state（州）组成，就像中国的省。the state of Massachusetts = 马萨诸塞州｜state 还有「国家」「状态」的意思，看上下文：这里是「州」"),
  'massachusetts': ("Massachusetts", "马萨诸塞州｜美国东北部的一个州，波士顿（Boston）就在这个州"),
@@ -88,7 +89,7 @@ T = {
  'nomore': ("no more than", "不超过，至多｜no more than five = 至多五个，强调「只有这么点」。反过来 more than = 超过｜注意别和 not more than 搞混：它们都是「不超过」，而 no more than 更强调少"),
  'baconmusician': ("musician", "音乐人，音乐家｜music 加 -ian（做……的人）：musician = 搞音乐的人，和 magician 魔术师、electrician 电工 同一个套路"),
  'kevinbacon': ("Kevin Bacon", "凯文·贝肯｜一位美国演员的名字"),
- 'beingplayed': ("was being played", "正在被玩｜was being + 过去分词 = 那时候正在被……。Soon the game was being played = 很快，到处都有人在玩这个游戏｜说的是一个「正在发生」的过程，不是一次动作"),
+ 'beingplayed': ("was being played", "正在被玩｜was being + played 这样的形式 = 那时候正在被……。Soon the game was being played = 很快，到处都有人在玩这个游戏｜说的是一个「正在发生」的过程，不是一次动作"),
  'across': ("across", "遍及，在各处｜across the United States = 横跨整个美国，全美各地。across the world 全世界｜还有「穿过」的意思：walk across the street 过马路"),
  'columbia': ("Columbia University", "哥伦比亚大学｜美国纽约的一所著名大学"),
  'recreate': ("recreate", "重做，重现｜re-（再）+ create（创造）= 再造一遍。recreate the experiment = 把这个实验重新做一遍，只不过换到网上做｜re- 表示「再」：rewrite 重写，rebuild 重建"),
@@ -180,7 +181,7 @@ PARAS = [
   zh="二十世纪五十年代，两位科学家试图用数学方法证明这个理论，但二十年过去了，他们仍然没有取得任何成功。1967 年，一位名叫斯坦利·米尔格拉姆的美国社会学家，尝试用一种新方法来检验这个理论，他把这种方法称作“小世界问题”。他在美国中部随机选了一些人，请他们把包裹寄给马萨诸塞州的一位陌生人。寄包裹的人只知道这位陌生人的名字、职业和大致所在的地方。米尔格拉姆让他们把包裹寄给自己本人认识的、而且觉得可能认识那位目标陌生人的人。包裹被这个人收到之后，他（她）就会把包裹再转给自己认识的人，一直转到包裹被亲手送到正确的人手里。令人惊讶的是，只需要五到七个人，就能把包裹送到；结果一经公布，就发表在双月刊《今日心理学》上。正是这项研究，激发了“六度分隔”这个说法。",
   sents=[("In {the1950s:the 1950s}, an {attempt:attempt} was made by two scientists to {prove:prove} the {theory:theory} {mathematically:mathematically}; but after twenty years, they still had not had any {success:success}.", None),
          ("In 1967, an American {sociologist:sociologist} called Stanley Milgram tried using a new {method:method} to {test:test} the {theory:theory}, which he called the {smallworld:“small-world problem”}.", None),
-         ("He chose a {random:random sample} of people in the middle of America and asked them to send {package:packages} to a {stranger:stranger} in the {state:state} of {massachusetts:Massachusetts}.", None),
+         ("He chose a {random:random} {sample:sample} of people in the middle of America and asked them to send {package:packages} to a {stranger:stranger} in the {state:state} of {massachusetts:Massachusetts}.", None),
          ("The people sending the {package:packages} only knew the name, job and {general:general location} of the {stranger:stranger}.", None),
          ("Milgram told them to send the {package:package} to a person they knew {personally:personally} who they thought might know the {target:target} {stranger:stranger}.", 'person'),
          ("{once:Once} the {parcel:parcel} had been {received:received} by this person, he / she would {sendon:send the parcel onto} a {contact:contact} of {theirs:theirs} until the {parcel:parcel} could be {personally:personally} {deliver:delivered} to the correct person.", 'once'),

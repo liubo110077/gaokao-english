@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # 选必四 Unit 12 Lesson 1 "Scientific Breakthroughs" —— 内容数据（课文正文）
 
-META = dict(desc='回望 20 世纪：爱因斯坦、弗莱明、第一台电脑和互联网，几项改变世界的科学突破')
+META = dict(desc='回望 20 世纪：爱因斯坦、弗莱明、第一台电脑和互联网，几项改变世界的科学突破',
+            subtitle='Scientific {breakthroughs:Breakthroughs}')
 
 T = {
  'mobile': ("mobile", "移动的，手机｜mobile = 能动、能带着走的。mobile phone 手机 = 能带着走的电话｜英国人常说 mobile phone，美国人常说 cell phone。mobile 单独说也可以指手机：a mobile。作文里写 mobile phones 很准确"),

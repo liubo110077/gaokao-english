@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 8 Reading Club 1 "Recycling: An Effective Solution"（瑞典的垃圾回收 + 非洲的 Power to the People）
 
-META = dict(desc='瑞典把垃圾烧了发电，还从别国进口垃圾；非洲的小企业把废料变成书包和鞋，把坏事变成好事')
+META = dict(subtitle='{recycling:Recycling}: An {ttl_effective:Effective} {ttl_solution:Solution}', desc='瑞典把垃圾烧了发电，还从别国进口垃圾；非洲的小企业把废料变成书包和鞋，把坏事变成好事')
 
 T = {
+ 'ttl_effective': ('effective', '有效的｜effect 是「效果」，加 -ive 变成「有效果的」= 有效的。an effective way 一个有效的办法｜同一家：effect → effective → effectively（有效地）；反义词 ineffective 无效的'),
+ 'ttl_solution': ('solution', '解决办法｜solve 是「解决」，它的名词是 solution，指「解决问题的办法」。a solution to the problem 问题的解决办法｜同一家：solve → solution；作文里 find a solution 很好用'),
  'plastic': ("plastic", "塑料｜超市的塑料袋、矿泉水瓶、一次性饭盒，都是 plastic 做的。plastic bag 塑料袋，plastic bottle 塑料瓶｜环保话题作文高频词：reduce plastic waste 减少塑料垃圾，plastic pollution 塑料污染"),
  'wastemgmt': ("Waste management", "垃圾处理，废物管理｜waste 是「废物、垃圾」，management 是「管理」（manage 管理 + -ment 变名词）。合起来就是「怎么处理垃圾」这门学问｜waste 还能当动词：waste time 浪费时间"),
  'major': ("major", "主要的，重大的｜a major problem = 一个大问题。major 比 big 正式，写作文时好用｜反义词：minor 次要的，小的。大学里的 major 是「主修专业」，也是同一个「主要」的意思"),
@@ -20,7 +22,7 @@ T = {
  'household': ("household waste", "生活垃圾，家庭垃圾｜household 是 house（房子）+ hold（容纳），指「住在一起的一家人」。household waste = 每家每户扔的垃圾｜household name 家喻户晓的名字，一提大家都知道"),
  'landfills': ("landfills", "垃圾填埋场｜land 是「土地」，fill 是「填」，landfill = 用垃圾把土地坑填起来的地方。书里注释：landfill n. 垃圾填埋场｜这是整篇的关键词，后面会反复出现"),
  'endsup': ("ends up in", "最后落到……，最终进了……｜end up 是「最后到了某个结果或地方」，不是你原来想要的那种。end up in landfills = 最后进了垃圾填埋场｜高考常考：end up doing / end up in：He ended up as a teacher. 他最后成了老师"),
- 'burnt': ("burnt", "烧掉的｜burn 是「烧」，burnt 是过去分词形式（美式写 burned）。a lot of waste is burnt = 很多垃圾被烧掉。burn 你认识：burn wood 烧木头｜同一家：burn → burnt，clean-burning 就是「烧得干净的」"),
+ 'burnt': ("burnt", "烧掉的｜burn 是「烧」，burnt 是 burn 变成「被烧掉」的样子（美式写 burned）。a lot of waste is burnt = 很多垃圾被烧掉。burn 你认识：burn wood 烧木头｜同一家：burn → burnt，clean-burning 就是「烧得干净的」"),
  'industrial': ("industrial", "工业的｜industry 是「工业」，加 -al 变形容词。household and industrial waste = 家庭垃圾和工厂垃圾｜同一家：industry 工业 → industrial 工业的；industrious 勤奋的是另一个意思，认识就好"),
  'turnedinto': ("is turned into", "被变成，被转化成｜turn A into B = 把 A 变成 B。turn 是「转」，转着转着就变了样。waste is turned into energy = 垃圾被变成了能量｜高考常考：turn into 变成：Water turns into ice. 水变成冰"),
  'energy': ("energy", "能量，能源｜让东西动起来的力量。你累了说 I have no energy（没劲儿了）；energy 也指电、油、煤这些「能源」。saving energy 节约能源｜同一家：energetic 精力充沛的"),

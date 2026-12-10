@@ -2,7 +2,8 @@
 # 选择性必修第二册 Unit 5 Reading Club 1 "From Slates to Tablets" —— 内容数据（只做文章，不含注释栏和任务题；注释内容融进 tooltip）
 # 约定：tooltip 第一段(phrase)不含撇号；data-tip 里不出现半角竖线和英文双引号。
 
-META = dict(desc='五百年前的男孩拿着石板、讲着拉丁语挨手板；今天网络和平板进了教室；2050 年的课堂又会什么样？一篇「过去、现在、未来」的语言学习小史。')
+META = dict(desc='五百年前的男孩拿着石板、讲着拉丁语挨手板；今天网络和平板进了教室；2050 年的课堂又会什么样？一篇「过去、现在、未来」的语言学习小史。',
+            subtitle='From {slate:Slates} to {tablet:Tablets}')
 
 T = {
  'thingofpast': ("a thing of the past", "过去的事，过时的东西｜past 是「过去」，a thing of the past = 属于过去的东西 = 已经过时、快没人用了。Textbooks might be a thing of the past = 课本可能很快就成了老古董｜高考阅读常见：Letters have become a thing of the past. 写信已经成了过去的事"),

@@ -11,7 +11,7 @@ T = {
  'brilliant': ("brilliant", "杰出的，出色的｜brilliant 本义是「闪闪发光的」，用在人和成就上就是「才华闪耀」。brilliant work 出色的工作，a brilliant idea 绝妙的主意｜英国人口语里还常说 Brilliant! = 太棒了！"),
  'theoretical': ("theoretical physics", "理论物理学｜theory 是「理论」，theoretical = 理论上的（加 -al 变形容词）。physics 物理。theoretical physics = 不做实验，主要靠推算和想象研究物质的学科｜同一家：theory → theoretical。反义词：practical 实践的"),
  'cosmology': ("cosmology", "宇宙学｜研究整个宇宙怎么来、怎么变的学问。cosmos 是「宇宙」，加 -logy（学问）｜和下文 universe 说的是同一个大范围。超纲词，从 physics and cosmology 并列就能猜出是一门科学"),
- 'overcoming': ("overcoming", "克服，战胜｜over（越过）+ come（来）= 翻过去 = 克服。overcome difficulties 克服困难，overcome the challenge 战胜挑战｜过去式 overcame，过去分词 overcome。作文很好用，写人物的坚强常用它"),
+ 'overcoming': ("overcoming", "克服，战胜｜over（越过）+ come（来）= 翻过去 = 克服。overcome difficulties 克服困难，overcome the challenge 战胜挑战｜三种形式：overcome - overcame - overcome。作文很好用，写人物的坚强常用它"),
  'challenges': ("challenges", "挑战，难题｜challenge 是「挑战」，也指「困难、难关」。face challenges 面对挑战，meet the challenge 迎接挑战｜challenging 有挑战性的。作文常用：overcome the challenge of ..."),
  'als': ("ALS", "渐冻症，医学上叫肌萎缩侧索硬化｜课文括号里自己解释了：一种影响肌肉控制的疾病。患上它，身体会慢慢不听使唤，但头脑不受影响｜ALS 三个字母读音：A-L-S"),
  'disease': ("disease", "疾病｜disease 是比较正式的「病」，指有名有姓的重病，如 heart disease 心脏病。in spite of his disease = 不管他有病｜别和 illness（生病这件事）搞混。高考常考"),

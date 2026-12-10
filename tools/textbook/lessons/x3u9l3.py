@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 选必三 Unit 9 Lesson 3 "Epidemics Explained" —— 内容数据
-META = dict(desc='什么叫「流行病」？从罗马帝国的瘟疫、黑死病，到西班牙流感、SARS 和埃博拉，看人类怎样一次次面对大疫')
+META = dict(subtitle='{epidemics:Epidemics} Explained', desc='什么叫「流行病」？从罗马帝国的瘟疫、黑死病，到西班牙流感、SARS 和埃博拉，看人类怎样一次次面对大疫')
 
 T = {
  'diseases': ('diseases', '疾病｜disease 是「病」，比 illness 更正式，常指有名字、能说出原因的病，比如心脏病、流感。diseases 是好几种病｜a rare disease 罕见的病，prevent diseases 预防疾病。高考健康话题高频词'),
@@ -39,9 +39,10 @@ T = {
  'positive': ("positive", "积极的，乐观的｜positive 是 negative（消极的）的反义词。a more positive future = 更乐观的未来，更好的未来｜think positive 往好处想，a positive attitude 积极的态度。作文好用"),
  'birdflu': ("bird flu", "禽流感｜bird 鸟 + flu 流感，bird flu = 鸟类传染的流感病毒，有时也会传给人"),
  'global': ("global", "全球的｜globe 是地球，global = 整个地球范围的。the next global epidemic = 下一次全球范围的疫情｜global warming 全球变暖（高考常考），global village 地球村。同义 worldwide"),
- 'tissue': ("tissue samples", "组织样本｜tissue 平时是「纸巾」，这里是医学词：身体里的一小块组织（肌肉、肺等）。sample 是样品、样本。tissue samples = 从身体上取下来研究的一小块｜blood sample 血样，a sample of … 一份样本。认识就行"),
+ 'tissue': ("tissue", "（身体里的）组织｜tissue 平时是「纸巾」，这里是医学词：身体里的一小块肌肉、肺之类的东西｜看下一个词 samples"),
+ 'samples': ("samples", "样本，样品｜sample 是从整体里取出一小份拿来研究。tissue samples = 从身体上取下来研究的一小块｜blood sample 血样，a sample of … 一份样本。认识就行"),
  'godetail': ("gone into detail", "详细研究过｜go into detail = 走进细节里 = 仔细地研究。detail 是细节｜go into detail about sth = 详细讲/研究某事。in detail 详细地（作文好用）：explain in detail"),
- 'proved': ("proved", "证明｜prove 是「证明」，proof 是名词「证据」。have proved that bird flu is a modern adaptation = 已经证明了禽流感是……的现代变种｜prove to be 结果证明是（前面学过）。高考常考 prove 的过去分词是 proved / proven"),
+ 'proved': ("proved", "证明｜prove 是「证明」，proof 是名词「证据」。have proved that bird flu is a modern adaptation = 已经证明了禽流感是……的现代变种｜prove to be 结果证明是（前面学过）。高考常考：prove 的过去形式是 proved，也可以写成 proven"),
  'adaptation': ("adaptation", "适应后的变化形式，变种｜adapt 是「适应」，adaptation = 为了适应新环境而变出的新样子。bird flu is a modern adaptation of that virus = 禽流感是那种病毒变了样子之后的现代版本｜adapt to sth 适应某事（高考常考），adapt 还可表示「改编」：a film adapted from a novel"),
  'spanish': ("Spanish Flu", "西班牙流感｜1918 年那场世界性大流感，名字叫 Spanish 是因为当时西班牙的报纸最早大量报道，它并不是从西班牙开始的。后面第六段会讲这次疫情"),
  'onrecord': ("on record", "有记录的，有史以来的｜record 是「记录」，on record = 被记录下来的。one of the earliest epidemics on record = 有记录的最早几次疫情之一｜in the history on record；break the record 打破纪录"),
@@ -58,7 +59,7 @@ T = {
  'worldwar': ("World War I", "第一次世界大战｜1914 年到 1918 年。WWI。I 在这里读作 one"),
  'getthrough': ("got through", "熬过去了，度过｜get through = 从中穿过 = 熬过一段困难时期。had only just got through the war = 刚刚熬过战争｜get through 还有「打通电话」：I couldn't get through. 电话打不通（高考常考）"),
  'bury': ("bury", "埋葬，安葬｜bury 读 /ˈberi/，不读 buy 的音。bury their loved ones = 安葬他们心爱的亲人｜buried 被埋着的；buried treasure 埋藏的宝藏"),
- 'lovedones': ("loved ones", "亲人，所爱的人｜love 的过去分词 loved + ones（人），= 被你爱着的人 = 亲人、挚爱。their loved ones who had died of the disease = 他们因病去世的亲人｜作文里写亲人：my loved ones，比 relatives 更有感情"),
+ 'lovedones': ("loved ones", "亲人，所爱的人｜loved 是「被爱的」，ones 是「人」，= 被你爱着的人 = 亲人、挚爱。their loved ones who had died of the disease = 他们因病去世的亲人｜作文里写亲人：my loved ones，比 relatives 更有感情"),
  'severe': ("severe", "严重的，剧烈的｜severe 比 serious 更强，表示「很严重、很厉害」。the most severe epidemic = 最严重的一次疫情｜severe weather 恶劣天气，a severe illness 重病。高考阅读常见，同义 serious"),
  'initially': ("Initially", "起初，最初｜initial 是「最初的」（initial 是名字的首字母），加 -ly 变 initially。= at first，更书面｜作文里写「刚开始……后来……」：Initially, ... Later, ... 比 at first 高级一点"),
  'pose': ("posed a threat", "构成威胁｜pose 本来是「摆姿势」，pose a threat = 摆出了一个威胁，也就是「构成威胁」。no longer posed a threat = 不再是威胁了｜pose a question 提出问题，pose a danger 构成危险。作文好用，threat 威胁，名词"),
@@ -71,7 +72,8 @@ T = {
  'singapore': ("Singapore", "新加坡｜东南亚的岛国，华人很多"),
  'examined': ("examined", "检查，研究｜examine 是「仔细查看」，医生检查身体、科学家研究样本都用它。SARS was examined by scientists = 科学家对 SARS 进行了研究｜examination 检查，常缩写 exam（考试就是考你有多少知识的「检查」）"),
  'confused': ("confused", "困惑的，搞不清的｜confuse 是「使糊涂」，confused = 被弄糊涂了。scientists were confused by this new disease = 科学家对这种新病毫无头绪｜confusing 令人困惑的，confusion 困惑。和 excited / exciting 一样的规律：人用 -ed，事物用 -ing"),
- 'infection': ("Infection rates", "感染率｜infect → infection，感染。rate 是比率，infection rates = 感染的速度、比例｜go up 上升，rates 几乎总是和 go up / go down 搭配：prices go up。同一家：infect → infection → infectious → infected"),
+ 'infection': ("Infection", "感染｜infect 是「使被感染」，infection 是名词「感染」，-tion 变名词，和 inform → information 一样｜同一家：infect → infection → infectious → infected"),
+ 'rates': ("rates", "率，比率｜rate 是「比例、速度」。infection rates = 感染率 = 被感染的速度和比例。几乎总是和 go up / go down 搭配：prices go up｜high rate 高比率"),
  'steadily': ("steadily", "稳步地，持续地｜steady 是「稳的，不变的」，steadily = 一点一点、稳稳地。went up steadily = 一直稳步上升｜steady growth 稳步增长，keep steady 保持稳定。作文里描述数据变化好用"),
  'course': ("in the course of", "在……的过程中｜course 平时是「课程」，in the course of = 在……的过程里。in the course of the outbreak = 在疫情蔓延的这段时间里｜同义 during，作文里比 during 更正式。in the course of time 随着时间推移"),
  'outbreak': ("outbreak", "（疾病、战争的）爆发｜out 出来 + break 破，outbreak = 突然冲出来。the outbreak of the war 战争的爆发，the outbreak of the disease 疾病暴发｜prevent future outbreaks 防止以后再爆发。这篇文章里用得很多"),
@@ -84,7 +86,8 @@ T = {
  'lossoflife': ("loss of life", "生命的损失，人员死亡｜loss 是 lose（失去）的名词，loss of life = 失去了生命 = 有人死亡。a major loss of life = 大量人死亡｜loss of 钱、时间都能说，a loss of money 钱的损失"),
  'recorded': ("recorded", "记录下来的｜record 是「记录」（动词，重音在后）。11,310 deaths were officially recorded = 官方记下了 11310 例死亡｜名词 record 重音在前：a record 纪录。高考考过这个读音区别"),
  'extremely': ("extremely", "极其，非常｜extreme 是「极端的」，extremely = 到了极点地。extremely infectious = 传染性极强｜extremely 比 very 更强，作文好用：extremely important。同一家：extreme → extremely"),
- 'survival': ("survival rate", "存活率，幸存率｜survive 是「活下来」，survival 是名词，rate 是比率。survival rate = 活下来的人所占的比例｜同一家：survive → survival → survivor（幸存者）。as low as 30% = 低到只有 30%"),
+ 'survival': ("survival", "生存，幸存｜survive 是「活下来」，-al 变名词 survival = 活下来这件事｜同一家：survive → survival → survivor（幸存者）。survival rate 存活率 = 活下来的人所占的比例，看后面的 rate"),
+ 'survrate': ("rate", "比率｜rate 是「比例」，survival rate = 存活率。as low as 30% = 低到只有 30%，说明大多数人没救过来｜birth rate 出生率"),
  'asaslow': ("as low as", "低到……，低至……｜as ... as 在这里强调程度之深。as low as 30% = 低到只有 30%，说明很多人没救过来。和 as many as 多达，as much as 多达 对应｜这里不是比较，而是强调数字之低"),
  'indicating': ("indicating", "表明，说明｜indicate 是「指出、显示」，像手指着告诉你。indicating that very few people got over it = 这说明几乎没人挺过来｜indication 迹象。同义 show，suggest。高考阅读常见"),
  'getover': ("got over", "挺过去，康复｜get over = 跨过去，在这里是从病里恢复过来、挺过去。very few people got over it = 很少有人从病里好起来｜get over a cold 感冒好了，get over a difficulty 克服困难。高考常考"),
@@ -102,7 +105,7 @@ T = {
  'prevent': ("prevent", "预防，防止｜pre- 是「提前」，prevent = 提前拦住。prevent any future outbreaks = 防止以后再爆发｜prevent sb from doing sth 阻止某人做某事（高考常考），prevention 预防。作文好用"),
  'medical': ("medical", "医学的，医疗的｜medicine 是药和医学，加 -al 变形容词。medical research 医学研究，medical care 医疗服务｜同一家：medicine → medical。高考健康话题高频词"),
  'jimsmith': ("Jim Smith", "吉姆·史密斯，这篇文章的作者｜他在第三段说「我」要回顾历史了"),
- 'asia': ("Asia", "亚洲｜中国所在的大洲"),
+ 'asia': ("Asia", "亚洲｜中国所在的大洲，是世界上最大的一块大陆，也是人最多的地方"),
  'europe': ("Europe", "欧洲｜英国、法国、德国所在的大洲"),
 }
 
@@ -179,7 +182,7 @@ PARAS = [
 
  dict(id='p4', head=None, zh="自 1997 年禽流感首次出现以来，已经夺走了一百多人的生命。许多人担心它可能成为下一次全球性的疫情，尤其是因为那些详细研究过 1918 年西班牙流感死者尸体组织样本的科学家，已经证明禽流感是那种病毒的现代变种。",
   sents=[("Since {birdflu:bird flu} first appeared in 1997, it has taken more than a hundred lives.", None),
-         ("Many people fear it could be the next {global:global} {epidemic:epidemic}, especially as scientists who have {godetail:gone into detail} studying {tissue:tissue samples} from the bodies of people who died of the 1918 {spanish:Spanish Flu} have {proved:proved} that {birdflu:bird flu} is a modern {adaptation:adaptation} of that {virus:virus}.", 'birdflu')]),
+         ("Many people fear it could be the next {global:global} {epidemic:epidemic}, especially as scientists who have {godetail:gone into detail} studying {tissue:tissue} {samples:samples} from the bodies of people who died of the 1918 {spanish:Spanish Flu} have {proved:proved} that {birdflu:bird flu} is a modern {adaptation:adaptation} of that {virus:virus}.", 'birdflu')]),
 
  dict(id='p5', head=None, zh="有记录的最早的疫情之一，发生在公元 500 年到 550 年前后。科学家现在估计，当地多达 50% 的人口死于这场疫情，它也因此成为罗马帝国衰落的主要原因之一。后来，在 14 世纪 30 年代，这场疫情卷土重来，这次是在亚洲。它迅速蔓延到欧洲，并因为一个明显的症状是身上出现黑斑，而被称为“黑死病”。",
   sents=[("One of the earliest {epidemics:epidemics} {onrecord:on record} happened between about 500 and 550 {ce:CE}.", None),
@@ -199,13 +202,13 @@ PARAS = [
   sents=[("The {sars:SARS} {epidemic:epidemic} began in 2002 with a case of {lung:lung} disease in {guangdong:Guangdong Province}.", None),
          ("It {spread:spread} to {canada:Canada}, {vietnam:Vietnam} and {singapore:Singapore} and lasted until 2003.", None),
          ("SARS was {examined:examined} by scientists, who were {confused:confused} by this new disease and wanted to learn more about it and its causes.", None),
-         ("{infection:Infection rates} went up {steadily:steadily}, and {course:in the course of} the {outbreak:outbreak}, about 8,000 people were {infected:infected} over nine months.", None),
+         ("{infection:Infection} {rates:rates} went up {steadily:steadily}, and {course:in the course of} the {outbreak:outbreak}, about 8,000 people were {infected:infected} over nine months.", None),
          ("Since the end of the SARS {epidemic:epidemic}, scientists have been doing {trials:trials} on {treatment:treatments} to {prevent:prevent} any future {outbreak:outbreaks}.", None)]),
 
  dict(id='p8', head=None, zh="然后，从 2013 年到 2016 年，西非发生了范围最广的一次埃博拉病毒病（EVD）疫情，在西非多个国家造成了重大的生命损失。官方记录的死亡人数是 11,310 人，但实际死亡人数可能高得多。这种病毒传染性极强，在一些地区存活率低至 30%，这说明很少有人能挺过来。",
   sents=[("Then, from 2013 to 2016, there was the most {widespread:widespread} {outbreak:outbreak} of {ebola:the Ebola Virus Disease} (EVD) in {westafrica:West Africa}, which {resultedin:resulted in} a {major:major} {lossoflife:loss of life} in a number of west African countries.", None),
          ("11,310 deaths were {officially:officially} {recorded:recorded}, but the {actual:actual} number of deaths is probably much higher.", None),
-         ("The {virus:virus} was {extremely:extremely} {infectious:infectious} and the {survival:survival rate} was {asaslow:as low as} 30% in some areas, {indicating:indicating} that very few people {getover:got over} it.", None)]),
+         ("The {virus:virus} was {extremely:extremely} {infectious:infectious} and the {survival:survival} {survrate:rate} was {asaslow:as low as} 30% in some areas, {indicating:indicating} that very few people {getover:got over} it.", None)]),
 
  dict(id='p9', head=None, zh="尽管近年来世界面临过各种疫情（也许正是因为这些疫情），各国政府都强调：希望对疫情开展全面、系统的医学研究，以便查明病因，并尽快找到治疗办法。各国需要为此携手合作，因为世界各国之间的团结协作可以拯救生命。",
   sents=[("{despite:Despite}, or perhaps because of, the {epidemics:epidemics} the world has {faced:faced} in {recent:recent} years, governments worldwide have {underlined:underlined} the fact that they want {thorough:thorough} and {systematic:systematic} {medical:medical} research on {epidemics:epidemics} to {getat:get at} the causes and {comeupwith:come up with} {cures:cures} as soon as possible.", None),

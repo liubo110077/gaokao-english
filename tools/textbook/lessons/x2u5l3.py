@@ -2,7 +2,7 @@
 # 选必二 Unit 5 Lesson 3 "Understanding" —— 内容数据（课文原文 + tooltip + 译文 + 长难句）
 META = dict(desc='培根和伽利略的故事：知识是怎么来的？为什么人们常常不愿意怀疑老观点？',
             title='Understanding', title_zh='理解',
-            header='选必二 · Unit 5 · Understanding', subtitle='Understanding')
+            header='选必二 · Unit 5 · Understanding', subtitle='{understanding:Understanding}')
 
 T = {
  'questions': ("Who questions much", "多提问的人｜questions 在这里是动词，question = 提出疑问、多问几个为什么。Who = 凡是……的人｜平时 question 是名词「问题」，这里变成动词用。名言的节奏是三个 much 连排：questions much，learn much，remember much"),

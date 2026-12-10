@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # 必修一 Unit 1 Reading Club 1 "Teatime: More Than Just a Nice Warm Drink" —— 内容数据
-META = dict(desc='下午茶的两种玩法：英国公爵夫人发明的 Afternoon Tea，和中国南方的 Yum Cha（饮茶）')
+META = dict(desc='下午茶的两种玩法：英国公爵夫人发明的 Afternoon Tea，和中国南方的 Yum Cha（饮茶）',
+            subtitle='{teatime:Teatime}: More Than Just a Nice Warm Drink')
 
 T = {
  "teatime": ("teatime", "茶点时间，喝茶的时候｜tea（茶）+ time（时间），一看就懂：喝茶、吃点小点心的那段时间。afternoon teatime 下午茶时间｜这个词是 tea 和 time 拼在一起的，认识这两个词就能认出它"),

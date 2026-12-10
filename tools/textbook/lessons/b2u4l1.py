@@ -2,7 +2,7 @@
 # 必修二 Unit 4 Lesson 1 "Avatars" —— 课文正文（Activate/Read 任务题、表格、Focus on Language 不做）
 import re
 
-META = dict(desc='一篇讲网络头像（avatar）的文章：它是什么、怎么来的、人们为什么爱用，以及大家担心什么')
+META = dict(subtitle='{avatar:Avatars}', desc='一篇讲网络头像（avatar）的文章：它是什么、怎么来的、人们为什么爱用，以及大家担心什么')
 
 
 def AV(s):

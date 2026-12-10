@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 选择性必修第二册 Unit 6 Lesson 3 "The Advertising Game" —— 内容数据
 
-META = dict(desc='广告怎么一步步变化：从只报名字的老广告，到靠设计、观念和幽默抢眼球，再到为公众服务的公益广告')
+META = dict(subtitle='The {adving:Advertising} Game', desc='广告怎么一步步变化：从只报名字的老广告，到靠设计、观念和幽默抢眼球，再到为公众服务的公益广告')
 
 T = {
  'ad': ("advertisement", "广告｜advertise 是「做广告」，advertisement 是名词，口语里常缩成 ad。advertisements = 广告（复数）｜同一家：advertise 做广告 → advertisement 广告 → advertising 广告业 → advertiser 做广告的人。高考话题常考：TV advertisements 电视广告"),
@@ -15,7 +15,7 @@ T = {
  'agencies': ("agencies", "机构，代理公司｜agency 是替别人办事的公司，advertising agency 就是替商家做广告的公司。travel agency 旅行社，a news agency 通讯社｜agency 复数是 agencies（y 变 ies）"),
  'woulds': ("would create", "过去常常创造｜would 在这里不是「将会」，而是「过去常常」：Advertising agencies would create... = 广告公司过去常常做……｜would 和 used to 都表示过去的习惯。只能用来说动作，不能用来说状态，这是高考常考点"),
  'commercial': ("commercial", "商业的｜commerce 是「商业」，commercial 是形容词，和买卖、赚钱有关。a commercial advertisement = 为了卖东西而做的广告｜commercial 作名词也常用：TV commercial 电视广告"),
- 'knownas': ("known as", "被称为，叫做｜know 的过去分词 known + as。a type of advertisement known as a commercial advertisement = 一种被叫做商业广告的广告｜高考常考：be known as 作为……而出名，be known for 因……而出名，别混"),
+ 'knownas': ("known as", "被称为，叫做｜known 来自 know（知道）：被大家知道的名字是……，所以 known as = 被称为。a type of advertisement known as a commercial advertisement = 一种被叫做商业广告的广告｜高考常考：be known as 作为……而出名，be known for 因……而出名，别混"),
  'gonethrough': ("gone through", "经历｜go through 本来是「穿过」，这里是「经历（一个过程）」。have gone through a process of change = 经历了一个变化的过程｜go through 还可以是「仔细检查」，看上下文。作文里常用：go through hard times 经历艰难时期"),
  'process': ("process", "过程，进程｜a process of change = 一个变化的过程。in the process of 在……的过程中｜同一家：process 过程，procedure 步骤。作文写变化、发展时常用：the process of development"),
  'alongwith': ("along with", "与……一起，随着｜along 是「沿着」，along with = 和……一道、跟着……一起。changes along with developments = 随着发展而变化｜类似：together with。高考常考：along with 连接的两个名词，动词跟前面的名词保持一致"),

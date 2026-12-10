@@ -17,7 +17,8 @@ T = {
  'occurred': ("occurred", "发生｜和 happen 差不多，书面一点。which occurred 66 million years ago = 发生在六千六百万年前的｜occur 的过去式要双写 r：occur → occurred。If a sixth extinction occurs = 如果第六次灭绝发生。高考考过 occur 和 take place 的同义替换"),
  'varied': ("varied", "各种各样的，有很多种的｜vary 是「变化、不同」，varied = 有很多不同的。The reasons are varied = 原因不止一种｜同一家：vary（动词）→ varied（形容词）→ various（各种各样的）→ variety（多样性）。a variety of = 各种各样的，作文好用"),
  'accordingto': ("According to", "根据……所说｜用来引出别人的看法或研究成果：According to scientists = 科学家们说。注意不能说 according to me，说自己想法用 in my opinion｜高考阅读和写作都常用，引用数据时开头就用它"),
- 'volcanic': ("volcanic eruptions", "火山喷发｜volcano 是火山，volcanic 是它的形容词（火山的）；eruption 是「喷出来」。火山口喷出火和灰，就是 volcanic eruption｜超纲词，认识就好，意思靠画面就能猜"),
+ 'volcanic': ("volcanic", "火山的｜volcano 是火山，加 -ic 变成形容词「火山的」。和下一个词连起来看：volcanic eruptions = 火山喷发｜超纲词，认识就好，意思靠画面就能猜"),
+ 'eruptions': ("eruptions", "喷发｜eruption 是「喷出来」，火山口喷出火和灰就是 eruption，动词是 erupt。volcanic eruptions = 火山喷发｜和 volcanic 连着记，一幅画面就记住了"),
  'asteroids': ("asteroids", "小行星｜超纲词。看后面 hitting the Earth from space（从太空撞到地球上）就能猜到：太空里飘着的大石头，撞过来就是灾难｜恐龙灭绝的一个常见说法就是被小行星撞了"),
  'hitting': ("hitting", "撞击，打中｜hit 是「打、撞」，hit 的 -ing 形式要双写 t。asteroids hitting the Earth = 正在撞向地球的小行星（说明是哪种 asteroids）｜hit the road 上路，hit the target 命中目标"),
  'sealevels': ("sea levels", "海平面｜level 是「水平、高度」，sea level = 海水的高度。changes in sea levels = 海平面升降｜above sea level 海拔，global warming 会让 sea level rise（海平面上升）"),
@@ -43,7 +44,8 @@ T = {
  'factoryfarming': ("factory farming", "工厂化养殖｜factory 是工厂，farming 是养殖、种地。factory farming = 像开工厂一样大批量养动物，一个地方挤很多只，成本低，但对环境不好｜相关：farm 农场，farmer 农民"),
  'overfishing': ("overfishing", "过度捕鱼｜fishing 是捕鱼，over- 表示「过头了」。overfishing = 捕得太多，鱼来不及长大｜同一家：over- 开头的词，overwork 工作过度，overeat 吃太多。看到 over- 就想到「太多、过头」"),
  'clear': ("It is clear that", "很明显，……｜clear 是「清楚的」。It is clear that + 整句话 = 很明显……（It 先占位，that 后面才是内容）｜类似：It is obvious that，It is true that。作文里表达看法，开头很好用"),
- 'negatively': ("negatively affected", "产生了坏影响｜affect 是「影响」，negatively 是「消极地」。negatively affected = 起了坏影响，反义 positively affected 起了好影响｜negative（消极的，负面的）+ -ly 变副词。affect 是动词，effect 是名词「影响、效果」，高考常考别混"),
+ 'negatively': ("negatively", "消极地，负面地｜negative 是「消极的，负面的」，加 -ly 变副词。negatively affected = 带来了坏影响，反义 positively affected 带来了好影响｜positive 积极的 ↔ negative 消极的"),
+ 'affected': ("affected", "影响了｜affect 是动词「影响」，has negatively affected = 已经带来了坏影响｜affect 是动词，effect 是名词「影响、效果」，高考常考别混：a bad effect 坏影响，affect health 影响健康"),
  'including': ("including", "包括｜include 你要认识，including 是它的 -ing 形式，常用来举例。all other species, including animals and plants = 所有其他物种，包括动物和植物｜注意：including 举例时，例子是整体里的一部分"),
  'quarters': ("three quarters", "四分之三｜quarter 是「四分之一」，three quarters = 3/4。up to three quarters = 最多达到四分之三｜half 一半，a quarter 四分之一，a third 三分之一。分数的说法，高考图表题经常用到"),
  'upto': ("up to", "多达，最多｜up to 后面加数字，表示「最多到这个数」。up to three quarters of all species = 最多能有四分之三的物种｜还有别的意思：up to you 由你决定，be up to sb。这里只是第一个意思"),
@@ -173,7 +175,7 @@ PARAS = [
          ("These include the third {mass:mass extinction}, {knownas:known as} the “{greatdying:Great Dying}”, which killed 90% to 96% of all {species:species}.", None),
          ("And the fifth {event:event}, which {occurred:occurred} 66 million years ago, caused the {death:death} of the {dinosaurs:dinosaurs}.", None),
          ("The reasons for {extinction:extinctions} are {varied:varied}.", None),
-         ("{accordingto:According to} scientists, they include {volcanic:volcanic eruptions}, {asteroids:asteroids} {hitting:hitting} the Earth from space, changes in {sealevels:sea levels}, the {decrease:decrease} of the {oxygen:oxygen content} of the sea and {globalwarming:global warming}.", 'reasons'),
+         ("{accordingto:According to} scientists, they include {volcanic:volcanic} {eruptions:eruptions}, {asteroids:asteroids} {hitting:hitting} the Earth from space, changes in {sealevels:sea levels}, the {decrease:decrease} of the {oxygen:oxygen content} of the sea and {globalwarming:global warming}.", 'reasons'),
          ("Many scientists say we are now {entering:entering} the Earth's sixth {mass:mass extinction}.", None),
          ("This time, human activity will be {toblame:to blame}.", None)]),
 
@@ -182,7 +184,7 @@ PARAS = [
          ("A 2015 {study:study} by scientists who were {basedat:based at} Brown University and Duke University in the US, looked at how quickly {species:species} {dieout:die out} {duetoo:due to} natural causes, {thatis:that is}, the “{background:background extinction rate}”.", 'study'),
          ("They found that human activity is causing {species:species} to {dieout:die out} {faster:1,000 times faster} than {normal:normal}.", None),
          ("There is a long list of {reasonswhy:reasons why} so many {species:species} are dying out: air and water {pollution:pollution}, {forestsbeing:forests being destroyed}, {factoryfarming:factory farming} and {overfishing:overfishing}.", None),
-         ("It is {clear:clear} that human activity has {negatively:negatively affected} all other {species:species} on Earth, {including:including} animals and plants.", None)]),
+         ("It is {clear:clear} that human activity has {negatively:negatively} {affected:affected} all other {species:species} on Earth, {including:including} animals and plants.", None)]),
 
  dict(id='p3', head=None, zh="如果第六次大灭绝发生，研究过这个问题的科学家认为，地球上多达四分之三的物种可能会灭绝。当然，由于我们人类要依靠这么多物种才能生存，我们自己也会面临灭绝的危险。我们的世界和我们的生活，都依赖于大自然中动物和植物之间的平衡。没有森林，我们就没有空气可以呼吸；没有干净的水，我们就无法生存。",
   sents=[("If a sixth {mass:mass extinction} {occurred:occurs}, scientists who have studied the {issue:issue} believe that {upto:up to} {quarters:three quarters} of all {species:species} on Earth {couldie:could die out}.", 'quarters'),
@@ -211,6 +213,7 @@ PARAS = [
 ]
 
 META = dict(
+    subtitle='The Sixth {extinction:Extinction}',
     desc='地球正在走向第六次物种大灭绝：过去五次是怎么回事、人类怎样加快了灭绝、还来不来得及救；附黑知更鸟的救援案例',
 )
 

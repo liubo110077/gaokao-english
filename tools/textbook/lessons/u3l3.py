@@ -206,7 +206,7 @@ PARAS = [
          ("Now I'm the one who makes sugar {biscuits:biscuits} each year, and I always make one in a {gshape:G-shape} — G for Granny.", None)]),
 ]
 
-META = dict(desc='作者回忆最后一个和奶奶一起过的圣诞节：写信、做饼干、挂袜子、八音盒，以及奶奶走后留下的回忆')
+META = dict(subtitle='{memory:Memories} of Christmas', desc='作者回忆最后一个和奶奶一起过的圣诞节：写信、做饼干、挂袜子、八音盒，以及奶奶走后留下的回忆')
 
 TIP_TITLE = '阅读技巧：回忆类故事怎么读'
 TIP_PANEL = '''<p style="margin-bottom:14px;">这是一篇「回忆」故事，没有考题。高考阅读也常有这类文章，爱问「事情发生的先后」和「作者的感情」。读的时候可以问自己 3 个问题：</p>

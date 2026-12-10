@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 8 Lesson 1 "Roots and Shoots" —— 内容数据
 
-META = dict(desc='为什么「反正只是我一个人」的想法有害？珍·古道尔创办的「根与芽」想让每个人都行动起来')
+META = dict(subtitle='{roots:Roots} and {shoots:Shoots}', desc='为什么「反正只是我一个人」的想法有害？珍·古道尔创办的「根与芽」想让每个人都行动起来')
 
 T = {
  'justme': ("Just-me-ism", "「反正只是我一个人」的想法｜just me = 只是我一个人而已，-ism 表示「……的想法、主义」。课文自己造的词，第一段马上就解释它｜读不懂就往后看：How can it matter if I ... 就是它的样子"),

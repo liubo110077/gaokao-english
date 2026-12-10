@@ -79,7 +79,8 @@ T = {
  'soreness': ("soreness", "酸痛｜sore 是「酸痛的」（sore throat 嗓子疼），加 -ness 变名词 soreness = 酸痛。knee soreness = 膝盖酸痛｜knee 膝盖，膝盖到小腿。-ness 变名词：kind → kindness"),
  'practices': ("practices", "做法，疗法｜practice 平时是「练习」，这里是「具体做法、实践的方法」。other practices = 其他的做法（除了草药和针灸）｜practise 作动词，practice 作名词；美式拼写动词也用 practice"),
  'breathing': ("breathing", "呼吸｜breathe 是动词「呼吸」，breathing 是名词。breathing exercises = 呼吸练习，比如深呼吸｜注意拼写区别：breath（名词，气息）、breathe（动词，呼吸）。take a deep breath 深吸一口气"),
- 'massage': ("massage therapy", "按摩疗法｜massage 是按摩，therapy 是「治疗法」，massage therapy = 靠按摩来治疗。therapy 也是治疗的意思｜超纲词，认识就好：massage 在生活中很常见，a foot massage 足部按摩"),
+ 'massage': ("massage", "按摩｜用手在身体上推、揉，让人放松。a foot massage 足部按摩，生活中很常见｜和下一个词连起来：massage therapy = 按摩疗法"),
+ 'therapy': ("therapy", "治疗法｜therapy 是「治疗的方法」，massage therapy = 靠按摩来治病的方法，treat（治疗）的名词感觉就是 therapy｜超纲词，认识就好，靠 massage 一起猜"),
  'diet': ("diet", "饮食，饮食调理｜diet 平时是「减肥餐」，这里是「日常饮食」。a healthy diet 健康饮食，a balanced diet 均衡饮食｜high-school 作文话题常见：keep a balanced diet"),
 }
 
@@ -171,7 +172,7 @@ PARAS = [
  dict(id='t2', head=None, zh="针灸是一种疗法，通过把极细的针插入皮肤来刺激身体上的特定穴位。它常被用来缓解下背痛、肩部僵硬和膝盖酸痛等病症。其他疗法还包括呼吸和运动练习、按摩疗法以及饮食调理。",
   sents=[("{acupuncture:Acupuncture} is a {treatment:treatment} that {stimulates:stimulates} {specific:specific} points on the body by {inserting:inserting} {extremely:extremely} thin {needles:needles} into the {skin:skin}.", 'acupuncture'),
          ("It is often used to provide {relief:pain relief} for {conditions:conditions} like {lower:lower} back pain, shoulder {stiffness:stiffness}, and knee {soreness:soreness}.", None),
-         ("Other {practices:practices} include {breathing:breathing} and {movement:movement} exercises, {massage:massage therapy}, and {diet:diet}.", None)]),
+         ("Other {practices:practices} include {breathing:breathing} and {movement:movement} exercises, {massage:massage} {therapy:therapy}, and {diet:diet}.", None)]),
 ]
 
 TIP_TITLE = '阅读技巧：先看小标题，再读句子'

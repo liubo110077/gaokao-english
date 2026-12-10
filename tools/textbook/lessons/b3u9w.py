@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 9 写作范文 "A Learning Reflection" —— 内容数据（只做范文本身）
 
-META = dict(desc='读完《记忆的秘密》后写的学习反思：先说读前读后，再说学到什么，最后说我要怎么做')
+META = dict(subtitle='A Learning {reflection:Reflection}', desc='读完《记忆的秘密》后写的学习反思：先说读前读后，再说学到什么，最后说我要怎么做')
 
 T = {
+ 'reflection': ("Reflection", "反思，心得｜reflect 本来是「反射」，镜子把你的样子照回来；人也一样，把自己做过的事在脑子里「照回来」想一想，就是反思。a learning reflection = 学习之后写的心得体会｜写完一件事回头想一想，学到了什么、以后怎么做，就是 reflection"),
  'title': ("The Secrets of Your Memory", "《你的记忆的秘密》｜这是本单元前面读过的一篇课文的题目，作者读完它写了这篇反思"),
  'better': ("better understand", "更好地理解｜better 在这里是「更好地」，放在 understand 前面。has helped me better understand = 帮我把……理解得更透｜help sb (to) do sth 帮助某人做某事，高考常考"),
  'memory': ("memory", "记忆，记忆力｜remember 你认识，memory 就是脑子里「记着的东西」。a good memory 好记性｜还能指「回忆」：childhood memories 童年的回忆（复数）｜同一家：remember → memory → memorize 背下来（认识就好）。作文写学习话题时高频"),

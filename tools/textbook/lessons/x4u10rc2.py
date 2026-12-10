@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 选择性必修四 Unit 10 Reading Club 2 "The Merchant of Venice" —— 莎士比亚剧本选段（法庭一幕）
 
-META = dict(desc='莎士比亚《威尼斯商人》法庭一幕：夏洛克要按约割下一磅肉，鲍西娅一句话反过来制住了他')
+META = dict(subtitle='{merchant:The Merchant of Venice}', desc='莎士比亚《威尼斯商人》法庭一幕：夏洛克要按约割下一磅肉，鲍西娅一句话反过来制住了他')
 
 T = {
  'flesh': ("flesh", "肉（身体上的肉）｜flesh 是人或动物身上软软的肉，在皮的下面、骨头的外面。a pound of flesh = 一磅人身上的肉｜吃的肉一般说 meat，flesh 说的是活生生的身体。flesh and blood 血肉之躯"),
@@ -56,7 +56,7 @@ T = {
  'judgement': ("judgement", "判决，判断｜judge 是动词「判断」也是名词「法官」，judgement 是名词：下的判断、判决。make your judgement = 做出你的判决｜英式拼写 judgement，美式 judgment。同一家：judge → judgement"),
  'accordinglaw': ("according to the law", "按照法律｜according to sth = 根据……。according to the law = 按法律规定。后面这篇里 according to the words of the guarantee 也是同样的用法｜注意：不能说 according to me，自己的想法用 in my opinion"),
  'tongues': ("tongues", "舌头；说的话｜tongue 是「舌头」，说话靠舌头，所以 the tongues of men 就是「人们的嘴、人们的言辞」。No power in the tongues of men = 没有任何人嘴上的话（劝说）有力量｜mother tongue 母语（高考常考）"),
- 'changemind': ("change my mind", "改变我的主意｜change one mind = 改变想法。No power ... will make me change my mind = 没有任何力量能让我改变主意｜make up one mind 下定决心，change my mind 反悔"),
+ 'changemind': ("change my mind", "改变我的主意｜change your mind = 改变想法。No power ... will make me change my mind = 没有任何力量能让我改变主意｜make up your mind 下定决心，change my mind 反悔"),
  'prepare': ("Prepare", "准备｜prepare sth for sb = 为某人准备好某物。Prepare your chest for his knife = 把你的胸膛准备好，等他的刀｜prepare for 为……做准备。高考常用：prepare for the exam"),
  'chest': ("chest", "胸膛，胸口｜chest 在这里是人体的胸部。Show me your chest = 露出胸口给我看｜chest 另有「大箱子」的意思，这里是胸膛"),
  'knife': ("knife", "刀｜k 不发音，读 naif，复数 knives。a knife and fork 刀叉，a kitchen knife 菜刀｜这里是夏洛克要割肉用的刀"),
@@ -73,7 +73,7 @@ T = {
  'payment': ("payment", "报酬，款项｜pay 是「付」，payment 是付出的那笔钱，也指你该得到的那一份。take your payment = 拿走你应得的东西｜pay → payment，同类：move → movement"),
  'property': ("property", "财产，房产｜property 是「属于某人的东西」，最常见的是房子和地。your land and money will become the property of Venice = 你的土地和钱都将归威尼斯所有｜private property 私人财产"),
  'confused': ("confused", "困惑的，不知所措的｜confuse 是「使糊涂」，confused 是「感到糊涂的」。夏洛克没想到法律会这么说，愣住了｜同一家：confuse → confused（人觉得糊涂）/ confusing（事情让人糊涂）"),
- 'legal': ("legal document", "法律文件｜legal 是「法律上的」，document 是「文件」。a legal document = 一份法律文书，就是写着法律条文的纸｜legal 的家人：law 法律 → lawful 合法的 → legal 法律的。反义 illegal 非法的"),
+ 'legal': ("legal", "法律上的，合法的｜law 是法律，legal 就是「和法律有关的、法律允许的」。a legal document = 一份和法律有关的文件｜同一家：law 法律 → lawful 合法的 → legal 法律的。反义 illegal 非法的（il- = 不）"),
  'unhappily': ("unhappily", "不高兴地｜happy 是「高兴的」，un- 是「不」，-ly 变副词：unhappily = 不高兴地。舞台提示常用 -ly 副词描写表情和语气｜同类：angrily 生气地，quietly 安静地（后面都会读到）"),
  'disbelief': ("disbelief", "难以置信｜believe 是「相信」，belief 是名词「相信」，dis- 表示「不」，disbelief = 不敢相信。with disbelief = 带着难以置信的表情｜同一家：believe → belief → disbelief。dis- 另见：agree → disagree"),
  'guarantee': ("guarantee", "保证，担保（书）｜guarantee 常见是「保证」，这里指双方签下的那份契约书，里面写明了该给什么、不该给什么。the words of the guarantee = 契约上的字句｜guarantee sth 保证某事。高考常考"),
@@ -231,7 +231,7 @@ PARAS = [
  dict(id='d17', head=None, zh="夏洛克：[困惑地] 那是法律吗？",
   sents=[("SHYLOCK: [{confused:confused}] Is that the law?", None)]),
  dict(id='d18', head=None, zh="鲍西娅：[给他看一份法律文件] 你自己可以看法律。",
-  sents=[("PORTIA: [showing him a {legal:legal document}] You can read the law yourself.", None)]),
+  sents=[("PORTIA: [showing him a {legal:legal} {document:document}] You can read the law yourself.", None)]),
  dict(id='d19', head=None, zh="夏洛克：[不高兴地] 好吧。我接受第一个提议。付给我欠款数额的三倍。",
   sents=[("SHYLOCK: [{unhappily:unhappily}] All right.", None),
          ("I accept the first {offer:offer}.", None),

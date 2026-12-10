@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 选必四 Unit 11 Lesson 3 "War Memories" —— 内容数据（三个战争回忆故事：A 越南村民、B 圣诞休战、C 战地护士）
-META = dict(desc='三个人讲自己亲历的战争：一个村民在枪声里活下来，士兵们在圣诞节和对面的敌人握手，一位护士抱着失去双腿的伤员哭了')
+META = dict(subtitle='War {warmem:Memories}', desc='三个人讲自己亲历的战争：一个村民在枪声里活下来，士兵们在圣诞节和对面的敌人握手，一位护士抱着失去双腿的伤员哭了')
 
 T = {
+ 'warmem': ("Memories", "记忆，回忆｜memory 是「记在脑子里的事」，memories 是一件件难忘的往事，所以用复数。War Memories = 对战争的回忆｜课文里三个人各讲了一段自己亲身经历的战争往事"),
  'vietnamese': ("Vietnamese", "越南的，越南人｜Vietnam 是越南，加 -ese 就是「越南的/越南人」。Chinese、Japanese 也是同样的变法"),
  'mylai': ("My Lai", "美莱村，越南中部的一个村子｜越南战争期间（1968 年），这个村子的平民遭到美军袭击，是战争中很有名的一起事件"),
  'whose': ("whose", "他的（接在人后面插进来介绍）｜whose two daughters and aunt = 这个人的两个女儿和姑姑。whose 后面那一串，是在补充介绍这位农民遭遇了什么｜whose = 谁的，后面接名词"),
@@ -43,10 +44,10 @@ T = {
  'prevent': ("prevent", "阻止，防止｜pre-（事先）+ vent（来），在事情来之前先挡住。try to prevent it = 想拦住这件事｜prevent sb from doing sth 阻止某人做某事（高考常考，from 不能丢）"),
  'officer': ("officer", "军官，官员｜带兵的人，比普通 soldier 职位高。Bill (our officer) = 我们的长官比尔｜police officer 警官，高考常见"),
  'mud': ("mud", "泥，泥巴｜下雨天路上踩出来的那种烂泥。walked through the mud = 蹚着泥走｜muddy 满是泥的（mud + -y）"),
- 'nomans': ("no-man's land", "无人地带｜两边战壕中间那一片空地，谁都不属于，叫 no-man's land（没有人的地）。平时没人敢走进去，这次双方却在这里见面了"),
+ 'nomans': ("no-man’s land", "无人地带｜拆开看：no man 是「没有人」，land 是「地」，no-man’s land = 没有人拥有的地。两边战壕中间那一片空地，谁都不属于，所以这么叫。平时没人敢走进去，这次双方却在这里见面了"),
  'state': ("state", "状态，情况｜in a bad state = 状态很糟。their trenches were in as bad a state as our own = 他们的战壕和我们的一样糟｜state 还有「国家」「州」，这里是「状态」。in good state 状态好"),
  'bythelook': ("By the look of them", "看他们的样子｜look 在这里是名词「样子」。by the look of sth = 从样子判断。by the look of the sky 看天色（像要下雨）｜说出你是靠什么「看」出来的"),
- 'fedup': ("fed up", "受够了，厌烦透了｜fed 是 feed（喂）的过去分词，被喂得太饱，喂到「吃不下」，所以是「腻了」。fed up with sth = 对某事烦透了｜fed up to the neck = 喂到脖子这儿了，意思是烦得不能再烦｜高考口语常见"),
+ 'fedup': ("fed up", "受够了，厌烦透了｜fed 来自 feed（喂），被喂得太饱，喂到「吃不下」，所以是「腻了」。fed up with sth = 对某事烦透了｜fed up to the neck = 喂到脖子这儿了，意思是烦得不能再烦｜高考口语常见"),
  'distributed': ("distributed", "分发，分配｜dis-（分开）+ 词根 tribute（给出去），把东西一份一份分出去。distribute the beer among us = 把啤酒分给我们大家｜among 是「在三者以上之间」。distribute sth to sb 把……分给某人"),
  'among': ("among", "在（三个以上的人或物）之间｜among us = 在我们这群人中间。和 between 的区别：between 用于两者之间，among 用于三者或更多｜among the students 在学生中"),
  'consumed': ("consumed", "吃掉，喝掉，消耗｜这里是书面的「喝了」。we consumed a lot = 我们喝了很多｜consume 还指消耗：consume energy 耗能，consumer 消费者（高考常考）"),
@@ -75,7 +76,7 @@ T = {
  'blownoff': ("blown off", "被炸掉｜blow 是吹，blow off = 吹走、炸飞。had both his legs blown off = 两条腿都被炸没了｜这里讲的是战争给人留下的严重伤害，读的时候别被字面吓到，意思是：他失去了双腿"),
  'surgeon': ("surgeon", "外科医生，做手术的医生｜surgery 是手术，surgeon 是动手术的人｜同一家：surgery 手术 → surgeon 外科医生。高考阅读常见"),
  'whispered': ("whispered", "小声说，低声说｜whisper 是压低声音，只让身边的人听到。比 say 更轻｜和 shout（喊）是反的。这个伤员刚醒，没有力气，所以是 whisper"),
- 'maam': ("ma'am", "夫人，女士（称呼）｜ma'am 是 madam 的口语缩写，士兵称呼女性长官或年纪大的女士，很客气｜男的对应 sir，下面他也叫将军 sir"),
+ 'maam': ("ma’am", "夫人，女士（称呼）｜ma’am 是 madam 的口语缩写，士兵称呼女性长官或年纪大的女士，很客气｜男的对应 sir，下面他也叫将军 sir"),
  'happened': ("happened to be", "刚好是，碰巧是｜happen to be = 碰巧是。the VIPs happened to be a general and ... = 那些贵宾碰巧是一位将军和……｜happen to do sth 碰巧做某事，高考常考"),
  'ceremony': ("ceremony", "仪式｜有流程的正式场合，像颁奖典礼、毕业典礼。a little ceremony = 一个简短的小仪式｜graduation ceremony 毕业典礼，opening ceremony 开幕式"),
  'presented': ("presented him with", "把……颁发给他｜present sb with sth = 把某物正式送给某人。presented him with a Purple Heart and a watch = 给他颁了一枚紫心勋章和一块手表｜present 还有「礼物」「现在」「出席」的意思，要看句子"),

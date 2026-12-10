@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 选择性必修第四册 Unit 11 Reading Club 1 —— 内容数据（只做文章，注释栏内容已融进 tooltip）
 
-META = dict(
+META = dict(subtitle='Should People in {coma:Comas} Be Kept on Life Support Machines?', 
     desc='一位昏迷了十五年的女士，引出一个难题：家人能不能决定撤掉维持生命的机器？文章把各方的说法摆出来，不替你下结论',
 )
 
@@ -40,7 +40,7 @@ T = {
  'cancer': ("cancer", "癌症｜一种很严重的病。常和 lung cancer 肺癌、cancer patient 癌症病人一起出现｜高考话题阅读（健康、医疗）里偶尔出现"),
  'injuries': ("injuries", "受伤，伤害｜injure 动词「使受伤」，injury 名词「伤」，复数 injuries。head injuries 头部受伤｜同一家：injure → injury；hurt 也是「伤」，injury 更正式，高考写作用 injury 更高级"),
  'unconscious': ("unconscious", "没有意识的，失去知觉的｜conscious 是「有意识的、清醒的」，un- 表否定，所以 unconscious = 没有意识的｜be conscious of 意识到；consciousness 意识（名词）。同一家：conscious → unconscious（un- 不）"),
- 'woken': ("woken up", "被叫醒｜wake up 醒来，woken 是 wake 的过去分词。cannot be woken up = 没法被叫醒｜wake → woke → woken；高考常考：wake 的三种形式"),
+ 'woken': ("woken up", "被叫醒｜wake up 醒来，woken 是 wake 的另一种形式（被……时用）。cannot be woken up = 没法被叫醒｜wake → woke → woken；高考常考：wake 的三种形式"),
  'recovery': ("recovery", "康复，恢复｜recover 动词「恢复」，recovery 是它的名词。re- 是「再」，cover 本意是「盖」，recover 这里是「重新回到好的状态」｜同一家：recover 恢复 → recovery 康复 → recoverable（认识就好）。recover from illness 病好了"),
  'generally': ("generally agreed", "普遍认为｜general 是「一般的、普遍的」，加 -ly 变副词。generally agreed = 大多数人都同意｜it is generally agreed that ... = 大家普遍认为……，是一个很实用的开头：作文里用它，比 I think 更客观"),
  'decline': ("decline", "下降，减少｜chance 机会，chances decline = 机会越变越小。decline 说的是慢慢往下走｜the longer ... = 越……就越……。decline 还有「婉拒」的意思，这里是「下降」。同义：drop，fall；反义：increase"),

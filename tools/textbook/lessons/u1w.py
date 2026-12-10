@@ -3,13 +3,13 @@
 META = dict(desc='写作范文：王颖给在加拿大的老朋友写邮件，讲新高中的生活。书信的开头、正文、结尾怎么写')
 
 T = {
- "senior": ("senior secondary school", "高中｜secondary 是「中等的」，senior 是「高年级的」，senior secondary school = 高级中等学校 = 高中。初中就是 junior secondary school（junior = 低年级的）｜教材和英国英语里常这么说，美国人更爱说 high school"),
+ "senior": ("senior secondary school", "高中｜secondary 是 second（第二）的变形，「第二阶段的」：小学叫 primary school（primary 是「第一」），再往上读的中学就是第二阶段。senior 是「年纪大的、高年级的」，所以 senior secondary school = 高年级的中学 = 高中。初中就是 junior secondary school（junior = 年纪小的、低年级的）｜教材和英国英语里常这么说，美国人更爱说 high school"),
  'subject': ("Subject", "邮件主题｜发邮件时填的那一行标题，收件人最先看到它。subject 在学校里是「科目」，在邮件里是「主题」｜写好主题，对方一眼就知道你想说什么。Hello from an old friend = 来自老朋友的问候，读起来亲切"),
  'oldfriend': ("an old friend", "老朋友｜old 不是「年纪大」，是「认识很久的」：an old friend = 认识很久的朋友，不管年龄。放在邮件主题里，有「好久不见」的亲切感"),
  'canada': ("Canada", "加拿大｜北美洲的一个国家，和美国相邻"),
  'adapted': ("adapted well to", "适应得很好｜adapt to + 新环境 = 适应某个新环境。adapt 是「调整自己去合上它」。adapt to the new school 适应新学校｜adapt to 里的 to 是介词，后面接名词或 doing。名词 adaptation 适应。作文好用：adapt to senior high school life"),
  'situation': ("situation", "情况，处境｜the new situation = 新的情况，这里指她到加拿大后的新环境。in this situation 在这种情况下｜高考阅读和作文都高频：a difficult situation 艰难的处境"),
- 'junior': ("junior secondary school", "初中｜junior 是「低年级的」，secondary school 是「中学」，junior secondary school = 初中。和 senior secondary school（高中）一对｜Lesson 1 里你见过 senior secondary school。美国人说 middle school"),
+ 'junior': ("junior secondary school", "初中｜junior 是「年纪小的、低年级的」，secondary 是 second（第二）的变形，「第二阶段的」（primary 小学是第一阶段），junior secondary school = 低年级的中学 = 初中。和 senior secondary school（高中）一对｜Lesson 1 里你见过 senior secondary school。美国人说 middle school"),
  'gym': ("gym", "体育馆，健身房｜gymnasium（体育馆，认识就好）的简称，gym 你在学校里见过：school gym 学校体育馆。go to the gym 去健身房｜作文介绍学校时好用：There is a big gym in our school."),
  'huge': ("huge", "巨大的｜比 big 更大。a huge gym = 一个超大的体育馆。huge 带着「真大啊」的惊讶｜同义：very big，enormous。作文里把 very big 换成 huge，很简单也加分"),
  'guesswhat': ("Guess what", "你猜怎么着｜朋友之间说一件好消息前先吊一下胃口：Guess what? 然后说出惊喜。Guess what — we are in the same school! = 你猜怎么着，我们在同一所学校！｜这是口语，写给朋友的信里可以用，正式文章别用"),

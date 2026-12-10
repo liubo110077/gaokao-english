@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 必修二 Unit 4 写作范文 "A Personal Profile" —— Happy Hermione 给读书俱乐部写的个人简介
-META = dict(desc='写作范文：Happy Hermione 填的读书俱乐部个人简介。怎么介绍自己、怎么说观点和理由')
+META = dict(subtitle='A Personal {profile:Profile}', desc='写作范文：Happy Hermione 填的读书俱乐部个人简介。怎么介绍自己、怎么说观点和理由')
 
 T = {
  'connect': ("connect with", "和……联系上，交流｜connect 是「连起来」，connect with other teenagers = 和别的青少年连上线、交上朋友。手机连 Wi-Fi 也是 connect｜名词 connection 联系。作文里「和人交流」可以用：connect with people from different countries"),
@@ -9,7 +9,7 @@ T = {
  'profile': ("profile", "个人简介，个人资料｜在网站上注册，让你填姓名、年龄、爱好的那一页就是 profile。这篇文章讲的就是怎么写它｜write a personal profile 写个人简介"),
  'complete': ("completing", "填写，完成｜complete 是「使完整」，把表格每一格都填满，就是 complete the form。形容词 complete = 完整的；动词 complete = 完成｜一家：complete → completely（完全地）→ completion（完成）。start by doing = 从做某事开始"),
  'startby': ("Start by", "从……开始｜start by doing sth = 先从做某事开始。Start by completing your profile = 先填好你的个人资料。写建议、步骤时好用：Start by making a plan."),
- 'senior': ("senior secondary school", "高中｜secondary 是「中等的」，senior 是「高年级的」，senior secondary school = 高中。初中是 junior secondary school｜教材和英国英语常这么说，美国人更爱说 high school"),
+ 'senior': ("senior secondary school", "高中｜secondary 是 second（第二）的变形，「第二阶段的」：小学叫 primary school（primary 是「第一」），读完小学再上的中学就是第二阶段。senior 是「高年级的」，junior 是「低年级的」，所以 senior secondary school = 高中，junior secondary school = 初中｜教材和英国英语常这么说，美国人更爱说 high school"),
  'favourite': ("favourite", "最喜欢的｜这是英式拼写，美式拼写是 favorite，少个 u。my favourite subject = 我最喜欢的科目｜高考两种拼写都认，但全篇要统一。作文里写爱好很常用"),
  'geography': ("geography", "地理｜geo 是「地球」，graph 是「写、画」，geography = 描绘地球的学问。你的科目表里的「地理」就是它｜history 历史，geography 地理，这两门经常放在一起说"),
  'exploring': ("exploring", "探索，探寻｜explore 是「去没去过的地方看看、去不懂的东西里找找」。explore new places 去新地方转转，explore the world 探索世界｜名词 explorer 探险家，exploration 探索。作文里比 look at、visit 高级"),

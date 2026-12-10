@@ -29,7 +29,8 @@ T = {
  'bowlshaped': ("bowl-shaped", "碗形的｜bowl 是碗，shape 是形状，加 -d 变成「形状像碗的」。用「名词 + shaped」造词：heart-shaped 心形的，egg-shaped 蛋形的"),
  'container': ("container", "容器｜contain 是「装着、包含」，加 -er 变成「装东西的东西」。盒子、瓶子、桶都是 container｜集装箱也叫 container"),
  'drip': ("drip", "滴落，一滴一滴地流｜水龙头没关紧，一滴一滴往下掉，就是 drip。这里画面：水从石碗底部的小洞一滴一滴漏下去"),
- 'constant': ("constant rate", "固定的速度，匀速｜constant 是「不变的」，rate 是「速度、比率」。at a constant rate = 速度一直不变，所以水漏掉多少，就能算出过了多长时间｜constant noise 一直不停的噪音"),
+ 'constant': ("constant", "不变的，一直不停的｜at a constant rate = 以不变的速度，水滴得一样快，所以漏掉多少水，就能算出过了多长时间｜constant noise 一直不停的噪音"),
+ 'rate': ("rate", "速度，比率｜rate 说的是「多快」或「占多少」。at a constant rate = 以固定的速度。birth rate 出生率，at the rate of 60 miles an hour 以每小时 60 英里的速度｜作文写数据变化常用：the unemployment rate 失业率"),
  'markings': ("Markings", "刻度，标记｜mark 是「做记号」，marking 就是画上去的线条或记号。碗里面画了线，水位降到哪条线，就知道过去多久了｜马路上的线、尺子上的刻度也叫 markings"),
  'passed': ("passed", "（时间）过去｜How much time had passed = 过去了多少时间。time passes 是时间流逝｜平时 pass 是「经过、传递」，说时间就是「溜走」"),
 
@@ -88,7 +89,7 @@ T = {
  'elevator': ("elevator", "电梯｜美国人叫 elevator，英国人叫 lift（前面刚出现）｜take the elevator 坐电梯。elevator 是把你往上「抬」的东西"),
  'skylines': ("skylines", "天际线｜sky 天空 + line 线，城市高楼在天空边缘画出来的那条轮廓线。纽约、上海一眼就能认出来，靠的就是它｜skyscraper 摩天大楼（刮天空的楼）"),
  'makingpossible': ("making it possible to", "使……成为可能｜make it possible to do sth = 让做某事变得可能。It 先占个位置，真正的内容在 to 后面｜电梯让我们能住进更高的楼，这是前提｜作文很实用：make it possible for us to ..."),
- 'ifhadnt': ("would look very different indeed if the elevator hadn’t been invented", "如果当初没有发明电梯，样子会完全不同｜if + had 过去分词，后面接 would + 动词，是在想象「过去没发生的事」。电梯其实已经发明了，这里假设：要是没发明的话｜例：If I had studied harder, I would have passed. 要是我当时更努力，就考过了"),
+ 'ifhadnt': ("would look very different indeed if the elevator hadn’t been invented", "如果当初没有发明电梯，样子会完全不同｜if + had + 动词的过去形式，后面接 would + 动词，是在想象「过去没发生的事」。电梯其实已经发明了，这里假设：要是没发明的话｜例：If I had studied harder, I would have passed. 要是我当时更努力，就考过了"),
  'rely': ("rely on", "依靠，依赖｜rely on sth = 靠着它。Next time you rely on ... = 下次你用到、靠它们的时候｜同义 depend on。rely on = 把重量压在它身上的感觉，高考作文很常用"),
  'grateful': ("grateful", "感激的｜be grateful for sth = 为某事而感激。be grateful 就是心里说「谢谢」｜同一家：grateful 感激，gratitude 感激（名词）。写感谢信常用 I am grateful for ..."),
  'gointo': ("gone into them", "投入到它们里面｜go into = 花在、投入在。the science and imagination that have gone into them = 花在这些发明里的科学和想象力｜go into 还可以是「进入」，这里是「倾注」。that 后面说的是 science and imagination"),
@@ -166,7 +167,7 @@ PARAS = [
  dict(id='p2', head='钟', zh="几个世纪以来，人们设计出了用许多不同方式计时的钟。比如，古埃及人做的钟，不过就是一个石头做的碗形容器，底部有一个洞。容器里装满水，水会从底部以固定的速度滴下去。碗内壁上的刻度显示已经过去了多少时间。",
   sents=[("Over the {centuries:centuries}, people have {designed:designed} clocks that {measure:measure} time in many different ways.", None),
          ("{pn_egypt:The ancient Egyptians}, for example, made a clock that was {simply:simply} a stone, {bowlshaped:bowl-shaped} {container:container} with a hole at the bottom.", None),
-         ("The {container:container} would be filled with water which would {drip:drip} from the bottom at a {constant:constant rate}.", None),
+         ("The {container:container} would be filled with water which would {drip:drip} from the bottom at a {constant:constant} {rate:rate}.", None),
          ("{markings:Markings} on the inside of the bowl showed how much time had {passed:passed}.", None)]),
 
  dict(id='p3', head=None, zh="机械钟是一项相对较新的发明。欧洲的发明家在16世纪和17世纪研制出了第一批精确的机械钟。这些钟和表被设计成能以秒来计时。",

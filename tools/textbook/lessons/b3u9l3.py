@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 # 必修三 Unit 9 Lesson 3 "The Secrets of Your Memory" —— 内容数据
-META = dict(desc='记忆专家回答四个常见问题：为什么记得小时候的事、真有过目不忘吗、为什么新单词转头就忘、记忆力是不是会变差')
+META = dict(subtitle='The Secrets of Your {ttl_memory:Memory}', desc='记忆专家回答四个常见问题：为什么记得小时候的事、真有过目不忘吗、为什么新单词转头就忘、记忆力是不是会变差')
 
 T = {
+ 'ttl_memory': ('memory', '记忆，记忆力｜a good memory 好记性；memory 也指「回忆」：childhood memories 童年的回忆｜同一家：memory 记忆 → memorize 记住、背下来'),
  'memories': ("memories", "记忆，回忆｜memory 是「记在脑子里的东西」，Childhood memories = 小时候留在脑子里的那些事｜单数 memory 也可以指记忆力：have a good memory 记性好。同一家：remember 记得 → memory 记忆，两个字长得像"),
  'childhood': ("childhood", "童年｜child（孩子）+ -hood（那段时光），childhood = 当孩子的那几年。in my childhood 在我小时候｜同一家：child 孩子 → childhood 童年。同样的造词：neighbour 邻居 → neighbourhood 街区。作文写成长故事好用：I had a happy childhood."),
  'events': ("events", "事件，大事｜发生了的、值得记住的事：a party, a trip, a match 都算 event。retelling events = 把发生过的事再讲一遍｜sports events 体育赛事，current events 时事。单数 event，复数 events，高考阅读常考"),
