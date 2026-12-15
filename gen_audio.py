@@ -32,7 +32,8 @@ def tts(text):
     return audio
 
 items = {}  # filename -> text
-sents = json.loads(re.sub(r",\s*]", "]", re.search(r"const sentences = (\[.*?\]);", src, re.S).group(1)))  # tolerate JS trailing commas
+_sm = re.search(r"const sentences = (\[.*?\]);", src, re.S)
+sents = json.loads(re.sub(r",\s*]", "]", _sm.group(1))) if _sm else []  # tolerate JS trailing commas; pages without sentence audio (cloze/grammar) have no array
 for i, s in enumerate(sents): items[f"en-s{i:02d}"] = s
 words = set(re.findall(r"(?:speakWord|vocabClick)\('([^'$]+)'\)", src))
 tips = []
