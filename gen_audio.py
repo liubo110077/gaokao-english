@@ -5,7 +5,11 @@ EN_ONLY = "--en-only" in sys.argv
 HTML = os.path.join(REPO, HTML_NAME)
 OUT = os.path.join(REPO, "audio", SUB)
 os.makedirs(OUT, exist_ok=True)
-KEY = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/.volc_tts.env")) if "=" in l)["VOLC_API_KEY"]
+try:
+    KEY = dict(l.strip().split("=", 1) for l in open(os.path.expanduser("~/.volc_tts.env")) if "=" in l)["VOLC_API_KEY"]
+except (OSError, KeyError):  # fall back to the repo's gitignored .env via volc_config
+    sys.path.insert(0, REPO); import volc_config; KEY = volc_config.API_KEY
+if not KEY: sys.exit("VOLC_API_KEY not set (env, ~/.volc_tts.env or .env)")
 SPEAKER = "zh_male_shaonianzixin_uranus_bigtts"
 URL = "https://openspeech.bytedance.com/api/v3/tts/unidirectional"
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -28,7 +32,7 @@ def tts(text):
     return audio
 
 items = {}  # filename -> text
-sents = json.loads(re.search(r"const sentences = (\[.*?\]);", src, re.S).group(1))
+sents = json.loads(re.sub(r",\s*]", "]", re.search(r"const sentences = (\[.*?\]);", src, re.S).group(1)))  # tolerate JS trailing commas
 for i, s in enumerate(sents): items[f"en-s{i:02d}"] = s
 words = set(re.findall(r"(?:speakWord|vocabClick)\('([^'$]+)'\)", src))
 tips = []

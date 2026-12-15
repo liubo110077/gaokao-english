@@ -3,7 +3,7 @@ Needs: pip install mdict-utils (python-lzo NOT required). Dictionary dir via env
 import sys,re,html as H
 from mdict_utils.reader import MDX
 import os
-D=os.environ.get("EUDIC_DICT_DIR","/Users/liubo/Documents/software/欧路拓展词典【小蓝LoMoyi】")
+D=os.environ.get("EUDIC_DICT_DIR",os.path.expanduser("~/Documents/欧路拓展词典【小蓝LoMoyi】"))
 class L:
     def __init__(s):
         s.d={}

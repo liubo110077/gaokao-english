@@ -7,9 +7,10 @@ import sys,re,html,os,json,shutil
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mdict_utils.reader import MDD
 from longman_lookup import L
-D=os.environ.get("EUDIC_DICT_DIR","/Users/liubo/Documents/software/欧路拓展词典【小蓝LoMoyi】")
+D=os.environ.get("EUDIC_DICT_DIR",os.path.expanduser("~/Documents/欧路拓展词典【小蓝LoMoyi】"))
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"
-PAGES=[("2023-甲卷-A-Bangkok.html","2023-甲卷-A"),("2023-甲卷-B-DIY.html","2023-甲卷-B"),("2023-甲卷-C-Socrates.html","2023-甲卷-C"),("北京卷-D-Friends.html","北京卷-D")]
+PAGES=[("2023甲卷/2023-甲卷-A-Bangkok.html","2023-甲卷-A"),("2023甲卷/2023-甲卷-B-DIY.html","2023-甲卷-B"),("2023甲卷/2023-甲卷-C-Socrates.html","2023-甲卷-C"),("其他/北京卷-D-Friends.html","北京卷-D"),
+       ("2025北京合格考/2025北京合格考-A-Notices.html","2025北京合格考-A"),("2025北京合格考/2025北京合格考-B-WaterStations.html","2025北京合格考-B"),("2025北京合格考/2025北京合格考-C-LikingGap.html","2025北京合格考-C")]
 slug=lambda x:re.sub(r"[^a-z0-9]+","-",x.lower()).strip("-")
 l=L()
 def direct_bre(w):

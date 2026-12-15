@@ -24,6 +24,9 @@ PASSAGE_MAP = {
     'B': '2023-甲卷-B-DIY.html',
     'C': '2023-甲卷-C-Socrates.html',
     'D': '北京卷-D-Friends.html',
+    'HK-A': '2025北京合格考/2025北京合格考-A-Notices.html',
+    'HK-B': '2025北京合格考/2025北京合格考-B-WaterStations.html',
+    'HK-C': '2025北京合格考/2025北京合格考-C-LikingGap.html',
 }
 
 # Words too short or too common to determine phrase level
